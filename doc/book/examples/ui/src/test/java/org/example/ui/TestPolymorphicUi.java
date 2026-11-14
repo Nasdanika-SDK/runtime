@@ -5,7 +5,11 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.function.Function;
 
 import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
@@ -48,6 +52,54 @@ class TestPolymorphicUi {
 				CorePackage.Literals.MARKED);
 		// end::lineage[]
 	}
+
+	@Test
+	void lineageProviders() {
+		// tag::providers[]
+		assertThat(Util.lineage(ArrayList.class))                                   // <1>
+			.startsWith(ArrayList.class)
+			.endsWith(Object.class);
+
+		assertThat(Util.lineage(LibraryPackage.Literals.BOOK))                      // <2>
+			.startsWith(LibraryPackage.Literals.BOOK, CorePackage.Literals.NAMED_ELEMENT);
+
+		Map<String, List<String>> broader = Map.of(                                 // <3>
+				"Linux VM", List.of("VM"),
+				"VM", List.of("Machine"),
+				"Machine", List.of());
+		assertThat(Util.lineage("Linux VM", broader::get))
+			.containsExactly("Linux VM", "VM", "Machine");
+		// end::providers[]
+	}
+
+	// tag::has-a[]
+	record OperatingSystem(String family) { }
+
+	record VirtualMachine(String name, OperatingSystem os) { }
+
+	static List<String> lineage(VirtualMachine vm) {                                // <1>
+		return List.of("VM with " + vm.os().family(), "VM");
+	}
+
+	@Test
+	void aLineageIsASequenceOfThingsToAsk() {
+		Map<String, Function<VirtualMachine, String>> views = Map.of(               // <2>
+				"VM", vm -> vm.name(),
+				"VM with Linux", vm -> vm.name() + ", a Linux machine");
+
+		Function<VirtualMachine, String> render = vm -> lineage(vm).stream()        // <3>
+				.map(views::get)
+				.filter(Objects::nonNull)
+				.findFirst()
+				.orElseThrow()
+				.apply(vm);
+
+		VirtualMachine build = new VirtualMachine("build", new OperatingSystem("Linux"));
+		VirtualMachine desk = new VirtualMachine("desk", new OperatingSystem("Windows"));
+		assertThat(render.apply(build)).isEqualTo("build, a Linux machine");        // <4>
+		assertThat(render.apply(desk)).isEqualTo("desk");                           // <5>
+	}
+	// end::has-a[]
 
 	@Test
 	void dispatchOnType() {

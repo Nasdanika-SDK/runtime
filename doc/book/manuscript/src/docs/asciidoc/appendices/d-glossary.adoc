@@ -117,7 +117,7 @@ Planes::
 The data plane where data sits, the semantic plane of models with resolved references, and the presentation plane of what people and agents read, separated by volumes, with commands writing down (<<vision>>).
 
 Polymorphic UI::
-A user interface that renders each element with the view of its class, or of its nearest superclass that has one, or with a reflective view of last resort, the way a method call dispatches on the class of its receiver. With several formats (HTML, React, Markdown, AsciiDoc), it dispatches on the format as well (<<polymorphic-ui>>).
+A user interface that renders each element with the view of its class, or of its nearest superclass that has one, or with a reflective view of last resort, the way a method call dispatches on the class of its receiver. With several formats (HTML, React, Markdown, AsciiDoc), it dispatches on the format as well. All it needs from the element is a lineage, a sequence of things to ask for a view, nearest first, and the class hierarchy is one provider of it (<<polymorphic-ui>>).
 
 Published Language::
 In Domain-Driven Design, a documented, shared vocabulary that bounded contexts translate into and out of. Meta is one that is machine-checkable (<<meta>>).

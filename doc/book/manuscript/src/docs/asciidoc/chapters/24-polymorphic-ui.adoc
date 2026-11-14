@@ -48,7 +48,12 @@ The order in which to ask is the class itself, then its superclasses, nearest fi
 include::{examplesdir}/ui/src/test/java/org/example/ui/TestPolymorphicUi.java[tag=lineage,indent=0]
 ----
 
-The lineage is breadth-first, and superclasses at the same distance keep their declaration order, so a mix-in declared first is asked first.
+The order is a choice, and it depends on the nature of the lineage.
+A simple breadth-first walk is one way: the class, then its direct superclasses, then theirs.
+The runtime uses another, the C3 linearization that Python uses for its classes.
+A class comes before all of its superclasses, and the superclasses of a class keep their declaration order, so a mix-in declared first is asked first.
+Where no class is inherited along two paths the two orders agree.
+Where one is, C3 is the more logical: a breadth-first walk can ask a general class before a more specific one that happens to be farther away, and C3 never does.
 The HTML model uses the same walk on a small scale: a Bootstrap element finds its tag name in the nearest class, along that order, whose annotation names one.
 
 === Views are capabilities
@@ -177,6 +182,58 @@ A page can instead collect a view from every level of the lineage, nearest first
 Each class and each mix-in contributes what it knows, and a new mix-in brings its section to every page of every class that uses it.
 This is multiple inheritance applied to user interfaces, and it is a small change to the resolver: ask for all the views at each level instead of the first one.
 
+=== All it needs is a lineage
+
+The resolver of this chapter asks the classes of Ecore, and one line of it says so: `Util.lineage(element.eClass())`.
+Nothing else in it depends on Ecore.
+What a polymorphic user interface needs is a lineage: a sequence of things to ask for a view, nearest first.
+It does not have to be a line of specialization, and it does not have to come from a class.
+Whoever knows the element provides it.
+
+.Three providers of a lineage
+[source,java]
+----
+include::{examplesdir}/ui/src/test/java/org/example/ui/TestPolymorphicUi.java[tag=providers,indent=0]
+----
+<1> Java: the class, its superclasses and interfaces, and `Object` last. `Util.genericLineage` does the same for generic types.
+<2> Ecore: the class of a model and its superclasses, which this chapter uses.
+<3> Anything else: a starting point, and a function that gives what is more general. The order is C3 in all three. A provider whose lineage is of another nature, such as a plain list, orders it as suits it.
+
+Meta (<<meta>>) is a third type system, with classes and supertypes of its own.
+Today its vocabularies reach the resolver through their projection to Ecore, as the dynamic object above did.
+A lineage read from Meta itself, and a resolver that is given its provider, are on the roadmap [.planned]#PLANNED#.
+There may be more providers: the kinds an element is classified with, the roles of whoever asks, the stages of a lifecycle.
+
+=== Is a, and has a
+
+Inheritance and containment are closer than they look.
+"`B` extends `A`" is read as "`B` is an `A`", and what it gives is that `B` has the features and operations of `A`.
+Containment gives the same by another route.
+
+A virtual machine that runs Linux is a virtual machine.
+It can be modeled as `LinuxVM extends VM`.
+It can also be modeled as a `VM` that contains an `OS`, with `Linux extends OS`.
+In the first model the lineage of the machine says that it runs Linux.
+In the second the class of the machine is `VM` whatever it runs, and what it runs is in what it has.
+A provider can read it there:
+
+.A lineage from what an element has
+[source,java]
+----
+include::{examplesdir}/ui/src/test/java/org/example/ui/TestPolymorphicUi.java[tag=has-a,indent=0]
+----
+<1> What the machine has, then what it is.
+<2> Views by the things a lineage names. There is no class `LinuxVM`.
+<3> The resolver of this chapter in one statement: the first view along the lineage.
+<4> A machine that has Linux gets the view written for such machines.
+<5> A machine that has something else gets the view of any machine.
+
+Classification as data rests on this, and the roadmap has it as kinds [.planned]#PLANNED#: a kind is "is a" recorded as "has a", it can change while the element lives, and it can still choose a view.
+
+It can also become too complicated.
+Each thing an element contains has a lineage of its own, the combinations multiply, and the order between what an element has and what it is becomes a rule that someone must know.
+The lineage of the class is the default, and a lineage that reads further is for the models that say so.
+
 === Static pages, and the browser
 
 The pages in this chapter are static HTML, generated once and served by anything.
@@ -191,6 +248,7 @@ The roadmap turns them into a product [.planned]#PLANNED#:
 
 * *The polymorphic UI in a terminal.* The same dispatch with views that draw in a terminal, so that any model element gets a tree and a property sheet where developers already work.
 * *The polymorphic UI in React.* A browser application that renders any model this way: a property sheet for every object, with categories from the annotations Xcore models already carry, and views resolved by class through the capability framework.
+* *Lineage providers.* A resolver that is given the lineage of an element instead of computing the lineage of its class, with Java, Ecore and Meta as the first three providers.
 * *More formats.* The same dispatch for Markdown and AsciiDoc, which agents read, and later for MCP and query languages. A normative document, such as a standard or a policy, then comes out as a PDF for people and AsciiDoc for agents from one source, so the two cannot disagree.
 * *Telemetry and JVM browsing*, with the generic views first and specific views, such as a timeline for spans, where the generic ones are visibly weak.
 * *Documentation sites*, where every element of every model gets a page assembled from the views and sections along its lineage, and from its micro-wiki (<<core-model>>).
