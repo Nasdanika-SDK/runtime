@@ -18,6 +18,27 @@ Each part of that sentence is a constraint:
 * *State saved to Git.* History, review and rollback come from the tool every developer already has.
 * *The same artifact everywhere.* No server to install and no platform to adopt: what runs on a laptop runs in a pipeline.
 
+Working on models instead of files is an old move, made again for a new kind of worker.
+Before databases, every program that read a file had to know its layout, and a program that got the layout wrong damaged the file without anyone noticing.
+Databases gave applications records and fields, a schema that checked every write, and storage that could change without the programs changing.
+An agent editing text files is where those programs were: it works the structure out of the text each time, and saves a mistake as readily as a fix.
+The North Star gives agents objects instead of records, typed by a metamodel and held in resources, and a resource may be a file, a diagram, a spreadsheet, a database or a response from an API.
+
+The nearest database today is a graph database such as Neo4j, and a Cypher tool over the graph is one of the increments below.
+A labeled property graph keeps its concepts deliberately few: nodes with labels, relationships with a type, and properties on both, at the scale of a database server.
+Ecore and Meta (<<meta>>) are closer to programming languages such as Java and JavaScript, and so are richer on the nodes: classes with inheritance, typed and documented features, multiplicity, containment and opposite references, and validation against all of them.
+A reference is described as fully at the level of its type, with documentation, annotations, multiplicity and an opposite, but an instance of it carries no properties of its own; where it needs them, it is modeled as an association class, an object between the two ends.
+The other direction is easy: in my graph of Ecore models, each element of a reference is a connection of the graph, with its index.
+Ecore and Meta also leave storage open, where a graph database is the storage.
+The price is that models are loaded into memory.
+For architecture models, the first focus, a few million objects is more than enough; at about 500 bytes an object in my measurements, a JVM holds millions and more.
+
+[.planned]#PLANNED# Lang (https://roadmap.sdk.nasdanika.org/#opgraph[Lang and OpGraph] in the roadmap) is the environment in which agents query and change models.
+Its type system takes Ecore, Meta and selected Java classes as providers, tells attributes from references, as Cypher needs it to, and describes itself to an agent that explores it.
+Every language on it, CEL, a subset of Java, JavaScript or Cypher, is compiled to one small language, a graph of operators.
+So an agent can write in the language it knows best, an evaluation can pick the language that does best, and what a program may see and change is decided once, under all of them.
+It is reactive throughout, which is designed for agentic and distributed work: a call to a language model, a remote service or a person is an operation, as `+` is, its answer may come days later and in another JVM, and no language on it needs promises, futures or `await`, because waiting is the engine's.
+
 Executing a drawing is the oldest idea in this book.
 My first executable model, in the early 2000s, was XML that described mainframe screens and the flows between them, run by an interpreter; for years after that I built integrations that were drawn and deployed as drawn; and the last time I modeled an integration code base, the model became an engine that executed its processes directly (<<prior-art>>).
 What is new is that some activities are agents, and the transactional, Git-backed state around them.

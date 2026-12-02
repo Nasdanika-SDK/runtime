@@ -1,0 +1,139 @@
+name: Publish to GitHub Packages and Maven Central
+
+# Two publications of the runtime's Maven artifacts.
+#
+# Snapshots to GitHub Packages
+#   On every push to main, if the version in pom.xml ends in -SNAPSHOT. A release version is not
+#   published on a push: GitHub Packages does not overwrite one. Nothing to set up: the job signs
+#   in with the token GitHub gives each run.
+#
+# Releases to Maven Central
+#   When a release is published on GitHub, about once a quarter, or by hand from the Actions tab
+#   with the target "central". Builds with the "central" profile of pom.xml, which signs the
+#   artifacts and uploads them through the Central Publisher Portal. What is published to Maven
+#   Central cannot be withdrawn, so the job runs in the environment "maven-central": add required
+#   reviewers to it in Settings > Environments, and a release waits for an approval.
+#
+#   Secrets, for the repository or for the environment "maven-central":
+#     CENTRAL_TOKEN_USERNAME   the name of a user token generated at central.sonatype.com, Account
+#     CENTRAL_TOKEN_PASSWORD   the password of that token
+#     GPG_PRIVATE_KEY          the signing key, as "gpg --armor --export-secret-keys KEY_ID" prints it
+#     GPG_PASSPHRASE           the passphrase of that key
+#
+# The modules under doc and tests set maven.deploy.skip and skipPublishing, so neither publication
+# has them.
+
+on:
+  push:
+    branches: [ "main" ]
+  release:
+    types: [ published ]
+  # Allows the workflow to be run by hand from the Actions tab
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Where to publish
+        type: choice
+        options:
+        - github
+        - central
+        default: github
+
+permissions:
+  contents: read
+
+env:
+  # The version of Maven that the enforcer rule of pom.xml asks for
+  MAVEN_VERSION: 3.9.16
+
+jobs:
+  github-packages:
+    name: Snapshot to GitHub Packages
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.target == 'github')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    concurrency:
+      group: github-packages-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up JDK 25
+      uses: actions/setup-java@v4
+      with:
+        java-version: '25'
+        distribution: 'temurin'
+        cache: maven
+        # Writes a settings.xml with a server "github" that reads GITHUB_ACTOR and GITHUB_TOKEN
+        server-id: github
+    - name: Set up Maven
+      run: |
+        curl -fsSL "https://archive.apache.org/dist/maven/maven-3/$MAVEN_VERSION/binaries/apache-maven-$MAVEN_VERSION-bin.tar.gz" | tar -xz -C "$RUNNER_TEMP"
+        echo "$RUNNER_TEMP/apache-maven-$MAVEN_VERSION/bin" >> "$GITHUB_PATH"
+    - name: Read the version
+      id: version
+      run: echo "version=$(mvn -q -N -DforceStdout help:evaluate -Dexpression=project.version)" >> "$GITHUB_OUTPUT"
+    - name: Say why nothing is published
+      if: ${{ !endsWith(steps.version.outputs.version, '-SNAPSHOT') }}
+      run: echo "::notice::${{ steps.version.outputs.version }} is a release version. Snapshots are published when the version in pom.xml ends in -SNAPSHOT."
+    - name: Build, test and publish the snapshot
+      if: ${{ endsWith(steps.version.outputs.version, '-SNAPSHOT') }}
+      # The browser tests use the Chrome that the hosted runner has installed.
+      run: >
+        mvn -B deploy
+        -DaltDeploymentRepository=github::https://maven.pkg.github.com/${{ github.repository }}
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+
+  maven-central:
+    name: Release to Maven Central
+    if: github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.target == 'central')
+    runs-on: ubuntu-latest
+    environment: maven-central
+    concurrency:
+      group: maven-central
+      cancel-in-progress: false
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up JDK 25
+      uses: actions/setup-java@v4
+      with:
+        java-version: '25'
+        distribution: 'temurin'
+        cache: maven
+        # The server id is publishingServerId of the central-publishing-maven-plugin in pom.xml
+        server-id: central
+        server-username: CENTRAL_TOKEN_USERNAME
+        server-password: CENTRAL_TOKEN_PASSWORD
+        gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
+        gpg-passphrase: MAVEN_GPG_PASSPHRASE
+    - name: Set up Maven
+      run: |
+        curl -fsSL "https://archive.apache.org/dist/maven/maven-3/$MAVEN_VERSION/binaries/apache-maven-$MAVEN_VERSION-bin.tar.gz" | tar -xz -C "$RUNNER_TEMP"
+        echo "$RUNNER_TEMP/apache-maven-$MAVEN_VERSION/bin" >> "$GITHUB_PATH"
+    - name: Read the version
+      id: version
+      run: echo "version=$(mvn -q -N -DforceStdout help:evaluate -Dexpression=project.version)" >> "$GITHUB_OUTPUT"
+    - name: Refuse a snapshot
+      if: ${{ endsWith(steps.version.outputs.version, '-SNAPSHOT') }}
+      run: |
+        echo "::error::${{ steps.version.outputs.version }} is a snapshot. Maven Central takes release versions only."
+        exit 1
+    - name: Refuse a tag that is not the version
+      # A release tagged 2027.2.0 or v2027.2.0 has to be made from a pom.xml that says 2027.2.0
+      if: github.event_name == 'release'
+      env:
+        TAG: ${{ github.event.release.tag_name }}
+        VERSION: ${{ steps.version.outputs.version }}
+      run: |
+        if [ "${TAG#v}" != "$VERSION" ]; then
+          echo "::error::The release is tagged $TAG and pom.xml says $VERSION."
+          exit 1
+        fi
+    - name: Build, test, sign and publish the release
+      run: mvn -B deploy -Pcentral
+      env:
+        CENTRAL_TOKEN_USERNAME: ${{ secrets.CENTRAL_TOKEN_USERNAME }}
+        CENTRAL_TOKEN_PASSWORD: ${{ secrets.CENTRAL_TOKEN_PASSWORD }}
+        MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
