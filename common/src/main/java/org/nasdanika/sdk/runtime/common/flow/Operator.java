@@ -29,8 +29,7 @@ import java.util.function.Predicate;
  *
  * Several output ports are alternatives: the operator emits each result on the port it belongs
  * to, and a consumer subscribes to the alternatives it handles. This maps directly onto a diagram,
- * where a node has several outgoing connections, and onto a TIBCO BusinessWorks 5 activity, whose
- * outgoing transitions carry conditions.
+ * where a node has several outgoing connections.
  *
  * <h2>Errors</h2>
  *
