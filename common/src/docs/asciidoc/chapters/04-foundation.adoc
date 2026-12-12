@@ -44,13 +44,17 @@ The API costs nothing when no SDK is installed, and the module reports through i
 | Resources whose contents are loaded and saved by handlers found as capabilities
 
 | `...common.flow`
-| Operators for `java.util.concurrent.Flow`, the pump that runs them deterministically, and the transformer that wires object graphs
+| Operators for `java.util.concurrent.Flow`, the pump that runs them deterministically, the transformer that wires object graphs, and bindings: values, lists and maps that can be read now and followed as they change
 
 | `...common.services`
 | Service interfaces for configuring resource sets, and the URI handlers and resource factories the module contributes
 
 | `...common.telemetry`
 | One OpenTelemetry instance per unit of work, instrumentation helpers, and an OpenTelemetry wrapper whose spans can be watched live
+
+| `...common.waypoint`
+| Waypoints: where an execution is in a structure and how it got there, with state, realms, spans and observation
 |===
+
 
 <<packages>> lists the main types of each package.

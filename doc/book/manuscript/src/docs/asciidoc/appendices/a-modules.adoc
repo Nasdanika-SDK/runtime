@@ -12,7 +12,8 @@ A module with a Nasdanika Zephyr Book says so; the book is on the module's page 
 `common`::
 Maven `org.nasdanika.sdk.runtime:common` +
 Module `org.nasdanika.sdk.runtime.common` +
-`NasdanikaResourceSet` and resource set contributors (<<models>>); `Types`, `TypeToken`, `Adaptable` and `Adapters` (<<generic-types>>); `Flows`, `Pump`, `Transformer` and `ReflectiveFactory` (<<flows>>); the capability framework (<<capabilities>>); `Telemetry`, the publishing OpenTelemetry and the instrumented URI handler (<<telemetry>>, <<watching>>); `DerivedSubsetEList`, a modifiable view of the elements of one many-valued feature that belong to a derived subset of it, such as the slides among a presentation's children. Its Zephyr Book is _Matching and Wiring_.
+`NasdanikaResourceSet` and resource set contributors (<<models>>); `Types`, `TypeToken`, `Adaptable` and `Adapters` (<<generic-types>>); `Flows`, `Pump`, `Transformer` and `ReflectiveFactory`, bindings and reactive collections, `Operator` [.sketch]#SKETCH#, and, in the `waypoint` package, waypoints with state, realms, spans and observation (<<flows>>);
+ the capability framework (<<capabilities>>); `Telemetry`, the publishing OpenTelemetry and the instrumented URI handler (<<telemetry>>, <<watching>>); `DerivedSubsetEList`, a modifiable view of the elements of one many-valued feature that belong to a derived subset of it, such as the slides among a presentation's children. Its Zephyr Book is _Matching and Wiring_.
 
 `emf-json`::
 Maven `org.nasdanika.sdk.runtime:emf-json` +

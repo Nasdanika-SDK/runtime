@@ -1,8 +1,8 @@
 = Matching and Wiring: A Nasdanika Zephyr Book
 Pavel Vlasov
 :doctype: book
-:description: Most of software development is matching parts and checking that they fit. The common module of the Nasdanika SDK Runtime matches on generic types, the way the Java compiler does, at run time: adaptation, capabilities, flows, resource sets and telemetry.
-:keywords: Java, JVM, generics, type matching, wiring, dependency injection, capabilities, adaptation, Flow, EMF, OpenTelemetry, Nasdanika
+:description: Most of software development is matching parts and checking that they fit. The common module of the Nasdanika SDK Runtime matches on generic types, the way the Java compiler does, at run time: adaptation, capabilities, flows, resource sets, telemetry, bindings and waypoints.
+:keywords: Java, JVM, generics, type matching, wiring, dependency injection, capabilities, adaptation, Flow, bindings, reactive collections, waypoints, EMF, OpenTelemetry, Nasdanika
 :lang: en
 :sectnums:
 :sectnumlevels: 2
@@ -32,6 +32,11 @@ ifndef::artifact-id[:artifact-id: common]
 :booktests: {testdir}/org/nasdanika/sdk/runtime/common/book
 :bookresources: {testresourcesdir}/book-data
 :mainjava: {testdir}/../../main/java
+:flowmain: {mainjava}/org/nasdanika/sdk/runtime/common/flow
+:flowtests: {testdir}/org/nasdanika/sdk/runtime/common/flow
+:waypointmain: {mainjava}/org/nasdanika/sdk/runtime/common/waypoint
+:waypointtests: {testdir}/org/nasdanika/sdk/runtime/common/waypoint
+:roadmap-site: https://roadmap.sdk.nasdanika.org
 
 include::front/colophon.adoc[]
 
@@ -55,7 +60,7 @@ include::chapters/04-foundation.adoc[]
 = The How
 
 [partintro]
-The module in Java: adding it to a project, matching generic types, adapting objects, resolving capabilities, wiring objects with flows, configuring resource sets, and observing all of it with OpenTelemetry.
+The module in Java: adding it to a project, matching generic types, adapting objects, resolving capabilities, wiring objects with flows, configuring resource sets, observing all of it with OpenTelemetry, following values as they change with bindings, and recording how an execution advances with waypoints.
 
 include::chapters/05-getting-started.adoc[]
 
@@ -71,13 +76,18 @@ include::chapters/10-resource-sets.adoc[]
 
 include::chapters/11-telemetry.adoc[]
 
+include::chapters/12-bindings.adoc[]
+
+include::chapters/13-waypoints.adoc[]
+
 [#ahead]
 = Looking Ahead
 
 [partintro]
 What is built on this module, and what is planned for it.
 
-include::chapters/12-looking-ahead.adoc[]
+include::chapters/14-looking-ahead.adoc[]
+
 
 include::appendices/a-packages.adoc[]
 

@@ -19,8 +19,8 @@ import io.opentelemetry.context.ContextKey;
 import io.opentelemetry.context.Scope;
 
 /**
- * What a binding promises, one promise per test. The roadmap book's chapter on bindings includes
- * its listings from here.
+ * What a binding promises, one promise per test. The chapter on bindings of the common module's
+ * Zephyr Book, Matching and Wiring, includes its listings from here.
  */
 class BindingTests {
 
@@ -132,7 +132,8 @@ class BindingTests {
 		ValueBinding<String> amount = Bindings.value("0", pump);
 
 		List<String> seen = new ArrayList<>();
-		amount.subscribe(each(value -> seen.add(value + " from " + Context.current().get(CONTROL)))); // <1>
+		amount.subscribe(each(value -> // <1>
+				seen.add(value + " from " + Context.current().get(CONTROL))));
 		pump.settle();
 
 		try (Scope scope = Context.current().with(CONTROL, "transfer/amount").makeCurrent()) {
@@ -272,7 +273,10 @@ class BindingTests {
 		account.setName("CheckingAccount"); // <2>
 		account.setName(null);
 
-		assertThat(collector.items).containsExactly(Optional.of("Account"), Optional.of("CheckingAccount"), Optional.empty());
+		assertThat(collector.items).containsExactly(
+				Optional.of("Account"),
+				Optional.of("CheckingAccount"),
+				Optional.empty());
 
 		name.close(); // <3>
 		assertThat(account.eAdapters()).isEmpty();

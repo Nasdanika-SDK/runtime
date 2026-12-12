@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.concurrent.Flow;
 import java.util.concurrent.Flow.Publisher;
 import java.util.function.Predicate;
-import java.util.function.Supplier;
 
 // TODO - Operator and ports shall extend "Described" interface (to create) to get descriptions in different formats (e.g. plain text, HTML, Markdown, Asciidoc.)
 
@@ -49,11 +48,13 @@ import java.util.function.Supplier;
  * operator, with an output for the values it evicted, so that they are not dropped silently.
  *
  * <p>
- * The form an input takes is a <b>binding</b>: a publisher that is also a {@link Supplier} of
- * the sequence it holds now. An operator reads the sequence when it fires. An operator with an
- * effect consumes what it used by removing it from the list, and the mapper sees the removal. An
- * operator that only computes reads, and leaves the values for the next firing. An input port
- * {@linkplain InputPort#follow(Supplier) follows} a binding, and
+ * The form an input takes is a {@link Binding}: a publisher that also supplies the sequence it
+ * holds now, delivers an item at subscription, and coalesces its items, so an input that follows
+ * it never sees a backlog. An operator reads the sequence when it fires. A {@link ListBinding} is
+ * the form for an input that consumes: its value is a {@link ReactiveList}, an operator with an
+ * effect consumes what it used by removing it from the list, and the mapper, which follows the
+ * list, sees the removal. An operator that only computes reads, and leaves the values for the next
+ * firing. An input port {@linkplain InputPort#follow(Binding) follows} a binding, and
  * {@linkplain InputPort#bind(Publisher) binding} it to a publisher that turns out to be a binding
  * does the same.
  *
@@ -195,12 +196,11 @@ public interface Operator<I, O, E> {
 		 * port.
 		 *
 		 * <p>
-		 * A publisher that is also a {@link Supplier} is a binding, recognized when the program
-		 * runs, and the port {@linkplain #follow(Supplier) follows} it: it is used as it is, and
-		 * the supplier must supply a {@code List} of values of this port. A publisher that is not a
-		 * binding is wrapped in a mapper that follows from the bounds: it keeps the newest values,
-		 * as many as the upper bound. The operator, or the wiring logic before it, does the
-		 * wrapping.
+		 * A publisher that is also a {@link Binding} is recognized when the program runs, and the
+		 * port {@linkplain #follow(Binding) follows} it: it is used as it is, and it must supply a
+		 * {@code List} of values of this port. A publisher that is not a binding is wrapped in a
+		 * mapper that follows from the bounds: it keeps the newest values, as many as the upper
+		 * bound. The operator, or the wiring logic before it, does the wrapping.
 		 *
 		 * @param publisher Source of items. An output or error port of another operator is a
 		 * publisher, which is how operators are connected.
@@ -211,20 +211,22 @@ public interface Operator<I, O, E> {
 		/**
 		 * Binds this port to a binding, checked when the program is compiled: a publisher that
 		 * supplies the sequence the input holds now. The operator reads the sequence from
-		 * {@link Supplier#get()} when it fires, and takes the binding's items only as notice that
-		 * the sequence changed, so their type does not matter. A binding of a reactive list,
-		 * whose items are batches of changes, is followed as a binding of a value is.
+		 * {@link Binding#get()} when it fires, and takes the binding's items only as notice that
+		 * the sequence changed, so their type does not matter. A {@link ListBinding}, whose items
+		 * are batches of changes, is followed as a {@link ScalarBinding} of a sequence is.
 		 *
 		 * <p>
 		 * It is not an overload of {@link #bind(Publisher)}: a binding whose items are lists of
 		 * values fits both, and Java would find neither more specific.
 		 *
-		 * @param <B> The type of the binding: a supplier of the sequence, and a publisher. The
-		 * supplier comes first, so that the method erases to {@code follow(Supplier)}.
+		 * <p>
+		 * The port does not own the binding and does not close it. When the binding ends, the
+		 * input keeps the sequence it supplies last, as an input whose publisher completed does.
+		 *
 		 * @param binding The binding, which the port uses as it is and does not wrap.
 		 * @return A view of the operator without this port among its input ports.
 		 */
-		<B extends Supplier<? extends List<? extends I>> & Publisher<?>> Operator<I, O, E> follow(B binding);
+		Operator<I, O, E> follow(Binding<? extends List<? extends I>, ?> binding);
 
 	}
 

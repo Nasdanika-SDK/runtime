@@ -20,8 +20,8 @@ import org.nasdanika.sdk.runtime.common.flow.ReactiveList.ListChange.Remove;
 import org.nasdanika.sdk.runtime.common.flow.ReactiveMap.MapChange;
 
 /**
- * What a list or map binding promises, one promise per test. The roadmap book's chapter on bindings
- * includes its listings from here.
+ * What a list or map binding promises, one promise per test. The chapter on bindings of the common
+ * module's Zephyr Book, Matching and Wiring, includes its listings from here.
  */
 class CollectionBindingTests {
 

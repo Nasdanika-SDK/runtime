@@ -35,7 +35,8 @@ public interface ObservedWaypoint<E> extends Waypoint<E>, Closeable {
 	Flow.Publisher<WaypointEvent<E>> getEvents();
 
 	/**
-	 * Done here, and going nowhere. Idempotent, and does nothing after a step from this waypoint.
+	 * Done here, and going nowhere. Idempotent, and does nothing after a step from this
+	 * waypoint.
 	 */
 	@Override
 	void close();

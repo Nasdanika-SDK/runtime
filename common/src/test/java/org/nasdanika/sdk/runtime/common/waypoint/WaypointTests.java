@@ -24,7 +24,8 @@ import io.opentelemetry.context.ContextKey;
 import io.opentelemetry.context.Scope;
 
 /**
- * Waypoints by example. The roadmap book's chapter on waypoints includes its listings from here.
+ * Waypoints by example. The chapter on waypoints of the common module's Zephyr Book, Matching and
+ * Wiring, includes its listings from here.
  */
 class WaypointTests {
 
@@ -47,7 +48,8 @@ class WaypointTests {
 	@Test
 	void aRetryIsASiblingAndTheFailedAttemptStays() {
 		// tag::retry[]
-		StateWaypoint<String, String> validate = Waypoints.root("order", "received").commit("validate", "valid");
+		StateWaypoint<String, String> validate =
+				Waypoints.root("order", "received").commit("validate", "valid");
 		StateWaypoint<String, String> failed = validate.commit("price", "timeout");
 
 		StateWaypoint<String, String> retry = validate.commit("price", "priced"); // <1>
@@ -67,7 +69,8 @@ class WaypointTests {
 
 		StateWaypoint<String, String> ship = price.map(
 				"ship",
-				joining -> "charge " + joining.get(0).getState() + ", in stock: " + joining.get(1).getState(), // <1>
+				joining -> "charge " + joining.get(0).getState() // <1>
+						+ ", in stock: " + joining.get(1).getState(),
 				List.of(stock));
 
 		assertThat(ship.getState()).isEqualTo("charge 120, in stock: true");
@@ -85,7 +88,8 @@ class WaypointTests {
 				.skip(1) // <1>
 				.filter(earlier -> earlier.getElement().equals(waypoint.getElement()))
 				.findFirst() // <2>
-				.map(earlier -> earlier.facet(StateWaypoint.class).orElseThrow().getState().equals(waypoint.getState()))
+				.map(earlier -> earlier.facet(StateWaypoint.class).orElseThrow().getState())
+				.map(state -> state.equals(waypoint.getState()))
 				.orElse(false);
 	}
 
@@ -95,7 +99,9 @@ class WaypointTests {
 
 		StateWaypoint<String, Integer> waypoint = Waypoints.root("a", 64);
 		while (!settled(waypoint)) {
-			waypoint = waypoint.commit(ring.get(waypoint.getElement()), waypoint.getState() / 2); // <4>
+			waypoint = waypoint.commit( // <4>
+					ring.get(waypoint.getElement()),
+					waypoint.getState() / 2);
 		}
 
 		assertThat(waypoint.getElement()).isEqualTo("b");
@@ -122,9 +128,11 @@ class WaypointTests {
 		List<String> ledger = new ArrayList<>(); // <1>
 		PumpRealm<List<String>> realm = Realms.pump(ledger, pump);
 
-		RealmWaypoint<String, List<String>> debit = Waypoints.realm("transfer", realm).commit("debit");
+		RealmWaypoint<String, List<String>> debit =
+				Waypoints.realm("transfer", realm).commit("debit");
 		try (Scope scope = Context.current().with(SCREEN, "transfer").makeCurrent()) {
-			debit.execute(entries -> entries.add("debit 100 from " + Context.current().get(SCREEN))); // <2>
+			debit.execute(entries -> // <2>
+					entries.add("debit 100 from " + Context.current().get(SCREEN)));
 		}
 		RealmWaypoint<String, List<String>> credit = debit.commit("credit");
 		credit.execute(entries -> entries.add("credit 100"));
@@ -168,11 +176,13 @@ class WaypointTests {
 	@Test
 	void theTreeOfWaypointsIsTheTreeOfSpans() {
 		// tag::telemetry[]
-		try (PublishingTracerProvider provider = new PublishingTracerProvider(TracerProvider.noop())) { // <1>
+		try (PublishingTracerProvider provider = // <1>
+				new PublishingTracerProvider(TracerProvider.noop())) {
 			Tracer tracer = provider.get("orders");
 
 			StateWaypoint<String, Integer> root = Waypoints.root("order", 0);
-			TelemetryWaypoint<String> order = Waypoints.traced(root, tracer, element -> "step " + element); // <2>
+			TelemetryWaypoint<String> order = // <2>
+					Waypoints.traced(root, tracer, element -> "step " + element);
 			TelemetryWaypoint<String> price = order.follow(root.commit("price", 120)); // <3>
 			TelemetryWaypoint<String> stock = order.commit("stock");
 			TelemetryWaypoint<String> ship = price.merge("ship", List.of(stock)); // <4>

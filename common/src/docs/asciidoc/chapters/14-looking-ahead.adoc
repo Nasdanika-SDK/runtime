@@ -16,6 +16,10 @@ The runtime's models register their packages as services, and are loaded and sav
 *Capabilities.*
 The command line and the Groovy DSL provide capability factories, and modules built on the runtime provide their own, all matched by type and loaded by the same loader.
 
+*The roadmap.*
+The modules of the SDK's public roadmap, {roadmap-site}, are built on this module.
+Its widgets take a binding wherever they take a value, so a view written for a static page is ready for a live screen.
+
 === Planned
 
 [.planned]#PLANNED#:
@@ -24,3 +28,13 @@ The command line and the Groovy DSL provide capability factories, and modules bu
 * *Generic contents handlers.* Resource contents handlers required by their generic type (<<resource-sets>>).
 * *A diagram of a resolution.* `ResolutionListener.FactoryNodeCollector` already collects the graph of factories and their dependencies; rendered with the runtime's diagram model and layout, it would show the wiring of an application as a picture.
 * *Wiring as a model.* The explanation of a resolution and the spans of a transformation, saved as models like the rest of the runtime's telemetry, so that the wiring of one run can be compared with the wiring of the next.
+* *A many-valued feature as a list binding.* The bridge from EMF binds such a feature as a copy of its list. A list binding of the feature would publish changes from EMF's add, remove, move and set notifications, and write to the feature (<<bindings>>).
+* *Operators over collections.* Elements mapped, filtered or sorted, keeping the changes, so that a view of a list is patched and not built again.
+* *Old values in changes.* A removal says where, not what was there.
+* *Bindings over the wire.* Server-sent events for a browser, and notifications for an agent, with JSON Patch a candidate for the batches.
+* *Bindings that provide capabilities.* A component that needs a language model, a cache or a search follows the binding of what provides it, with quality attributes such as cost and response time, and is wired again when the provider changes.
+* *Operators.* Implementations of `Operator`, mappers that assemble the values of an input from what arrives, and the wiring logic that checks that nothing is left unconnected (<<binding-inputs>>).
+* *Waypoints in Git.* A waypoint as a real commit, with the trace context of its span in the commit's trailers, so that a trace spans not only processes but time; and a commit as an escalation to a person, answered by another commit (<<waypoints>>).
+
+The roadmap book has the designs, at {roadmap-site}.
+

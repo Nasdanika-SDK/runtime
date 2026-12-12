@@ -29,8 +29,8 @@ public interface Realm<S> {
 	<T> T apply(Function<? super S, ? extends T> command);
 
 	/**
-	 * This realm seen as a realm of another state: a lens, not a snapshot. The adapter runs inside
-	 * this realm on every access, so the view keeps this realm's rules.
+	 * This realm seen as a realm of another state: a lens, not a snapshot. The adapter runs
+	 * inside this realm on every access, so the view keeps this realm's rules.
 	 */
 	default <T> Realm<T> adapt(Function<? super S, ? extends T> adapter) {
 		Realm<S> self = this;

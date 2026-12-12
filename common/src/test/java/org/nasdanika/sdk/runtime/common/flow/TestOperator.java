@@ -10,7 +10,6 @@ import java.util.concurrent.Flow.Publisher;
 import java.util.concurrent.Flow.Subscriber;
 import java.util.concurrent.Flow.Subscription;
 import java.util.concurrent.SubmissionPublisher;
-import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
@@ -39,7 +38,7 @@ class TestOperator {
 		assertThat(unconnected.getErrorPorts()).isEmpty();
 		assertThat(unconnected.getInputPorts()).extracting(Port::getName).containsExactly("a", "b");
 
-		Value<Object> a = new Value<>(10);
+		ValueBinding<List<Object>> a = Bindings.value(List.of(10));
 		SubmissionPublisher<List<Object>> b = new SubmissionPublisher<>(Runnable::run, Flow.defaultBufferSize());
 
 		// Progressive binding: position 0 of each view is the next port still unbound
@@ -57,7 +56,7 @@ class TestOperator {
 		b.submit(List.of(3));
 		assertThat(differences.items).containsExactly(List.of(7L));
 
-		a.set(12); // A change of either operand recomputes: a - b only reads, and consumes nothing
+		a.set(List.of(12)); // A change of either operand recomputes: a - b only reads, and consumes nothing
 		assertThat(differences.items).containsExactly(List.of(7L), List.of(9L));
 
 		b.submit(List.of("three"));
@@ -72,7 +71,7 @@ class TestOperator {
 
 		b.close(); // b keeps its last value, so a can still fire with it
 		assertThat(differences.completed).isFalse();
-		a.set(2.5);
+		a.set(List.of(2.5));
 		assertThat(differences.items).last().isEqualTo(List.of(-1.5));
 
 		a.close(); // No more firings are possible
@@ -82,45 +81,29 @@ class TestOperator {
 	}
 
 	/**
-	 * A binding whose items are not lists of values, as a binding of a reactive list publishes
-	 * batches of changes, cannot be bound to a port: it is followed.
+	 * A binding of a reactive list publishes batches of changes, not lists of values: the port takes
+	 * them as notices, and reads the list when the operator fires.
 	 */
 	@Test
 	void followBindingOfChanges() {
+		// tag::follow[]
 		Subtract subtract = new Subtract();
 		Recorder differences = new Recorder();
 		subtract.difference.connect(differences);
 		subtract.failure.connect(new Recorder());
 
-		Value<Object> value = new Value<>(10);
-		AtomicLong version = new AtomicLong();
-		Versions<Object> a = new Versions<>(value, Flows.map(value, v -> version.incrementAndGet()));
-
-		subtract.minuend.follow(a); // subtract.minuend.bind(a) does not compile: the items are Longs
-		subtract.subtrahend.bind(Flows.of(List.<Object>of(3)));
-		assertThat(subtract.minuend.source).isSameAs(a);
+		ListBinding<Object> a = Bindings.listOf(List.of(10));
+		subtract.minuend.follow(a); // <1>
+		subtract.subtrahend.bind(Flows.of(List.<Object>of(3))); // <2>
 		assertThat(differences.items).containsExactly(List.of(7L));
 
-		value.set(12);
-		assertThat(version).hasValue(2); // The value at subscription, then the change
+		a.get().set(0, 12); // <3>
 		assertThat(differences.items).containsExactly(List.of(7L), List.of(9L));
-	}
 
-	/**
-	 * A binding that publishes a version number for each change, and supplies the value.
-	 */
-	record Versions<T>(Supplier<List<T>> state, Publisher<Long> versions) implements Supplier<List<T>>, Publisher<Long> {
-
-		@Override
-		public List<T> get() {
-			return state.get();
-		}
-
-		@Override
-		public void subscribe(Subscriber<? super Long> subscriber) {
-			versions.subscribe(subscriber);
-		}
-
+		a.close(); // <4>
+		assertThat(a.get()).containsExactly(12);
+		// end::follow[]
+		assertThat(subtract.minuend.source).isSameAs(a);
 	}
 
 	/**
@@ -225,8 +208,8 @@ class TestOperator {
 
 			@Override
 			public Operator<Object, Number, IllegalArgumentException> bind(Publisher<? extends List<? extends Object>> publisher) {
-				if (publisher instanceof Supplier<?> binding) {
-					return follow(binding, publisher); // Recognized when the program runs
+				if (publisher instanceof Binding<?, ?> binding) {
+					return followAny(binding); // Recognized when the program runs
 				}
 				checkUnbound();
 				Window window = new Window(getUpperBound(), Subtract.this::fire, this::ended, Subtract.this::failed);
@@ -236,14 +219,14 @@ class TestOperator {
 			}
 
 			@Override
-			public <B extends Supplier<? extends List<? extends Object>> & Publisher<?>> Operator<Object, Number, IllegalArgumentException> follow(B binding) {
-				return follow(binding, binding);
+			public Operator<Object, Number, IllegalArgumentException> follow(Binding<? extends List<? extends Object>, ?> binding) {
+				return followAny(binding);
 			}
 
-			private Operator<Object, Number, IllegalArgumentException> follow(Supplier<?> state, Publisher<?> notices) {
+			private Operator<Object, Number, IllegalArgumentException> followAny(Binding<?, ?> binding) {
 				checkUnbound();
-				source = state;
-				notices.subscribe(new Notices());
+				source = binding;
+				binding.subscribe(new Notices());
 				return new View<>(Subtract.this).withoutInput(this);
 			}
 
@@ -520,7 +503,7 @@ class TestOperator {
 			}
 
 			@Override
-			public <B extends Supplier<? extends List<? extends I>> & Publisher<?>> Operator<I, O, E> follow(B binding) {
+			public Operator<I, O, E> follow(Binding<? extends List<? extends I>, ?> binding) {
 				port.follow(binding);
 				return withoutInput(port);
 			}
@@ -559,89 +542,6 @@ class TestOperator {
 			@Override
 			public Operator<I, O, E> connect(Predicate<? super Publisher<? extends List<? extends E>>> subscriber) {
 				return port.connect(subscriber) == operator ? operator : withoutError(port);
-			}
-
-		}
-
-	}
-
-	/**
-	 * A minimal scalar binding of a sequence of one, for a single thread: a publisher that also
-	 * supplies its current value. It delivers the value at subscription, then each new value,
-	 * coalesced to the latest when a subscriber has no demand.
-	 */
-	static final class Value<T> implements Publisher<List<T>>, Supplier<List<T>> {
-
-		private List<T> value;
-		private final List<Slot> slots = new ArrayList<>();
-
-		Value(T initial) {
-			value = List.of(initial);
-		}
-
-		@Override
-		public List<T> get() {
-			return value;
-		}
-
-		void set(T newValue) {
-			value = List.of(newValue);
-			List.copyOf(slots).forEach(Slot::changed);
-		}
-
-		void close() {
-			List<Slot> closing = List.copyOf(slots);
-			slots.clear();
-			closing.forEach(slot -> slot.subscriber.onComplete());
-		}
-
-		@Override
-		public void subscribe(Subscriber<? super List<T>> subscriber) {
-			Slot slot = new Slot(subscriber);
-			slots.add(slot);
-			subscriber.onSubscribe(slot);
-		}
-
-		private final class Slot implements Subscription {
-
-			final Subscriber<? super List<T>> subscriber;
-			private long requested;
-			private boolean pending = true; // The value at subscription
-
-			Slot(Subscriber<? super List<T>> subscriber) {
-				this.subscriber = subscriber;
-			}
-
-			void changed() {
-				pending = true;
-				drain();
-			}
-
-			@Override
-			public void request(long n) {
-				if (n <= 0) {
-					cancel();
-					subscriber.onError(new IllegalArgumentException("Rule 3.9: request must be positive, was " + n));
-					return;
-				}
-				requested = requested + n < 0 ? Long.MAX_VALUE : requested + n;
-				drain();
-			}
-
-			@Override
-			public void cancel() {
-				slots.remove(this);
-				pending = false;
-			}
-
-			private void drain() {
-				if (pending && requested > 0) {
-					pending = false;
-					if (requested != Long.MAX_VALUE) {
-						--requested;
-					}
-					subscriber.onNext(value);
-				}
 			}
 
 		}

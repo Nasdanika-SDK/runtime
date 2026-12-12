@@ -115,3 +115,6 @@ include::{booktests}/FlowTests.java[tag=mappings-test,indent=0]
 `@Mapping` also takes a priority, which ranks methods before specificity does.
 
 The transformer is how the runtime converts one model into another, and the same factory can serve as a capability factory, a requirement being a source and its capabilities the targets (`CapabilityFactory.of`).
+
+A publisher that also has a value now is a binding, and the pump is what sets its pace (<<bindings>>).
+

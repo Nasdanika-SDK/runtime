@@ -20,6 +20,9 @@ String keys and values on an `Attributed` element of the core model, for what a 
 Automatic module::
 A jar without a module descriptor on the module path. Its name comes from its manifest or file name, it reads every module, and a module that reads one automatic module reads all of them (<<jvm>>).
 
+Binding::
+A value that can be read now and followed as it changes: a supplier of the value, a publisher whose first item is the value at subscription, and closeable. A subscriber that falls behind gets what changed since it last looked, never a backlog (<<flows>>).
+
 Bootstrap::
 The dependency-free jar that starts a distribution from any directory, by rewriting the distribution's options to absolute paths and relaunching Java (<<distributions>>).
 
@@ -170,8 +173,12 @@ A piece of work with its own OpenTelemetry instance and its own record: a comman
 Volume::
 The runtime's file abstraction: string paths, `stat`, `list`, `content`, declared case sensitivity and optional capabilities, implemented over NIO, models or remote systems (<<volumes>>).
 
+Waypoint::
+Where an execution is in a structure and how it got there. Like a commit in Git, it never changes and knows its parents: a step forward makes a new waypoint, and a join has several parents (<<flows>>).
+
 Wiring::
 Matching commands to parents and sub-commands by declared generic types, and injecting adapted values before execution (<<wiring>>).
+
 
 XMI::
 XML Metadata Interchange, a standard XML format for models and the one every EMF tool understands (<<models>>).

@@ -23,7 +23,8 @@ doc/                     Documentation parent: deploy, javadoc and sources are s
       start/             Chapter 6: a first model, saving and loading, watching telemetry
       library/           Chapters 7 and 20: the library model in Xcore, used by most examples
       generics/          Chapter 8: types, type tokens, adapters
-      flow/              Chapter 9: flows, the pump, transformations
+      flow/              Chapter 9: flows, the pump, transformations, bindings, waypoints
+
       capability/        Chapter 10: requirements, factories, loaders, the CSV case study
       telemetry/         Chapters 11 and 12: spans, units of work, live span trees
       recording/         Chapter 13: telemetry and recorded changes saved as models

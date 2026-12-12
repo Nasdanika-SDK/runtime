@@ -32,8 +32,8 @@ public interface Waypoint<E> {
 	E getElement();
 
 	/**
-	 * The waypoints this one was reached from, in creation order: none for a root, one for a step
-	 * forward, several for a join.
+	 * The waypoints this one was reached from, in creation order: none for a root, one for a
+	 * step forward, several for a join.
 	 */
 	List<? extends Waypoint<E>> getParents();
 
@@ -43,7 +43,8 @@ public interface Waypoint<E> {
 	Waypoint<E> commit(E next);
 
 	/**
-	 * A join: a waypoint at the next element with this one as its first parent and the others after it.
+	 * A join: a waypoint at the next element with this one as its first parent and the others
+	 * after it.
 	 */
 	Waypoint<E> merge(E next, Iterable<? extends Waypoint<E>> additionalParents);
 	// end::waypoint[]

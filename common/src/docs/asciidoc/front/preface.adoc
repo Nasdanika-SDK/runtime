@@ -6,7 +6,7 @@ It describes `common`, the module at the bottom of the Nasdanika SDK Runtime, wh
 Its job, in one sentence, is to match things at run time the way the Java compiler matches them at compile time: by declared generic types, with the compiler's rules, and with an explanation when a match fails.
 
 The first part is the why: why so much of software development is matching and wiring, why types rather than classes, why the JVM, and why the foundation is small.
-The second part is the how, a chapter per package of the module.
+The second part is the how, a chapter for each part of the module.
 The third says what is built on it and what comes next.
 
 === Who this book is for
@@ -23,7 +23,8 @@ Part one is for you, and needs no code.
 === A book that stands on its own
 
 This book is one of the Nasdanika Zephyr Books: in-depth manuals, one per module of the Nasdanika SDK Runtime, in the manner of IBM Redbooks.
-The runtime has a book of its own, _Nasdanika SDK Runtime: More Structure with Less Effort_, whose chapters on generic types, flows, capabilities and telemetry cover parts of this module from the runtime's side.
+The runtime has a book of its own, _Nasdanika SDK Runtime: More Structure with Less Effort_, whose chapters on generic types, flows, bindings, capabilities and telemetry cover parts of this module from the runtime's side.
+
 You do not need it to read this one: where the books touch, this one repeats what you need, and goes deeper into the module.
 
 The series is named after the Bootswatch theme it is styled with, Zephyr, and has nothing to do with the Zephyr real-time operating system or with SmartBear's Zephyr test management.

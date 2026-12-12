@@ -58,6 +58,13 @@ The main types of each package. Every package is exported.
 | `Transformation` | One transformation on one pump
 | `ReflectiveFactory` | A transformer factory assembled from `@Mapping` methods
 | `ConfinedSubscriber` | A subscriber whose signals run on a pump
+| `Binding<T, E>`, `ScalarBinding<T>` | A value that can be read now and followed as it changes; a binding whose items are its values
+| `ListBinding<E>`, `MapBinding<K, V>` | Bindings of a reactive list or map, whose items are batches of changes
+| `Bindings` | Values that can be set, lists and maps, values computed from other bindings, and the bridge from EMF features
+| `ValueBinding<T>` | A scalar binding that holds its value and can be set
+| `ReactiveList<E>`, `ReactiveMap<K, V>` | Collections that publish their changes, `ListChange` and `MapChange`, one at a time
+| `AbstractPublisher<E>`, `AbstractScalarBinding<T>` | Delivery that coalesces: a slot per subscriber, served through an executor
+| `Operator<I, O, E>` | [.sketch]#SKETCH# A unit of processing with input, output and error ports, whose inputs are bindings
 |===
 
 === `org.nasdanika.sdk.runtime.common.services`
@@ -83,4 +90,19 @@ The main types of each package. Every package is exported.
 | `SpanEvent`, `LogRecord` | What is published
 | `TelemetryURIHandler` | Wraps a URI handler so that streams are spans
 | `ResourceTelemetry` | Spans and records for resource load, save and unload
+|===
+
+=== `org.nasdanika.sdk.runtime.common.waypoint`
+
+[cols="2,5",options="header"]
+|===
+| Type | Purpose
+| `Waypoint<E>` | Where an execution is and how it got there: `commit`, `merge`, `lineage`, `visits`, `facet`
+| `Waypoints` | Roots kept in memory: `root`, `realm`, `traced`, `observed`
+| `StateWaypoint<E, S>` | A waypoint that carries a state value
+| `Realm<S>`, `ExclusiveRealm<S>` | State reached only through commands, and a realm that runs one command at a time
+| `Realms` | `exclusive`, a realm over a lock, and `pump`, a realm whose commands are tasks of a pump
+| `RealmWaypoint<E, S>` | A waypoint over state in a realm, shared by every waypoint after it
+| `TelemetryWaypoint<E>` | A waypoint with a span: a step is a child span, a join links to the spans it joins
+| `ObservedWaypoint<E>`, `WaypointEvent<E>` | A waypoint whose execution publishes where it arrives and what it leaves
 |===

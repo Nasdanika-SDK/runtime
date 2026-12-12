@@ -9,7 +9,8 @@
 	</parent>
 	<artifactId>flow</artifactId>
 	<name>Flows, pumps and transformations</name>
-	<description>Chapter "Flows, pumps and transformations": Flows, Pump and Transformer</description>
+	<description>Chapter "Flows, pumps and transformations": Flows, Pump, Transformer, bindings and waypoints</description>
+
 	<dependencies>
 		<dependency>
 			<groupId>org.nasdanika.sdk.runtime</groupId>
