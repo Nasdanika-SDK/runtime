@@ -43,6 +43,13 @@
 		<zephyr.asciidoctorj.version>3.0.1</zephyr.asciidoctorj.version>
 		<zephyr.asciidoctorj.pdf.version>2.3.27</zephyr.asciidoctorj.pdf.version>
 		<zephyr.asciidoctorj.epub3.version>2.2.0</zephyr.asciidoctorj.epub3.version>
+		<!--
+			TamboUI 0.7.0 ships its exporters, dev.tamboui.export, in the tamboui-core jar and does not
+			export the packages from the dev.tamboui.core module. The tui module's screenshots need
+			them, so they are exported to it at compile time and wherever its screenshots run. On the
+			class path nothing is needed.
+		-->
+		<tamboui.exports>--add-exports=dev.tamboui.core/dev.tamboui.export=org.nasdanika.sdk.runtime.tui --add-exports=dev.tamboui.core/dev.tamboui.export.svg=org.nasdanika.sdk.runtime.tui --add-exports=dev.tamboui.core/dev.tamboui.export.text=org.nasdanika.sdk.runtime.tui</tamboui.exports>
 	</properties>
 
 	<build>
@@ -692,5 +699,7 @@
 		<module>all</module>
 		<module>cli-launcher</module>
 		<module>doc</module>
+		<module>widget</module>
+		<module>tui</module>
 	</modules>
 </project>

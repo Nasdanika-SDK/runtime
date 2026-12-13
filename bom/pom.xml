@@ -242,6 +242,18 @@
 				<artifactId>playwright</artifactId>
 				<version>1.63.0</version>
 			</dependency>
+			
+			<!-- TamboUI -->			
+			<dependency>
+			    <groupId>dev.tamboui</groupId>
+			    <artifactId>tamboui-core</artifactId>
+			    <version>0.7.0</version>
+			</dependency>
+			<dependency>
+				<groupId>dev.tamboui</groupId>
+				<artifactId>tamboui-widgets</artifactId>
+			    <version>0.7.0</version>
+			</dependency>			
 
 			<!-- SDK modules -->
 			<dependency>
@@ -310,6 +322,18 @@
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>all</artifactId>
+				<version>${revision}</version>
+				<type>pom</type>
+			</dependency>
+			<dependency>
+				<groupId>${project.groupId}</groupId>
+				<artifactId>widget</artifactId>
+				<version>${revision}</version>
+				<type>pom</type>
+			</dependency>
+			<dependency>
+				<groupId>${project.groupId}</groupId>
+				<artifactId>tui</artifactId>
 				<version>${revision}</version>
 				<type>pom</type>
 			</dependency>
