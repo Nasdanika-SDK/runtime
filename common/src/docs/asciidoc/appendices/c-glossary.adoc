@@ -14,7 +14,7 @@ Ground type:: A type with no type variables in it, which can therefore be requir
 Lineage:: A waypoint and every waypoint it was reached through, nearest first, each once (<<waypoints>>).
 Matching:: Deciding whether something that is offered fits something that is needed, by a rule.
 Payload:: A value of a requirement other than its type, matched to the parameters of a capability method in order.
-Pump:: A serial work queue whose waiting threads run queued work, and which reports a stall when nothing can progress (<<flows>>).
+Pump:: A serial work queue whose waiting threads run queued work, and which reports a stall when nothing can progress (<<flows>>). It is also a realm (<<waypoints>>).
 Realm:: State that is reached only through commands, so that its rules hold, such as one command at a time.
 Requirement:: What is needed: a ground type and payloads, or any object a factory understands.
 Reset:: A batch of changes that starts with a clear and rebuilds a collection from nothing: the first item of a list or map binding, and what a slow subscriber gets instead of a backlog.

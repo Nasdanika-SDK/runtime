@@ -113,18 +113,29 @@ include::{waypointmain}/Realm.java[tag=realm,indent=0]
 Methods are synchronous.
 On virtual threads a blocking call is cheap, which is also why `Flows` has no time operators (<<flows>>).
 
-`Realms` has two realms.
-`exclusive` guards the state with a lock, one command at a time on the calling thread.
-`pump` makes the commands tasks of a pump, which runs one task at a time and is a realm in all but name.
+Two realms in the module run one command at a time, and their type says so: `ExclusiveRealm`.
+`Realms.exclusive` guards the state with a lock, on the calling thread.
+The other is the pump, which runs one task at a time.
+A command issued to a pump runs as one of its tasks, and receives the pump.
+
+.The pump as a realm (`Pump.java`)
+[source,java]
+----
+include::{flowmain}/Pump.java[tag=realm,indent=0]
+----
+
+A caller outside the pump blocks by pumping, as `join` does (<<flows>>).
+A task of the pump is inside the realm already, so a command it issues runs at once, and the pump never pumps from within itself.
 
 .A realm on a pump
 [source,java]
 ----
 include::{waypointtests}/WaypointTests.java[tag=realm,indent=0]
 ----
-<1> A plain list, with no synchronization. The realm guards it.
-<2> A command runs in the context it was issued in, so what it changes can be traced to where it came from.
-<3> `submit` returns at once, and the command runs when the pump is drained.
+<1> A plain list, with no synchronization. The pump guards it.
+<2> The pump seen through a lens, as a realm of the list. A lens on an exclusive realm is exclusive too.
+<3> A command runs in the context it was issued in, so what it changes can be traced to where it came from.
+<4> `submit` returns at once, and the command runs when the pump is drained.
 
 A realm waypoint is a waypoint whose every descendant reaches the same guarded state.
 A command's closure captures the waypoint, so a command knows both where the execution is and what it may touch.

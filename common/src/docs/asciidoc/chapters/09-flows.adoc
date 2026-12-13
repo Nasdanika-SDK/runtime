@@ -46,6 +46,9 @@ With one, work queued while nobody pumps is drained there.
 Work that cannot proceed yields: with a reason, `when(stage, description, action)`, which parks the work until the stage completes; or blindly, `submit(description, step)` with a step that returns false, which puts it back in the queue at a lower priority.
 Work that leaves the pump, an HTTP call or an answer from an AI model on another thread, is tracked with `track`, so that the pump knows it is still out.
 
+A pump is also a realm: state reached only through commands, one at a time (<<waypoints>>).
+`apply(command)` runs a command as a task and pumps until it is done, and `submit(command)` issues one without waiting.
+
 === Stalls
 
 When everything in the queue is waiting and nothing is in flight, nothing can ever progress.

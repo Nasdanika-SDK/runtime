@@ -51,7 +51,7 @@ The main types of each package. Every package is exported.
 |===
 | Type | Purpose
 | `Flows` | Sources, operators and terminals for `java.util.concurrent.Flow`
-| `Pump` | A serial work queue whose terminals block by pumping, with stall detection
+| `Pump` | A serial work queue whose terminals block by pumping, with stall detection, and an exclusive realm
 | `PumpedPublisher` | A publisher drained on its own pump, with blocking terminals
 | `StallException`, `PumpException` | What stopped a pump
 | `Transformer<S, T>` | Maps sources to targets, wiring by subscription
@@ -101,7 +101,7 @@ The main types of each package. Every package is exported.
 | `Waypoints` | Roots kept in memory: `root`, `realm`, `traced`, `observed`
 | `StateWaypoint<E, S>` | A waypoint that carries a state value
 | `Realm<S>`, `ExclusiveRealm<S>` | State reached only through commands, and a realm that runs one command at a time
-| `Realms` | `exclusive`, a realm over a lock, and `pump`, a realm whose commands are tasks of a pump
+| `Realms` | `exclusive`, a realm over a lock. A pump is a realm of its own: `pump.adapt(p -> state)`
 | `RealmWaypoint<E, S>` | A waypoint over state in a realm, shared by every waypoint after it
 | `TelemetryWaypoint<E>` | A waypoint with a span: a step is a child span, a join links to the spans it joins
 | `ObservedWaypoint<E>`, `WaypointEvent<E>` | A waypoint whose execution publishes where it arrives and what it leaves

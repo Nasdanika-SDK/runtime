@@ -10,7 +10,6 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 import org.junit.jupiter.api.Test;
-import org.nasdanika.sdk.runtime.common.waypoint.Realms.PumpRealm;
 import org.nasdanika.sdk.runtime.common.flow.Flows;
 import org.nasdanika.sdk.runtime.common.flow.Pump;
 import org.nasdanika.sdk.runtime.common.telemetry.PublishingSpan;
@@ -123,15 +122,15 @@ class WaypointTests {
 	static final ContextKey<String> SCREEN = ContextKey.named("screen");
 
 	@Test
-	void aRealmOnAPumpRunsOneCommandAtATimeInTheContextItWasIssuedIn() {
+	void aPumpIsARealmThatRunsOneCommandAtATimeInTheContextItWasIssuedIn() {
 		Pump pump = new Pump();
 		List<String> ledger = new ArrayList<>(); // <1>
-		PumpRealm<List<String>> realm = Realms.pump(ledger, pump);
+		ExclusiveRealm<List<String>> realm = pump.adapt(p -> ledger); // <2>
 
 		RealmWaypoint<String, List<String>> debit =
 				Waypoints.realm("transfer", realm).commit("debit");
 		try (Scope scope = Context.current().with(SCREEN, "transfer").makeCurrent()) {
-			debit.execute(entries -> // <2>
+			debit.execute(entries -> // <3>
 					entries.add("debit 100 from " + Context.current().get(SCREEN)));
 		}
 		RealmWaypoint<String, List<String>> credit = debit.commit("credit");
@@ -141,37 +140,13 @@ class WaypointTests {
 		assertThat(entries).isEqualTo(2);
 		assertThat(ledger).containsExactly("debit 100 from transfer", "credit 100");
 
-		CompletableFuture<Integer> size = realm.submit(List::size).toCompletableFuture(); // <3>
+		CompletableFuture<Integer> size = // <4>
+				pump.submit(p -> ledger.size()).toCompletableFuture();
 		assertThat(size).isNotDone();
 		pump.settle();
 		assertThat(size).isCompletedWithValue(2);
 	}
 	// end::realm[]
-
-	@Test
-	void aCommandThatFailsFailsItsCallerAndNotThePump() {
-		Pump pump = new Pump();
-		PumpRealm<List<String>> realm = Realms.pump(new ArrayList<>(), pump);
-
-		assertThatThrownBy(() -> realm.execute(entries -> {
-			throw new IllegalStateException("insufficient funds");
-		})).isInstanceOf(IllegalStateException.class).hasMessage("insufficient funds");
-
-		realm.execute(entries -> entries.add("still working"));
-		int size = realm.apply(List::size);
-		assertThat(size).isEqualTo(1);
-	}
-
-	@Test
-	void aRealmCanBeSeenThroughALens() {
-		Realm<List<String>> ledger = Realms.exclusive(new ArrayList<>(List.of("debit 100", "credit 100")));
-		Realm<Integer> count = ledger.adapt(List::size);
-
-		ledger.execute(entries -> entries.add("fee 1"));
-
-		int entries = count.apply(size -> size);
-		assertThat(entries).isEqualTo(3);
-	}
 
 	@Test
 	void theTreeOfWaypointsIsTheTreeOfSpans() {

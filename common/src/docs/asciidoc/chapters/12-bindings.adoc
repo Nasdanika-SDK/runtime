@@ -132,7 +132,7 @@ include::{flowtests}/BindingTests.java[tag=pump,indent=0]
 
 This is what JFace calls a realm: one thread of access to what is shown.
 A screen that drains the pump once per frame sees a consistent state on each frame, and no widget needs a lock.
-<<waypoints>> makes the realm a type of its own.
+<<waypoints>> makes the realm a type of its own, and the pump is one.
 
 === Where a change came from
 

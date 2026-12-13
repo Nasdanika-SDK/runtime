@@ -18,6 +18,10 @@ import java.util.concurrent.locks.Condition;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.BiConsumer;
 import java.util.function.BooleanSupplier;
+import java.util.function.Consumer;
+import java.util.function.Function;
+
+import org.nasdanika.sdk.runtime.common.waypoint.ExclusiveRealm;
 
 import io.opentelemetry.context.Context;
 import io.opentelemetry.context.Scope;
@@ -77,8 +81,16 @@ import io.opentelemetry.context.Scope;
  * started by tasks are children of the span that enqueued them, whichever thread drains, and the
  * unit of work's {@link org.nasdanika.sdk.runtime.common.telemetry.Telemetry#current() OpenTelemetry}
  * travels with them.
+ *
+ * <h2>Realm</h2>
+ *
+ * The pump is an {@link ExclusiveRealm} whose commands receive the pump. A command runs as a task,
+ * in the context current when it was issued, and the caller blocks by pumping until it completes.
+ * Called from one of this pump's tasks, which is already inside the realm, it runs at once.
+ * {@link #submit(Function)} issues a command without waiting. State guarded by the pump is reached
+ * through a lens: {@code pump.adapt(p -> state)}.
  */
-public class Pump implements Executor {
+public class Pump implements Executor, ExclusiveRealm<Pump> {
 
 	/**
 	 * What an idle pump does while something still waits.
@@ -369,6 +381,55 @@ public class Pump implements Executor {
 				lock.unlock();
 			}
 		};
+	}
+
+	// --- Realm ---
+
+	// tag::realm[]
+	/**
+	 * Runs a command on this pump and returns its value: at once when called from one of this
+	 * pump's tasks, otherwise as a task, pumping until it completes. A command that throws fails
+	 * its caller and not the pump.
+	 *
+	 * @throws StallException if the pump goes idle before the command runs
+	 */
+	@Override
+	public <T> T apply(Function<? super Pump, ? extends T> command) {
+		Objects.requireNonNull(command, "command");
+		if (isPumping()) {
+			return command.apply(this);
+		}
+		return join(submit(command));
+	}
+
+	/**
+	 * Issues a command and returns at once. The stage completes on the pump, with the command's
+	 * value or its failure.
+	 */
+	public <T> CompletionStage<T> submit(Function<? super Pump, ? extends T> command) {
+		Objects.requireNonNull(command, "command");
+		CompletableFuture<T> result = new CompletableFuture<>();
+		execute("realm command", () -> {
+			try {
+				result.complete(command.apply(this));
+			} catch (Throwable e) {
+				result.completeExceptionally(e); // The command failed, not the pump
+			}
+		});
+		return result;
+	}
+	// end::realm[]
+
+	/**
+	 * Runs a command on this pump and returns when it completes, as {@link #apply(Function)} does.
+	 */
+	@Override
+	public void execute(Consumer<? super Pump> command) {
+		Objects.requireNonNull(command, "command");
+		apply(pump -> {
+			command.accept(pump);
+			return null;
+		});
 	}
 
 	// --- Terminals ---

@@ -125,6 +125,10 @@ A blocking terminal on the pump's own draining thread is refused, because a nest
 And an exception escaping a task fails the pump: new work is dropped and terminals rethrow it.
 Operators route exceptions to `onError`, so tasks rarely throw.
 
+A pump is also a realm, whose commands run one at a time as its tasks.
+`apply(command)` runs one and pumps until it is done, and `submit(command)` issues one without waiting.
+A command issued by one of the pump's tasks runs at once instead of pumping from within the pump, and a command that throws fails its caller, not the pump.
+
 === The transformer
 
 A transformation turns sources into targets, and the interesting ones have dependencies: the target of one source references the targets of others.
@@ -280,7 +284,7 @@ include::{examplesdir}/flow/src/test/java/org/example/flow/TestWaypoints.java[ta
 <2> A step forward is a child span. A join is a span under its first parent that links to the others.
 <3> Closing a waypoint ends its span.
 
-The common module's Zephyr Book, _Matching and Wiring_, has bindings and waypoints in depth, with realms on a pump and executions observed as they go (<<zephyr-books>>).
+The common module's Zephyr Book, _Matching and Wiring_, has bindings and waypoints in depth, with the pump as a realm and executions observed as they go (<<zephyr-books>>).
 
 === One engine
 
