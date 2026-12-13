@@ -47,6 +47,7 @@
 		<module>jvm</module>
 		<module>web</module>
 		<module>ui</module>
+		<module>widget</module>
 		<module>diagram</module>
 	</modules>
 </project>

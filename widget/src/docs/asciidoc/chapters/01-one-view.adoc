@@ -1,0 +1,63 @@
+[#one-view]
+== One View, Many Formats
+
+A user interface, in this book, is wherever a person or an agent exchanges information with a system, even in one direction.
+A screen is one.
+So is a page, a PDF, a Markdown file in a repository, an answer to an AI agent, and a document that people review.
+
+Most systems show the same information in several of these.
+A list of accounts is a page for the customer, a report for the auditor, and an answer for the agent that helps them both.
+Each format usually gets views of its own, written separately, and the views drift apart.
+A column is added to the page and not to the report.
+The agent is told one thing and the screen shows another.
+
+=== Written once
+
+A view written against kinds does not name a format.
+It asks for a table and says what the columns and the rows are, and the format decides what a table is: a Markdown table, a grid of characters, a box on a terminal screen.
+It asks for a section, and Markdown writes a heading while a terminal indents, or draws a border with the title on it.
+
+.A view of accounts on a terminal screen, drawn by TamboUI
+image::tamboui-accounts.svg["Accounts in a box, with a table and a colored status for each",pdfwidth=80%]
+
+The view that drew this screen names no format.
+It asked for a section, a table, text and a badge, and the terminal answered with a box, columns, and colors for the statuses.
+<<getting-started>> and <<kinds>> render one view as GitHub Flavored Markdown, as CommonMark and as text on a grid, without changing a line of it.
+
+=== Formats differ
+
+Formats do not have the same features, and a view written once must not pretend they do.
+CommonMark has no tables.
+A terminal has colors and Markdown does not.
+TamboUI can draw a box, and a grid of characters can only indent.
+
+So a format provides the kinds it has and no others, and a view can ask whether a kind exists.
+A view that asks for a table in CommonMark finds none, and shows a list instead.
+And a format that can do better than the common case says so: a section on a TamboUI screen is a box, while the neutral terminal section only indents.
+
+Toolkits that failed did so by offering only what every platform had.
+These modules have two ways out from the first version: a kind that a format does not have is absent, and a format that can do better provides its own.
+
+=== Safe in every format
+
+What a view shows comes from models, from files and from people.
+None of it should be able to add a link, a script or a heading to the output, and on a terminal none of it should be able to send the escape sequences that move the cursor or open a hyperlink.
+
+So text carries its format.
+A plain string is never read as markup: it is escaped for Markdown and cleaned of control characters for a terminal.
+Text that is markup says which markup it is, and is passed through only into its own format.
+
+=== Values that change
+
+A screen draws many times a second, and what it shows changes between frames.
+Every value a kind takes is a supplier, read when the widget renders, so a value that changes is just a value.
+A static format reads it once, and a screen reads it on every frame.
+
+=== What the modules are
+
+`widget` is the API and the formats that need no library: Markdown, GitHub Flavored Markdown, and a terminal context with a grid of characters as its smallest provider.
+`tui` is the terminal on TamboUI, and the screenshots that make terminal screens into figures.
+A module of the runtime uses `widget` alone to write reports, and adds `tui` when it draws on a terminal.
+
+Both are small.
+`widget` is about twenty types, and `tui` is three.

@@ -36,6 +36,7 @@ doc/                     Documentation parent: deploy, javadoc and sources are s
       jvm/               Chapter 22: a JVM snapshot
       web/               Chapter 23: a Bootstrap site generated from a model
       ui/                Chapters 23 and 24: React from Java without npm, polymorphic UI
+      widget/            Chapter 24: one view of the library in Markdown and on a terminal
       diagram/           Chapter 25: a diagram generated, laid out with ELK, saved as Draw.io,
                          checked against the library, and drawn as SVG
     manuscript/

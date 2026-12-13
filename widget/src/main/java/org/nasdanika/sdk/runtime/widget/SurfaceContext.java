@@ -19,8 +19,8 @@ public interface SurfaceContext extends RenderContext {
 	double getHeight();
 
 	/**
-	 * A context for a part of this area, with coordinates relative to this area. The part is clipped
-	 * to this area: a widget cannot draw outside what it was given.
+	 * A context for a part of this area, with coordinates relative to this area. The part is
+	 * clipped to this area: a widget cannot draw outside what it was given.
 	 */
 	SurfaceContext area(double x, double y, double width, double height);
 

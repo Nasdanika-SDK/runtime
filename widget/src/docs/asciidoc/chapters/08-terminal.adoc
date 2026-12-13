@@ -1,0 +1,93 @@
+[#terminal]
+== The Terminal
+
+A terminal is where developers, operators and architects already are.
+A screen there starts in a moment, works over SSH, and runs in the terminal of an IDE.
+For technical people it is the first user interface to offer, and it needs no server and no browser.
+
+The `widget` module has the terminal without a terminal library: a context that neutral widgets draw into, the neutral kinds, and a grid of characters that renders them to text.
+A library is a provider of the context, and TamboUI is the first (<<tamboui>>).
+
+=== Surfaces
+
+Some contexts are areas: a rectangle that widgets draw into and divide among the widgets inside them.
+
+.A surface (`SurfaceContext.java`)
+[source,java]
+----
+include::{widgetmain}/SurfaceContext.java[tag=surface,indent=0]
+----
+
+The terminal is one such surface, with cells as its unit.
+A Draw.io page would be another, with pixels, which is why the coordinates are doubles, as they are in AWT's rectangles and in Draw.io's.
+
+=== The terminal context
+
+.The terminal context (`TerminalContext.java`)
+[source,java]
+----
+include::{widgetmain}/terminal/TerminalContext.java[tag=terminal,indent=0]
+----
+
+`TerminalContext` abstracts only what the neutral kinds need: an area, text at a position, and a style in logical terms.
+Everything else a library has stays in the provider's own context, which extends this one, so a widget that needs more asks for that context by type and gets it.
+
+A style is a `TextStyle`: a logical color, bold, underlined, reversed, and a link.
+Colors are logical too, `Variant` values named for what they mean, and the provider maps them to its palette.
+A style can be laid over a base, and `styled` makes a context in which text takes a style unless it brings its own: that is how a section makes its title bold without knowing what the title is.
+
+=== Rows used
+
+A terminal widget gives back the rows it used, which is how widgets are stacked without a pass to measure them first:
+
+.A section on a terminal (`TerminalKinds.java`)
+[source,java]
+----
+include::{widgetmain}/terminal/TerminalKinds.java[tag=section,indent=0]
+----
+<1> The title, in a context where text is bold and in the primary color unless it says otherwise.
+<2> Each widget of the body gets what is left of the area, indented.
+<3> And says how many rows it used.
+
+A widget whose result is not a number counts as one row, and a widget given no room draws nothing:
+
+.Counting rows (`TerminalKinds.java`)
+[source,java]
+----
+include::{widgetmain}/terminal/TerminalKinds.java[tag=rows,indent=0]
+----
+
+=== A widget stays in its area
+
+A context for an area is clipped to the area it came from, so a widget cannot draw outside what it was given.
+Text that does not fit a line wraps at spaces, and a word longer than the line breaks after a dot or a slash, as a qualified name or a path does.
+What does not fit the area is not drawn.
+
+A table reads only the rows that fit:
+
+.Rows below the area are never read
+[source,java]
+----
+include::{widgettests}/WidgetTests.java[tag=million,indent=0]
+----
+<1> The rows record which ones are read.
+<2> A table of a million rows on a screen of five: a header, a rule, and three rows.
+<3> Three rows were read.
+
+The columns share the width by their weights, less one column between neighbors.
+
+=== The neutral kinds
+
+The neutral kinds, `TerminalKinds`, are written against `TerminalContext` and nothing else, so they serve every provider.
+They draw with ASCII only, so that what they draw is good as plain text in any font.
+A section indents its body, a list writes `-` or a number before each item, a table writes a header and a rule of dashes, a badge is its label in bold and in its color, and a link is its label, underlined and in the primary color, with its target as a hyperlink where the provider has hyperlinks.
+
+=== A grid of characters
+
+`GridContext` implements the terminal context over a grid of characters in memory, with no terminal and no library.
+It drops styles, and its `toString` is the screen as lines of text, without trailing spaces and without blank lines at the end.
+
+It is the smallest provider, and a useful one.
+A test asserts on it, as the tests in this book do.
+A log can include it.
+And an agent can read a screen as text, which is the same screen a person sees, without the colors.

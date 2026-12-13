@@ -9,11 +9,13 @@
 	</parent>
 	<artifactId>tui</artifactId>
 	<packaging>jar</packaging>
-	<name>Nasdanika SDK Roadmap: Runtime TUI</name>
+	<name>Nasdanika SDK Runtime TUI</name>
 	<description>
 		The terminal, on TamboUI: TamboUIContext, a provider of the widget module's TerminalContext
 		over a TamboUI buffer, kinds that use what TamboUI has and the neutral ones do not, and
 		screenshots of a buffer as SVG and as text, for tests and for books.
+
+		Documented in the widget module's Nasdanika Zephyr Book, "Widgets".
 	</description>
 
 	<dependencyManagement>

@@ -47,6 +47,14 @@ The runtime is one Maven reactor in one Git repository, released as one unit wit
 | A metamodel-driven Groovy DSL for authoring any EMF model
 | `common`, Groovy
 
+| `widget`
+| One view, many formats: views written against kinds, rendered as Markdown, GitHub Flavored Markdown and on a terminal
+| `common`
+
+| `tui`
+| The terminal on TamboUI, and screenshots of terminal screens as SVG and text
+| `widget`, TamboUI
+
 | `picocli`
 | picocli, bundled until a release with Nasdanika's contributions
 | none
@@ -153,6 +161,8 @@ package "Runtime" {
   [cli-launcher]
   [drawio] as drawioapi
   [drawio-playwright]
+  [widget]
+  [tui]
 }
 
 package "Models" {
@@ -184,6 +194,8 @@ package "Models" {
 [drawioapi] --> [common]
 [drawio-playwright] --> [drawioapi]
 [drawio-playwright] --> [playwright]
+[widget] --> [common]
+[tui] --> [widget]
 [exporters] --> [telemetry]
 [exporters] --> [common]
 [meta] --> [core]
@@ -475,7 +487,7 @@ Each model module keeps its Xcore source under `src/main/resources`, its generat
 The capabilities in this book are at three stages, and every chapter labels them.
 In short, as of {runtime-version}:
 
-[.available]#AVAILABLE#:: Resource sets configured from services, all resource formats, generic type matching and adaptation, the flow utilities, the pump and the transformer, bindings and reactive collections, waypoints with state, realms, spans and observation, the capability framework, runtime telemetry with live publishing, telemetry and change recording as models, volumes over directories with HTTP and WebDAV serving, commands as capabilities with generic wiring, the launcher and the bootstrap, the Groovy DSL, the core, Meta, JVM, telemetry, HTML, Bootstrap, TypeScript and React models with their generators, Meta's text syntax, validator, glossary and agent skill, the harness and browser walk-throughs with video, the Draw.io API and rendering with Draw.io's viewer, the diagram, Draw.io and SVG models, and layout with ELK.
+[.available]#AVAILABLE#:: Resource sets configured from services, all resource formats, generic type matching and adaptation, the flow utilities, the pump and the transformer, bindings and reactive collections, waypoints with state, realms, spans and observation, the capability framework, runtime telemetry with live publishing, telemetry and change recording as models, volumes over directories with HTTP and WebDAV serving, commands as capabilities with generic wiring, the launcher and the bootstrap, the Groovy DSL, the core, Meta, JVM, telemetry, HTML, Bootstrap, TypeScript and React models with their generators, Meta's text syntax, validator, glossary and agent skill, the harness and browser walk-throughs with video, the Draw.io API and rendering with Draw.io's viewer, the diagram, Draw.io and SVG models, layout with ELK, and widgets: one view in Markdown, GitHub Flavored Markdown and on a terminal, with TamboUI and screenshots.
 [.sketch]#SKETCH#:: `Operator`, a contract for units of processing with input, output and error ports; the file model;
  the presentation model; the reflective operations of Meta's `Object`; Meta's facets, recorded as annotations until the core model has them; the JVM model's loaders (the book shows a minimal one).
 [.planned]#PLANNED#:: Everything in <<vision>>: the polymorphic UI in React, representations and views over mounted volumes, the inference and tool models, MCP, query languages, executable graphs with state in Git.

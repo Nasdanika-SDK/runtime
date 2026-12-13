@@ -18,14 +18,17 @@ public interface Table<C> {
 	/**
 	 * @param header The column's header
 	 * @param cell The widget that shows a row in this column
-	 * @param weight The column's share of the width, where a format has widths. Others ignore it
+	 * @param weight The column's share of the width, where a format has widths. Others
+	 * ignore it
 	 */
 	record Column<T, C>(
 			Widget<?, ? super C> header,
 			Function<? super T, ? extends Widget<?, ? super C>> cell,
 			int weight) {
 
-		public Column(Widget<?, ? super C> header, Function<? super T, ? extends Widget<?, ? super C>> cell) {
+		public Column(
+				Widget<?, ? super C> header,
+				Function<? super T, ? extends Widget<?, ? super C>> cell) {
 			this(header, cell, 1);
 		}
 

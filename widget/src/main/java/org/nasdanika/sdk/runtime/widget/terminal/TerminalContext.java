@@ -35,14 +35,14 @@ public interface TerminalContext extends SurfaceContext {
 	}
 
 	/**
-	 * Writes text on one row, starting at a column, both relative to this area. What does not fit the
-	 * area is not written, and control characters never reach the terminal.
+	 * Writes text on one row, starting at a column, both relative to this area. What does not
+	 * fit the area is not written, and control characters never reach the terminal.
 	 */
 	void put(int column, int row, String text, TextStyle style);
 
 	/**
-	 * A context for the same area in which text takes the given style unless it brings its own: how
-	 * a section makes its title bold without knowing what the title is.
+	 * A context for the same area in which text takes the given style unless it brings its own:
+	 * how a section makes its title bold without knowing what the title is.
 	 */
 	TerminalContext styled(TextStyle style);
 

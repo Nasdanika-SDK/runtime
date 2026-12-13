@@ -1,0 +1,48 @@
+[preface]
+== Preface
+
+This book is about writing a user interface once and showing it in every format it is needed in.
+It describes two small modules of the Nasdanika SDK Runtime.
+`widget` is the API: a view is written against kinds, such as text, a link, a section, a list and a table, and a format decides what each kind is.
+Markdown, GitHub Flavored Markdown and a neutral terminal are in the module, since they need no library.
+`tui` puts the terminal on TamboUI, a Java library for terminal user interfaces, and takes screenshots of what it draws, as SVG for books and as text for tests.
+
+The first part is the why: why one view for many formats, and the design that makes it safe.
+The second part is the how, a chapter for each part of the two modules.
+The third says what is planned and what is built on them.
+
+=== Who this book is for
+
+*Java developers* who show the same information in more than one place: a report as Markdown for a repository, the same report for an AI agent, and a screen in a terminal for the people who run the system.
+
+*Developers of command lines and tools* who want a terminal screen that a test can draw, assert on and take a picture of.
+
+*Architects* who want user interfaces that follow the model they show, in whatever format a reader needs. Part one is for you, and needs no code.
+
+=== A book that stands on its own
+
+This book is one of the Nasdanika Zephyr Books: in-depth manuals, one per module of the Nasdanika SDK Runtime or per small group of modules used together, in the manner of IBM Redbooks.
+The runtime has a book of its own, _Nasdanika SDK Runtime: More Structure with Less Effort_, and the capability framework that finds the kinds is in the Zephyr Book of the `common` module, _Matching and Wiring_.
+You do not need either to read this one: where the books touch, this one repeats what you need.
+
+The series is named after the Bootswatch theme it is styled with, Zephyr, and has nothing to do with the Zephyr real-time operating system or with SmartBear's Zephyr test management.
+
+=== What you need
+
+* *A JDK for Java 25* and *Maven 3.9.16 or later*.
+* The API is `org.nasdanika.sdk.runtime.widget`, Maven coordinates `{group-id}:widget:{runtime-version}`. It needs nothing but the runtime's `common` module.
+* The terminal on TamboUI is `org.nasdanika.sdk.runtime.tui`, Maven coordinates `{group-id}:tui:{runtime-version}`, which brings TamboUI {tamboui-version}.
+
+=== Conventions
+
+* *Every listing is included from the modules' sources or tests* and compiled and run when the book is built. Callouts, such as <1>, explain the lines they mark.
+* *Every figure is a screenshot taken by a test.* The tests check that the copies in this book are what the screens draw now.
+* *Status labels* mark what this edition does not have yet: [.planned]#PLANNED# for designed but not built.
+* *Voice.* I write in the first person.
+
+ifdef::editor-notes[]
+[IMPORTANT,caption="Editor's note"]
+====
+Editor's notes record inconsistencies and claims to verify found while writing. They are shown in builds for the author and left out of published editions.
+====
+endif::[]

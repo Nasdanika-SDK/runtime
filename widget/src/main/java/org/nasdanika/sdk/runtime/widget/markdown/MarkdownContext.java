@@ -91,7 +91,8 @@ public class MarkdownContext implements RenderContext {
 	}
 
 	/**
-	 * @return What was written into a context made by {@link #capture(Mode)}, without the blank lines at its end
+	 * @return What was written into a context made by {@link #capture(Mode)}, without the blank
+	 * lines at its end
 	 */
 	public String captured() {
 		if (out instanceof StringBuilder buffer) {
@@ -125,7 +126,8 @@ public class MarkdownContext implements RenderContext {
 		for (int i = 0; i < plain.length(); ++i) {
 			char ch = plain.charAt(i);
 			switch (ch) {
-				case '\\', '`', '*', '_', '[', ']', '<', '>', '~' -> escaped.append('\\').append(ch); // <1>
+				case '\\', '`', '*', '_', '[', ']', '<', '>', '~' -> // <1>
+						escaped.append('\\').append(ch);
 				case '&' -> escaped.append("&amp;");
 				case '|' -> escaped.append(mode == Mode.CELL ? "\\|" : "|"); // <2>
 				case '#', '+', '-', '=' -> escaped.append(lineStart ? "\\" : "").append(ch); // <3>

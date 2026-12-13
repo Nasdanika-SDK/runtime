@@ -73,12 +73,10 @@
 		<dependency>
 			<groupId>org.nasdanika.sdk.runtime</groupId>
 			<artifactId>widget</artifactId>
-			<type>pom</type>
 		</dependency>
 		<dependency>
 			<groupId>org.nasdanika.sdk.runtime</groupId>
 			<artifactId>tui</artifactId>
-			<type>pom</type>
 		</dependency>
 	</dependencies>
 	

@@ -1,0 +1,86 @@
+[#design]
+== Design
+
+This chapter gives the decisions behind the modules and the reasons for them.
+Each one is shown in code in part two.
+
+=== Two halves of a choice
+
+A runtime that shows models chooses a view by the class of what it shows, the way a method call dispatches on the class of its receiver.
+With more than one format, the choice has a second half: the format asked for.
+These modules are that second half.
+A view written against kinds is chosen once for its element, and the format decides how each kind looks.
+
+=== An API and an SPI
+
+The split is the one the runtime's `volume` module makes for files.
+Developers write against an API: the kinds, `Text`, `Link`, `Badge`, `Section`, `ItemList` and `Table`, and a `Kinds` object that hands them out.
+A format implements an SPI: an implementation of each kind it has, for its type of context, contributed through the runtime's capability framework as a service in its module descriptor.
+
+A view never imports a format, and a format never knows the views.
+A module that adds a format adds it for every view that is already written.
+
+=== Asked for by type, rendered into an instance
+
+A kind is asked for by the *type* of the context it will render into, such as `GfmContext`, and a widget is given the *instance* only when it renders.
+
+The reasons are practical.
+A terminal draws many times a second, each time into a new area, so a widget bound to an instance would hold a stale one.
+Nested widgets render into derived contexts, a sub-area or a deeper heading level, and one child may render into many of them.
+And a widget built before any context exists is a value: it can be passed around and rendered into two terminals, or into a file and into an answer to an agent.
+
+=== Resolution follows the class hierarchy
+
+Kinds are matched along the class hierarchy of the context, as views are matched along the supertypes of an element's class.
+`GfmContext` extends `MarkdownContext`, so every kind written for Markdown serves GitHub Flavored Markdown too, and only the table is written for `GfmContext` alone.
+`TamboUIContext` implements `TerminalContext`, so every neutral terminal kind serves TamboUI, and the section is written again for TamboUI because it can draw a box.
+
+That gives the two ways out.
+A kind that no provider serves is absent, and the view is told so.
+A kind written for a more specific context wins over one written for a general one, so a format that can do better does not have to persuade anyone: it provides its own.
+
+=== Text carries its format
+
+Text is tagged with its format: plain, Markdown, AsciiDoc, HTML, or a format's own id.
+Plain text is escaped for the target, so a value cannot inject markup or escape sequences.
+Text in the target's own format is passed through.
+Text in another format is converted where a conversion exists, and where none does it is reported and rendered as plain text, which is the safe direction.
+
+That is a security boundary and not only a convenience.
+
+=== Logical colors and styles
+
+A view says what a color means and not what it looks like.
+The names are Bootstrap's: primary, secondary, success, danger, warning, info, light and dark.
+A view says "danger" once, and a terminal shows it in red, Markdown as strong text, and a Bootstrap page, when there is a format for it, as a red badge.
+
+On a terminal the logical colors map to the sixteen colors every terminal has, so a screen follows the palette the user chose, light or dark, instead of bringing its own.
+
+=== Values are suppliers
+
+Every value a kind takes is a `Supplier`.
+A binding of the runtime's `common` module is a supplier, so a binding is a value: a static format reads it when it renders, and a screen reads it on every frame.
+
+State that outlives one rendering, a scroll position or a selection, is not the widget's.
+The screen owns it and passes it in, as TamboUI and Ratatui do, or the widget reads it through a binding.
+Otherwise binding late to a context would only move the early binding into the widget's own fields.
+
+=== Small on purpose
+
+The modules abstract only what every format of a kind has.
+`TerminalContext` is an area, text at a position, and a style in logical terms; everything else a terminal library has stays in its provider's context, which a widget that needs it asks for by type.
+There is no layout engine.
+A terminal widget gives back the rows it used, which is how widgets are stacked without a pass to measure them first.
+
+=== Why not something that exists
+
+The question will be asked, and the survey was made.
+Nothing I found covers documents and screens with one vocabulary in Java.
+
+* *Maven Doxia* has a sink with calls for document elements, and writers for several formats. It is for documents only, and its list of calls is a good checklist for the kinds.
+* *json-render and Adaptive Cards* are catalogs of components rendered by several hosts. They are the closest in idea and are not Java libraries. Each could be a context here.
+* *JSON Forms and EMF Forms* render forms from a model and write no documents.
+* *Pandoc* converts between document formats through one model, which is the plan for conversions here, and has no screens.
+
+The answer to "why not" is the same each time: this is a small API over what a format already has, and where a format has a library, the library is its provider.
+TamboUI is the first such library.

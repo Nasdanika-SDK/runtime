@@ -1,0 +1,83 @@
+[#screenshots]
+== Screenshots
+
+A screen draws into a buffer, and a buffer can be exported.
+So a screenshot needs no terminal: a test draws the screen into a buffer and writes it out, as SVG for a figure and as text for an assertion.
+`Screenshots`, in the `tui` module, does both through the exporters TamboUI ships.
+
+=== Taking one
+
+.A screenshot is SVG that loads nothing
+[source,java]
+----
+include::{tuitests}/TamboUITests.java[tag=screenshot,indent=0]
+----
+<1> TamboUI's exporter writes the buffer as SVG, in a window frame with a title.
+<2> The same SVG without its font rules, so that it loads nothing from the network.
+<3> The same screen gives the same SVG, byte for byte, so a figure in a repository changes only when the screen does.
+
+`Screenshots.buffer` makes a blank screen to draw into, and `Screenshots.draw` makes one and draws into it through a `TamboUIContext`, for screens made of widgets.
+`Screenshots.text` gives the buffer as lines of text, for an assertion, and `Screenshots.write` writes a self-contained SVG to a file.
+
+.SVG (`Screenshots.java`)
+[source,java]
+----
+include::{tuimain}/Screenshots.java[tag=svg,indent=0]
+----
+<1> The title and the frame, and an id made from the title, so that the same screen gives the same SVG.
+<2> The exporter writes the line separator of the platform; the screenshot has line feeds on every platform.
+
+.Self-contained SVG (`Screenshots.java`)
+[source,java]
+----
+include::{tuimain}/Screenshots.java[tag=self-contained,indent=0]
+----
+
+=== Figures that cannot drift
+
+The figures of this book are taken that way, by the tests of the `tui` module, and copied into the book.
+The tests check the copies:
+
+.Writing a screenshot and its figure, and checking the book's copy
+[source,java]
+----
+include::{tuitests}/TamboUITests.java[tag=figure-helper,indent=0]
+----
+<1> The screenshot, written under `target/screenshots`.
+<2> The figure names the PDF's code font first (see below), and is written under `target/figures`.
+<3> The book's copy, with line feeds, since a checkout may have changed them, must be the figure.
+
+.The figure of the screen of accounts
+[source,java]
+----
+include::{tuitests}/TamboUITests.java[tag=figure,indent=0]
+----
+<1> The view, for TamboUI.
+<2> Drawn into a buffer of 48 by 7 cells.
+<3> Written as a self-contained SVG, and compared with the book's copy.
+
+When a screen changes, its test fails until the new screenshot is copied over the figure, so the documentation of a screen cannot drift from the screen.
+A book of another module can do the same with screenshots of its own screens.
+
+=== Three things about TamboUI {tamboui-version}
+
+Three things were learned about TamboUI {tamboui-version} on the way.
+
+* *The exporters are in the core jar and not in its module's exports.* On the module path, the packages under `dev.tamboui.export` have to be exported to the module that calls them, with `--add-exports` (<<getting-started>>). The `tui` module's build does that, and so does every module whose tests take screenshots on the module path. On the class path nothing is needed.
+* *The SVG loads a font from a CDN,* Fira Code, and falls back to `monospace`. Each run of characters has its width set, so the grid holds in any monospace font. For a book, or behind a proxy, `Screenshots.selfContained` removes the font rules.
+* *The text exporter uses the line separator of the platform.* `Screenshots.text` and `Screenshots.svg` make it a line feed everywhere, so an assertion holds on every machine.
+
+One more is about this book's PDF rather than TamboUI.
+The screenshots name a font the PDF converter does not have, Fira Code, and fall back to `monospace`, which the converter draws with a built-in font that has no box-drawing characters.
+So a figure names M+ 1mn first, the code font of the PDF: the PDF converter finds it, and a browser that does not have it skips it.
+The PDF's monospace font, M+ 1mn as Asciidoctor PDF bundles it, lacks rounded box corners, the bullet, arrows, and the triangles that TamboUI's tree widget draws for closed and open nodes.
+A screen that will be a figure in a PDF uses the plain border, as the figures here do, and a character the font has.
+
+ifdef::editor-notes[]
+[IMPORTANT,caption="Editor's note"]
+====
+The first of the three is worth reporting to TamboUI: a public API that a named module cannot call.
+All three are from the {tamboui-version} jars as they were on Maven Central in November 2026.
+The note about the PDF font comes from the roadmap's book, where these modules were first sketched, and `java.awt.Font.canDisplay` on the font in the Asciidoctor PDF jar checks a character.
+====
+endif::[]

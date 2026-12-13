@@ -29,7 +29,7 @@ import org.nasdanika.sdk.runtime.widget.terminal.TerminalContext;
 
 /**
  * The widget API by example: kinds asked for by context type, the formats in the module, and the
- * rules that make one view safe in all of them. The book's chapter on widgets includes its
+ * rules that make one view safe in all of them. The module's Zephyr Book, Widgets, includes its
  * listings from here.
  */
 class WidgetTests {
@@ -38,18 +38,22 @@ class WidgetTests {
 
 	}
 
-	static final List<Account> ACCOUNTS = List.of(new Account("Checking", "1,200.00"), new Account("Savings | joint", "15,000.00"));
+	static final List<Account> ACCOUNTS = List.of(
+			new Account("Checking", "1,200.00"),
+			new Account("Savings | joint", "15,000.00"));
 
 	@Test
 	void aPlainStringIsNeverMarkup() {
 		// tag::plain[]
 		Text<MarkdownContext> text = Kinds.of(MarkdownContext.class).require(Text.class); // <1>
-		Widget<?, MarkdownContext> widget = text.text("<script>alert(1)</script> *bold* [x](javascript:alert(1))"); // <2>
+		Widget<?, MarkdownContext> widget = // <2>
+				text.text("<script>alert(1)</script> *bold* [x](javascript:alert(1))");
 
 		StringBuilder out = new StringBuilder();
 		widget.render(new MarkdownContext(out)); // <3>
 
-		assertThat(out.toString()).isEqualTo("\\<script\\>alert(1)\\</script\\> \\*bold\\* \\[x\\](javascript:alert(1))\n\n");
+		assertThat(out.toString()).isEqualTo(
+				"\\<script\\>alert(1)\\</script\\> \\*bold\\* \\[x\\](javascript:alert(1))\n\n");
 		// end::plain[]
 	}
 
@@ -68,13 +72,19 @@ class WidgetTests {
 		Text<MarkdownContext> text = Kinds.of(MarkdownContext.class).require(Text.class);
 		List<String> diagnostics = new ArrayList<>();
 		StringBuilder out = new StringBuilder();
-		MarkdownContext context = new MarkdownContext(out, 1, MarkdownContext.Mode.BLOCK, (severity, message) -> diagnostics.add(severity + ": " + message));
+		MarkdownContext context = new MarkdownContext(
+				out,
+				1,
+				MarkdownContext.Mode.BLOCK,
+				(severity, message) -> diagnostics.add(severity + ": " + message));
 
 		text.text(() -> "Balance is **overdue**", Text.MARKDOWN).render(context); // <1>
 		text.text(() -> "Balance is <b>overdue</b>", Text.HTML).render(context); // <2>
 
-		assertThat(out.toString()).isEqualTo("Balance is **overdue**\n\nBalance is \\<b\\>overdue\\</b\\>\n\n");
-		assertThat(diagnostics).containsExactly("WARN: No conversion from html to Markdown, rendered as plain text");
+		assertThat(out.toString())
+				.isEqualTo("Balance is **overdue**\n\nBalance is \\<b\\>overdue\\</b\\>\n\n");
+		assertThat(diagnostics)
+				.containsExactly("WARN: No conversion from html to Markdown, rendered as plain text");
 		// end::formats[]
 	}
 
@@ -82,7 +92,10 @@ class WidgetTests {
 	 * A view: written once against kinds, for any context type that has them.
 	 */
 	// tag::view[]
-	static <C> Widget<?, C> accounts(Kinds<C> kinds, Supplier<String> asOf, List<Account> accounts) {
+	static <C> Widget<?, C> accounts(
+			Kinds<C> kinds,
+			Supplier<String> asOf,
+			List<Account> accounts) {
 		Text<C> text = kinds.require(Text.class);
 		Link<C> link = kinds.require(Link.class);
 		Section<C> section = kinds.require(Section.class);
@@ -92,10 +105,16 @@ class WidgetTests {
 		Widget<?, C> balances = table
 				.<Widget<?, C>>map(t -> t.table(
 						List.of(
-								new Table.Column<Account, C>(text.text("Account"), account -> text.text(account.name())),
-								new Table.Column<Account, C>(text.text("Balance"), account -> text.text(account.balance()))),
+								new Table.Column<Account, C>(
+										text.text("Account"),
+										account -> text.text(account.name())),
+								new Table.Column<Account, C>(
+										text.text("Balance"),
+										account -> text.text(account.balance()))),
 						Table.Rows.of(accounts)))
-				.orElseGet(() -> list.list(false, accounts.stream().map(account -> text.text(account.name() + ": " + account.balance())).toList())); // <2>
+				.orElseGet(() -> list.list(false, accounts.stream() // <2>
+						.map(account -> text.text(account.name() + ": " + account.balance()))
+						.toList()));
 
 		return section.section(text.text("Accounts"), List.of(
 				text.text(() -> "Balances as of " + asOf.get() + "."), // <3>
@@ -111,7 +130,8 @@ class WidgetTests {
 	void oneViewInMarkdownWithoutTables() {
 		// tag::markdown[]
 		StringBuilder out = new StringBuilder();
-		accounts(Kinds.of(MarkdownContext.class), () -> "2026-11-11", ACCOUNTS).render(new MarkdownContext(out));
+		accounts(Kinds.of(MarkdownContext.class), () -> "2026-11-11", ACCOUNTS)
+				.render(new MarkdownContext(out));
 
 		assertThat(out.toString()).isEqualTo("""
 				# Accounts
@@ -210,10 +230,12 @@ class WidgetTests {
 
 	@Test
 	void aKindForAMoreSpecificContextWins() {
-		CapabilityLoader loader = CapabilityLoader.of(new MarkdownKinds(), new ShoutingKinds()); // <1>
+		CapabilityLoader loader = // <1>
+				CapabilityLoader.of(new MarkdownKinds(), new ShoutingKinds());
 
 		Text<GfmContext> gfmText = Kinds.of(GfmContext.class, loader).require(Text.class);
-		Text<MarkdownContext> markdownText = Kinds.of(MarkdownContext.class, loader).require(Text.class);
+		Text<MarkdownContext> markdownText =
+				Kinds.of(MarkdownContext.class, loader).require(Text.class);
 
 		assertThat((Object) gfmText).isSameAs(SHOUTING); // <2>
 		assertThat((Object) markdownText).isNotSameAs(SHOUTING);
@@ -224,7 +246,8 @@ class WidgetTests {
 	void aBindingIsAValue() {
 		// tag::binding[]
 		ValueBinding<String> asOf = Bindings.value("2026-11-11");
-		Widget<?, TerminalContext> view = accounts(Kinds.of(TerminalContext.class), asOf, ACCOUNTS); // <1>
+		Widget<?, TerminalContext> view = // <1>
+				accounts(Kinds.of(TerminalContext.class), asOf, ACCOUNTS);
 
 		GridContext first = new GridContext(44, 3);
 		view.render(first);
@@ -271,6 +294,7 @@ class WidgetTests {
 
 	@Test
 	void rowsBelowTheAreaAreNeverRead() {
+		// tag::million[]
 		Kinds<TerminalContext> kinds = Kinds.of(TerminalContext.class);
 		Text<TerminalContext> text = kinds.require(Text.class);
 		Table<TerminalContext> table = kinds.require(Table.class);
@@ -284,15 +308,18 @@ class WidgetTests {
 
 			@Override
 			public Integer get(int index) {
-				read.add(index);
+				read.add(index); // <1>
 				return index;
 			}
 
 		};
+		Table.Column<Integer, TerminalContext> column =
+				new Table.Column<>(text.text("Row"), row -> text.text("row " + row));
 
-		table.table(List.of(new Table.Column<Integer, TerminalContext>(text.text("Row"), row -> text.text("row " + row))), million).render(new GridContext(20, 5));
+		table.table(List.of(column), million).render(new GridContext(20, 5)); // <2>
 
-		assertThat(read).containsExactly(0, 1, 2);
+		assertThat(read).containsExactly(0, 1, 2); // <3>
+		// end::million[]
 	}
 
 }

@@ -1,0 +1,117 @@
+[#tamboui]
+== TamboUI
+
+TamboUI is a Java library for terminal user interfaces, a port of the ideas of Ratatui: a buffer of cells, widgets that render into an area of it, and state kept apart from the widgets.
+The `tui` module makes it a provider of the terminal context.
+
+It is at version {tamboui-version}, so one rule matters here.
+Neutral widgets are written against `TerminalContext` and never import TamboUI, and what changes in TamboUI changes in one module.
+
+=== TamboUI as a provider
+
+`TamboUIContext` is a terminal context over an area of a TamboUI buffer.
+
+.The TamboUI context (`TamboUIContext.java`)
+[source,java]
+----
+include::{tuimain}/TamboUIContext.java[tag=context,indent=0]
+	// ...
+}
+----
+
+Writing text is clipped to the area and cleaned of control characters, as the grid does:
+
+.Writing text (`TamboUIContext.java`)
+[source,java]
+----
+include::{tuimain}/TamboUIContext.java[tag=put,indent=0]
+----
+<1> The same cleaning as every provider: a value cannot send an escape sequence.
+<2> What does not fit the area is not written.
+
+=== Logical styles, the terminal's own
+
+.Logical styles become TamboUI's (`TamboUIContext.java`)
+[source,java]
+----
+include::{tuimain}/TamboUIContext.java[tag=style,indent=0]
+----
+<1> A link becomes a hyperlink of the terminal, unless its target has control characters in it.
+
+A view can name only logical colors, and they map to the sixteen colors every terminal has.
+So a screen follows the palette the user chose for their terminal, light or dark, instead of bringing its own.
+
+.A logical color on the buffer
+[source,java]
+----
+include::{tuitests}/TamboUITests.java[tag=styles,indent=0]
+----
+<1> Danger, in bold. In the buffer it is red and bold.
+
+.A link is a hyperlink, and an unsafe target is not
+[source,java]
+----
+include::{tuitests}/TamboUITests.java[tag=link,indent=0]
+----
+<1> A target with an escape sequence in it. The label is drawn, and no hyperlink is made.
+
+=== The way out, in use
+
+`TamboUIContext` implements `TerminalContext`, so every neutral kind serves it.
+And it hands out the buffer and the area, so a kind written for it can use whatever TamboUI has.
+
+.Neutral kinds serve TamboUI, and a specific one wins
+[source,java]
+----
+include::{tuitests}/TamboUITests.java[tag=kinds,indent=0]
+----
+<1> No text kind is written for TamboUI. The neutral one answers.
+<2> A section is written for TamboUI, and it is found before the neutral one.
+
+The neutral section indents its body.
+The TamboUI section draws a block with a border and the title on it, since the neutral kinds draw with ASCII only and a border is what this context adds:
+
+.A section as a TamboUI block (`TamboUIKinds.java`)
+[source,java]
+----
+include::{tuimain}/TamboUIKinds.java[tag=section,indent=0]
+----
+<1> The body is drawn off screen first, since its height is the height of the box.
+<2> TamboUI's own block widget draws the border.
+<3> The title is a widget like any other, rendered over the top border in a bold, primary style.
+
+.A section on a TamboUI screen
+[source,java]
+----
+include::{tuitests}/TamboUITests.java[tag=block,indent=0]
+----
+
+.The same section, as the test drew it
+image::tamboui-section.svg[A section drawn as a block with its title on the border,pdfwidth=60%]
+
+The tests draw into a buffer and need no terminal, which is the subject of the next chapter.
+
+=== A screen
+
+A view written for any context, with a table and badges:
+
+.A view of accounts with a status
+[source,java]
+----
+include::{tuitests}/TamboUITests.java[tag=screen,indent=0]
+----
+<1> A badge says what the status means, and the format shows it its own way.
+
+On a TamboUI screen the section is a box, the table is the neutral one, and the badges have colors:
+
+.The view on a TamboUI screen
+image::tamboui-accounts.svg["Accounts in a box, with a table and a colored status for each",pdfwidth=80%]
+
+The view did not change for TamboUI.
+It asked for a section and a badge, and this context answered in its own way.
+
+=== Driving a terminal
+
+`TamboUIContext` draws into a buffer, and TamboUI's terminal backend shows a buffer on a terminal and reads keys.
+A screen made of widgets is drawn into the buffer TamboUI hands it on each frame, through a `TamboUIContext` over the area it is given.
+The loop, the keys and restoring the terminal at the end belong to the command that runs the screen; a base terminal command that does them in one place is [.planned]#PLANNED# (<<ahead>>).

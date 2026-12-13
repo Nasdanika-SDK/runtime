@@ -1,0 +1,21 @@
+[appendix]
+[#building-this-book]
+== Building this book
+
+This book is AsciiDoc in `widget/src/docs/asciidoc`, built with the `widget` module after its tests have passed:
+
+[source,text]
+----
+mvn -pl widget verify                                # the module, its tests and this book
+mvn -pl widget verify -Dzephyr.editor-notes=false    # without editor's notes
+mvn -pl widget verify -Dasciidoctor.skip=true        # without the book
+----
+
+The PDF and the single-page HTML are written to `target/book` and attached to the module's artifact with the classifier `book`, and the test sources with the classifier `test-sources`.
+The look comes from the runtime's `doc/zephyr` directory, shared by all the Nasdanika Zephyr Books.
+
+Listings are tagged regions of the sources and tests of `widget`, in `src/main/java` and `src/test/java`, and of `tui`, in `tui/src/main/java` and `tui/src/test/java`.
+The figures in `images` are copies of the screenshots that the tests of `tui` write to `tui/target/screenshots`.
+Those tests compare each copy with its screenshot, so when a screen changes they fail until the new screenshot is copied over the figure, and the next build of `widget` puts it in the book.
+
+A listing line holds at most 96 characters, and a warning fails the build.

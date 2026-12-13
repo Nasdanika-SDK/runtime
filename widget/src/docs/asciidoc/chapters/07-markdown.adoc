@@ -1,0 +1,74 @@
+[#markdown]
+== Markdown
+
+Markdown is what repositories, issue trackers and AI agents read.
+The module has two Markdown formats: `MarkdownContext` for CommonMark, with nothing a plain Markdown reader would not understand, and `GfmContext` for GitHub Flavored Markdown, which adds tables.
+`GfmContext` extends `MarkdownContext`, so every Markdown kind serves both, and the table serves only the second.
+
+Both write to an `Appendable`: a `StringBuilder`, a file's writer, the body of an HTTP response.
+
+=== Where in the document
+
+A Markdown context knows how deep it is in sections, and whether it is writing a block, text within a line, or a table cell.
+
+[cols="1,3",options="header"]
+|===
+| Mode | Where
+| `BLOCK` | Paragraphs, headings, lists and tables, each followed by a blank line
+| `INLINE` | Text within a line: a heading, a link's label, a list item's first line
+| `CELL` | A table cell: text within a line where a pipe would end the cell
+|===
+
+Nested widgets render into derived contexts.
+A section renders its body one heading level down:
+
+.A section in Markdown (`MarkdownKinds.java`)
+[source,java]
+----
+include::{widgetmain}/markdown/MarkdownKinds.java[tag=section,indent=0]
+----
+<1> The body is rendered into a derived context, one level deeper. The widgets in it do not know their level.
+
+A section inside a line or a cell cannot be a heading, so only its title is rendered there, and the context is told.
+Headings stop at level six, the deepest Markdown has.
+
+A list item, a link's label and a table cell render into a buffer of their own, which the enclosing widget places:
+
+.Capturing what a widget writes (`MarkdownContext.java`)
+[source,java]
+----
+include::{widgetmain}/markdown/MarkdownContext.java[tag=capture,indent=0]
+----
+
+Derived contexts are of the same class as the context they come from, so a widget written for `GfmContext` keeps finding it in a nested section.
+A subclass of `MarkdownContext` overrides `derive` to return its own class.
+
+=== Escaping
+
+Escaping depends on where the text goes:
+
+.Escaping plain text (`MarkdownContext.java`)
+[source,java]
+----
+include::{widgetmain}/markdown/MarkdownContext.java[tag=escape,indent=0]
+----
+<1> Characters that are markup anywhere.
+<2> A pipe ends a cell only in a table.
+<3> Characters that start a block only at the start of a line.
+<4> A dot or a parenthesis after digits at the start of a line would start a numbered list.
+<5> Within a line or a cell, a line break is a space.
+
+The rules are those of CommonMark, and they escape a little more than is always needed.
+A dot after a year at the start of a line is escaped, since `2026.` would start a numbered list; the same dot in the middle of a sentence is not.
+
+=== Links, badges and lists
+
+A link is written with its target in angle brackets, `[label](<target>)`, so that a target with spaces or parentheses stays one target.
+Markdown has no colors, so a badge is its label in strong text.
+A list places each item's first line behind its marker and indents the rest, so an item can be a paragraph, a nested list or a section.
+
+=== Tables
+
+A table is written for `GfmContext` only.
+Its header and its cells render in cell mode, so a pipe in a value is escaped and a line break becomes a space, and the table reads every row, since a document has no area to fit.
+<<getting-started>> shows one.

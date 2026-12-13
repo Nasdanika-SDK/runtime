@@ -12,7 +12,7 @@ This chapter builds one from pieces the runtime already has: the capability fram
 
 A user interface, in this book, is wherever a person or an agent exchanges information with a system, even in one direction: a page, a PDF, Markdown or AsciiDoc that an agent reads, a tool it calls.
 With more than one format, the dispatch has two dimensions, the class of the element and the format asked for, which makes it double dispatch, the job the visitor pattern does for code.
-This chapter works in one format, HTML.
+Most of this chapter works in one format, HTML, and <<one-view-many-formats>> at its end takes up the second dimension.
 
 === Where the idea comes from
 
@@ -241,14 +241,66 @@ The same views can render inside React components: an `Intrinsic` places an elem
 
 Every resolution is a capability resolution, so it is traced: the telemetry of a page generation says which view rendered which element.
 
+[#one-view-many-formats]
+=== One view, many formats
+
+The other dimension, the format, is in the `widget` module.
+A view written with it names no format: it asks for kinds, such as text, a section and a table, for a type of context, and the context's type is the format.
+
+.A view of the library that names no format (`Shelf.java`)
+[source,java]
+----
+include::{examplesdir}/widget/src/main/java/org/example/widget/Shelf.java[tag=view,indent=0]
+----
+<1> A table is not in every format, so the view asks whether there is one.
+<2> The books come from an operation of the library model.
+<3> Where there is no table, the books are a list.
+<4> A section is a heading in Markdown and an indented title on a terminal.
+
+In GitHub Flavored Markdown, which has tables:
+
+[source,java]
+----
+include::{examplesdir}/widget/src/test/java/org/example/widget/TestShelf.java[tag=gfm,indent=0]
+----
+
+In CommonMark, which has none, the same view writes a list:
+
+[source,java]
+----
+include::{examplesdir}/widget/src/test/java/org/example/widget/TestShelf.java[tag=commonmark,indent=0]
+----
+
+And on a terminal, as a grid of characters with no terminal library involved:
+
+[source,java]
+----
+include::{examplesdir}/widget/src/test/java/org/example/widget/TestShelf.java[tag=terminal,indent=0]
+----
+
+Kinds are found through the capability framework (<<capabilities>>) along the class hierarchy of the context, as views are found along the class hierarchy of an element.
+`GfmContext` extends `MarkdownContext`, so every Markdown kind serves it, and only the table is written for it alone.
+A kind that a format does not have is absent, and a format that can do better than an inherited kind provides its own, which wins.
+
+Text carries its format, so a value from a model cannot inject markup into Markdown or escape sequences into a terminal.
+And every value a kind takes is a supplier, so a binding (<<flows>>) is a value: a document reads it once, and a screen on every frame.
+
+The `tui` module puts the terminal on TamboUI, a Java library for terminal user interfaces.
+There a section is a box with its title on the border and a badge has its color, and a test draws a screen into a buffer and saves it as an SVG screenshot, with no terminal involved.
+The two modules have one Zephyr Book, _Widgets_ (<<zephyr-books>>).
+
+The two dimensions are not joined yet.
+A view of this chapter, chosen by the class of an element, writes HTML, and a view written against kinds is called by name.
+Joining them, so that the view chosen for a class is written against kinds and rendered in any format, is on the roadmap [.planned]#PLANNED#, with AsciiDoc and HTML with Bootstrap as the next formats.
+
 === What comes next
 
 The pieces of this chapter are available in the runtime; the example assembles them.
 The roadmap turns them into a product [.planned]#PLANNED#:
 
-* *The polymorphic UI in a terminal.* The same dispatch with views that draw in a terminal, so that any model element gets a tree and a property sheet where developers already work.
+* *The polymorphic UI in a terminal.* The same dispatch with views written against kinds, which the `widget` and `tui` modules already draw in a terminal, so that any model element gets a tree and a property sheet where developers already work.
 * *The polymorphic UI in React.* A browser application that renders any model this way: a property sheet for every object, with categories from the annotations Xcore models already carry, and views resolved by class through the capability framework.
 * *Lineage providers.* A resolver that is given the lineage of an element instead of computing the lineage of its class, with Java, Ecore and Meta as the first three providers.
-* *More formats.* The same dispatch for Markdown and AsciiDoc, which agents read, and later for MCP and query languages. A normative document, such as a standard or a policy, then comes out as a PDF for people and AsciiDoc for agents from one source, so the two cannot disagree.
+* *More formats.* The same dispatch for Markdown, which the `widget` module writes, and for AsciiDoc, which agents read, and later for MCP and query languages. A normative document, such as a standard or a policy, then comes out as a PDF for people and AsciiDoc for agents from one source, so the two cannot disagree.
 * *Telemetry and JVM browsing*, with the generic views first and specific views, such as a timeline for spans, where the generic ones are visibly weak.
 * *Documentation sites*, where every element of every model gets a page assembled from the views and sections along its lineage, and from its micro-wiki (<<core-model>>).

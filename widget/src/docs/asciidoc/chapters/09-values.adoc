@@ -1,0 +1,40 @@
+[#values]
+== Values That Change
+
+=== A binding is a value
+
+Every value a kind takes is a `Supplier`, read when the widget renders.
+A binding of the runtime's `common` module is a supplier that also publishes its changes, so a binding is a value too.
+
+.A binding is a value
+[source,java]
+----
+include::{widgettests}/WidgetTests.java[tag=binding,indent=0]
+----
+<1> The date is a binding. The view does not know.
+<2> The same widget, rendered again, reads the value as it is now.
+
+A static format reads the value when it renders, and a screen reads it on every frame.
+The widget is the same.
+
+The view of accounts was written with a supplier for the date, `() -> "2026-11-11"` in the Markdown tests, and here it is given a binding.
+Nothing in the view changed.
+
+=== Who redraws
+
+A widget does not subscribe to anything.
+A screen that draws every frame reads every value on every frame, and needs nothing more.
+A screen that draws only when something changed subscribes to the bindings it shows, which publish their changes and coalesce them: three changes between two frames are one redraw.
+
+Bindings deliver through an executor, and with the runtime's pump as the executor a screen that drains the pump once per frame sees a consistent state on each frame, and no widget needs a lock.
+Bindings and the pump are in the Zephyr Book of the `common` module, _Matching and Wiring_.
+
+=== State is not the widget's
+
+A widget is a value, built before any context exists, and it holds no context.
+So state that outlives one rendering, a scroll position or a selection, is not the widget's.
+
+The screen owns it and passes it in, as TamboUI and Ratatui do, or the widget reads it through a binding.
+Otherwise binding late to a context would only move the early binding into the widget's own fields, and a widget rendered into two terminals would scroll both.
+
+A table that scrolls, with its position in a state object, is [.planned]#PLANNED# (<<ahead>>).

@@ -1,0 +1,99 @@
+[#kinds]
+== Kinds and Contexts
+
+=== A widget
+
+.A widget renders itself into a context (`Widget.java`)
+[source,java]
+----
+include::{widgetmain}/Widget.java[tag=widget,indent=0]
+----
+
+The context's type is the format: `MarkdownContext`, `GfmContext`, `TerminalContext`, `TamboUIContext`.
+What rendering gives back depends on the format too.
+Markdown is written and not built, so a Markdown widget gives back nothing.
+A terminal widget gives back the number of rows it used, which is how the widget above it knows where the next one starts.
+
+A widget is a functional interface, so a format writes its widgets as lambdas over the context, and a view can write one too where no kind fits.
+
+=== The kinds
+
+A kind is an interface with methods that make widgets.
+Each takes its values as suppliers or as other widgets, and is generic in the context type.
+
+[cols="1,3",options="header"]
+|===
+| Kind | Makes
+| `Text` | Text in a format: plain, Markdown, AsciiDoc, HTML (<<text>>)
+| `Link` | A label that leads somewhere: a URL, or a path and an anchor in a format of several files
+| `Badge` | A short label with a logical color: a status, a severity, a count
+| `Section` | A title and what is under it. Sections nest, and the context knows how deep it is
+| `ItemList` | A list of widgets, ordered or not. Lists nest, and an item can be a link or a section
+| `Table` | Columns that know how to show a row, and rows read when they are needed
+|===
+
+.Text (`Text.java`)
+[source,java]
+----
+include::{widgetmain}/Text.java[tag=text,indent=0]
+----
+
+.A table (`Table.java`)
+[source,java]
+----
+include::{widgetmain}/Table.java[tag=table,indent=0]
+----
+
+A table has the shape of JFace's content and label providers.
+A column makes a widget for a row, and the rows are indexed and read when a format needs them.
+A terminal reads only the rows that fit its area (<<terminal>>), Markdown reads them all, and neither needs the rows in a list.
+
+=== The contexts
+
+A context is where widgets render, and its class is the format.
+
+[cols="1,3",options="header"]
+|===
+| Context | Format
+| `MarkdownContext` | CommonMark, with nothing a plain Markdown reader would not understand (<<markdown>>)
+| `GfmContext` | GitHub Flavored Markdown: Markdown with tables
+| `TerminalContext` | An area of a terminal screen in cells, the neutral terminal (<<terminal>>)
+| `GridContext` | A terminal screen as a grid of characters in memory, the smallest provider of `TerminalContext`
+| `TamboUIContext` | An area of a TamboUI buffer, in the `tui` module (<<tamboui>>)
+|===
+
+Every context is a `RenderContext`, which has one method: `diagnostic`, for what a widget could not render faithfully.
+By default a diagnostic is a log record in the current OpenTelemetry span, and a Markdown or grid context can be given a consumer of its own instead, as a test does.
+
+=== The kinds for a context type
+
+`Kinds<C>` holds the kinds available for a context type.
+`require` gives a kind or fails, and `find` gives an `Optional`, for a kind the view can do without.
+`Kinds.of(type)` finds kinds through the capability factories that modules provide as services; `Kinds.of(type, loader)` takes a loader of your own, for a task with kinds of its own or a test (<<resolution>>).
+
+The type argument of a kind is taken from the assignment, so `Table<GfmContext> table = kinds.require(Table.class)` needs no cast.
+
+=== One view, three formats
+
+The view of accounts from <<getting-started>>, in CommonMark, which has no tables:
+
+.The same view in CommonMark
+[source,java]
+----
+include::{widgettests}/WidgetTests.java[tag=markdown,indent=0]
+----
+
+`find(Table.class)` was empty, so the balances are a list.
+The nested section is one heading level down, and the ordered list of the section numbers its items.
+
+And on a terminal, as a grid of characters with no terminal library involved:
+
+.The same view on a terminal
+[source,java]
+----
+include::{widgettests}/WidgetTests.java[tag=terminal,indent=0]
+----
+
+A section is its title, in bold and in the primary color where a terminal has colors, with its body indented.
+The table divides the width among its columns, and the link is its label, since a grid has no hyperlinks.
+On a TamboUI screen the same section is a box (<<tamboui>>).

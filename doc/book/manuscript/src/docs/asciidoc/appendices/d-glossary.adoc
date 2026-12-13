@@ -176,6 +176,9 @@ The runtime's file abstraction: string paths, `stat`, `list`, `content`, declare
 Waypoint::
 Where an execution is in a structure and how it got there. Like a commit in Git, it never changes and knows its parents: a step forward makes a new waypoint, and a join has several parents (<<flows>>).
 
+Widget::
+Something that renders itself into a context, whose type is the format: Markdown, a terminal. A view builds widgets from kinds, such as text, a section or a table, asked for by the type of the context, so it is written once for every format that has them (<<polymorphic-ui>>).
+
 Wiring::
 Matching commands to parents and sub-commands by declared generic types, and injecting adapted values before execution (<<wiring>>).
 

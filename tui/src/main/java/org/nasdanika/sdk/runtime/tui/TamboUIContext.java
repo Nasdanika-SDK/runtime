@@ -98,7 +98,11 @@ public class TamboUIContext implements TerminalContext {
 		int from = Math.max(0, -column);
 		int to = Math.min(clean.length(), rect.width() - column); // <2>
 		if (from < to) {
-			buffer.setString(rect.x() + column + from, rect.y() + row, clean.substring(from, to), style(style.over(base)));
+			buffer.setString(
+					rect.x() + column + from,
+					rect.y() + row,
+					clean.substring(from, to),
+					style(style.over(base)));
 		}
 	}
 	// end::put[]
@@ -121,8 +125,9 @@ public class TamboUIContext implements TerminalContext {
 		if (style.reversed()) {
 			result = result.reversed();
 		}
-		if (style.link() != null && style.link().chars().noneMatch(Character::isISOControl)) { // <1>
-			result = result.hyperlink(style.link());
+		String link = style.link();
+		if (link != null && link.chars().noneMatch(Character::isISOControl)) { // <1>
+			result = result.hyperlink(link);
 		}
 		return result;
 	}

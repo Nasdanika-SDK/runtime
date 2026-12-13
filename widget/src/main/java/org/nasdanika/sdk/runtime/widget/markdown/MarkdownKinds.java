@@ -60,7 +60,10 @@ public class MarkdownKinds extends KindFactory {
 					context.emit(text); // <1>
 				} else {
 					if (!PLAIN.equals(format)) {
-						context.diagnostic(Severity.WARN, "No conversion from " + format + " to Markdown, rendered as plain text"); // <2>
+						context.diagnostic( // <2>
+								Severity.WARN,
+								"No conversion from " + format
+										+ " to Markdown, rendered as plain text");
 					}
 					context.emit(context.escape(text)); // <3>
 				}
@@ -101,14 +104,19 @@ public class MarkdownKinds extends KindFactory {
 	private static final class MarkdownSection implements Section<MarkdownContext> {
 
 		@Override
-		public Widget<Void, MarkdownContext> section(Widget<?, ? super MarkdownContext> title, List<? extends Widget<?, ? super MarkdownContext>> body) {
+		public Widget<Void, MarkdownContext> section(
+				Widget<?, ? super MarkdownContext> title,
+				List<? extends Widget<?, ? super MarkdownContext>> body) {
 			return context -> {
 				if (context.getMode() != Mode.BLOCK) {
-					context.diagnostic(Severity.WARN, "A section inside a line or a table cell: only its title is rendered");
+					context.diagnostic(
+							Severity.WARN,
+							"A section inside a line or a table cell: only its title is rendered");
 					context.emit(render(title, context, context.getMode()));
 					return null;
 				}
-				context.emit("#".repeat(Math.min(context.getLevel(), 6)) + " " + render(title, context, Mode.INLINE));
+				String hashes = "#".repeat(Math.min(context.getLevel(), 6));
+				context.emit(hashes + " " + render(title, context, Mode.INLINE));
 				MarkdownContext nested = context.nested(); // <1>
 				for (Widget<?, ? super MarkdownContext> widget: body) {
 					widget.render(nested);

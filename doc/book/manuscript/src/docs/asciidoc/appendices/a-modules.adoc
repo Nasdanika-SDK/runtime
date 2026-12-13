@@ -50,6 +50,16 @@ Maven `org.nasdanika.sdk.runtime:groovy` +
 Module `org.nasdanika.sdk.runtime.groovy` +
 The Groovy DSL for any metamodel, its Ecore binding and the Groovy resource factory (<<groovy-dsl>>). Its Zephyr Book is _Groovy DSL_.
 
+`widget`::
+Maven `org.nasdanika.sdk.runtime:widget` +
+Module `org.nasdanika.sdk.runtime.widget` +
+`Widget`, the kinds `Text`, `Link`, `Badge`, `Section`, `ItemList` and `Table`, and `Kinds`, which finds them for a type of context through the capability framework; Markdown, GitHub Flavored Markdown, and a neutral terminal context with a grid of characters as its smallest provider (<<polymorphic-ui>>). Its Zephyr Book is _Widgets_.
+
+`tui`::
+Maven `org.nasdanika.sdk.runtime:tui` +
+Module `org.nasdanika.sdk.runtime.tui` +
+`TamboUIContext`, the terminal context over a TamboUI buffer, kinds that use what TamboUI has, and `Screenshots` of a buffer as SVG and as text (<<polymorphic-ui>>). The only module that sees TamboUI; it is documented in the _Widgets_ Zephyr Book.
+
 `picocli`::
 Maven `org.nasdanika.sdk.runtime:picocli` +
 Module `org.nasdanika.sdk.runtime.picocli` +

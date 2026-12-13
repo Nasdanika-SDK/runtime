@@ -123,11 +123,18 @@ public class TerminalKinds extends KindFactory {
 		private static final int INDENT = 2;
 
 		@Override
-		public Widget<Integer, TerminalContext> section(Widget<?, ? super TerminalContext> title, List<? extends Widget<?, ? super TerminalContext>> body) {
+		public Widget<Integer, TerminalContext> section(
+				Widget<?, ? super TerminalContext> title,
+				List<? extends Widget<?, ? super TerminalContext>> body) {
 			return context -> {
-				int row = rows(title, context.styled(TextStyle.PLAIN.withBold().withVariant(Variant.PRIMARY))); // <1>
+				TextStyle heading = TextStyle.PLAIN.withBold().withVariant(Variant.PRIMARY);
+				int row = rows(title, context.styled(heading)); // <1>
 				for (Widget<?, ? super TerminalContext> widget: body) {
-					TerminalContext area = context.area(INDENT, row, context.getColumns() - INDENT, context.getRows() - row); // <2>
+					TerminalContext area = context.area( // <2>
+							INDENT,
+							row,
+							context.getColumns() - INDENT,
+							context.getRows() - row);
 					row += rows(widget, area); // <3>
 				}
 				return row;

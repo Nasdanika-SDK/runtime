@@ -1,0 +1,72 @@
+[#getting-started]
+== Getting Started
+
+=== Adding the modules
+
+The runtime has a bill of materials, `{group-id}:bom`, which manages the versions of its modules and their dependencies.
+Import it in `dependencyManagement` with the scope `import` and the type `pom`, and depend on `{group-id}:widget` without a version.
+For a terminal on TamboUI, depend on `{group-id}:tui` instead: it brings `widget` and TamboUI with it.
+
+=== The modules
+
+.The module declaration of `widget`
+[source,java]
+----
+include::{mainjava}/module-info.java[tag=module,indent=0]
+----
+
+`widget` requires the runtime's `common` module transitively, for the capability framework that finds kinds and for bindings.
+It exports the API and the two formats it has, and registers their kinds as capability factories.
+Your `module-info.java` needs `requires org.nasdanika.sdk.runtime.widget;`.
+
+.The module declaration of `tui`
+[source,java]
+----
+include::{tuijava}/module-info.java[tag=module,indent=0]
+----
+
+`tui` requires `widget` and TamboUI's two modules transitively, so a module that requires `org.nasdanika.sdk.runtime.tui` reads all of them.
+It is the only module of the runtime that sees TamboUI.
+
+=== TamboUI's exporters on the module path
+
+TamboUI {tamboui-version} ships its exporters, the packages under `dev.tamboui.export`, in the `tamboui-core` jar, and its module does not export them.
+`Screenshots` calls them, so on the module path the packages are exported to `org.nasdanika.sdk.runtime.tui` with three options, at compile time and wherever screenshots are taken:
+
+[source,text]
+----
+--add-exports=dev.tamboui.core/dev.tamboui.export=org.nasdanika.sdk.runtime.tui
+--add-exports=dev.tamboui.core/dev.tamboui.export.svg=org.nasdanika.sdk.runtime.tui
+--add-exports=dev.tamboui.core/dev.tamboui.export.text=org.nasdanika.sdk.runtime.tui
+----
+
+The runtime's build keeps them in the property `tamboui.exports` and passes them to the Surefire plugin, so a module whose tests take screenshots on the module path adds `+${tamboui.exports}+` to its `argLine`.
+On the class path nothing is needed.
+
+=== A first view
+
+A view is a method that takes the kinds for some type of context and returns a widget.
+It is generic in the context type, so it names no format.
+
+.A view of accounts
+[source,java]
+----
+include::{widgettests}/WidgetTests.java[tag=view,indent=0]
+----
+<1> A table is not in every format, so the view asks whether there is one.
+<2> Where there is none, the balances are a list.
+<3> A value is a supplier, read when the widget renders. Here it is the date of the balances.
+
+Rendered into GitHub Flavored Markdown, which has tables:
+
+.The view in GitHub Flavored Markdown
+[source,java]
+----
+include::{widgettests}/WidgetTests.java[tag=gfm,indent=0]
+----
+
+`Kinds.of(GfmContext.class)` gives the kinds that serve GitHub Flavored Markdown, found through the capability framework.
+The view builds its widgets from them, and `render` writes them into a context, here a `GfmContext` over a `StringBuilder`.
+The pipe in the name of the joint account is escaped, since in a table cell it would end the cell.
+
+The same view in other formats is in the next chapter.

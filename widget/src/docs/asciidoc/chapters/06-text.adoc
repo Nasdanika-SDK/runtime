@@ -1,0 +1,73 @@
+[#text]
+== Text Carries Its Format
+
+What a view shows comes from models, from files and from people.
+None of it should be able to add a link, a script or a heading to the output.
+So a plain string is never read as markup.
+
+=== Plain text is escaped
+
+.A value cannot inject markup
+[source,java]
+----
+include::{widgettests}/WidgetTests.java[tag=plain,indent=0]
+----
+<1> The text kind for Markdown.
+<2> A value that looks like HTML, emphasis and a link with a script in it.
+<3> Rendered, it is that text and nothing else.
+
+Each format escapes for itself, and for where in the document it writes (<<markdown>>).
+
+=== And cleaned for a terminal
+
+On a terminal the danger is an escape sequence, which can move the cursor, change colors, or start a hyperlink that shows one target and opens another.
+
+.A value cannot send an escape sequence
+[source,java]
+----
+include::{widgettests}/WidgetTests.java[tag=sanitize,indent=0]
+----
+<1> The bytes that would start a hyperlink in a terminal. Control characters never reach the screen.
+
+Every terminal provider cleans text the same way:
+
+.Cleaning text for a terminal (`GridContext.java`)
+[source,java]
+----
+include::{widgetmain}/terminal/GridContext.java[tag=sanitize,indent=0]
+----
+<1> Every control character is replaced, a tab with a space and the rest with the replacement character.
+
+=== Text that is markup says so
+
+Text that *is* markup carries its format.
+Text in the target's own format is passed through, and text in another format needs a conversion:
+
+.Formats meet
+[source,java]
+----
+include::{widgettests}/WidgetTests.java[tag=formats,indent=0]
+----
+<1> Markdown into Markdown: passed through.
+<2> HTML into Markdown: no conversion exists yet, so it is reported and rendered as plain text, which is the safe direction.
+
+The text kind of Markdown has the three branches:
+
+.The text of Markdown (`MarkdownKinds.java`)
+[source,java]
+----
+include::{widgetmain}/markdown/MarkdownKinds.java[tag=text,indent=0]
+----
+<1> Markdown is written as it is.
+<2> Another format is reported through the context.
+<3> And rendered as plain text, escaped.
+
+A terminal has no markup, so the terminal's text kind shows text in another format as it is written, cleaned of control characters, and reports that there was no conversion.
+
+=== Diagnostics go through the context
+
+A problem with rendering is reported through the context and not in what a widget gives back, so the result stays what the format needs it to be.
+The test above collects diagnostics in a list.
+By default a diagnostic is a log record in the current OpenTelemetry span, beside everything else the runtime reports, so the trace of a rendering says what was not rendered faithfully.
+
+Conversions between formats are [.planned]#PLANNED# to go through a document model, as Pandoc's go through its own: a reader and a writer per format, not a converter per pair.

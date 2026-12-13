@@ -37,7 +37,9 @@ public class TamboUIKinds extends KindFactory {
 	private static final class BlockSection implements Section<TamboUIContext> {
 
 		@Override
-		public Widget<Integer, TamboUIContext> section(Widget<?, ? super TamboUIContext> title, List<? extends Widget<?, ? super TamboUIContext>> body) {
+		public Widget<Integer, TamboUIContext> section(
+				Widget<?, ? super TamboUIContext> title,
+				List<? extends Widget<?, ? super TamboUIContext>> body) {
 			return context -> {
 				Rect rect = context.getRect();
 				if (rect.width() < 6 || rect.height() < 3) {
@@ -49,7 +51,9 @@ public class TamboUIKinds extends KindFactory {
 				TamboUIContext inner = new TamboUIContext(scratch); // <1>
 				int rows = 0;
 				for (Widget<?, ? super TamboUIContext> widget: body) {
-					rows += TerminalKinds.rows(widget, inner.area(0, rows, inner.getColumns(), inner.getRows() - rows));
+					int left = inner.getRows() - rows;
+					TamboUIContext area = inner.area(0, rows, inner.getColumns(), left);
+					rows += TerminalKinds.rows(widget, area);
 				}
 				rows = Math.min(rows, rect.height() - 2);
 
@@ -58,7 +62,9 @@ public class TamboUIKinds extends KindFactory {
 						.borderType(BorderType.PLAIN)
 						.borderColor(TamboUIContext.color(Variant.SECONDARY))
 						.build()
-						.render(new Rect(rect.x(), rect.y(), rect.width(), rows + 2), context.getBuffer());
+						.render(
+								new Rect(rect.x(), rect.y(), rect.width(), rows + 2),
+								context.getBuffer());
 
 				for (int y = 0; y < rows; ++y) {
 					for (int x = 0; x < scratch.width(); ++x) {
@@ -69,7 +75,8 @@ public class TamboUIKinds extends KindFactory {
 					}
 				}
 
-				TamboUIContext heading = context.styled(TextStyle.PLAIN.withBold().withVariant(Variant.PRIMARY)).area(2, 0, rect.width() - 4, 1);
+				TextStyle bold = TextStyle.PLAIN.withBold().withVariant(Variant.PRIMARY);
+				TamboUIContext heading = context.styled(bold).area(2, 0, rect.width() - 4, 1);
 				TerminalKinds.rows(title, heading); // <3>
 				return rows + 2;
 			};

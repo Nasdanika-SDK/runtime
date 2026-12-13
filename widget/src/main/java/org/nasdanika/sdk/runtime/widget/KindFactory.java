@@ -27,11 +27,17 @@ public abstract class KindFactory implements CapabilityFactory<KindOf, KindProvi
 
 	@Override
 	public boolean canHandle(Object requirement) {
-		return requirement instanceof KindOf kindOf && providers.stream().anyMatch(provider -> provider.serves(kindOf));
+		return requirement instanceof KindOf kindOf
+				&& providers.stream().anyMatch(provider -> provider.serves(kindOf));
 	}
 
 	@Override
-	public Flow.Publisher<CapabilityProvider<KindProvider<?>>> create(KindOf requirement, Loader loader, Span span, Logger logger, Meter meter) {
+	public Flow.Publisher<CapabilityProvider<KindProvider<?>>> create(
+			KindOf requirement,
+			Loader loader,
+			Span span,
+			Logger logger,
+			Meter meter) {
 		List<CapabilityProvider<KindProvider<?>>> serving = providers.stream()
 				.filter(provider -> provider.serves(requirement))
 				.<CapabilityProvider<KindProvider<?>>>map(CapabilityProvider::of)

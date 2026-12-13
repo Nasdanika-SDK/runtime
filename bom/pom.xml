@@ -329,13 +329,11 @@
 				<groupId>${project.groupId}</groupId>
 				<artifactId>widget</artifactId>
 				<version>${revision}</version>
-				<type>pom</type>
 			</dependency>
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>tui</artifactId>
 				<version>${revision}</version>
-				<type>pom</type>
 			</dependency>
 	    </dependencies>
 	</dependencyManagement>

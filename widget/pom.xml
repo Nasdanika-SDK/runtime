@@ -9,12 +9,15 @@
 	</parent>
 	<artifactId>widget</artifactId>
 	<packaging>jar</packaging>
-	<name>Nasdanika SDK Roadmap: Runtime Widget</name>
+	<name>Nasdanika SDK Runtime Widget</name>
 	<description>
 		One API for many formats: a view is written against kinds such as Text, Link, Section, ItemList
 		and Table, asked for by the type of the context it will be rendered into, and rendered later
 		into an instance of it. Markdown, GitHub Flavored Markdown and a neutral terminal context are
 		in the module, since they need no dependency.
+
+		Its Nasdanika Zephyr Book, "Widgets", is built from src/docs/asciidoc with listings from the tests,
+		and covers the tui module as well.
 	</description>
 
 	<dependencyManagement>

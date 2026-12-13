@@ -1,0 +1,83 @@
+[appendix]
+[#reference]
+== Reference
+
+=== `org.nasdanika.sdk.runtime.widget`
+
+[cols="2,5",options="header"]
+|===
+| Type | Purpose
+| `Widget<R, C>` | Something that renders itself into a context of type `C` and gives back an `R`
+| `Text<C>` | Text in a format: `PLAIN`, `MARKDOWN`, `ASCIIDOC`, `HTML` or a format's own id
+| `Link<C>` | A label that leads to a target
+| `Badge<C>` | A short label with a logical color
+| `Section<C>` | A title and a body of widgets
+| `ItemList<C>` | A list of widgets, ordered or not
+| `Table<C>`, `Table.Column<T, C>`, `Table.Rows<T>` | A table: columns with a header, a cell for a row and a weight, and indexed rows
+| `Variant` | Logical colors, by Bootstrap's names: `PRIMARY`, `SECONDARY`, `SUCCESS`, `DANGER`, `WARNING`, `INFO`, `LIGHT`, `DARK`
+| `Kinds<C>` | The kinds for a context type: `of(type)`, `of(type, loader)`, `find(kind)`, `require(kind)`
+| `KindOf` | The requirement: a kind for a context type
+| `KindProvider<K>` | An implementation of a kind for a context type and its subtypes
+| `KindFactory` | The base of a format's capability factory: a list of providers
+| `RenderContext` | What every context has: `diagnostic(severity, message)`
+| `SurfaceContext` | A context that is an area: a width, a height, and `area` for a part of it
+|===
+
+=== `org.nasdanika.sdk.runtime.widget.markdown`
+
+[cols="2,5",options="header"]
+|===
+| Type | Purpose
+| `MarkdownContext` | CommonMark written to an `Appendable`, with a heading level and a mode: `BLOCK`, `INLINE`, `CELL`
+| `GfmContext` | GitHub Flavored Markdown: Markdown with tables
+| `MarkdownKinds` | The kinds of Markdown, and the table of GitHub Flavored Markdown
+|===
+
+=== `org.nasdanika.sdk.runtime.widget.terminal`
+
+[cols="2,5",options="header"]
+|===
+| Type | Purpose
+| `TerminalContext` | An area of a terminal screen in cells: `put(column, row, text, style)`, `styled(style)`, `area(...)`
+| `TextStyle` | A logical color, bold, underlined, reversed and a link, laid over a base with `over`
+| `TerminalKinds` | The neutral kinds of a terminal, in ASCII; `rows(widget, context)` renders and counts rows
+| `GridContext` | A terminal screen as a grid of characters in memory; `sanitize(text)` replaces control characters
+|===
+
+=== `org.nasdanika.sdk.runtime.tui`
+
+[cols="2,5",options="header"]
+|===
+| Type | Purpose
+| `TamboUIContext` | A terminal context over an area of a TamboUI buffer, with the buffer and the area for widgets written for TamboUI; `style` and `color` map logical styles and colors
+| `TamboUIKinds` | The kinds TamboUI does better: a section as a block with a border
+| `Screenshots` | `buffer`, `draw`, `svg`, `selfContained`, `text`, `write`: screenshots of a buffer as SVG and as text
+|===
+
+=== Kinds by format
+
+[cols="1,1,1,1,1",options="header"]
+|===
+| Kind | CommonMark | GitHub Flavored | Terminal, neutral | TamboUI
+| `Text` | Escaped | Escaped | Cleaned and wrapped | Neutral
+| `Link` | `[label](<target>)` | As CommonMark | Underlined, a hyperlink where possible | Neutral, a hyperlink
+| `Badge` | Strong text | As CommonMark | Bold, in its color | Neutral
+| `Section` | A heading, one level down for the body | As CommonMark | A bold title, the body indented | A box, the title on its border
+| `ItemList` | `-` or numbers | As CommonMark | `-` or numbers | Neutral
+| `Table` | Absent | A table | A header, a rule, the rows that fit | Neutral
+|===
+
+=== Logical colors on a terminal
+
+[cols="1,1",options="header"]
+|===
+| Variant | TamboUI color
+| `PRIMARY` | Light blue, since plain blue is too dark to read on a dark background
+| `SECONDARY` | Gray
+| `SUCCESS` | Green
+| `DANGER` | Red
+| `WARNING` | Yellow
+| `INFO` | Cyan
+| `LIGHT` | White
+| `DARK` | Dark gray
+|===

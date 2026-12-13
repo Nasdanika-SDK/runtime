@@ -86,12 +86,15 @@ public final class Kinds<C> {
 		for (KindProvider<?> provider: providers) {
 			if (best == null || isMoreSpecific(provider, best)) { // <2>
 				best = provider;
-			} else if (provider.contextType() == best.contextType() && provider.implementation() != best.implementation()) {
+			} else if (provider.contextType() == best.contextType()
+					&& provider.implementation() != best.implementation()) {
 				Telemetry.log( // <3>
 						Telemetry.logger(Telemetry.current()),
 						Severity.WARN,
 						"widget.kind.ambiguous",
-						"More than one " + kind.getSimpleName() + " for " + best.contextType().getName() + ", the first one is used",
+						"More than one " + kind.getSimpleName()
+								+ " for " + best.contextType().getName()
+								+ ", the first one is used",
 						Attributes.empty());
 			}
 		}
@@ -99,7 +102,8 @@ public final class Kinds<C> {
 	}
 
 	private static boolean isMoreSpecific(KindProvider<?> candidate, KindProvider<?> current) {
-		return candidate.contextType() != current.contextType() && current.contextType().isAssignableFrom(candidate.contextType());
+		return candidate.contextType() != current.contextType()
+				&& current.contextType().isAssignableFrom(candidate.contextType());
 	}
 	// end::find[]
 
