@@ -1,0 +1,157 @@
+// Defaults for previewing this file on its own; index.adoc and the Maven build set these
+ifndef::runtime-root[:runtime-root: ../../../../../../..]
+ifndef::reactwidgetmain[:reactwidgetmain: ../../../../../widgets/react/src/main/java/org/nasdanika/sdk/runtime/models/react/widgets]
+ifndef::reactwidgettests[:reactwidgettests: ../../../../../widgets/react/src/test/java/org/nasdanika/sdk/runtime/models/react/widgets/tests]
+ifndef::reactwidgetresources[:reactwidgetresources: ../../../../../widgets/react/src/test/resources/expected]
+ifndef::rbwidgetmain[:rbwidgetmain: ../../../../../widgets/bootstrap/src/main/java/org/nasdanika/sdk/runtime/models/react/bootstrap/widgets]
+ifndef::rbwidgettests[:rbwidgettests: ../../../../../widgets/bootstrap/src/test/java/org/nasdanika/sdk/runtime/models/react/bootstrap/widgets/tests]
+ifndef::rbwidgetresources[:rbwidgetresources: ../../../../../widgets/bootstrap/src/test/resources/expected]
+
+[#views]
+== Views written once
+
+The runtime's `widget` module lets a view be written once, against kinds such as text, a link, a badge, a section, a list and a table, and rendered into any format that provides them: Markdown, a terminal, HTML, Bootstrap, and the two formats of this chapter.
+Two modules make React and React Bootstrap such formats.
+A view is built into the JSX of a component, and the generator writes it, as it writes any component.
+
+The `widget` module has a Zephyr Book of its own, _Widgets_, which says how kinds are found and why a view names no format, and _HTML and Bootstrap Models_ has the formats of HTML.
+This chapter has what you need to use the two formats of React.
+
+=== Two more modules
+
+[cols="3,2,4",options="header"]
+|===
+| Module | Context | What it provides
+| `org.nasdanika.sdk.runtime.models.react.widgets`, Maven coordinates `{group-id}:widgets` | `ReactContext` | The kinds of HTML, as intrinsic elements
+| `org.nasdanika.sdk.runtime.models.react.bootstrap.widgets`, `{group-id}:bootstrap-widgets` | `ReactBootstrapContext` | A badge, a card for a section, and a table, as components of React Bootstrap. The rest is HTML's
+|===
+
+The models' bill of materials manages their versions.
+Depend on the React Bootstrap widgets, which bring the React widgets, the HTML widgets, the models and the `widget` module:
+
+[source,xml,subs="attributes+"]
+----
+<dependency>
+    <groupId>{group-id}</groupId>
+    <artifactId>bootstrap-widgets</artifactId>
+</dependency>
+----
+
+.The module declaration of the React widgets
+[source,java]
+----
+include::{runtime-root}/models/react/widgets/react/src/main/java/module-info.java[tag=module,indent=0]
+----
+
+The React widgets provide no kinds of their own: the kinds of HTML serve them, because the context turns what they build into JSX.
+
+=== A view in a component
+
+A view is the JSX a component renders.
+The component of this chapter renders a fragment, for a view to fill:
+
+.A component for a view (`ReactWidgetsTests.java`)
+[source,java]
+----
+include::{reactwidgettests}/ReactWidgetsTests.java[tag=component,indent=0]
+----
+<1> The fragment the component renders: the JSX container the view is built into.
+
+The view of accounts is the one of the _Widgets_ book, unchanged: it asks for kinds by the type of a context, and names no format.
+
+.The view built into a component (`ReactWidgetsTests.java`)
+[source,java]
+----
+include::{reactwidgettests}/ReactWidgetsTests.java[tag=accounts,indent=0]
+----
+<1> The kinds for `ReactContext`, which are HTML's: it is an `HtmlContext`.
+<2> The view is built into the fragment.
+<3> The generator writes the module as TSX.
+
+[source,tsx]
+----
+include::{reactwidgetresources}/accounts.tsx[]
+----
+
+The view is the HTML of _HTML and Bootstrap Models_, in JSX: a style is an object, and the rest is the same.
+
+=== HTML in JSX
+
+The kinds of HTML build elements of the HTML model, and the context adds them to JSX:
+
+.`ReactContext.java`
+[source,java]
+----
+include::{reactwidgetmain}/ReactContext.java[tag=add,indent=0]
+----
+<1> Raw HTML is the inner HTML of an element of its own, because that is the only place JSX takes it.
+<2> Inside an intrinsic element, such as a table cell, the HTML stays HTML, and the generator writes it as JSX.
+<3> In a JSX container, such as the fragment, each node becomes a child of JSX.
+
+.`ReactContext.java`
+[source,java]
+----
+include::{reactwidgetmain}/ReactContext.java[tag=jsx,indent=0]
+----
+<1> A component of a library, added to HTML by a kind, is JSX already.
+<2> Text is JSX text, which the generator escapes.
+<3> An element is an intrinsic element.
+
+=== Values stay values
+
+A value in JSX is text in braces, or it is markup.
+The generator writes text as a string literal when it has a character that JSX would read, and raw HTML only as the inner HTML of an element:
+
+.Text, HTML and links (`ReactWidgetsTests.java`)
+[source,java]
+----
+include::{reactwidgettests}/ReactWidgetsTests.java[tag=values,indent=0]
+----
+<1> Braces, a less-than sign, an ampersand and a tag, in plain text.
+<2> Text that says it is HTML.
+<3> A target that runs code, which is not safe.
+
+[source,tsx]
+----
+include::{reactwidgetresources}/values.tsx[]
+----
+
+The link that is not safe is its label, as in HTML: the context of React is an HTML context, and it decides which targets are safe in the same way.
+
+=== In React Bootstrap
+
+`ReactBootstrapContext` is a `ReactContext`, so every kind of HTML serves it, and the kinds React Bootstrap does better are provided for it and found first:
+
+.The kinds React Bootstrap does better (`ReactBootstrapKinds.java`)
+[source,java]
+----
+include::{rbwidgetmain}/ReactBootstrapKinds.java[tag=kinds,indent=0]
+----
+
+The same view, in the same component, with the kinds of React Bootstrap:
+
+.The view built with React Bootstrap (`ReactBootstrapWidgetsTests.java`)
+[source,java]
+----
+include::{rbwidgettests}/ReactBootstrapWidgetsTests.java[tag=accounts,indent=0]
+----
+
+The generator imports the components the view used, `import { Card, Table, Badge } from "react-bootstrap";`, and the component renders them:
+
+[source,tsx]
+----
+include::{rbwidgetresources}/accounts.tsx[lines=6..24,indent=0]
+----
+
+A section is a card, with its title in the card's header:
+
+.`ReactBootstrapKinds.java`
+[source,java]
+----
+include::{rbwidgetmain}/ReactBootstrapKinds.java[tag=section,indent=0]
+----
+<1> The card is a component of the library, added to the JSX container.
+<2> The header is a heading of the section's level, so the page keeps its outline. The class `h5` gives a card's title one size at every level.
+<3> The title is content within a line, in the header; the body is one level down, in the card's body.
+
+A badge is React Bootstrap's `Badge` in the theme color of its variant, and a table is its `Table`, with the head and the body of HTML that the HTML table builds.

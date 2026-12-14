@@ -67,6 +67,19 @@
 | `Table` | Absent | A table | A header, a rule, the rows that fit | Neutral
 |===
 
+The formats of the runtime's models, in their modules (<<other-formats>>):
+
+[cols="1,1,1,1,1",options="header"]
+|===
+| Kind | HTML | Bootstrap | React | React Bootstrap
+| `Text` | Escaped; HTML passed through | As HTML | As HTML, in JSX | As React
+| `Link` | `a`, or its label if the target is not safe | As HTML | As HTML, in JSX | As React
+| `Badge` | `strong` with `data-variant` | A badge in its theme color | As HTML, in JSX | `Badge`
+| `Section` | `section` with a heading of its level | A card | As HTML, in JSX | `Card`
+| `ItemList` | `ul` or `ol` | As HTML | As HTML, in JSX | As React
+| `Table` | `table`, with widths by weight | A table in Bootstrap's style | As HTML, in JSX | `Table`
+|===
+
 === Logical colors on a terminal
 
 [cols="1,1",options="header"]

@@ -62,6 +62,8 @@ A context is where widgets render, and its class is the format.
 | `TamboUIContext` | An area of a TamboUI buffer, in the `tui` module (<<tamboui>>)
 |===
 
+HTML, Bootstrap, React and React Bootstrap are formats too, in modules of the runtime's models (<<other-formats>>).
+
 Every context is a `RenderContext`, which has one method: `diagnostic`, for what a widget could not render faithfully.
 By default a diagnostic is a log record in the current OpenTelemetry span, and a Markdown or grid context can be given a consumer of its own instead, as a test does.
 
@@ -97,3 +99,28 @@ include::{widgettests}/WidgetTests.java[tag=terminal,indent=0]
 A section is its title, in bold and in the primary color where a terminal has colors, with its body indented.
 The table divides the width among its columns, and the link is its label, since a grid has no hyperlinks.
 On a TamboUI screen the same section is a box (<<tamboui>>).
+
+[#other-formats]
+=== Formats in other modules
+
+A format that builds a model of the runtime is in a module beside the model, so `widget` needs no model, and a model needs no `widget` until a module joins them:
+
+[cols="2,4,2",options="header"]
+|===
+| Context | Module and Maven coordinates | Zephyr Book
+| `HtmlContext` | `org.nasdanika.sdk.runtime.models.html.widgets`, `org.nasdanika.sdk.runtime.models.html:widgets` | _HTML and Bootstrap Models_
+| `BootstrapContext` | `org.nasdanika.sdk.runtime.models.html.bootstrap.widgets`, `org.nasdanika.sdk.runtime.models.html:bootstrap-widgets` | _HTML and Bootstrap Models_
+| `ReactContext` | `org.nasdanika.sdk.runtime.models.react.widgets`, `org.nasdanika.sdk.runtime.models.react:widgets` | _TypeScript and React Models_
+| `ReactBootstrapContext` | `org.nasdanika.sdk.runtime.models.react.bootstrap.widgets`, `org.nasdanika.sdk.runtime.models.react:bootstrap-widgets` | _TypeScript and React Models_
+|===
+
+`BootstrapContext` and `ReactContext` are subclasses of `HtmlContext`, and `ReactBootstrapContext` of `ReactContext`, so the kinds of HTML serve all four (<<resolution>>).
+A format provides only what it does better: Bootstrap a badge in its theme color, a section as a card and a table in Bootstrap's style, and React Bootstrap the same with its components.
+A view is built into the model, and the model's generator writes it, so what the view built can be checked and changed before it is written.
+
+The accounts of the screen in <<tamboui>>, with their statuses as badges, built into the Bootstrap model and written as HTML:
+
+[source,html]
+----
+include::{runtime-root}/models/html/widgets/bootstrap/src/test/resources/expected/accounts.html[]
+----

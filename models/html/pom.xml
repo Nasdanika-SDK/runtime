@@ -27,5 +27,7 @@
 	<modules>
 		<module>model</module>
 		<module>bootstrap</module>
+		<module>widgets/html</module>
+		<module>widgets/bootstrap</module>
 	</modules>
 </project>

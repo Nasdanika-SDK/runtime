@@ -2,7 +2,7 @@
 Pavel Vlasov
 :doctype: book
 :description: Browser applications generated from Java: TypeScript's declaration surface and React's components, hooks and JSX as EMF models, with generators that manage imports and write code a browser runs with no npm and no build step.
-:keywords: TypeScript, React, JSX, React Bootstrap, React Flow, code generation, import management, EMF, Xcore, Playwright, Nasdanika
+:keywords: TypeScript, React, JSX, React Bootstrap, React Flow, code generation, import management, EMF, Xcore, Playwright, widgets, Nasdanika
 :lang: en
 :sectnums:
 :sectnumlevels: 2
@@ -38,6 +38,12 @@ ifndef::artifact-id[:artifact-id: model]
 :flowtests: {runtime-root}/models/react/flow/src/test/java/org/nasdanika/sdk/runtime/models/react/flow/tests
 :flowresources: {runtime-root}/models/react/flow/src/test/resources/expected
 :rbtests: {runtime-root}/models/react/bootstrap/src/test/java/org/nasdanika/sdk/runtime/models/react/bootstrap/tests
+:reactwidgetmain: {runtime-root}/models/react/widgets/react/src/main/java/org/nasdanika/sdk/runtime/models/react/widgets
+:reactwidgettests: {runtime-root}/models/react/widgets/react/src/test/java/org/nasdanika/sdk/runtime/models/react/widgets/tests
+:reactwidgetresources: {runtime-root}/models/react/widgets/react/src/test/resources/expected
+:rbwidgetmain: {runtime-root}/models/react/widgets/bootstrap/src/main/java/org/nasdanika/sdk/runtime/models/react/bootstrap/widgets
+:rbwidgettests: {runtime-root}/models/react/widgets/bootstrap/src/test/java/org/nasdanika/sdk/runtime/models/react/bootstrap/widgets/tests
+:rbwidgetresources: {runtime-root}/models/react/widgets/bootstrap/src/test/resources/expected
 :imagesdir: {testresourcesdir}/org/nasdanika/sdk/runtime/models/react/tests/book
 // The EPUB converter resolves images relative to this directory and packs them by that path
 ifdef::zephyr-epub[:imagesdir: ../../test/resources/org/nasdanika/sdk/runtime/models/react/tests/book]
@@ -62,7 +68,7 @@ include::chapters/03-scope.adoc[]
 = The How
 
 [partintro]
-The models in Java: adding them to a project, TypeScript and its import management, React components with hooks and JSX in two syntaxes, component libraries as annotated models, and applications that are served, static, and walked through in a browser.
+The models in Java: adding them to a project, TypeScript and its import management, React components with hooks and JSX in two syntaxes, component libraries as annotated models, applications that are served, static, and walked through in a browser, and views written once, against the kinds of the runtime's widget module, and built into components.
 
 include::chapters/04-getting-started.adoc[]
 
@@ -74,13 +80,15 @@ include::chapters/07-component-libraries.adoc[]
 
 include::chapters/08-applications.adoc[]
 
+include::chapters/09-views.adoc[]
+
 [#ahead]
 = Looking Ahead
 
 [partintro]
 Interfaces drawn once and rendered many ways, a user interface for any model, and vocabularies as npm packages.
 
-include::chapters/09-looking-ahead.adoc[]
+include::chapters/10-looking-ahead.adoc[]
 
 include::appendices/a-reference.adoc[]
 

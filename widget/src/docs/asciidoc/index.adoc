@@ -1,8 +1,8 @@
 = Widgets: A Nasdanika Zephyr Book
 Pavel Vlasov
 :doctype: book
-:description: One view, many formats: user interfaces written once in Java against kinds such as text, a section and a table, and rendered as Markdown, as GitHub Flavored Markdown, as text on a grid, and on a terminal screen with TamboUI, with screenshots taken by tests.
-:keywords: user interface, widgets, Markdown, GitHub Flavored Markdown, terminal, TUI, TamboUI, Ratatui, screenshots, SVG, Java, Nasdanika
+:description: One view, many formats: user interfaces written once in Java against kinds such as text, a section and a table, and rendered as Markdown, as GitHub Flavored Markdown, as text on a grid, and on a terminal screen with TamboUI, with screenshots taken by tests, and with the runtime's models as HTML, Bootstrap and React.
+:keywords: user interface, widgets, Markdown, GitHub Flavored Markdown, terminal, TUI, TamboUI, Ratatui, screenshots, SVG, HTML, Bootstrap, React, Java, Nasdanika
 :lang: en
 :sectnums:
 :sectnumlevels: 2

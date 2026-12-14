@@ -1,0 +1,33 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.nasdanika.sdk.runtime.models.html</groupId>
+        <version>2027.2.0-SNAPSHOT</version>
+        <artifactId>parent</artifactId>
+        <relativePath>../..</relativePath>
+    </parent>
+    <artifactId>widgets</artifactId>
+    <packaging>jar</packaging>
+    <name>Nasdanika SDK Runtime HTML Widgets</name>
+    <description>
+        HTML as a format of the runtime's widget module: a view written against kinds such as text,
+        a section and a table is built into the runtime's HTML model, which its generator writes as
+        HTML. Each widget gives back the node it built, for a view to refine.
+
+        Documented in the Nasdanika Zephyr Book of the HTML and Bootstrap models, "HTML and
+        Bootstrap Models", built in the bootstrap module.
+    </description>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.nasdanika.sdk.runtime</groupId>
+            <artifactId>widget</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>${project.groupId}</groupId>
+            <artifactId>model</artifactId>
+        </dependency>
+    </dependencies>
+</project>

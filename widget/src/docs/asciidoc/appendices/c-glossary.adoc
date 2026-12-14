@@ -3,10 +3,10 @@
 == Glossary
 
 Badge:: A short label with a logical color, such as a status or a severity.
-Context:: Where widgets render: a Markdown document, an area of a terminal. Its class is the format.
+Context:: Where widgets render: a Markdown document, an area of a terminal, a container of an HTML page. Its class is the format.
 Context type:: The class of a context, by which kinds are asked for. A kind for a context type serves its subtypes.
 Diagnostic:: A report of what a widget could not render faithfully, made through the context. By default a log record in the current span.
-Format:: A way to show information, such as CommonMark, GitHub Flavored Markdown or a terminal, implemented as a context type and the kinds for it.
+Format:: A way to show information, such as CommonMark, GitHub Flavored Markdown, a terminal or HTML, implemented as a context type and the kinds for it.
 Kind:: An interface that makes widgets of one sort for a context type: `Text`, `Link`, `Badge`, `Section`, `ItemList`, `Table`.
 Kind provider:: An implementation of a kind for a context type, contributed by a format through the capability framework.
 Logical color:: A color named for what it means, such as danger, and mapped by each format to what it has. A `Variant`.

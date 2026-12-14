@@ -37,3 +37,27 @@
 | `bootstrap.generator.BootstrapStructure` | Maps the Bootstrap model, expanding components into HTML. `generate(node)` writes a node; `stylesheet(theme, ...)` and `javaScript(...)` give the URLs of the CDN
 | `bootstrap.builders.NavigationTree` | Builds a navigation tree of `details` and `summary`
 |===
+
+=== Widgets
+
+[cols="2,5",options="header"]
+|===
+| Class | What it is for
+| `html.widgets.HtmlContext` | Where a view is built: a container of the HTML model, a heading level and a mode, `BLOCK` or `INLINE`; `add`, `addInline`, `into`, `nested`, `isSafe`
+| `html.widgets.HtmlKinds` | The kinds of HTML: text, links, badges, sections, lists and tables; `head` and `body` build the sections of a table for other formats
+| `html.bootstrap.widgets.BootstrapContext` | An HTML context whose kinds may use the Bootstrap model; `variant` maps a logical color to Bootstrap's
+| `html.bootstrap.widgets.BootstrapKinds` | A badge in its logical color, a section as a card, a table styled by Bootstrap
+|===
+
+=== Kinds by format
+
+[cols="1,2,2",options="header"]
+|===
+| Kind | HTML | Bootstrap
+| `Text` | Escaped text, a paragraph in a block; HTML passed through | As HTML
+| `Link` | `a`, or its label alone if the target is not safe | As HTML
+| `Badge` | `strong` with `data-variant` | `badge` in its theme color
+| `Section` | `section` with a heading of its level | `card` with the title in its header
+| `ItemList` | `ul` or `ol` | As HTML
+| `Table` | `table` with a head and a body, and widths by weight | `table` with Bootstrap's class
+|===

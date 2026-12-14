@@ -14,8 +14,9 @@ mvn -pl models/html/bootstrap verify -Dasciidoctor.skip=true      # without the 
 The PDF and the single-page HTML are written to `target/book` and attached to the Bootstrap model's artifact with the classifier `book`; the test sources are attached with the classifier `test-sources`.
 The look comes from the runtime's `doc/zephyr` directory, shared by all the Nasdanika Zephyr Books.
 
-Listings are tagged regions of the tests in `src/test/java/org/nasdanika/sdk/runtime/models/html/bootstrap/tests`, of the HTML model's tests in `models/html/model/src/test/java/org/nasdanika/sdk/runtime/models/html/tests`, and of the module declarations.
+Listings are tagged regions of the tests in `src/test/java/org/nasdanika/sdk/runtime/models/html/bootstrap/tests`, of the HTML model's tests in `models/html/model/src/test/java/org/nasdanika/sdk/runtime/models/html/tests`, of the sources and tests of the widgets in `models/html/widgets`, and of the module declarations.
+The widgets depend on the Bootstrap model, so their tests run after this book is built, in the same build: `mvn -pl models/html/widgets/bootstrap -am verify` runs them with the book.
 A listing line holds at most 96 characters, and a warning fails the build.
 
-The HTML after each Bootstrap listing is a file in `src/test/resources/expected`, which the test compares with what the generator writes.
+The HTML after each Bootstrap listing is a file in `src/test/resources/expected`, which the test compares with what the generator writes, and so is the HTML after each listing of a view, in the widget modules.
 The test also writes what it generated to `target/expected-actual`; to change an expectation, review the difference between the two files, and copy the actual one over the expected one.

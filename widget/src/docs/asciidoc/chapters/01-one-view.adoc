@@ -58,6 +58,7 @@ A static format reads it once, and a screen reads it on every frame.
 `widget` is the API and the formats that need no library: Markdown, GitHub Flavored Markdown, and a terminal context with a grid of characters as its smallest provider.
 `tui` is the terminal on TamboUI, and the screenshots that make terminal screens into figures.
 A module of the runtime uses `widget` alone to write reports, and adds `tui` when it draws on a terminal.
+The formats that build a model are beside the model: HTML and Bootstrap in modules of the runtime's HTML model, and React and React Bootstrap in modules of its React model.
 
 Both are small.
 `widget` is about twenty types, and `tui` is three.

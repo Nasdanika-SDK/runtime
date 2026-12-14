@@ -9,7 +9,7 @@
 	</parent>
 	<artifactId>widget</artifactId>
 	<name>One view, many formats</name>
-	<description>Chapter "Polymorphic UI": a view of the library written once against kinds and rendered as GitHub Flavored Markdown, as CommonMark and on a terminal</description>
+	<description>Chapter "Polymorphic UI": a view of the library written once against kinds and rendered as GitHub Flavored Markdown, as CommonMark, on a terminal and as Bootstrap HTML</description>
 
 	<dependencies>
 		<dependency>
@@ -20,6 +20,10 @@
 		<dependency>
 			<groupId>org.nasdanika.sdk.runtime</groupId>
 			<artifactId>widget</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.nasdanika.sdk.runtime.models.html</groupId>
+			<artifactId>bootstrap-widgets</artifactId>
 		</dependency>
 	</dependencies>
 </project>

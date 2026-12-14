@@ -15,6 +15,8 @@ ifndef::runtime-root[:runtime-root: ../../../../../../..]
 | `org.nasdanika.sdk.runtime.models.react.flow` | React Flow, `@xyflow/react` 12: flows of nodes and edges, the canvas and its plugins, hooks, and `LayeredLayout`, a simple layout to start from
 |===
 
+Two more modules build views into components, and <<views>> has them.
+
 === Adding the models
 
 The runtime's models have a bill of materials, `org.nasdanika.sdk.runtime.models:bom`, which manages their versions.

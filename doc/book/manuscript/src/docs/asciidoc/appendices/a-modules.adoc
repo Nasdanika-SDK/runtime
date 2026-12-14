@@ -53,7 +53,7 @@ The Groovy DSL for any metamodel, its Ecore binding and the Groovy resource fact
 `widget`::
 Maven `org.nasdanika.sdk.runtime:widget` +
 Module `org.nasdanika.sdk.runtime.widget` +
-`Widget`, the kinds `Text`, `Link`, `Badge`, `Section`, `ItemList` and `Table`, and `Kinds`, which finds them for a type of context through the capability framework; Markdown, GitHub Flavored Markdown, and a neutral terminal context with a grid of characters as its smallest provider (<<polymorphic-ui>>). Its Zephyr Book is _Widgets_.
+`Widget`, the kinds `Text`, `Link`, `Badge`, `Section`, `ItemList` and `Table`, and `Kinds`, which finds them for a type of context through the capability framework; Markdown, GitHub Flavored Markdown, and a neutral terminal context with a grid of characters as its smallest provider (<<polymorphic-ui>>). The formats of HTML, Bootstrap and React are in modules of those models. Its Zephyr Book is _Widgets_.
 
 `tui`::
 Maven `org.nasdanika.sdk.runtime:tui` +
@@ -129,6 +129,12 @@ Maven `org.nasdanika.sdk.runtime.models.html:bootstrap` +
 Module `org.nasdanika.sdk.runtime.models.html.bootstrap` +
 Packages `models/html/bootstrap`, `.../forms` and `.../components/content`, `navigation` and `overlays`, with `BootstrapStructure` and `NavigationTree` (<<web>>). Its Zephyr Book is _HTML and Bootstrap Models_.
 
+`models/html/widgets/html`, `models/html/widgets/bootstrap`::
+Maven `org.nasdanika.sdk.runtime.models.html:widgets` and `:bootstrap-widgets` +
+Modules `org.nasdanika.sdk.runtime.models.html.widgets` +
+`org.nasdanika.sdk.runtime.models.html.bootstrap.widgets` +
+HTML and Bootstrap as formats of `widget`: `HtmlContext`, with text, links, badges, sections, lists and tables built from the HTML model, and `BootstrapContext`, with a badge in its theme color, a section as a card and a table in Bootstrap's style (<<polymorphic-ui>>). They are documented in the _HTML and Bootstrap Models_ Zephyr Book.
+
 `models/typescript/model`::
 Maven `org.nasdanika.sdk.runtime.models.typescript:model` +
 Module `org.nasdanika.sdk.runtime.models.typescript` +
@@ -140,6 +146,12 @@ Modules `org.nasdanika.sdk.runtime.models.react` +
 `org.nasdanika.sdk.runtime.models.react.bootstrap` +
 `org.nasdanika.sdk.runtime.models.react.flow` +
 React components, hooks and JSX with `ReactGenerator`; Bootstrap in React; React Flow with a layered layout (<<web>>). Their Zephyr Book is _TypeScript and React Models_, in `models/react/model`.
+
+`models/react/widgets/react`, `models/react/widgets/bootstrap`::
+Maven `org.nasdanika.sdk.runtime.models.react:widgets` and `:bootstrap-widgets` +
+Modules `org.nasdanika.sdk.runtime.models.react.widgets` +
+`org.nasdanika.sdk.runtime.models.react.bootstrap.widgets` +
+React and React Bootstrap as formats of `widget`: `ReactContext`, which builds the JSX of a component from the kinds of HTML, and `ReactBootstrapContext`, with React Bootstrap's `Badge`, `Card` and `Table` (<<polymorphic-ui>>). They are documented in the _TypeScript and React Models_ Zephyr Book.
 
 `models/diagram/model`::
 Maven `org.nasdanika.sdk.runtime.models.diagram:model` +

@@ -8,8 +8,14 @@ A minimum width of the screen at which a responsive class applies: `sm`, `md`, `
 Bootswatch::
 A collection of free themes for Bootstrap, of which this book's look, Zephyr, is one.
 
+Context::
+Where a view is rendered, whose type is the format: `HtmlContext` for HTML, `BootstrapContext` for Bootstrap.
+
 Import map::
 A JSON map in a page from bare module specifiers to URLs, which lets a browser load ES modules by package name.
+
+Kind::
+What a view is written against: text, a link, a badge, a section, a list, a table. A format provides the kinds it has, for its context type.
 
 Library element::
 An element of the HTML model whose class is written from annotations: a component of a library built on HTML.
@@ -19,3 +25,6 @@ The object that tells the generator what a model element is in HTML: `HtmlStruct
 
 Void element::
 An HTML element without content and without an end tag, such as `img` or `input`.
+
+Widget::
+Something that renders itself into a context. A view is a widget built from kinds.

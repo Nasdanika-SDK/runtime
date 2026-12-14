@@ -1,14 +1,13 @@
 [#looking-ahead]
 == Looking Ahead
 
-The modules have the kinds that documents and simple screens need, in the formats that need no library besides TamboUI.
+The modules have the kinds that documents and simple screens need, in the formats that need no library besides TamboUI, and the runtime's HTML and React models have formats of their own (<<other-formats>>).
 This chapter lists what is designed and not built, and what is built on the modules outside the runtime.
 The plan of record is the Nasdanika SDK Roadmap, {roadmap-site}, where these modules were sketched before they joined the runtime.
 
 === More formats
 
 * [.planned]#PLANNED# *An AsciiDoc context.* AsciiDoc is a format of several files. Widgets ask for sections, and the context decides through a policy which sections become files of their own: by level, as a book splits into chapters, or by class, as a reference has a file per class. A locator maps a model element to a path and an anchor, so a link to an element is written before the element is rendered. `Include` is a kind that only AsciiDoc has.
-* [.planned]#PLANNED# *An HTML context with Bootstrap,* beside the runtime's HTML and Bootstrap models, where a badge is a Bootstrap badge and a variant is its color.
 * [.planned]#PLANNED# *A context that builds a document model,* and conversions between formats through it, as Pandoc's go through its own: a reader and a writer per format, not a converter per pair.
 * [.planned]#PLANNED# *An SVG context,* beside the runtime's SVG model, for figures that are drawn and not captured.
 * [.planned]#PLANNED# *Screens drawn in Draw.io:* screens and the flow between them drawn as pages of a Draw.io file before they are programmed, with handlers bound to them one at a time, and shown in a terminal, on a page and in a document. A Draw.io page is a surface with pixels as its unit.

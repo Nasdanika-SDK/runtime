@@ -1,0 +1,229 @@
+// Defaults for previewing this file on its own; index.adoc and the Maven build set these
+ifndef::runtime-root[:runtime-root: ../../../../../../..]
+ifndef::htmlwidgetmain[:htmlwidgetmain: {runtime-root}/models/html/widgets/html/src/main/java/org/nasdanika/sdk/runtime/models/html/widgets]
+ifndef::htmlwidgettests[:htmlwidgettests: {runtime-root}/models/html/widgets/html/src/test/java/org/nasdanika/sdk/runtime/models/html/widgets/tests]
+ifndef::htmlwidgetresources[:htmlwidgetresources: {runtime-root}/models/html/widgets/html/src/test/resources/expected]
+ifndef::bootstrapwidgetmain[:bootstrapwidgetmain: {runtime-root}/models/html/widgets/bootstrap/src/main/java/org/nasdanika/sdk/runtime/models/html/bootstrap/widgets]
+ifndef::bootstrapwidgettests[:bootstrapwidgettests: {runtime-root}/models/html/widgets/bootstrap/src/test/java/org/nasdanika/sdk/runtime/models/html/bootstrap/widgets/tests]
+ifndef::bootstrapwidgetresources[:bootstrapwidgetresources: {runtime-root}/models/html/widgets/bootstrap/src/test/resources/expected]
+
+[#views]
+== Views written once
+
+The runtime's `widget` module lets a view be written once, against kinds such as text, a link, a badge, a section, a list and a table, and rendered into any format that provides them: Markdown, a terminal, and the formats of this chapter.
+Two modules make HTML and Bootstrap such formats.
+A view is built into the models of this book, and the generator writes it, as it writes any page model.
+
+The `widget` module has a Zephyr Book of its own, _Widgets_, which says how kinds are found and why a view names no format.
+This chapter has what you need to use the two formats.
+
+=== Two more modules
+
+[cols="3,2,4",options="header"]
+|===
+| Module | Context | What it provides
+| `org.nasdanika.sdk.runtime.models.html.widgets`, Maven coordinates `{group-id}:widgets` | `HtmlContext` | Text, links, badges, sections, lists and tables, built from elements of the HTML model
+| `org.nasdanika.sdk.runtime.models.html.bootstrap.widgets`, `{group-id}:bootstrap-widgets` | `BootstrapContext` | A badge in its logical color, a section as a card, and a table styled by Bootstrap. The rest is HTML's
+|===
+
+The models' bill of materials manages their versions.
+Depend on the Bootstrap widgets, which bring the HTML widgets, both models and the `widget` module:
+
+[source,xml,subs="attributes+"]
+----
+<dependency>
+    <groupId>{group-id}</groupId>
+    <artifactId>bootstrap-widgets</artifactId>
+</dependency>
+----
+
+.The module declaration of the HTML widgets
+[source,java]
+----
+include::{runtime-root}/models/html/widgets/html/src/main/java/module-info.java[tag=module,indent=0]
+----
+
+Each module provides its kinds as a capability factory, so a view finds them on the module path without being told where they are.
+
+=== A view
+
+This is the view of accounts from the _Widgets_ book, where a terminal draws it as a box with colored statuses.
+It is unchanged here: it asks for kinds by the type of a context, and names no format.
+
+.A view of accounts (`HtmlWidgetsTests.java`)
+[source,java]
+----
+include::{htmlwidgettests}/HtmlWidgetsTests.java[tag=view,indent=0]
+----
+
+=== In HTML
+
+.The view built into the HTML model (`HtmlWidgetsTests.java`)
+[source,java]
+----
+include::{htmlwidgettests}/HtmlWidgetsTests.java[tag=accounts,indent=0]
+----
+<1> A container of the HTML model: here a `div`, and as well the body of a document, a section or a table cell.
+<2> The view is built into it. The context says where, and `Kinds` finds the kinds for the context's type.
+<3> The generator writes the model as HTML.
+
+[source,html]
+----
+include::{htmlwidgetresources}/accounts.html[]
+----
+
+A section is an HTML `section` with a heading of its level.
+A table has a head and a body, and each header cell has its column's share of the width, because the columns' weights differ.
+Plain HTML has no palette, so a badge is strong text with its variant in a `data-variant` attribute, for a stylesheet to color.
+
+The context is a container, a heading level and a mode:
+
+.`HtmlContext.java`
+[source,java]
+----
+include::{htmlwidgetmain}/HtmlContext.java[tag=context,indent=0]
+	// ...
+}
+----
+
+A section builds its body one level down.
+Text, links and badges are content within a line, and in a block each gets a paragraph of its own:
+
+.Nested sections (`HtmlWidgetsTests.java`)
+[source,java]
+----
+include::{htmlwidgettests}/HtmlWidgetsTests.java[tag=nested,indent=0]
+----
+<1> Text in the body of a section, which is a block.
+<2> A section in a section: a heading one level down.
+
+[source,html]
+----
+include::{htmlwidgetresources}/nested.html[]
+----
+
+The items of a list, the cells of a table, a heading and the label of a link are content within a line, so text in them stays text.
+
+=== Text is never markup
+
+A value comes from a model, a file or a person, and none of it should be able to add an element or a script to a page.
+Plain text is escaped by the generator, and text that is HTML has to say so:
+
+.Text in its format (`HtmlWidgetsTests.java`)
+[source,java]
+----
+include::{htmlwidgettests}/HtmlWidgetsTests.java[tag=plain,indent=0]
+----
+<1> Plain text, escaped.
+<2> Text that says it is HTML is passed through, as its author wrote it.
+<3> No conversion from Markdown exists yet, so the text is reported and shown as plain text, which is the safe direction.
+
+=== Links lead where it is safe
+
+A link's target is a value too, and a target with a scheme such as `javascript` runs code when it is followed.
+The context decides whether a link may lead to a target, and a link that may not is rendered as its label:
+
+.Safe links (`HtmlWidgetsTests.java`)
+[source,java]
+----
+include::{htmlwidgettests}/HtmlWidgetsTests.java[tag=safe-links,indent=0]
+----
+<1> A scheme that runs code, with a space before it and in mixed case, as an attacker would write it.
+
+.`HtmlContext.java`
+[source,java]
+----
+include::{htmlwidgetmain}/HtmlContext.java[tag=safe,indent=0]
+----
+<1> A browser may read a target with a control character in it differently from this method.
+<2> No colon: a relative reference.
+<3> A colon after a slash, a question mark or a hash is in a path, a query or a fragment, so there is no scheme.
+<4> Otherwise only `http`, `https`, `mailto` and `tel`. A subclass of the context can allow more.
+
+=== What a widget gives back
+
+Every widget gives back the node it built: a section, a table, a badge.
+A view that knows its format can refine what was built:
+
+.Refining a section (`HtmlWidgetsTests.java`)
+[source,java]
+----
+include::{htmlwidgettests}/HtmlWidgetsTests.java[tag=refine,indent=0]
+----
+<1> The node the view built, the section.
+<2> An id, and a class for a stylesheet.
+
+That is where the HTML model pays: the view's output is a model, checked and changed as a model, and written last.
+
+=== In Bootstrap
+
+`BootstrapContext` is an `HtmlContext`, so every kind of HTML serves it, and the kinds Bootstrap does better are provided for it and found first:
+
+.HTML's kinds and Bootstrap's (`BootstrapWidgetsTests.java`)
+[source,java]
+----
+include::{bootstrapwidgettests}/BootstrapWidgetsTests.java[tag=kinds,indent=0]
+----
+<1> The link of HTML serves Bootstrap.
+<2> The badge is Bootstrap's own.
+
+.The kinds Bootstrap does better (`BootstrapKinds.java`)
+[source,java]
+----
+include::{bootstrapwidgetmain}/BootstrapKinds.java[tag=kinds,indent=0]
+----
+
+The same view, in Bootstrap:
+
+.The view built into the Bootstrap model (`BootstrapWidgetsTests.java`)
+[source,java]
+----
+include::{bootstrapwidgettests}/BootstrapWidgetsTests.java[tag=accounts,indent=0]
+----
+<1> The kinds for `BootstrapContext`: Bootstrap's where it has them, HTML's for the rest.
+<2> Written with the Bootstrap model's structure, which expands the card, the table and the badges.
+
+[source,html]
+----
+include::{bootstrapwidgetresources}/accounts.html[]
+----
+
+A section is a card:
+
+.`BootstrapKinds.java`
+[source,java]
+----
+include::{bootstrapwidgetmain}/BootstrapKinds.java[tag=section,indent=0]
+----
+<1> The title is a heading of the section's level in the card's header, so the page keeps its outline. The class `h5` gives a card's title one size at every level.
+<2> The body is one level down, in the card's body.
+
+A badge is a Bootstrap badge in its logical color:
+
+.`BootstrapKinds.java`
+[source,java]
+----
+include::{bootstrapwidgetmain}/BootstrapKinds.java[tag=badge,indent=0]
+----
+<1> The logical colors have Bootstrap's names, so a variant is the theme color of the same name.
+<2> The label is the badge's text content, which the generator escapes.
+
+=== A page
+
+A view rendered into the body of a Bootstrap document is a page, themed as <<documents-and-layout>> describes:
+
+.A page (`BootstrapWidgetsTests.java`)
+[source,java]
+----
+include::{bootstrapwidgettests}/BootstrapWidgetsTests.java[tag=page,indent=0]
+----
+<1> The theme, Zephyr, the look of this book.
+<2> The view, built into the body.
+
+The page has the Zephyr theme's stylesheet in its head and Bootstrap's script at the end of its body, and between them the card of the listing above.
+
+=== In React
+
+The same kinds serve React components.
+The runtime's React widget modules build a view into the JSX of a component, with the elements of HTML as intrinsic elements, and with the components of React Bootstrap where they do better: a badge, a card and a table.
+_TypeScript and React Models_, the Zephyr Book of the React model, has them.

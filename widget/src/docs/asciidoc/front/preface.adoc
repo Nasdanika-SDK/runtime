@@ -6,6 +6,7 @@ It describes two small modules of the Nasdanika SDK Runtime.
 `widget` is the API: a view is written against kinds, such as text, a link, a section, a list and a table, and a format decides what each kind is.
 Markdown, GitHub Flavored Markdown and a neutral terminal are in the module, since they need no library.
 `tui` puts the terminal on TamboUI, a Java library for terminal user interfaces, and takes screenshots of what it draws, as SVG for books and as text for tests.
+HTML, Bootstrap, React and React Bootstrap are formats in modules of the runtime's models, and their books describe them; this one says where they are.
 
 The first part is the why: why one view for many formats, and the design that makes it safe.
 The second part is the how, a chapter for each part of the two modules.

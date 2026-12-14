@@ -52,7 +52,7 @@ That is a security boundary and not only a convenience.
 
 A view says what a color means and not what it looks like.
 The names are Bootstrap's: primary, secondary, success, danger, warning, info, light and dark.
-A view says "danger" once, and a terminal shows it in red, Markdown as strong text, and a Bootstrap page, when there is a format for it, as a red badge.
+A view says "danger" once, and a terminal shows it in red, Markdown as strong text, and a Bootstrap page as a red badge.
 
 On a terminal the logical colors map to the sixteen colors every terminal has, so a screen follows the palette the user chose, light or dark, instead of bringing its own.
 

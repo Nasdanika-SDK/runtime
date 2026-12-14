@@ -2,7 +2,7 @@
 Pavel Vlasov
 :doctype: book
 :description: Web pages as models: HTML as an EMF model with a generator that writes it, and Bootstrap 5 with Bootswatch themes as a model of what components mean, expanded to HTML for static pages and used in React components.
-:keywords: HTML, Bootstrap, Bootswatch, EMF, Xcore, code generation, static sites, navigation, Nasdanika
+:keywords: HTML, Bootstrap, Bootswatch, EMF, Xcore, code generation, static sites, navigation, widgets, Nasdanika
 :lang: en
 :sectnums:
 :sectnumlevels: 2
@@ -34,6 +34,12 @@ ifndef::artifact-id[:artifact-id: bootstrap]
 :booktests: {testdir}/org/nasdanika/sdk/runtime/models/html/bootstrap/tests
 :bookresources: {testresourcesdir}/expected
 :htmltests: {runtime-root}/models/html/model/src/test/java/org/nasdanika/sdk/runtime/models/html/tests
+:htmlwidgetmain: {runtime-root}/models/html/widgets/html/src/main/java/org/nasdanika/sdk/runtime/models/html/widgets
+:htmlwidgettests: {runtime-root}/models/html/widgets/html/src/test/java/org/nasdanika/sdk/runtime/models/html/widgets/tests
+:htmlwidgetresources: {runtime-root}/models/html/widgets/html/src/test/resources/expected
+:bootstrapwidgetmain: {runtime-root}/models/html/widgets/bootstrap/src/main/java/org/nasdanika/sdk/runtime/models/html/bootstrap/widgets
+:bootstrapwidgettests: {runtime-root}/models/html/widgets/bootstrap/src/test/java/org/nasdanika/sdk/runtime/models/html/bootstrap/widgets/tests
+:bootstrapwidgetresources: {runtime-root}/models/html/widgets/bootstrap/src/test/resources/expected
 
 include::front/colophon.adoc[]
 
@@ -53,7 +59,7 @@ include::chapters/02-meaning-not-markup.adoc[]
 = The How
 
 [partintro]
-The two models in Java: adding them to a project, HTML and its generator, Bootstrap documents, themes and layout, components, and navigation trees for sites.
+The two models in Java: adding them to a project, HTML and its generator, Bootstrap documents, themes and layout, components, navigation trees for sites, and views written once, against the kinds of the runtime's widget module, and built into both models.
 
 include::chapters/03-getting-started.adoc[]
 
@@ -65,13 +71,15 @@ include::chapters/06-components.adoc[]
 
 include::chapters/07-navigation.adoc[]
 
+include::chapters/08-views.adoc[]
+
 [#ahead]
 = Looking Ahead
 
 [partintro]
 Documents, documentation sites for models, and pages that work offline.
 
-include::chapters/08-looking-ahead.adoc[]
+include::chapters/09-looking-ahead.adoc[]
 
 include::appendices/a-reference.adoc[]
 

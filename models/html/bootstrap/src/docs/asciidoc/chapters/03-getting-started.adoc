@@ -13,6 +13,8 @@ ifndef::runtime-root[:runtime-root: ../../../../../../..]
 | `org.nasdanika.sdk.runtime.models.html.bootstrap` | The Bootstrap model in five packages, `BootstrapStructure`, and `NavigationTree`
 |===
 
+Two more modules build views into the models, and <<views>> has them.
+
 === Adding the models
 
 The runtime's models have a bill of materials, `org.nasdanika.sdk.runtime.models:bom`, which manages their versions.

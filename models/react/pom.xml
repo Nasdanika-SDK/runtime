@@ -28,5 +28,7 @@
 		<module>model</module>
 		<module>bootstrap</module>
 		<module>flow</module>
+		<module>widgets/react</module>
+		<module>widgets/bootstrap</module>
 	</modules>
 </project>

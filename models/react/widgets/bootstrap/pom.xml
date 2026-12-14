@@ -1,0 +1,33 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.nasdanika.sdk.runtime.models.react</groupId>
+        <version>2027.2.0-SNAPSHOT</version>
+        <artifactId>parent</artifactId>
+        <relativePath>../..</relativePath>
+    </parent>
+    <artifactId>bootstrap-widgets</artifactId>
+    <packaging>jar</packaging>
+    <name>Nasdanika SDK Runtime React Bootstrap Widgets</name>
+    <description>
+        React Bootstrap as a format of the runtime's widget module: the kinds of HTML in JSX, and a
+        badge in its logical color, a section as a card and a table as components of React Bootstrap,
+        built into the runtime's React Bootstrap model.
+
+        Documented in the Nasdanika Zephyr Book of the React model, "TypeScript and React Models",
+        built in the model module.
+    </description>
+
+    <dependencies>
+        <dependency>
+            <groupId>${project.groupId}</groupId>
+            <artifactId>widgets</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>${project.groupId}</groupId>
+            <artifactId>bootstrap</artifactId>
+        </dependency>
+    </dependencies>
+</project>

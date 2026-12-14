@@ -5,7 +5,7 @@ This book is about web pages as models: HTML as an EMF model, with a generator t
 Its point is that a page generated from a model should itself be a model before it is text: checked, traced to its sources, and transformed, and only then written.
 
 The first part of the book is the why: what goes wrong when pages are generated as strings, and why Bootstrap is modeled by the meaning of its components and not by their markup.
-The second part is the how, for Java developers: the HTML model and its generator, Bootstrap documents and themes, the grid, the components for content, forms, navigation and overlays, and navigation trees for the side panels of sites.
+The second part is the how, for Java developers: the HTML model and its generator, Bootstrap documents and themes, the grid, the components for content, forms, navigation and overlays, navigation trees for the side panels of sites, and views written once and built into both models.
 The third says what comes next.
 
 === Who this book is for
@@ -17,7 +17,7 @@ The third says what comes next.
 === A book that stands on its own
 
 This book is one of the Nasdanika Zephyr Books: in-depth manuals, one per module of the Nasdanika SDK Runtime, in the manner of IBM Redbooks.
-It covers two modules, the HTML model and the Bootstrap model, because the second is built on the first and they are used together.
+It covers two modules, the HTML model and the Bootstrap model, because the second is built on the first and they are used together, and in one chapter the two modules that make them formats of the runtime's widget module.
 _TypeScript and React Models_ is close to it: the same Bootstrap model renders in React components.
 You do not need that book, or any other book of the series, to read this one: where the books touch, this one repeats what you need.
 
@@ -27,11 +27,12 @@ The series is named after the Bootswatch theme it is styled with, Zephyr, and ha
 
 * *A JDK for Java 25* and *Maven 3.9.16 or later*.
 * The HTML model's Java module is `org.nasdanika.sdk.runtime.models.html`, with the Maven coordinates `{group-id}:model:{runtime-version}`. The Bootstrap model's module is `org.nasdanika.sdk.runtime.models.html.bootstrap`, with the coordinates `{group-id}:{artifact-id}:{runtime-version}`.
+* For views, the HTML widgets, `org.nasdanika.sdk.runtime.models.html.widgets`, `{group-id}:widgets:{runtime-version}`, and the Bootstrap widgets, `org.nasdanika.sdk.runtime.models.html.bootstrap.widgets`, `{group-id}:bootstrap-widgets:{runtime-version}`.
 * Some familiarity with HTML and Bootstrap. Some familiarity with EMF helps: an EMF model is a set of Java interfaces generated from a metamodel, with containment, references, reflection and persistence for free.
 
 === Conventions
 
-* *Every listing is included from a test* of the two modules and compiled and run when the book is built. Callouts, such as <1>, explain the lines they mark.
+* *Every listing is included from a test* or a source of the modules and compiled and run when the book is built. Callouts, such as <1>, explain the lines they mark.
 * *Generated HTML is checked.* Each block of HTML a Bootstrap listing produces is a file in the module's tests, compared with what the generator writes.
 * *Status labels* mark what this edition does not have yet: [.planned]#PLANNED# for designed but not built, [.sketch]#SKETCH# for partly built.
 * *Voice.* I write in the first person.

@@ -6,7 +6,8 @@
 Edition {revnumber}, built on {revdate}.
 
 This edition describes two models of the Nasdanika SDK Runtime {runtime-version}: the HTML model, Maven coordinates `{group-id}:model:{runtime-version}`, namespace URI `{nsuri-html}`, and the Bootstrap model, `{group-id}:{artifact-id}:{runtime-version}`, namespace URI `{nsuri}` and the URIs of its `forms` and `components` packages under it.
-Every listing in it is included from the tests of the two modules, which are compiled and run when the book is built, and every block of generated HTML is a file that a test compares with what the generator writes.
+<<views>> describes two more modules, which make the two models formats of the runtime's widget module: `{group-id}:widgets:{runtime-version}` and `{group-id}:bootstrap-widgets:{runtime-version}`.
+Every listing in this book is included from the sources and tests of these modules, which are compiled and run when the book is built, and every block of generated HTML is a file that a test compares with what the generator writes.
 
 Copyright (C) 2026 Pavel Vlasov.
 
@@ -21,6 +22,6 @@ Neither license covers the Nasdanika name or logo: CC BY 4.0 grants no trademark
 
 Bootstrap is released by its authors under the MIT License; Bootswatch is by Thomas Park, under the MIT License. HTML is a specification of the WHATWG. Eclipse and EMF are trademarks of the Eclipse Foundation. Java is a trademark of Oracle and its affiliates. React is a trademark of Meta Platforms. Other names may be trademarks of their owners. Their use here identifies the technologies the models relate to and implies no endorsement.
 
-The source of this book and the Bootstrap model's tests are at {runtime-repo}, in `models/html/bootstrap`; the HTML model is in `models/html/model`.
+The source of this book and the Bootstrap model's tests are at {runtime-repo}, in `models/html/bootstrap`; the HTML model is in `models/html/model`, and the widgets are in `models/html/widgets`.
 
 Typeset with Asciidoctor PDF in Noto Sans and M+ 1mn, in the look of the Nasdanika Zephyr Books, which is itself Bootswatch's Zephyr theme.

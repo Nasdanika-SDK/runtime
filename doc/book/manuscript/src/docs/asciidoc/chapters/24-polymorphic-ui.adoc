@@ -255,7 +255,7 @@ include::{examplesdir}/widget/src/main/java/org/example/widget/Shelf.java[tag=vi
 <1> A table is not in every format, so the view asks whether there is one.
 <2> The books come from an operation of the library model.
 <3> Where there is no table, the books are a list.
-<4> A section is a heading in Markdown and an indented title on a terminal.
+<4> A section is a heading in Markdown, an indented title on a terminal and a card in Bootstrap.
 
 In GitHub Flavored Markdown, which has tables:
 
@@ -278,8 +278,16 @@ And on a terminal, as a grid of characters with no terminal library involved:
 include::{examplesdir}/widget/src/test/java/org/example/widget/TestShelf.java[tag=terminal,indent=0]
 ----
 
+And in Bootstrap, built into the page model of <<web>> and written by its generator:
+
+[source,java]
+----
+include::{examplesdir}/widget/src/test/java/org/example/widget/TestShelf.java[tag=bootstrap,indent=0]
+----
+
 Kinds are found through the capability framework (<<capabilities>>) along the class hierarchy of the context, as views are found along the class hierarchy of an element.
 `GfmContext` extends `MarkdownContext`, so every Markdown kind serves it, and only the table is written for it alone.
+`BootstrapContext` extends `HtmlContext` in the same way: text, links and lists are HTML's, and a badge, a section and a table are Bootstrap's.
 A kind that a format does not have is absent, and a format that can do better than an inherited kind provides its own, which wins.
 
 Text carries its format, so a value from a model cannot inject markup into Markdown or escape sequences into a terminal.
@@ -289,9 +297,15 @@ The `tui` module puts the terminal on TamboUI, a Java library for terminal user 
 There a section is a box with its title on the border and a badge has its color, and a test draws a screen into a buffer and saves it as an SVG screenshot, with no terminal involved.
 The two modules have one Zephyr Book, _Widgets_ (<<zephyr-books>>).
 
+The formats that build a model are beside the model.
+HTML and Bootstrap are two modules of the HTML model, and React and React Bootstrap two of the React model, where a view is the JSX of a component and a section is React Bootstrap's `Card`.
+A view built into a model is checked and changed as a model, and written last, by the model's generator.
+The HTML context also decides where a link may lead, so a target from a model that would run a script is rendered as its label.
+The four modules are in the Zephyr Books of their models, _HTML and Bootstrap Models_ and _TypeScript and React Models_.
+
 The two dimensions are not joined yet.
 A view of this chapter, chosen by the class of an element, writes HTML, and a view written against kinds is called by name.
-Joining them, so that the view chosen for a class is written against kinds and rendered in any format, is on the roadmap [.planned]#PLANNED#, with AsciiDoc and HTML with Bootstrap as the next formats.
+Joining them, so that the view chosen for a class is written against kinds and rendered in any format, HTML and React included, is on the roadmap [.planned]#PLANNED#, with AsciiDoc as the next format.
 
 === What comes next
 
@@ -299,7 +313,7 @@ The pieces of this chapter are available in the runtime; the example assembles t
 The roadmap turns them into a product [.planned]#PLANNED#:
 
 * *The polymorphic UI in a terminal.* The same dispatch with views written against kinds, which the `widget` and `tui` modules already draw in a terminal, so that any model element gets a tree and a property sheet where developers already work.
-* *The polymorphic UI in React.* A browser application that renders any model this way: a property sheet for every object, with categories from the annotations Xcore models already carry, and views resolved by class through the capability framework.
+* *The polymorphic UI in React.* A browser application that renders any model this way, with views that the React formats already build into components: a property sheet for every object, with categories from the annotations Xcore models already carry, and views resolved by class through the capability framework.
 * *Lineage providers.* A resolver that is given the lineage of an element instead of computing the lineage of its class, with Java, Ecore and Meta as the first three providers.
 * *More formats.* The same dispatch for Markdown, which the `widget` module writes, and for AsciiDoc, which agents read, and later for MCP and query languages. A normative document, such as a standard or a policy, then comes out as a PDF for people and AsciiDoc for agents from one source, so the two cannot disagree.
 * *Telemetry and JVM browsing*, with the generic views first and specific views, such as a timeline for spans, where the generic ones are visibly weak.

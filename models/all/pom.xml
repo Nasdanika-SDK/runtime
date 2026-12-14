@@ -46,6 +46,16 @@
 		</dependency>
 
 		<dependency>
+			<groupId>org.nasdanika.sdk.runtime.models.html</groupId>
+			<artifactId>widgets</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.nasdanika.sdk.runtime.models.html</groupId>
+			<artifactId>bootstrap-widgets</artifactId>
+		</dependency>
+
+		<dependency>
 			<groupId>org.nasdanika.sdk.runtime.models.react</groupId>
 			<artifactId>model</artifactId>				
 		</dependency>
@@ -58,6 +68,16 @@
 		<dependency>
 			<groupId>org.nasdanika.sdk.runtime.models.react</groupId>
 			<artifactId>flow</artifactId>				
+		</dependency>
+
+		<dependency>
+			<groupId>org.nasdanika.sdk.runtime.models.react</groupId>
+			<artifactId>widgets</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.nasdanika.sdk.runtime.models.react</groupId>
+			<artifactId>bootstrap-widgets</artifactId>
 		</dependency>
 
 		<dependency>

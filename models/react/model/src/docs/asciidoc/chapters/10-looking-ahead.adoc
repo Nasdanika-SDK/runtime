@@ -11,6 +11,7 @@ Its concepts map onto the React model in a transformation, not by inheritance, b
 === The polymorphic UI
 
 A browser application that renders any model, and live telemetry, from the runtime's HTTP server: views chosen by the class of the element they show and the format asked for, generated with these models.
+<<views>> builds a view into a component; what is planned is choosing it.
 
 === Vocabularies as npm packages
 

@@ -19,4 +19,5 @@ The stylesheets and scripts of Bootstrap, Bootswatch and Bootstrap Icons copied 
 
 === The polymorphic UI
 
-Views chosen by the class of the element they show and the format asked for, assembled into pages and applications, static with this book's models and interactive with React's.
+<<views>> builds a view into this book's models, and the React modules build it into components.
+What is planned is choosing the view: by the class of the element it shows and the format asked for, assembled into pages and applications, static with this book's models and interactive with React's.

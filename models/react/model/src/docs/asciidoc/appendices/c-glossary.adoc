@@ -5,6 +5,9 @@
 Bare specifier::
 A module specifier that is a package name, such as `react`, resolved by an import map in a browser or by `node_modules` in Node.js.
 
+Context::
+Where a view is rendered, whose type is the format: `ReactContext` for React, `ReactBootstrapContext` for React Bootstrap.
+
 ES module::
 A JavaScript module with `import` and `export`, which browsers load natively.
 
@@ -20,6 +23,9 @@ A JSX element that is an HTML element, such as `<div>`, as opposed to a componen
 JSX::
 The syntax of React for elements in JavaScript and TypeScript, compiled to `createElement` calls or to the automatic runtime.
 
+Kind::
+What a view is written against: text, a link, a badge, a section, a list, a table. A format provides the kinds it has, for its context type.
+
 Library component::
 A component of a library, such as React Bootstrap's, modeled as an annotated class whose features are rendered as props.
 
@@ -31,3 +37,6 @@ Type-only import::
 
 Walk-through::
 A recorded session of a browser driven through an application, step by step, with screenshots and the server's spans.
+
+Widget::
+Something that renders itself into a context. A view is a widget built from kinds.
