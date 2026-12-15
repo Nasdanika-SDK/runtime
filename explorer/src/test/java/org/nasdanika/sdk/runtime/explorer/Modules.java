@@ -33,7 +33,9 @@ final class Modules {
 			ModuleDescriptor.newModule("java.sql.rowset")
 					.requires(Set.of(Modifier.TRANSITIVE), "java.sql")
 					.exports("javax.sql.rowset")
-					.provides("javax.sql.rowset.RowSetFactory", List.of("com.sun.rowset.RowSetFactoryImpl"))
+					.provides(
+							"javax.sql.rowset.RowSetFactory",
+							List.of("com.sun.rowset.RowSetFactoryImpl"))
 					.build(),
 			ModuleDescriptor.newModule("org.nasdanika.sdk.runtime.common")
 					.requires(Set.of(Modifier.TRANSITIVE), "io.opentelemetry.api")

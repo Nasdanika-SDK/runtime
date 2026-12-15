@@ -296,6 +296,7 @@ And every value a kind takes is a supplier, so a binding (<<flows>>) is a value:
 The `tui` module puts the terminal on TamboUI, a Java library for terminal user interfaces.
 There a section is a box with its title on the border and a badge has its color, and a test draws a screen into a buffer and saves it as an SVG screenshot, with no terminal involved.
 The two modules have one Zephyr Book, _Widgets_ (<<zephyr-books>>).
+Nasdanika Explorer (<<explorer>>) is a screen built on them: its view of a module is written against kinds, so the view it shows in a terminal is also a page of Markdown.
 
 The formats that build a model are beside the model.
 HTML and Bootstrap are two modules of the HTML model, and React and React Bootstrap two of the React model, where a view is the JSX of a component and a section is React Bootstrap's `Card`.
@@ -312,7 +313,7 @@ Joining them, so that the view chosen for a class is written against kinds and r
 The pieces of this chapter are available in the runtime; the example assembles them.
 The roadmap turns them into a product [.planned]#PLANNED#:
 
-* *The polymorphic UI in a terminal.* The same dispatch with views written against kinds, which the `widget` and `tui` modules already draw in a terminal, so that any model element gets a tree and a property sheet where developers already work.
+* *The polymorphic UI in a terminal.* The same dispatch with views written against kinds, which the `widget` and `tui` modules already draw in a terminal, so that any model element gets a tree and a property sheet where developers already work. The explorer of <<explorer>> is the screen, and its view function becomes the dispatch.
 * *The polymorphic UI in React.* A browser application that renders any model this way, with views that the React formats already build into components: a property sheet for every object, with categories from the annotations Xcore models already carry, and views resolved by class through the capability framework.
 * *Lineage providers.* A resolver that is given the lineage of an element instead of computing the lineage of its class, with Java, Ecore and Meta as the first three providers.
 * *More formats.* The same dispatch for Markdown, which the `widget` module writes, and for AsciiDoc, which agents read, and later for MCP and query languages. A normative document, such as a standard or a policy, then comes out as a PDF for people and AsciiDoc for agents from one source, so the two cannot disagree.

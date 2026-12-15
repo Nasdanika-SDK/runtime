@@ -19,8 +19,8 @@ import org.nasdanika.sdk.runtime.volume.GenericVolume;
  * bytes, which is what makes the volume generic: whoever reads it gets the thing itself.
  *
  * <p>
- * A stand-in for the JVM volume on the roadmap, here so that the explorer has something to explore
- * that every reader has: the modules of the JVM that runs it.
+ * A stand-in for a volume over the runtime's JVM model, here so that the explorer has something to
+ * explore that every reader has: the modules of the JVM that runs it.
  */
 // tag::volume[]
 public class ModulesVolume implements GenericVolume<ModuleNode> {
@@ -41,7 +41,8 @@ public class ModulesVolume implements GenericVolume<ModuleNode> {
 
 	/** The modules of the JVM that runs this. */
 	public static ModulesVolume ofBootLayer() {
-		return new ModulesVolume(ModuleLayer.boot().modules().stream().map(Module::getDescriptor).toList());
+		return new ModulesVolume(
+				ModuleLayer.boot().modules().stream().map(Module::getDescriptor).toList());
 	}
 
 	@Override
@@ -61,7 +62,8 @@ public class ModulesVolume implements GenericVolume<ModuleNode> {
 
 	@Override
 	public ModuleNode content(String path) { // <2>
-		return find(path).orElseThrow(() -> new UncheckedIOException(new NoSuchFileException(path)));
+		return find(path)
+				.orElseThrow(() -> new UncheckedIOException(new NoSuchFileException(path)));
 	}
 
 	@Override

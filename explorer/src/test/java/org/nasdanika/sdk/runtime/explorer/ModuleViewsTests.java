@@ -16,15 +16,15 @@ import org.nasdanika.sdk.runtime.widget.markdown.MarkdownContext;
 
 /**
  * The views the explorer shows, rendered as Markdown: what is browsed in a terminal is also a page
- * of documentation, from the same code. The roadmap book includes the pages from
- * {@code target/showcase}.
+ * of documentation, from the same code. The pages are written to {@code target/showcase}, to be
+ * looked at.
  */
 class ModuleViewsTests {
 
 	ModulesVolume modules = new ModulesVolume(Modules.SAMPLE);
 
 	static Path showcase(String file, String content) throws IOException {
-		Path directory = Path.of(System.getProperty("roadmap.target", "target"), "showcase");
+		Path directory = Path.of("target", "showcase");
 		Files.createDirectories(directory);
 		return Files.writeString(directory.resolve(file), content, StandardCharsets.UTF_8);
 	}

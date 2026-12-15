@@ -17,7 +17,7 @@
 
 		Run it after "mvn package":
 
-			java -jar runtime/commander/target/commander-VERSION.jar [left directory] [right directory]
+			java -jar commander/target/commander-VERSION.jar [left directory] [right directory]
 
 		The jar's manifest names its dependencies in target/lib, copied there by the build.
 	</description>
@@ -59,8 +59,12 @@
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-surefire-plugin</artifactId>
 				<configuration>
-					<!-- The tests take screenshots: see tamboui.exports in the root pom -->
-					<argLine>${tamboui.exports}</argLine>
+					<!--
+						The tests take screenshots: see tamboui.exports in the root pom. A panel shows
+						when a file was changed in the default time zone, and the screenshots that the
+						SDK Runtime book has copies of must be the same on every machine.
+					-->
+					<argLine>${tamboui.exports} -Duser.timezone=UTC</argLine>
 				</configuration>
 			</plugin>
 			<plugin>

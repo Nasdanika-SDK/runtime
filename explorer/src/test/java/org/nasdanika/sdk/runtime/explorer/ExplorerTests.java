@@ -2,11 +2,7 @@ package org.nasdanika.sdk.runtime.explorer;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.lang.module.ModuleDescriptor;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -27,8 +23,9 @@ import dev.tamboui.tui.event.KeyCode;
 import dev.tamboui.tui.event.KeyEvent;
 
 /**
- * Nasdanika Explorer, driven by keys and read from a buffer: no terminal is involved. The roadmap
- * book's chapter on the explorer includes its listings and its screenshots from here.
+ * Nasdanika Explorer, driven by keys and read from a buffer: no terminal is involved. The chapter
+ * on terminal applications of the SDK Runtime book includes its listings from here, and its
+ * figures of the explorer are copies of the screenshots these tests take.
  */
 class ExplorerTests {
 
@@ -39,7 +36,8 @@ class ExplorerTests {
 	@BeforeEach
 	void setUp() {
 		modules = new ModulesVolume(Modules.SAMPLE); // <1>
-		ModuleViews<TerminalContext> views = new ModuleViews<>(Kinds.of(TerminalContext.class)); // <2>
+		Kinds<TerminalContext> kinds = Kinds.of(TerminalContext.class);
+		ModuleViews<TerminalContext> views = new ModuleViews<>(kinds); // <2>
 		explorer = new Explorer<>("jvm", modules, views::view); // <3>
 	}
 	// end::setup[]
@@ -61,17 +59,11 @@ class ExplorerTests {
 		return Screenshots.text(buffer);
 	}
 
-	/** A screenshot for the book, in target/screenshots. */
+	/** A screenshot, and a figure of the SDK Runtime book. */
 	void screenshot(String name) {
 		Buffer buffer = Screenshots.buffer(100, 24);
 		explorer.render(Frame.forTesting(buffer));
-		Path file = Path.of(System.getProperty("roadmap.target", "target"), "screenshots", name + ".svg");
-		Screenshots.write(buffer, "Nasdanika Explorer", file);
-		try {
-			Files.writeString(file.resolveSibling(name + ".txt"), Screenshots.text(buffer));
-		} catch (IOException e) {
-			throw new UncheckedIOException(e);
-		}
+		Figures.write(buffer, "Nasdanika Explorer", name);
 	}
 
 	@Test

@@ -196,7 +196,8 @@ public class Commander {
 				}
 			}
 		} catch (IOException | RuntimeException e) {
-			status = "Error: " + e.getClass().getSimpleName() + (e.getMessage() == null ? "" : ": " + e.getMessage()); // <1>
+			status = "Error: " + e.getClass().getSimpleName() // <1>
+					+ (e.getMessage() == null ? "" : ": " + e.getMessage());
 		}
 	}
 	// end::handle[]
@@ -476,9 +477,11 @@ public class Commander {
 			status = "No change, nothing written"; // <1>
 			return;
 		}
-		GenericVolume.Writable<Content> writable = Volumes.writable(textPanel.getVolume()).orElseThrow(() -> new IOException("The volume is read-only"));
+		GenericVolume.Writable<Content> writable = Volumes.writable(textPanel.getVolume())
+				.orElseThrow(() -> new IOException("The volume is read-only"));
 		String current = text.text();
-		writable.write(textPath, Content.of(current.replace("\n", lineSeparator).getBytes(StandardCharsets.UTF_8))); // <2>
+		byte[] bytes = current.replace("\n", lineSeparator).getBytes(StandardCharsets.UTF_8);
+		writable.write(textPath, Content.of(bytes)); // <2>
 		original = current;
 		newFile = false;
 		status = "Saved " + Volumes.name(textPath);

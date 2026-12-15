@@ -13,7 +13,7 @@ doc/                       documentation parent, never deployed
   book/
     examples/              one Maven module per topic: start, library, generics, flow,
                            capability, telemetry, recording, volume, cli, dsl, meta,
-                           jvm, web, ui
+                           jvm, web, ui, widget, diagram
     manuscript/
       src/docs/asciidoc/   book.adoc, front matter, chapters, appendices, back matter, images
       src/docs/themes/     the PDF theme
@@ -55,6 +55,7 @@ The exception is the figure of <<diagrams>>, an SVG file that its example genera
 === Conventions of the manuscript
 
 * *Listings are included, not copied.* A listing is a tagged region of an example, included with `+include::{examplesdir}/...[tag=name,indent=0]+`. Callouts are comments of the form `// <1>` in the example's source.
+* *The applications document themselves.* The chapters on the commander and the explorer include tagged regions of those modules' sources and tests, through the `runtimedir` attribute, and their figures, in `images`, are copies of screenshots that the tests take. A test that takes a screenshot the book has a copy of fails when the copy is out of date, and names the file in `target/figures` to copy over it.
 * *Listings fit the page.* At the code font size of the PDF, a line holds 96 characters, and longer lines in tagged regions are wrapped in the source, not by the renderer.
 * *Warnings fail the build.* A missing tag, a broken cross-reference or an unknown attribute stops it.
 * *Status labels* mark what is not available yet: `+[.sketch]#SKETCH#+` and `+[.planned]#PLANNED#+`.

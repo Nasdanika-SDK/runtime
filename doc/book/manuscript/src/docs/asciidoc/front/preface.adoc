@@ -64,6 +64,7 @@ If the problems are not yet yours, the book will keep until they are.
 <<files>> introduces volumes, the runtime's file abstraction, and serving them over HTTP and WebDAV.
 <<command-line>> shows how commands are contributed by modules and wired by generic types.
 <<models-in-the-runtime>> tours the models that ship with the runtime: the Groovy DSL for authoring, the core model, Meta, the JVM model, the models that generate the web, user interfaces assembled from views chosen by the class of what they show, and diagrams: drawn in Draw.io, laid out with ELK, and drawn as SVG.
+<<terminal-applications>> has two applications for a terminal built on the runtime: Nasdanika Commander and Nasdanika Explorer.
 <<looking-ahead>> is the roadmap and the vision.
 The appendices are references: modules, telemetry names, rules of thumb, a glossary, and how this book is built.
 

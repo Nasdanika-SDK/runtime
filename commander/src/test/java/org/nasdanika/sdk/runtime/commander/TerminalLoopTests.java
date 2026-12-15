@@ -62,12 +62,18 @@ class TerminalLoopTests {
 	void theClassicKeysArriveThroughARealTerminal() throws Exception {
 		// tag::loop[]
 		ByteArrayOutputStream out = new ByteArrayOutputStream();
-		terminal = new LineDisciplineTerminal("commander", "xterm-256color", out, StandardCharsets.UTF_8); // <1>
+		terminal = new LineDisciplineTerminal( // <1>
+				"commander", "xterm-256color", out, StandardCharsets.UTF_8);
 		terminal.setSize(new Size(100, 24));
 
 		Volume volume = Volume.of(directory);
-		Commander commander = new Commander(new Panel("left", volume, "."), new Panel("right", volume, "."));
-		TuiConfig config = TuiConfig.builder().backend(new JLineBackend(terminal)).shutdownHook(false).build();
+		Commander commander = new Commander(
+				new Panel("left", volume, "."),
+				new Panel("right", volume, "."));
+		TuiConfig config = TuiConfig.builder()
+				.backend(new JLineBackend(terminal))
+				.shutdownHook(false)
+				.build();
 
 		AtomicReference<Throwable> failure = new AtomicReference<>();
 		Thread loop = Thread.ofPlatform().daemon().name("commander").start(() -> {

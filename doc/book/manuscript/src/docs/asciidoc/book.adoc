@@ -33,6 +33,7 @@ endif::[]
 
 // Defaults for previews in an editor; the Maven build sets these
 ifndef::examplesdir[:examplesdir: ../../../../examples]
+ifndef::runtimedir[:runtimedir: ../../../../../..]
 ifndef::runtime-version[:runtime-version: 2026.10.0]
 ifndef::imagesdir[:imagesdir: images]
 
@@ -130,13 +131,23 @@ include::chapters/24-polymorphic-ui.adoc[]
 
 include::chapters/25-diagrams.adoc[]
 
+[#terminal-applications]
+= Applications
+
+[partintro]
+Two applications for a terminal, built on the runtime: a commander with two panels over volumes, and an explorer with a tree and a view of what is selected in it, made of the kinds of the widget module. Both are prototypes, and both are tested without a terminal.
+
+include::chapters/26-commander.adoc[]
+
+include::chapters/27-explorer.adoc[]
+
 [#looking-ahead]
 = Looking Ahead
 
 [partintro]
 Where the runtime is going: what comes next, what is designed, and the North Star that orders the work.
 
-include::chapters/26-vision.adoc[]
+include::chapters/28-vision.adoc[]
 
 include::appendices/a-modules.adoc[]
 

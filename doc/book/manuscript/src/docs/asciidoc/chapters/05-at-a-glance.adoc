@@ -55,6 +55,14 @@ The runtime is one Maven reactor in one Git repository, released as one unit wit
 | The terminal on TamboUI, and screenshots of terminal screens as SVG and text
 | `widget`, TamboUI
 
+| `commander`
+| Nasdanika Commander: two panels over volumes with the classic keys ([.sketch]#SKETCH#)
+| `tui`, `volume`, TamboUI, JLine
+
+| `explorer`
+| Nasdanika Explorer: a tree over a generic volume and a view of what is selected ([.sketch]#SKETCH#)
+| `tui`, `volume`, TamboUI, JLine
+
 | `picocli`
 | picocli, bundled until a release with Nasdanika's contributions
 | none
@@ -163,6 +171,8 @@ package "Runtime" {
   [drawio-playwright]
   [widget]
   [tui]
+  [commander]
+  [explorer]
 }
 
 package "Models" {
@@ -198,6 +208,10 @@ package "Models" {
 [drawio-playwright] --> [playwright]
 [widget] --> [common]
 [tui] --> [widget]
+[commander] --> [tui]
+[commander] --> [volume]
+[explorer] --> [tui]
+[explorer] --> [volume]
 [exporters] --> [telemetry]
 [exporters] --> [common]
 [meta] --> [core]
@@ -494,6 +508,6 @@ The capabilities in this book are at three stages, and every chapter labels them
 In short, as of {runtime-version}:
 
 [.available]#AVAILABLE#:: Resource sets configured from services, all resource formats, generic type matching and adaptation, the flow utilities, the pump and the transformer, bindings and reactive collections, waypoints with state, realms, spans and observation, the capability framework, runtime telemetry with live publishing, telemetry and change recording as models, volumes over directories with HTTP and WebDAV serving, commands as capabilities with generic wiring, the launcher and the bootstrap, the Groovy DSL, the core, Meta, JVM, telemetry, HTML, Bootstrap, TypeScript and React models with their generators, Meta's text syntax, validator, glossary and agent skill, the harness and browser walk-throughs with video, the Draw.io API and rendering with Draw.io's viewer, the diagram, Draw.io and SVG models, layout with ELK, and widgets: one view in Markdown, GitHub Flavored Markdown and on a terminal, with TamboUI and screenshots, and in HTML, Bootstrap, React and React Bootstrap.
-[.sketch]#SKETCH#:: `Operator`, a contract for units of processing with input, output and error ports; the file model;
+[.sketch]#SKETCH#:: `Operator`, a contract for units of processing with input, output and error ports; Nasdanika Commander and Nasdanika Explorer, prototypes of applications in a terminal; the file model;
  the presentation model; the reflective operations of Meta's `Object`; Meta's facets, recorded as annotations until the core model has them; the JVM model's loaders (the book shows a minimal one).
 [.planned]#PLANNED#:: Everything in <<vision>>: the polymorphic UI in React, representations and views over mounted volumes, the inference and tool models, MCP, query languages, executable graphs with state in Git.

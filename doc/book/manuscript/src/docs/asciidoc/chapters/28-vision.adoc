@@ -113,7 +113,7 @@ A model object becomes a folder with a static page, an application page, its JSO
 
 * *`nsdk install`*: extend an installation from Maven coordinates, with profiles for rollback, so new models and commands arrive without rebuilding the distribution.
 * *Command lines as models*: a Groovy DSL for long command pipelines, and forms generated from command definitions, sub-commands as wizards and mix-ins as sections, with an assistant that proposes a command and a person who keeps or undoes it.
-* *Nasdanika Commander*: a two-panel file manager in the terminal, over mounted volumes, with the classic function keys and a key bar. View, edit, copy, move and delete across a directory, a running JVM or an organization's own volumes, where WebDAV would be more than is needed. Contributed commands and syntax highlighting arrive through the capability framework.
+* *Nasdanika Commander as a command*: the two-panel file manager of <<commander>>, as a command of `nsdk` and of an organization's own command line, over the volumes that the commands before it produce: a directory, a running JVM or an organization's own volumes, where WebDAV would be more than is needed. Contributed commands and syntax highlighting arrive through the capability framework.
 * *Narrated video as a model*: a video model whose narration and screen events are regenerated as build artifacts. The diagram models it builds on are in this edition (<<diagrams>>); the presentation model is a sketch, and Visio, PowerPoint and Excel models are postponed.
 
 === The agentic increments

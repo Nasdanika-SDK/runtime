@@ -30,8 +30,10 @@ public final class ExplorerMain {
 
 	// tag::main[]
 	public static void main(String[] args) throws Exception {
-		ModuleViews<TerminalContext> views = new ModuleViews<>(Kinds.of(TerminalContext.class)); // <1>
-		Explorer<ModuleNode> explorer = new Explorer<>("jvm", ModulesVolume.ofBootLayer(), views::view); // <2>
+		Kinds<TerminalContext> kinds = Kinds.of(TerminalContext.class);
+		ModuleViews<TerminalContext> views = new ModuleViews<>(kinds); // <1>
+		Explorer<ModuleNode> explorer = new Explorer<>( // <2>
+				"jvm", ModulesVolume.ofBootLayer(), views::view);
 
 		run(explorer, TuiConfig.builder().backend(new JLineBackend()).build());
 	}

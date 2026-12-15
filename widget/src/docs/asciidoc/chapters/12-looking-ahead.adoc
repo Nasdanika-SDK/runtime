@@ -29,11 +29,11 @@ The terminal inside an IDE keeps some function keys for itself, so every command
 
 === Built on the modules
 
-The roadmap has two applications on these modules, built as code before they are proposed for the runtime:
+The runtime has two applications on these modules, in modules of their own, `commander` and `explorer`, both prototypes that the book _Nasdanika SDK Runtime: More Structure with Less Effort_ describes:
 
 * *Nasdanika Commander,* a two-panel file manager in the terminal over the runtime's volumes, with the classic function keys and a key bar.
 * *Nasdanika Explorer,* a tree on the left and a view of what is selected on the right, over the modules of a running JVM, with views that render in a terminal and as Markdown from one piece of code.
 
-And the roadmap renders a part of itself with them: its table of runtime items is one view, written as GitHub Flavored Markdown, as CommonMark, as text and on a TamboUI screen by its tests.
+And the Nasdanika SDK Roadmap renders a part of itself with them: its table of runtime items is one view, written as GitHub Flavored Markdown, as CommonMark, as text and on a TamboUI screen by its tests.
 
 The first consumers [.planned]#PLANNED# in the runtime are the references of metamodels and the documentation of diagrams, starting with the glossary of a vocabulary rendered as Markdown and AsciiDoc, and the documentation of a command line rendered from its saved command tree.

@@ -18,7 +18,7 @@
 
 		Run it after "mvn package", over the modules of the JVM that runs it:
 
-			java -jar runtime/explorer/target/explorer-VERSION.jar
+			java -jar explorer/target/explorer-VERSION.jar
 
 		The jar's manifest names its dependencies in target/lib, copied there by the build.
 	</description>

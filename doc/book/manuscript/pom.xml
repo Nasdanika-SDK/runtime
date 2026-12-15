@@ -98,6 +98,8 @@
 						<revdate>${maven.build.timestamp}</revdate>
 						<runtime-version>${project.version}</runtime-version>
 						<examplesdir>${book.examples}</examplesdir>
+						<!-- The chapters on the commander and the explorer include from those modules -->
+						<runtimedir>${project.basedir}/../../..</runtimedir>
 						<editor-notes>${book.editor-notes}</editor-notes>
 						<source-highlighter>rouge</source-highlighter>
 						<icons>font</icons>

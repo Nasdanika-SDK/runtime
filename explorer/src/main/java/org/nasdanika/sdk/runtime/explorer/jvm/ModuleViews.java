@@ -4,6 +4,7 @@ import java.lang.module.ModuleDescriptor;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import org.nasdanika.sdk.runtime.widget.ItemList;
@@ -45,7 +46,9 @@ public final class ModuleViews<C> {
 		}
 		if (node.isFolder()) {
 			Widget<?, C> contents = contents(node);
-			body.add(node.isModule() ? section.section(text.text("Under it"), List.of(contents)) : contents); // <2>
+			body.add(node.isModule() // <2>
+					? section.section(text.text("Under it"), List.of(contents))
+					: contents);
 		}
 		String title = node.name().isEmpty() ? "Modules" : node.name();
 		return section.section(text.text(title), body); // <3>
@@ -55,7 +58,9 @@ public final class ModuleViews<C> {
 	// tag::module[]
 	private List<Widget<?, C>> directives(ModuleDescriptor module) {
 		List<String> exports = module.exports().stream()
-				.map(export -> export.source() + (export.isQualified() ? " to " + join(export.targets()) : ""))
+				.map(export -> export.isQualified()
+						? export.source() + " to " + join(export.targets())
+						: export.source())
 				.sorted()
 				.toList();
 		List<String> requires = module.requires().stream()
@@ -69,28 +74,40 @@ public final class ModuleViews<C> {
 				.map(provide -> provide.service() + " with " + join(provide.providers()))
 				.sorted()
 				.toList();
-		return List.of(listed("Exports", exports), listed("Requires", requires), listed("Provides", provides));
+		return List.of(
+				listed("Exports", exports),
+				listed("Requires", requires),
+				listed("Provides", provides));
 	}
 
 	private Widget<?, C> listed(String title, List<String> items) {
-		Widget<?, C> body = items.isEmpty() ? text.text("None") : list.list(false, items.stream().map(text::text).toList());
+		Widget<?, C> body = items.isEmpty()
+				? text.text("None")
+				: list.list(false, items.stream().map(text::text).toList());
 		return section.section(text.text(title), List.of(body));
 	}
 	// end::module[]
 
 	// tag::folder[]
 	private Widget<?, C> contents(ModuleNode folder) {
+		List<Table.Column<ModuleNode, C>> columns = List.of(
+				column("Name", ModuleViews::name, 4),
+				column("Modules", ModuleViews::modules, 2), // <1>
+				column("Requires", child -> String.valueOf(child.requiresCount()), 2),
+				column("Provides", child -> String.valueOf(child.providesCount()), 2));
 		return table
-				.<Widget<?, C>>map(kind -> kind.table(
-						List.of(
-								new Table.Column<ModuleNode, C>(text.text("Name"), child -> text.text(name(child)), 4),
-								new Table.Column<ModuleNode, C>(text.text("Modules"), child -> text.text(modules(child)), 2), // <1>
-								new Table.Column<ModuleNode, C>(text.text("Requires"), child -> text.text(String.valueOf(child.requiresCount())), 2),
-								new Table.Column<ModuleNode, C>(text.text("Provides"), child -> text.text(String.valueOf(child.providesCount())), 2)),
-						Table.Rows.of(folder.children())))
+				.<Widget<?, C>>map(kind -> kind.table(columns, Table.Rows.of(folder.children())))
 				.orElseGet(() -> list.list(false, folder.children().stream() // <2>
-						.map(child -> text.text(name(child) + ": " + child.requiresCount() + " requires, " + child.providesCount() + " provides"))
+						.map(child -> text.text(name(child) + ": " + child.requiresCount()
+								+ " requires, " + child.providesCount() + " provides"))
 						.toList()));
+	}
+
+	private Table.Column<ModuleNode, C> column(
+			String header,
+			Function<ModuleNode, String> cell,
+			int weight) {
+		return new Table.Column<>(text.text(header), child -> text.text(cell.apply(child)), weight);
 	}
 
 	/** A folder is shown as the commander shows a directory, with a slash before its name. */
@@ -98,7 +115,9 @@ public final class ModuleViews<C> {
 		return node.isFolder() ? "/" + node.label() : node.label();
 	}
 
-	/** The number of modules is for folders. A module that is not a folder leaves the cell empty. */
+	/**
+	 * The number of modules is for folders. A module that is not a folder leaves the cell empty.
+	 */
 	private static String modules(ModuleNode node) {
 		return node.isFolder() ? String.valueOf(node.moduleCount()) : "";
 	}

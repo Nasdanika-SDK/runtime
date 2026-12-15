@@ -95,6 +95,7 @@ It validates paths so that they cannot escape the root, and probes the file syst
 It keeps file system semantics: writing into a missing directory fails, and so does deleting a non-empty one.
 
 `GenericVolume<C>` is the same SPI with the type of content as a parameter, and `Volume` is the flavor whose content is bytes.
+Nasdanika Commander (<<commander>>) shows any volume in a terminal, and Nasdanika Explorer (<<explorer>>) any generic volume.
 `adapt` turns a volume of one content type into a volume of another, which is how the TypeScript generator of the runtime writes text without converting it to bytes itself:
 
 .A text volume over a directory

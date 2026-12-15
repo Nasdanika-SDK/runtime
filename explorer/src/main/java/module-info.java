@@ -1,5 +1,6 @@
 /**
- * A candidate runtime module: {@code org.nasdanika.sdk.runtime.explorer} once it graduates.
+ * Nasdanika Explorer: a tree over a generic volume and a view of what is selected in it, made of
+ * the widget module's kinds, in a terminal.
  */
 module org.nasdanika.sdk.runtime.explorer {
 

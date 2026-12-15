@@ -63,8 +63,10 @@ public final class Volumes {
 	 * @return The number of files copied
 	 */
 	// tag::copy[]
-	public static int copy(Volume source, String path, Volume target, String targetPath) throws IOException {
-		GenericVolume.Writable<Content> writable = writable(target).orElseThrow(() -> new IOException("The target volume is read-only"));
+	public static int copy(Volume source, String path, Volume target, String targetPath)
+			throws IOException {
+		GenericVolume.Writable<Content> writable = writable(target)
+				.orElseThrow(() -> new IOException("The target volume is read-only"));
 		Entry entry = source.stat(path).orElseThrow(() -> new IOException("Not found: " + path));
 		if (entry.kind() != Entry.Kind.DIRECTORY) {
 			writable.write(targetPath, source.content(path)); // <1>

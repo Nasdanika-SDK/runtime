@@ -60,6 +60,16 @@ Maven `org.nasdanika.sdk.runtime:tui` +
 Module `org.nasdanika.sdk.runtime.tui` +
 `TamboUIContext`, the terminal context over a TamboUI buffer, kinds that use what TamboUI has, and `Screenshots` of a buffer as SVG and as text (<<polymorphic-ui>>). The only module that sees TamboUI; it is documented in the _Widgets_ Zephyr Book.
 
+`commander`::
+Maven `org.nasdanika.sdk.runtime:commander` +
+Module `org.nasdanika.sdk.runtime.commander` +
+Nasdanika Commander, an application: `Commander`, two panels over volumes with the classic keys, driven by key events and drawn into frames; `CommanderMain`, which runs it in a terminal; `MountVolume`, volumes mounted under names, and the local file system as one volume; `Volumes`, copy and move between volumes (<<commander>>). A prototype [.sketch]#SKETCH#, documented in this book; `java -jar` runs its jar.
+
+`explorer`::
+Maven `org.nasdanika.sdk.runtime:explorer` +
+Module `org.nasdanika.sdk.runtime.explorer` +
+Nasdanika Explorer, an application: `Explorer`, a tree over a generic volume and a view of what is selected, made of the kinds of `widget`; `ExplorerMain`, which runs it in a terminal; and in the package `jvm`, the modules of a JVM as a generic volume, with their views (<<explorer>>). A prototype [.sketch]#SKETCH#, documented in this book; `java -jar` runs its jar.
+
 `picocli`::
 Maven `org.nasdanika.sdk.runtime:picocli` +
 Module `org.nasdanika.sdk.runtime.picocli` +

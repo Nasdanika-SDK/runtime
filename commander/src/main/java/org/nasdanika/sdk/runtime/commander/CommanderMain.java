@@ -29,8 +29,11 @@ public final class CommanderMain {
 	public static void main(String[] args) throws Exception {
 		Volume files = MountVolume.ofLocalFileSystem(); // <1>
 		String leftDirectory = MountVolume.localPath(Path.of(args.length > 0 ? args[0] : ""));
-		String rightDirectory = MountVolume.localPath(Path.of(args.length > 1 ? args[1] : args.length > 0 ? args[0] : ""));
-		Commander commander = new Commander(new Panel("files", files, leftDirectory), new Panel("files", files, rightDirectory));
+		String rightDirectory = MountVolume.localPath(
+				Path.of(args.length > 1 ? args[1] : args.length > 0 ? args[0] : ""));
+		Commander commander = new Commander(
+				new Panel("files", files, leftDirectory),
+				new Panel("files", files, rightDirectory));
 
 		run(commander, TuiConfig.builder().backend(new JLineBackend()).build()); // <2>
 	}

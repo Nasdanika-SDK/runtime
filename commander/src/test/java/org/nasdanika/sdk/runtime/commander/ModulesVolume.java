@@ -15,8 +15,8 @@ import org.nasdanika.sdk.runtime.volume.Volume;
 
 /**
  * The modules of the running JVM as a read-only volume: one text file per module, with what the
- * module requires. A stand-in for the JVM volume on the roadmap, and enough to show that a panel
- * is a volume and not a directory.
+ * module requires. A stand-in for a volume over the runtime's JVM model, and enough to show that a
+ * panel is a volume and not a directory.
  */
 // tag::volume[]
 class ModulesVolume implements Volume {
@@ -31,7 +31,8 @@ class ModulesVolume implements Volume {
 
 	private static byte[] describe(Module module) {
 		StringBuilder text = new StringBuilder("module ").append(module.getName()).append('\n');
-		module.getDescriptor().requires().stream().sorted().forEach(requires -> text.append("  requires ").append(requires.name()).append('\n'));
+		module.getDescriptor().requires().stream().sorted().forEach(requires ->
+				text.append("  requires ").append(requires.name()).append('\n'));
 		return text.toString().getBytes(StandardCharsets.UTF_8);
 	}
 
@@ -41,7 +42,11 @@ class ModulesVolume implements Volume {
 			return Optional.of(new Entry(".", Entry.Kind.DIRECTORY, -1, null, null));
 		}
 		Module module = files.get(path);
-		return module == null ? Optional.empty() : Optional.of(new Entry(path, Entry.Kind.FILE, describe(module).length, null, Instant.EPOCH));
+		if (module == null) {
+			return Optional.empty();
+		}
+		int size = describe(module).length;
+		return Optional.of(new Entry(path, Entry.Kind.FILE, size, null, Instant.EPOCH));
 	}
 
 	@Override

@@ -6,7 +6,10 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.attribute.FileTime;
+import java.time.Instant;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -27,10 +30,14 @@ import dev.tamboui.tui.event.KeyEvent;
 import dev.tamboui.tui.event.KeyModifiers;
 
 /**
- * Nasdanika Commander, driven by keys and read from a buffer: no terminal is involved. The roadmap
- * book's chapter on the commander includes its listings and its screenshots from here.
+ * Nasdanika Commander, driven by keys and read from a buffer: no terminal is involved. The chapter
+ * on terminal applications of the SDK Runtime book includes its listings from here, and its
+ * figures of the commander are copies of the screenshots these tests take.
  */
 class CommanderTests {
+
+	/** When the files of the tests were last changed, so that a screenshot is the same on every run. */
+	static final FileTime CHANGED = FileTime.from(Instant.parse("2026-12-01T09:00:00Z"));
 
 	@TempDir
 	Path directory;
@@ -46,11 +53,16 @@ class CommanderTests {
 		archive = Files.createDirectory(directory.resolve("archive"));
 		Files.createDirectory(work.resolve("notes"));
 		Files.writeString(work.resolve("notes").resolve("todo.txt"), "call the bank\n");
-		Files.writeString(work.resolve("plan.md"), "# Plan\r\n\r\n1. Draw\r\n2. Run\r\n3. Bind\r\n"); // <1>
+		Files.writeString(
+				work.resolve("plan.md"),
+				"# Plan\r\n\r\n1. Draw\r\n2. Run\r\n3. Bind\r\n"); // <1>
 		Files.writeString(work.resolve("readme.txt"), "A directory to try the commander on.\n");
+		for (String name: List.of("notes", "plan.md", "readme.txt")) {
+			Files.setLastModifiedTime(work.resolve(name), CHANGED); // <2>
+		}
 
 		commander = new Commander(
-				new Panel("work", Volume.of(work), "."), // <2>
+				new Panel("work", Volume.of(work), "."), // <3>
 				new Panel("archive", Volume.of(archive), "."));
 	}
 	// end::setup[]
@@ -73,17 +85,11 @@ class CommanderTests {
 		return Screenshots.text(buffer);
 	}
 
-	/** A screenshot for the book, in target/screenshots. */
+	/** A screenshot, and a figure of the SDK Runtime book. */
 	void screenshot(String name) {
 		Buffer buffer = Screenshots.buffer(100, 24);
 		commander.render(Frame.forTesting(buffer));
-		Path file = Path.of(System.getProperty("roadmap.target", "target"), "screenshots", name + ".svg");
-		Screenshots.write(buffer, "Nasdanika Commander", file); // <2>
-		try {
-			Files.writeString(file.resolveSibling(name + ".txt"), Screenshots.text(buffer));
-		} catch (IOException e) {
-			throw new java.io.UncheckedIOException(e);
-		}
+		Figures.write(buffer, "Nasdanika Commander", "commander-" + name); // <2>
 	}
 	// end::driver[]
 
@@ -131,7 +137,7 @@ class CommanderTests {
 		press(KeyCode.DOWN, KeyCode.F4); // <1>
 		assertThat(commander.getMode()).isEqualTo(Mode.EDIT);
 
-		type("Roadmap: ");
+		type("Draft: ");
 		press(KeyCode.END);
 		type("!");
 		assertThat(commander.isModified()).isTrue();
@@ -139,7 +145,8 @@ class CommanderTests {
 
 		press(KeyCode.F2); // <2>
 		assertThat(commander.getStatus()).isEqualTo("Saved plan.md");
-		assertThat(Files.readString(work.resolve("plan.md"))).isEqualTo("Roadmap: # Plan!\r\n\r\n1. Draw\r\n2. Run\r\n3. Bind\r\n"); // <3>
+		assertThat(Files.readString(work.resolve("plan.md"))) // <3>
+				.isEqualTo("Draft: # Plan!\r\n\r\n1. Draw\r\n2. Run\r\n3. Bind\r\n");
 
 		press(KeyCode.ESCAPE);
 		assertThat(commander.getMode()).isEqualTo(Mode.BROWSE);
@@ -235,12 +242,12 @@ class CommanderTests {
 		for (int i = 0; i < "plan.md".length(); ++i) {
 			press(KeyCode.BACKSPACE);
 		}
-		type("roadmap.md");
+		type("agenda.md");
 		press(KeyCode.ENTER);
 
 		assertThat(work.resolve("plan.md")).doesNotExist();
-		assertThat(work.resolve("roadmap.md")).exists();
-		assertThat(commander.getRight().getEntries()).extracting(entry -> Volumes.name(entry.path())).contains("roadmap.md");
+		assertThat(work.resolve("agenda.md")).exists();
+		assertThat(commander.getRight().getEntries()).extracting(entry -> Volumes.name(entry.path())).contains("agenda.md");
 	}
 
 	@Test
@@ -307,7 +314,9 @@ class CommanderTests {
 	void aReadOnlyVolumeIsViewedAndNotChanged() throws IOException {
 		// tag::read-only[]
 		Volume modules = new ModulesVolume(); // <1>
-		commander = new Commander(new Panel("jvm", modules, "."), new Panel("archive", Volume.of(archive), "."));
+		commander = new Commander(
+				new Panel("jvm", modules, "."),
+				new Panel("archive", Volume.of(archive), "."));
 		commander.getLeft().select("java.base.txt");
 
 		press(KeyCode.F4); // <2>

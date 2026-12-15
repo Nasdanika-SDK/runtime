@@ -1,5 +1,5 @@
 /**
- * A candidate runtime module: {@code org.nasdanika.sdk.runtime.commander} once it graduates.
+ * Nasdanika Commander: two panels over volumes, with the classic keys, in a terminal.
  */
 module org.nasdanika.sdk.runtime.commander {
 
