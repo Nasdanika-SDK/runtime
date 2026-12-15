@@ -9,7 +9,7 @@
 	</parent>
 	<artifactId>explorer</artifactId>
 	<packaging>jar</packaging>
-	<name>Nasdanika SDK Roadmap: Runtime Explorer</name>
+	<name>Nasdanika SDK Runtime Explorer</name>
 	<description>
 		Nasdanika Explorer: a tree on the left and, on the right, a view of what is selected. The tree
 		is a generic volume, whose content is whatever the volume holds, and the view is made of the

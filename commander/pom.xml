@@ -9,7 +9,7 @@
 	</parent>
 	<artifactId>commander</artifactId>
 	<packaging>jar</packaging>
-	<name>Nasdanika SDK Roadmap: Runtime Commander</name>
+	<name>Nasdanika SDK Runtime Commander</name>
 	<description>
 		Nasdanika Commander: two panels over volumes with the classic keys, to navigate, view, edit,
 		copy, move, create and delete. A working prototype with the minimum for daily file work, on
