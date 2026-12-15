@@ -254,6 +254,16 @@
 				<artifactId>tamboui-widgets</artifactId>
 			    <version>0.7.0</version>
 			</dependency>			
+			<dependency>
+			    <groupId>dev.tamboui</groupId>
+			    <artifactId>tamboui-jline3-backend</artifactId>
+			    <version>0.7.0</version>
+			</dependency>
+			<dependency>
+			    <groupId>dev.tamboui</groupId>
+			    <artifactId>tamboui-tui</artifactId>
+			    <version>0.7.0</version>
+			</dependency>
 
 			<!-- SDK modules -->
 			<dependency>
@@ -333,6 +343,16 @@
 			<dependency>
 				<groupId>${project.groupId}</groupId>
 				<artifactId>tui</artifactId>
+				<version>${revision}</version>
+			</dependency>
+			<dependency>
+				<groupId>${project.groupId}</groupId>
+				<artifactId>explorer</artifactId>
+				<version>${revision}</version>
+			</dependency>
+			<dependency>
+				<groupId>${project.groupId}</groupId>
+				<artifactId>commander</artifactId>
 				<version>${revision}</version>
 			</dependency>
 	    </dependencies>

@@ -701,5 +701,7 @@
 		<module>doc</module>
 		<module>widget</module>
 		<module>tui</module>
+		<module>explorer</module>
+		<module>commander</module>
 	</modules>
 </project>

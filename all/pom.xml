@@ -78,6 +78,14 @@
 			<groupId>org.nasdanika.sdk.runtime</groupId>
 			<artifactId>tui</artifactId>
 		</dependency>
+		<dependency>
+			<groupId>org.nasdanika.sdk.runtime</groupId>
+			<artifactId>explorer</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.nasdanika.sdk.runtime</groupId>
+			<artifactId>commander</artifactId>
+		</dependency>
 	</dependencies>
 	
 </project>
