@@ -530,14 +530,24 @@ class ModelElementImpl<M extends ModelElement<M>> extends ElementImpl<M> impleme
 		throw new ConfigurationException("Page with id '" + pageSelector + "' not found in " + document.getURI(), getMarker());
 	}
 
+	/**
+	 * Finds the slash between the page and the element in <code>[[&lt;document&gt;#]&lt;page selector&gt;/]&lt;element&gt;</code>.
+	 * The document is a URI and may have slashes of its own, so if there is a document the search starts after its hash.
+	 * Without a document the selector starts with a page selector, i.e. with id, or name,
+	 * @param elementSelector
+	 * @return Index of the slash or -1 if there is no page selector
+	 */
+	private static int pageSelectorEnd(String elementSelector) {
+		boolean hasDocument = !elementSelector.startsWith(ID_PREFIX) && !elementSelector.startsWith(NAME_PREFIX);
+		return elementSelector.indexOf("/", hasDocument ? elementSelector.indexOf("#") + 1 : 0);
+	}
+
 	@Override
 	public LinkTarget<?> getLinkTarget() {
 		String link = getLink();
 		if (Util.isBlank(link)) {
 			return null;
 		}
-		
-		DocumentImpl document = (DocumentImpl) getModel().getPage().getDocument();
 		
 		if (link.startsWith(PAGE_LINK_ID_PREFIX)) {
 			String pageId = link.substring(PAGE_LINK_ID_PREFIX.length());
@@ -552,7 +562,7 @@ class ModelElementImpl<M extends ModelElement<M>> extends ElementImpl<M> impleme
 		if (link.startsWith(ELEMENT_LINK_ID_PREFIX)) {
 			String elementSelector = link.substring(ELEMENT_LINK_ID_PREFIX.length());
 			Page page = getModel().getPage();
-			int slashIdx = elementSelector.indexOf("/");
+			int slashIdx = pageSelectorEnd(elementSelector);
 			if (slashIdx != -1) {
 				page = findPage(elementSelector.substring(0, slashIdx), true, false);
 				elementSelector =  elementSelector.substring(slashIdx + 1);
@@ -568,7 +578,7 @@ class ModelElementImpl<M extends ModelElement<M>> extends ElementImpl<M> impleme
 				.findFirst();
 				
 			if (target.isEmpty()) {
-				throw new ConfigurationException("Element with id '" + id + "' not found on page '" + page.getName() + "' in " + document.getURI(), getMarker());
+				throw new ConfigurationException("Element with id '" + id + "' not found on page '" + page.getName() + "' in " + page.getDocument().getURI(), getMarker());
 			}
 			return target.get();
 		}
@@ -576,7 +586,7 @@ class ModelElementImpl<M extends ModelElement<M>> extends ElementImpl<M> impleme
 		if (link.startsWith(ELEMENT_LINK_NAME_PREFIX)) {
 			String elementSelector = link.substring(ELEMENT_LINK_NAME_PREFIX.length());
 			Page page = getModel().getPage();
-			int slashIdx = elementSelector.indexOf("/");
+			int slashIdx = pageSelectorEnd(elementSelector);
 			if (slashIdx != -1) {
 				page = findPage(elementSelector.substring(0, slashIdx), true, false);
 				elementSelector =  elementSelector.substring(slashIdx + 1);
@@ -592,7 +602,7 @@ class ModelElementImpl<M extends ModelElement<M>> extends ElementImpl<M> impleme
 					.findFirst();
 					
 			if (target.isEmpty()) {
-				throw new ConfigurationException("Element with name '" + name + "' not found on page '" + page.getName() + "' in " + document.getURI(), getMarker());
+				throw new ConfigurationException("Element with name '" + name + "' not found on page '" + page.getName() + "' in " + page.getDocument().getURI(), getMarker());
 			}
 			return target.get();
 		}
