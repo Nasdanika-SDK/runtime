@@ -22,6 +22,7 @@ Those choices have reasons, and the reasons are most of what this book is about.
 === Who this book is for
 
 *Architects who want more structure with less effort.*
+By an architect I mean anybody who designs and builds software systems, even if only for themselves, whatever their title says.
 If you have ever tried to keep a domain vocabulary, an architecture or a portfolio in office documents, a wiki and a drawing tool, you know the problem: structure is expensive, so it decays.
 The runtime is my answer to making structure cheap enough to keep. You do not need to write Java to get value from the first part of this book, and the parts that are about code explain what the code makes possible before they show it.
 
