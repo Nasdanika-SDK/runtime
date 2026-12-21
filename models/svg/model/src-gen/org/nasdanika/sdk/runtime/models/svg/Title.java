@@ -9,9 +9,7 @@ package org.nasdanika.sdk.runtime.models.svg;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- *  ============================================================================
- * Text content of their own
- * ============================================================================
+ *  A title: the tooltip of its parent in a browser, and its accessible name.
  * <!-- end-model-doc -->
  *
  * <p>

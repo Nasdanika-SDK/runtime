@@ -1,3 +1,9 @@
+/*
+ * Bootstrap forms: https://getbootstrap.com/docs/5.3/forms/overview/
+ *
+ * As in React Bootstrap, a form group or a floating label with a controlId gives it to its
+ * label as for and to its field as id, unless they have their own.
+ */
 @Ecore(
     nsURI="https://runtime.sdk.nasdanika.org/models/html/bootstrap/forms",
 	nsPrefix="org.nasdanika.sdk.runtime.models.html.bootstrap.forms")
@@ -11,12 +17,6 @@
     operationReflection="true",
     importOrganizing="true"
 )
-/*
- * Bootstrap forms: https://getbootstrap.com/docs/5.3/forms/overview/
- *
- * As in React Bootstrap, a form group or a floating label with a controlId gives it to its
- * label as for and to its field as id, unless they have their own.
- */
 package org.nasdanika.sdk.runtime.models.html.bootstrap.forms
 
 import org.nasdanika.sdk.runtime.models.html.Node

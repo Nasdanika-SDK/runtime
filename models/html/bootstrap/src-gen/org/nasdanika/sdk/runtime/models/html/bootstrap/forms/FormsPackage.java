@@ -22,6 +22,12 @@ import org.nasdanika.sdk.runtime.models.html.bootstrap.BootstrapPackage;
  *   <li>and each data type</li>
  * </ul>
  * <!-- end-user-doc -->
+ * <!-- begin-model-doc -->
+ * Bootstrap forms: https://getbootstrap.com/docs/5.3/forms/overview/
+ * 
+ * As in React Bootstrap, a form group or a floating label with a controlId gives it to its
+ * label as for and to its field as id, unless they have their own.
+ * <!-- end-model-doc -->
  * @see org.nasdanika.sdk.runtime.models.html.bootstrap.forms.FormsFactory
  * @model kind="package"
  *        annotation="http://www.eclipse.org/emf/2002/GenModel modelDirectory='/bootstrap/src-gen' featureDelegation='Dynamic' complianceLevel='25' suppressGenModelAnnotations='false' copyrightFields='false' operationReflection='true' importOrganizing='true' basePackage='org.nasdanika.sdk.runtime.models.html.bootstrap'"

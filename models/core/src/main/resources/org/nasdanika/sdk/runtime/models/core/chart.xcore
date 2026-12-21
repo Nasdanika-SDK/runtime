@@ -1,13 +1,3 @@
-@Ecore(nsURI="https://runtime.sdk.nasdanika.org/models/core/chart", nsPrefix="org.nasdanika.sdk.runtime.models.core.chart")
-@GenModel(
-    modelDirectory="/org.nasdanika.sdk.runtime.models.core/src-gen",
-    featureDelegation="Dynamic",
-    complianceLevel="25",
-    suppressGenModelAnnotations="false",
-    copyrightFields="false",
-    operationReflection="true",
-    importOrganizing="true"
-)
 /*
  * Charts: a frame of data and the series drawn from it, as a block of a document.
  *
@@ -34,6 +24,16 @@
  *   - A scatter holds its z axis, where a Recharts chart holds it and a scatter names it by id. A
  *     shade and a border by column are not in Recharts, which sets them with a cell per point.
  */
+@Ecore(nsURI="https://runtime.sdk.nasdanika.org/models/core/chart", nsPrefix="org.nasdanika.sdk.runtime.models.core.chart")
+@GenModel(
+    modelDirectory="/org.nasdanika.sdk.runtime.models.core/src-gen",
+    featureDelegation="Dynamic",
+    complianceLevel="25",
+    suppressGenModelAnnotations="false",
+    copyrightFields="false",
+    operationReflection="true",
+    importOrganizing="true"
+)
 package org.nasdanika.sdk.runtime.models.core.chart
 
 import org.nasdanika.sdk.runtime.models.core.document.AbstractFrame

@@ -1,13 +1,3 @@
-@Ecore(nsURI="https://runtime.sdk.nasdanika.org/models/core/enterprise", nsPrefix="org.nasdanika.sdk.runtime.models.core.enterprise")
-@GenModel(
-    modelDirectory="/org.nasdanika.sdk.runtime.models.core/src-gen",
-    featureDelegation="Dynamic",
-    complianceLevel="25",
-    suppressGenModelAnnotations="false",
-    copyrightFields="false",
-    operationReflection="true",
-    importOrganizing="true"
-)
 /*
  * The first model of any effort: who the stakeholders are, what concerns them, and what
  * each of them is shown, in what format and over what channel.
@@ -31,6 +21,16 @@
  *
  * Open: whether a viewpoint refers to channels, and better names for the representation classes.
  */
+@Ecore(nsURI="https://runtime.sdk.nasdanika.org/models/core/enterprise", nsPrefix="org.nasdanika.sdk.runtime.models.core.enterprise")
+@GenModel(
+    modelDirectory="/org.nasdanika.sdk.runtime.models.core/src-gen",
+    featureDelegation="Dynamic",
+    complianceLevel="25",
+    suppressGenModelAnnotations="false",
+    copyrightFields="false",
+    operationReflection="true",
+    importOrganizing="true"
+)
 package org.nasdanika.sdk.runtime.models.core.enterprise
 
 import org.eclipse.emf.ecore.EClass

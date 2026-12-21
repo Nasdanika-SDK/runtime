@@ -14,9 +14,8 @@ import org.eclipse.emf.ecore.util.FeatureMap;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- *  ============================================================================
- * The document
- * ============================================================================
+ * The document: its root element, and the namespace prefixes. Saving writes SVG's namespace as
+ * the default one, without a prefix.
  * <!-- end-model-doc -->
  *
  * <p>

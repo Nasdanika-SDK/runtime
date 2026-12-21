@@ -44,9 +44,9 @@ class Annotation extends ModelElement {
     contains StringToStringMapEntry[] details
 }
 
-/* ---------------------------------------------------------------------------
- * Structure
- * --------------------------------------------------------------------------- */
+// ---------------------------------------------------------------------------
+// Structure
+// ---------------------------------------------------------------------------
 
 /*
  * A namespace of classifiers, and the unit of publication - one Package becomes
@@ -148,9 +148,9 @@ class EnumLiteral extends ModelElement {
     int ordinal
 }
 
-/* ---------------------------------------------------------------------------
- * Typed elements
- * --------------------------------------------------------------------------- */
+// ---------------------------------------------------------------------------
+// Typed elements
+// ---------------------------------------------------------------------------
 
 /*
  * Anything with a type and a multiplicity: a feature, an operation's return, a
@@ -225,9 +225,9 @@ class Parameter extends TypedElement {
     String defaultValue
 }
 
-/* ---------------------------------------------------------------------------
- * Types
- * --------------------------------------------------------------------------- */
+// ---------------------------------------------------------------------------
+// Types
+// ---------------------------------------------------------------------------
 
 class TypeParameter extends ModelElement {
     /* The `extends` constraint. Several bounds are an IntersectionTypeReference. */
@@ -326,43 +326,43 @@ enum PrimitiveKind {
 }
 
 
-/* ---------------------------------------------------------------------------
- * Instances
- *
- * The M1 layer. Until now this model described types and had no way to express
- * an instance of one, which made "metacircular by construction" true at M2 and
- * useless at M1: a vocabulary could say that Measure is a Class and had nowhere
- * to put the measures.
- *
- * PURELY REFLECTIVE, which is the whole difference from EObject. There is no
- * generated interface per Class, no implementation class, no factory. An Object
- * knows its type by reference and answers about itself through six operations.
- * That is what makes it portable: a browser gets instances without a code
- * generator, and an agent gets an interaction surface it can be taught in a
- * paragraph.
- *
- * IMPLEMENTED BY PROJECTING TO ECORE. This model already generates a dynamic
- * EPackage, so the obvious runtime is dynamic EMF instances behind this
- * interface: EMF does resources, serialization, change recording and proxy
- * resolution, and callers see six operations instead of thirty. The cost to
- * watch is a wrapper per object on a large model, so the Ecore-backed
- * implementation should be an adapter cached per instance, or dynamic EMF should
- * implement this interface directly.
- *
- * WHAT IS DELIBERATELY ABSENT, and the rule that keeps it absent: an operation
- * belongs here only if a consumer cannot compute it from the others plus the
- * type WITHOUT LOADING DATA IT DID NOT ASK FOR. Contents are derivable from the
- * type's containment references plus get, so there is no contents operation, and
- * a caller wanting contents wants the data anyway. Adapters, notification and
- * change recording belong to an implementation, not to this surface. Proxy
- * resolution is discussed on the resolved operation below and is the one place
- * this surface deliberately hides something real.
- *
- * The second clause of that rule is load bearing and was added late. It is what
- * admits size and indexed get, and it is narrow on purpose: "this would be
- * faster as a primitive" is not a reason, "this cannot be answered without
- * fetching a thousand objects to count them" is.
- * --------------------------------------------------------------------------- */
+// ---------------------------------------------------------------------------
+// Instances
+//
+// The M1 layer. Until now this model described types and had no way to express
+// an instance of one, which made "metacircular by construction" true at M2 and
+// useless at M1: a vocabulary could say that Measure is a Class and had nowhere
+// to put the measures.
+//
+// PURELY REFLECTIVE, which is the whole difference from EObject. There is no
+// generated interface per Class, no implementation class, no factory. An Object
+// knows its type by reference and answers about itself through six operations.
+// That is what makes it portable: a browser gets instances without a code
+// generator, and an agent gets an interaction surface it can be taught in a
+// paragraph.
+//
+// IMPLEMENTED BY PROJECTING TO ECORE. This model already generates a dynamic
+// EPackage, so the obvious runtime is dynamic EMF instances behind this
+// interface: EMF does resources, serialization, change recording and proxy
+// resolution, and callers see six operations instead of thirty. The cost to
+// watch is a wrapper per object on a large model, so the Ecore-backed
+// implementation should be an adapter cached per instance, or dynamic EMF should
+// implement this interface directly.
+//
+// WHAT IS DELIBERATELY ABSENT, and the rule that keeps it absent: an operation
+// belongs here only if a consumer cannot compute it from the others plus the
+// type WITHOUT LOADING DATA IT DID NOT ASK FOR. Contents are derivable from the
+// type's containment references plus get, so there is no contents operation, and
+// a caller wanting contents wants the data anyway. Adapters, notification and
+// change recording belong to an implementation, not to this surface. Proxy
+// resolution is discussed on the resolved operation below and is the one place
+// this surface deliberately hides something real.
+//
+// The second clause of that rule is load bearing and was added late. It is what
+// admits size and indexed get, and it is narrow on purpose: "this would be
+// faster as a primitive" is not a reason, "this cannot be answered without
+// fetching a thousand objects to count them" is.
+// ---------------------------------------------------------------------------
 
 /*
  * An instance of a Class.
@@ -569,41 +569,41 @@ class IncomingReference {
     int index = "-1"
 }
 
-/* ---------------------------------------------------------------------------
- * Retyping, and why it is a feature rather than an accident
- *
- * Because `type` is a reference, an object may be created untyped and
- * classified later, or reclassified. EMF cannot do this in any supported way and
- * a class-based language cannot do it at all, and it is not a curiosity: it is
- * the shape elicitation actually has. Somebody describes a domain loosely, a
- * thing is named before anyone knows what kind of thing it is, and refinement
- * proceeds by dividing. An agent drafts a classification and a human corrects
- * it. A spreadsheet row is clearly SOMETHING before it is clearly anything.
- *
- * Three operations that look alike and are not, and conflating them is how data
- * gets lost quietly:
- *
- * SPECIALIZATION, to a subtype. Person to Man. Always safe: every feature that
- * was in scope still is, so nothing can be lost. This is the common case and it
- * should be cheap and encouraged.
- *
- * GENERALIZATION, to a supertype. Man to Person. Loses a distinction, and per
- * the flattening rules earlier in this model, removing a distinction is not
- * recoverable by widening anything. Values of features declared below the new
- * type have nowhere to live.
- *
- * RECLASSIFICATION, to an unrelated type. Arbitrary, and the only guarantee is
- * that feature names may coincide while meaning does not.
- *
- * THE RULE, and it is the same rule this model already applies to loaders:
- * VALUES ARE NEVER SILENTLY DROPPED. A value whose feature is no longer in scope
- * moves to an Annotation, keeping its feature name and the type it was declared
- * on. The object then carries a record of what it used to be able to say, which
- * is recoverable if the classification was wrong, and classification is wrong
- * often enough that this is not hypothetical.
- *
- * Provenance follows from nxcore: a marker on the object records who classified
- * it and when. When an agent proposes and a human confirms, that distinction is
- * worth keeping, because a model full of unreviewed machine guesses and a model
- * full of confirmed facts look identical without it.
- * --------------------------------------------------------------------------- */
+// ---------------------------------------------------------------------------
+// Retyping, and why it is a feature rather than an accident
+//
+// Because `type` is a reference, an object may be created untyped and
+// classified later, or reclassified. EMF cannot do this in any supported way and
+// a class-based language cannot do it at all, and it is not a curiosity: it is
+// the shape elicitation actually has. Somebody describes a domain loosely, a
+// thing is named before anyone knows what kind of thing it is, and refinement
+// proceeds by dividing. An agent drafts a classification and a human corrects
+// it. A spreadsheet row is clearly SOMETHING before it is clearly anything.
+//
+// Three operations that look alike and are not, and conflating them is how data
+// gets lost quietly:
+//
+// SPECIALIZATION, to a subtype. Person to Man. Always safe: every feature that
+// was in scope still is, so nothing can be lost. This is the common case and it
+// should be cheap and encouraged.
+//
+// GENERALIZATION, to a supertype. Man to Person. Loses a distinction, and per
+// the flattening rules earlier in this model, removing a distinction is not
+// recoverable by widening anything. Values of features declared below the new
+// type have nowhere to live.
+//
+// RECLASSIFICATION, to an unrelated type. Arbitrary, and the only guarantee is
+// that feature names may coincide while meaning does not.
+//
+// THE RULE, and it is the same rule this model already applies to loaders:
+// VALUES ARE NEVER SILENTLY DROPPED. A value whose feature is no longer in scope
+// moves to an Annotation, keeping its feature name and the type it was declared
+// on. The object then carries a record of what it used to be able to say, which
+// is recoverable if the classification was wrong, and classification is wrong
+// often enough that this is not hypothetical.
+//
+// Provenance follows from nxcore: a marker on the object records who classified
+// it and when. When an agent proposes and a human confirms, that distinction is
+// worth keeping, because a model full of unreviewed machine guesses and a model
+// full of confirmed facts look identical without it.
+// ---------------------------------------------------------------------------

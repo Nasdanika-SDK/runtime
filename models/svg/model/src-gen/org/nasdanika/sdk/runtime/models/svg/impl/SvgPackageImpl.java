@@ -2107,7 +2107,7 @@ public class SvgPackageImpl extends EPackageImpl implements SvgPackage {
 		  (this,
 		   source,
 		   new String[] {
-			   "documentation", "A pragmatic subset of SVG as an EMF model: the twenty-odd elements and the presentation\nattributes that generated diagrams need, and that Asciidoctor PDF\'s SVG renderer, prawn-svg,\ndraws, so one SVG works in HTML, PDF and EPUB.\n * The model is annotated with ExtendedMetaData, as models generated from XML schemas are, so EMF\'s\nXML resource writes and reads SVG: element and attribute names are SVG\'s, and the namespace is\nSVG\'s, which is why the namespace URI of this package is http://www.w3.org/2000/svg rather than\na runtime.sdk.nasdanika.org URI. Elements and attributes outside the subset are recorded on load,\nnot lost.\n * Containers hold their children in a feature map, content, keyed by the elements of DocumentRoot,\nwhich is how one list holds rect, circle and g in document order. Text holds character data and\ntspan elements in its mixed feature map. The add, children, addText, addSpan and text operations\nadd and read children and text without touching feature maps.",
+			   "documentation", "A pragmatic subset of SVG as an EMF model: the twenty-odd elements and the presentation\nattributes that generated diagrams need, and that Asciidoctor PDF\'s SVG renderer, prawn-svg,\ndraws, so one SVG works in HTML, PDF and EPUB.\n\nThe model is annotated with ExtendedMetaData, as models generated from XML schemas are, so EMF\'s\nXML resource writes and reads SVG: element and attribute names are SVG\'s, and the namespace is\nSVG\'s, which is why the namespace URI of this package is http://www.w3.org/2000/svg rather than\na runtime.sdk.nasdanika.org URI. Elements and attributes outside the subset are recorded on load,\nnot lost.\n\nContainers hold their children in a feature map, content, keyed by the elements of DocumentRoot,\nwhich is how one list holds rect, circle and g in document order. Text holds character data and\ntspan elements in its mixed feature map. The add, children, addText, addSpan and text operations\nadd and read children and text without touching feature maps.",
 			   "modelDirectory", "/model/src-gen",
 			   "featureDelegation", "Dynamic",
 			   "complianceLevel", "25",
@@ -2121,13 +2121,13 @@ public class SvgPackageImpl extends EPackageImpl implements SvgPackage {
 		  (documentRootEClass,
 		   source,
 		   new String[] {
-			   "documentation", " ============================================================================\nThe document\n============================================================================"
+			   "documentation", "The document: its root element, and the namespace prefixes. Saving writes SVG\'s namespace as\nthe default one, without a prefix."
 		   });
 		addAnnotation
 		  (elementEClass,
 		   source,
 		   new String[] {
-			   "documentation", " ============================================================================\nCommon attributes\n============================================================================"
+			   "documentation", " id, class, style and transform, which every element of the subset can have."
 		   });
 		addAnnotation
 		  (getElement_StyleClass(),
@@ -2151,7 +2151,7 @@ public class SvgPackageImpl extends EPackageImpl implements SvgPackage {
 		  (containerEClass,
 		   source,
 		   new String[] {
-			   "documentation", " ============================================================================\nStructure\n============================================================================"
+			   "documentation", "An element with children, in document order: shapes, text, groups, links, definitions. The\nchildren are in a feature map whose keys are the elements of DocumentRoot."
 		   });
 		addAnnotation
 		  (getContainer__Add__Element(),
@@ -2249,7 +2249,7 @@ public class SvgPackageImpl extends EPackageImpl implements SvgPackage {
 		  (titleEClass,
 		   source,
 		   new String[] {
-			   "documentation", " ============================================================================\nText content of their own\n============================================================================"
+			   "documentation", " A title: the tooltip of its parent in a browser, and its accessible name."
 		   });
 		addAnnotation
 		  (descEClass,
@@ -2267,7 +2267,7 @@ public class SvgPackageImpl extends EPackageImpl implements SvgPackage {
 		  (shapeEClass,
 		   source,
 		   new String[] {
-			   "documentation", " ============================================================================\nShapes\n============================================================================"
+			   "documentation", "A shape. Shapes can have a title and a description as children, so they are containers too:\na rectangle with a title has a tooltip in a browser."
 		   });
 		addAnnotation
 		  (getRect_Rx(),
@@ -2297,7 +2297,7 @@ public class SvgPackageImpl extends EPackageImpl implements SvgPackage {
 		  (textContentEClass,
 		   source,
 		   new String[] {
-			   "documentation", " ============================================================================\nText\n============================================================================"
+			   "documentation", "Text, and spans of it. Character data and tspan children are in the mixed feature map, in\ndocument order."
 		   });
 		addAnnotation
 		  (getTextContent__AddText__String(),

@@ -14,7 +14,10 @@ import org.nasdanika.sdk.runtime.models.core.seal.SealedElement;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- *  ---- Occupancy (the record side) ----
+ * A period an element spends in a stage: dated, attributable, and - as a
+ * SealedElement - signable, so approvals ride on the record that needed
+ * them. An unset end means the element is currently in the stage.
+ * Sojourns are never rewritten; a correction is a new sojourn.
  * <!-- end-model-doc -->
  *
  * <p>

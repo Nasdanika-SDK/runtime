@@ -22,6 +22,11 @@ import org.nasdanika.sdk.runtime.models.html.bootstrap.BootstrapPackage;
  *   <li>and each data type</li>
  * </ul>
  * <!-- end-user-doc -->
+ * <!-- begin-model-doc -->
+ * Bootstrap content components: alerts, badges, buttons, cards, list groups, tables,
+ * progress bars, spinners, placeholders, accordions and carousels.
+ * https://getbootstrap.com/docs/5.3/components/accordion/
+ * <!-- end-model-doc -->
  * @see org.nasdanika.sdk.runtime.models.html.bootstrap.components.content.ContentFactory
  * @model kind="package"
  *        annotation="http://www.eclipse.org/emf/2002/GenModel modelDirectory='/bootstrap/src-gen' featureDelegation='Dynamic' complianceLevel='25' suppressGenModelAnnotations='false' copyrightFields='false' operationReflection='true' importOrganizing='true' basePackage='org.nasdanika.sdk.runtime.models.html.bootstrap.components'"

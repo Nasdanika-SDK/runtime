@@ -21,6 +21,17 @@ import org.nasdanika.sdk.runtime.models.core.CorePackage;
  *   <li>and each data type</li>
  * </ul>
  * <!-- end-user-doc -->
+ * <!-- begin-model-doc -->
+ * Relationships as model elements.
+ * 
+ * A reference says that two elements are related. A relationship says so and can be asked about:
+ * it has an identity, documentation and provenance, and other nano-models give it more. Occupancy
+ * makes a transition out of it, and kind gives it a kind, so "depends on", "succeeds" and "is part
+ * of" are data in a catalog and not classes.
+ * 
+ * With Related in core, the architecture model has little left to define: elements, containment
+ * and reified relationships are here.
+ * <!-- end-model-doc -->
  * @see org.nasdanika.sdk.runtime.models.core.related.RelatedFactory
  * @model kind="package"
  *        annotation="http://www.eclipse.org/emf/2002/GenModel modelDirectory='/org.nasdanika.sdk.runtime.models.core/src-gen' featureDelegation='Dynamic' complianceLevel='25' suppressGenModelAnnotations='false' copyrightFields='false' operationReflection='true' importOrganizing='true' basePackage='org.nasdanika.sdk.runtime.models.core'"

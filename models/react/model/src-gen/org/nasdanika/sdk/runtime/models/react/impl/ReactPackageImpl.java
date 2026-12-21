@@ -1484,12 +1484,6 @@ public class ReactPackageImpl extends EPackageImpl implements ReactPackage {
 			   "documentation", "A function body that returns structured JSX rather than opaque text. This is the\nseam into the TypeScript model: anywhere a CodeBlock is accepted, a JsxBlock can\nappear, and its element types still feed import management. Used for render props,\ncell renderers and helper functions that are not components in their own right."
 		   });
 		addAnnotation
-		  (hookEClass,
-		   source,
-		   new String[] {
-			   "documentation", " ---------------------------------------------------------------------------\nHooks. Declarations only: what is called, what it binds, what it depends on.\nBodies are opaque code, which is where application logic belongs.\n---------------------------------------------------------------------------"
-		   });
-		addAnnotation
 		  (getHook_Bindings(),
 		   source,
 		   new String[] {
@@ -1524,12 +1518,6 @@ public class ReactPackageImpl extends EPackageImpl implements ReactPackage {
 		   source,
 		   new String[] {
 			   "documentation", " React context object, created at module level."
-		   });
-		addAnnotation
-		  (jsxNodeEClass,
-		   source,
-		   new String[] {
-			   "documentation", " ---------------------------------------------------------------------------\nJSX\n---------------------------------------------------------------------------"
 		   });
 		addAnnotation
 		  (jsxElementEClass,
@@ -1595,25 +1583,19 @@ public class ReactPackageImpl extends EPackageImpl implements ReactPackage {
 		  (libraryComponentEClass,
 		   source,
 		   new String[] {
-			   "documentation", " ---------------------------------------------------------------------------\nComponent libraries\n---------------------------------------------------------------------------"
+			   "documentation", "A component of a component library, e.g. React Bootstrap, modeled as an EClass and\nrendered reflectively from \"urn:org.nasdanika:react\" annotations, so a library model is\nannotated Xcore without generator code.\n\nOn classes, looked up on the class and then its supertypes:\n- component: component name, e.g. \"Card\" or \"Card.Header\". The first segment is imported.\n- module: module specifier to import the component from, e.g. \"react-bootstrap\".\n- shorthand: on value object classes - see below.\n\nFeatures of subclasses, in feature order:\n- Attributes are props, rendered when set: strings and enum literals as strings, numbers\n  as numbers, true booleans as bare props and false booleans of unsettable attributes as\n  {false}, many-valued attributes as arrays.\n- Containments of JSX nodes are children, of HTML nodes intrinsic children,\n  of named type references component props, e.g. as={Col}.\n- Containments of other objects are value object props: object literals of their props.\n  If a value object class has a shorthand prop and only that prop is set, its value\n  is the prop value, e.g. xs={6} instead of xs={{ span: 6 }}.\n- Containments of string to string map entries are object props.\n\nFeature annotations:\n- prop: prop name if not the feature name. A JSX node containment with a prop name is a\n  node prop, e.g. title={<b>Title</b>}.\n- logical=\"true\": not rendered.\n- child=\"true\": a string attribute rendered as a text child.\n- value: rendered value of a true boolean, e.g. \"auto\".\n- join: many-valued attribute joined into a string with this separator, e.g. className.\n- style=\"true\": map entries rendered as a style object with camel case keys.\n- key: on a many-valued value object containment - the attribute whose value is the prop\n  name of each value object, e.g. breakpoint for xs={6} md={{ span: 4, offset: 2 }}.\n\nDynamic props - expressions, event handlers, spreads - are `attributes`, which win over\nfeatures rendering a prop of the same name. `children` follow the children features."
 		   });
 		addAnnotation
 		  (libraryHookEClass,
 		   source,
 		   new String[] {
-			   "documentation", "More feature rules of library components, value objects, hooks and value blocks:\n- Many-valued containments of value objects without a key are arrays.\n- Containments of code blocks are expressions, e.g. a typed event handler.\n- Non-containment references to declarations render the local name of the declaration,\n  which is imported if it is in another module, e.g. nodeTypes={nodeTypes}. Other\n  non-containment references need a ref annotation - the name of the attribute of the\n  target to render, e.g. ref=\"id\" for source=\"a\".\n- enum and module on an enum attribute: the value is a member of an exported TypeScript\n  enum named by the enum literal name, e.g. position={Position.Top}. The enum is imported.\n- required=\"true\": an unset feature renders as an empty array or undefined."
+			   "documentation", "A hook of a component library, e.g. useNodesState of React Flow, rendered reflectively:\nconst [bindings] = hook(arguments).\n\nOn classes, looked up on the class and then its supertypes:\n- hook: hook function name.\n- module: module specifier to import the hook from.\n\nArguments are the features of the subclass which are set, or required, in feature order,\nrendered like library component props."
 		   });
 		addAnnotation
 		  (valueBlockEClass,
 		   source,
 		   new String[] {
 			   "documentation", "An expression which is a model object rendered as a JavaScript value - an object literal of\nits features, rendered like library component props. E.g. the initializer of a module level\nconstant whose value has to be stable across renders, such as React Flow nodeTypes."
-		   });
-		addAnnotation
-		  (jsxAttributeEClass,
-		   source,
-		   new String[] {
-			   "documentation", " ---------------------------------------------------------------------------\nAttributes\n---------------------------------------------------------------------------"
 		   });
 		addAnnotation
 		  (getJsxAttribute_AttributeName(),

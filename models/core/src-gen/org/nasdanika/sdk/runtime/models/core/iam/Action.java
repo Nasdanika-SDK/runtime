@@ -14,7 +14,11 @@ import org.nasdanika.sdk.runtime.models.core.occupancy.Situated;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- *  ---- Actions ----
+ * Something that can be done to a protected element: view, edit, publish,
+ * execute, administer. Instance data, not an enum: each realm or catalog
+ * defines its own action taxonomy. Hierarchical: granting an action
+ * implies its children (administer implies edit implies view, if so
+ * modeled).
  * <!-- end-model-doc -->
  *
  * <p>

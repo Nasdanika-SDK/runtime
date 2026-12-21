@@ -1613,7 +1613,7 @@ public class MetaPackageImpl extends EPackageImpl implements MetaPackage {
 		  (packageEClass,
 		   source,
 		   new String[] {
-			   "documentation", " ---------------------------------------------------------------------------\nStructure\n---------------------------------------------------------------------------"
+			   "documentation", "A namespace of classifiers, and the unit of publication - one Package becomes\none npm package and one Maven artifact.\n\nThere are no subpackages, by design: nesting exists in Ecore and XSD but adds\na dimension that neither TypeScript modules nor npm packages need. A loader\nflattens, recording the original path in an Annotation."
 		   });
 		addAnnotation
 		  (getPackage_Namespace(),
@@ -1679,7 +1679,7 @@ public class MetaPackageImpl extends EPackageImpl implements MetaPackage {
 		  (typedElementEClass,
 		   source,
 		   new String[] {
-			   "documentation", " ---------------------------------------------------------------------------\nTyped elements\n---------------------------------------------------------------------------"
+			   "documentation", "Anything with a type and a multiplicity: a feature, an operation\'s return, a\nparameter."
 		   });
 		addAnnotation
 		  (getTypedElement_LowerBound(),
@@ -1760,12 +1760,6 @@ public class MetaPackageImpl extends EPackageImpl implements MetaPackage {
 			   "documentation", " Collects the remaining arguments: ...args. Must be last."
 		   });
 		addAnnotation
-		  (typeParameterEClass,
-		   source,
-		   new String[] {
-			   "documentation", " ---------------------------------------------------------------------------\nTypes\n---------------------------------------------------------------------------"
-		   });
-		addAnnotation
 		  (getTypeParameter_Bound(),
 		   source,
 		   new String[] {
@@ -1823,7 +1817,7 @@ public class MetaPackageImpl extends EPackageImpl implements MetaPackage {
 		  (objectEClass,
 		   source,
 		   new String[] {
-			   "documentation", " ---------------------------------------------------------------------------\nInstances\n\nThe M1 layer. Until now this model described types and had no way to express\nan instance of one, which made \"metacircular by construction\" true at M2 and\nuseless at M1: a vocabulary could say that Measure is a Class and had nowhere\nto put the measures.\n\nPURELY REFLECTIVE, which is the whole difference from EObject. There is no\ngenerated interface per Class, no implementation class, no factory. An Object\nknows its type by reference and answers about itself through six operations.\nThat is what makes it portable: a browser gets instances without a code\ngenerator, and an agent gets an interaction surface it can be taught in a\nparagraph.\n\nIMPLEMENTED BY PROJECTING TO ECORE. This model already generates a dynamic\nEPackage, so the obvious runtime is dynamic EMF instances behind this\ninterface: EMF does resources, serialization, change recording and proxy\nresolution, and callers see six operations instead of thirty. The cost to\nwatch is a wrapper per object on a large model, so the Ecore-backed\nimplementation should be an adapter cached per instance, or dynamic EMF should\nimplement this interface directly.\n\nWHAT IS DELIBERATELY ABSENT, and the rule that keeps it absent: an operation\nbelongs here only if a consumer cannot compute it from the others plus the\ntype WITHOUT LOADING DATA IT DID NOT ASK FOR. Contents are derivable from the\ntype\'s containment references plus get, so there is no contents operation, and\na caller wanting contents wants the data anyway. Adapters, notification and\nchange recording belong to an implementation, not to this surface. Proxy\nresolution is discussed on the resolved operation below and is the one place\nthis surface deliberately hides something real.\n\nThe second clause of that rule is load bearing and was added late. It is what\nadmits size and indexed get, and it is narrow on purpose: \"this would be\nfaster as a primitive\" is not a reason, \"this cannot be answered without\nfetching a thousand objects to count them\" is.\n---------------------------------------------------------------------------"
+			   "documentation", "An instance of a Class.\n\n`id` is intrinsic and independent of any identifying Attribute, which matters\nmore than it first appears: an object may be retyped, and a type-derived\nidentity would not survive that. It is also what a cross-resource reference\ncites and what a provenance marker anchors to."
 		   });
 		addAnnotation
 		  (getObject__GetIdentities(),

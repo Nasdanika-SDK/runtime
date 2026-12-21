@@ -9,13 +9,6 @@ import org.eclipse.emf.common.util.EList;
  * A representation of the model object '<em><b>Hook</b></em>'.
  * <!-- end-user-doc -->
  *
- * <!-- begin-model-doc -->
- *  ---------------------------------------------------------------------------
- * Hooks. Declarations only: what is called, what it binds, what it depends on.
- * Bodies are opaque code, which is where application logic belongs.
- * ---------------------------------------------------------------------------
- * <!-- end-model-doc -->
- *
  * <p>
  * The following features are supported:
  * </p>

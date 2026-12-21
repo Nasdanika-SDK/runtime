@@ -8,12 +8,6 @@ package org.nasdanika.sdk.runtime.models.typescript;
  * A representation of the model object '<em><b>Declaration</b></em>'.
  * <!-- end-user-doc -->
  *
- * <!-- begin-model-doc -->
- *  ---------------------------------------------------------------------------
- * Declarations
- * ---------------------------------------------------------------------------
- * <!-- end-model-doc -->
- *
  * <p>
  * The following features are supported:
  * </p>

@@ -68,7 +68,7 @@ class Notes {
     String text
 }
 
-/* ---- Shared shape taxonomy ---- */
+// ---- Shared shape taxonomy ----
 
 abstract class Shape extends Node {
     /* Z-order on the slide. */

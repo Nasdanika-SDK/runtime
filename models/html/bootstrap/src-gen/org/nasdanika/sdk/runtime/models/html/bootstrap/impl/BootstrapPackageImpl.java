@@ -1043,6 +1043,7 @@ public class BootstrapPackageImpl extends EPackageImpl implements BootstrapPacka
 		  (this,
 		   source,
 		   new String[] {
+			   "documentation", "Bootstrap (https://getbootstrap.com/) technology model on top of the HTML model - core:\nthe base class, vocabulary shared by forms and components, themes, documents and layout.\nThe static HTML counterpart of the React Bootstrap model, with a similar structure.\nTargets Bootstrap 5.3 and Bootswatch 5.3.\n\nClasses are HTML model library elements, rendered reflectively from \"urn:org.nasdanika:html\"\nannotations - see LibraryElement in the HTML model. Responsive classes and components which\nare more than one element - modals, accordions, dropdowns - are expanded to plain HTML by\nBootstrapStructure. Generate with new Generator(new BootstrapStructure()), or with\nnew ReactGenerator(new BootstrapStructure()) to use these elements in React components.",
 			   "modelDirectory", "/bootstrap/src-gen",
 			   "featureDelegation", "Dynamic",
 			   "complianceLevel", "25",

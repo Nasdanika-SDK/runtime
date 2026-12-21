@@ -12,9 +12,8 @@ import org.eclipse.emf.ecore.util.FeatureMap;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- *  ============================================================================
- * Structure
- * ============================================================================
+ * An element with children, in document order: shapes, text, groups, links, definitions. The
+ * children are in a feature map whose keys are the elements of DocumentRoot.
  * <!-- end-model-doc -->
  *
  * <p>

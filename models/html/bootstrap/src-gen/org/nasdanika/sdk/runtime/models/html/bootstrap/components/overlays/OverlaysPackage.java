@@ -24,6 +24,14 @@ import org.nasdanika.sdk.runtime.models.html.bootstrap.components.content.Conten
  *   <li>and each data type</li>
  * </ul>
  * <!-- end-user-doc -->
+ * <!-- begin-model-doc -->
+ * Bootstrap overlays: modals, offcanvases, toasts, tooltips and popovers.
+ * https://getbootstrap.com/docs/5.3/components/modal/
+ * 
+ * Where React Bootstrap shows and hides overlays with state, static Bootstrap does it with
+ * the Bootstrap JavaScript bundle: a Toggle opens a modal or an offcanvas, close buttons
+ * dismiss it. Tooltips and popovers are initialized by the Bootstrap document.
+ * <!-- end-model-doc -->
  * @see org.nasdanika.sdk.runtime.models.html.bootstrap.components.overlays.OverlaysFactory
  * @model kind="package"
  *        annotation="http://www.eclipse.org/emf/2002/GenModel modelDirectory='/bootstrap/src-gen' featureDelegation='Dynamic' complianceLevel='25' suppressGenModelAnnotations='false' copyrightFields='false' operationReflection='true' importOrganizing='true' basePackage='org.nasdanika.sdk.runtime.models.html.bootstrap.components'"

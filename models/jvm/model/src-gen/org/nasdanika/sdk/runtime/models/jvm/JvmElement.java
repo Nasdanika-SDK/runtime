@@ -10,9 +10,9 @@ import org.nasdanika.sdk.runtime.models.core.NamedElement;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- *  ===========================================================================
- * ROOT AND BASE
- * ===========================================================================
+ * The shared base. Everything here is named and carries NxCore identity,
+ * documentation and markers, and a jvm-specific base gives the query surface one
+ * label that matches every element in the model.
  * <!-- end-model-doc -->
  *
  *

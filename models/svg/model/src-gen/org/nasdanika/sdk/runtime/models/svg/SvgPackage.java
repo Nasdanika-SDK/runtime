@@ -24,12 +24,14 @@ import org.eclipse.emf.ecore.EReference;
  * A pragmatic subset of SVG as an EMF model: the twenty-odd elements and the presentation
  * attributes that generated diagrams need, and that Asciidoctor PDF's SVG renderer, prawn-svg,
  * draws, so one SVG works in HTML, PDF and EPUB.
- *  * The model is annotated with ExtendedMetaData, as models generated from XML schemas are, so EMF's
+ * 
+ * The model is annotated with ExtendedMetaData, as models generated from XML schemas are, so EMF's
  * XML resource writes and reads SVG: element and attribute names are SVG's, and the namespace is
  * SVG's, which is why the namespace URI of this package is http://www.w3.org/2000/svg rather than
  * a runtime.sdk.nasdanika.org URI. Elements and attributes outside the subset are recorded on load,
  * not lost.
- *  * Containers hold their children in a feature map, content, keyed by the elements of DocumentRoot,
+ * 
+ * Containers hold their children in a feature map, content, keyed by the elements of DocumentRoot,
  * which is how one list holds rect, circle and g in document order. Text holds character data and
  * tspan elements in its mixed feature map. The add, children, addText, addSpan and text operations
  * add and read children and text without touching feature maps.

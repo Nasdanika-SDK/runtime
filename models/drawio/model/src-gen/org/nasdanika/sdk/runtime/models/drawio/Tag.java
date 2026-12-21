@@ -13,7 +13,8 @@ import org.nasdanika.sdk.runtime.models.core.StringIdentity;
  *
  * <!-- begin-model-doc -->
  * A Draw.io tag. Its id is its name.
- *  * Tags matter more here than they look: the in-browser viewer can filter by them
+ * 
+ * Tags matter more here than they look: the in-browser viewer can filter by them
  * with no server involved, and custom actions can target them, so a tag is the
  * cheapest way to say "this group of shapes moves together".
  * <!-- end-model-doc -->

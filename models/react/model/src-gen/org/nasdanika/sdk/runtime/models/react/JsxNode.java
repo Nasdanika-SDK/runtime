@@ -8,12 +8,6 @@ package org.nasdanika.sdk.runtime.models.react;
  * A representation of the model object '<em><b>Jsx Node</b></em>'.
  * <!-- end-user-doc -->
  *
- * <!-- begin-model-doc -->
- *  ---------------------------------------------------------------------------
- * JSX
- * ---------------------------------------------------------------------------
- * <!-- end-model-doc -->
- *
  *
  * @see org.nasdanika.sdk.runtime.models.react.ReactPackage#getJsxNode()
  * @model abstract="true"

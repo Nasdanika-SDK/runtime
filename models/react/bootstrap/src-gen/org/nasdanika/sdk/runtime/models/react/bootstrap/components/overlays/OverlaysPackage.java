@@ -22,6 +22,13 @@ import org.nasdanika.sdk.runtime.models.react.bootstrap.BootstrapPackage;
  *   <li>and each data type</li>
  * </ul>
  * <!-- end-user-doc -->
+ * <!-- begin-model-doc -->
+ * React Bootstrap overlays: modals, offcanvases, toasts, tooltips and popovers.
+ * https://react-bootstrap.netlify.app/docs/components/modal
+ * 
+ * Overlays are shown and hidden by state: show={state} and onHide={...} are JSX attributes
+ * of the overlay, with the state in a hook of the component rendering it.
+ * <!-- end-model-doc -->
  * @see org.nasdanika.sdk.runtime.models.react.bootstrap.components.overlays.OverlaysFactory
  * @model kind="package"
  *        annotation="http://www.eclipse.org/emf/2002/GenModel modelDirectory='/bootstrap/src-gen' featureDelegation='Dynamic' complianceLevel='25' suppressGenModelAnnotations='false' copyrightFields='false' operationReflection='true' importOrganizing='true' basePackage='org.nasdanika.sdk.runtime.models.react.bootstrap.components'"

@@ -14,7 +14,11 @@ import org.nasdanika.sdk.runtime.models.core.occupancy.Situated;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- *  ---- Realms ----
+ * A protection / identity domain: the container of subjects and the action
+ * taxonomy they are granted against. Nests like a catalog: an organization
+ * realm containing team realms, a public realm containing subscription
+ * tiers. A realm is itself access controlled: who may administer the
+ * realm is instance data, not a special mechanism.
  * <!-- end-model-doc -->
  *
  * <p>

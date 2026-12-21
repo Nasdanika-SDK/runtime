@@ -2049,12 +2049,6 @@ public class TypescriptPackageImpl extends EPackageImpl implements TypescriptPac
 			   "documentation", " Local alias; unset means the imported name is used as is."
 		   });
 		addAnnotation
-		  (typeReferenceEClass,
-		   source,
-		   new String[] {
-			   "documentation", " ---------------------------------------------------------------------------\nType references. This is a reference language, not the TypeScript type system:\nenough to write the type position of a declaration, with OpaqueTypeReference as\nthe release valve for everything else.\n---------------------------------------------------------------------------"
-		   });
-		addAnnotation
 		  (namedTypeReferenceEClass,
 		   source,
 		   new String[] {
@@ -2071,12 +2065,6 @@ public class TypescriptPackageImpl extends EPackageImpl implements TypescriptPac
 		   source,
 		   new String[] {
 			   "documentation", "Verbatim type text. Deliberate escape hatch for conditional types, mapped types,\ntemplate literal types, `keyof`/`typeof` gymnastics and anything else not worth a\nclass. `references` lets the import resolver still see the named types used inside\nthe text, so an opaque type does not silently break import management."
-		   });
-		addAnnotation
-		  (declarationEClass,
-		   source,
-		   new String[] {
-			   "documentation", " ---------------------------------------------------------------------------\nDeclarations\n---------------------------------------------------------------------------"
 		   });
 		addAnnotation
 		  (getDeclaration_Ambient(),
@@ -2125,12 +2113,6 @@ public class TypescriptPackageImpl extends EPackageImpl implements TypescriptPac
 		   source,
 		   new String[] {
 			   "documentation", " Verbatim initializer including quotes for string enums; unset means implicit."
-		   });
-		addAnnotation
-		  (visibilityEEnum,
-		   source,
-		   new String[] {
-			   "documentation", " ---------------------------------------------------------------------------\nMembers\n---------------------------------------------------------------------------"
 		   });
 		addAnnotation
 		  (opaqueMemberEClass,

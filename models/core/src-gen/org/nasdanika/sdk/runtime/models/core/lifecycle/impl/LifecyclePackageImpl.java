@@ -478,7 +478,7 @@ public class LifecyclePackageImpl extends EPackageImpl implements LifecyclePacka
 		  (lifecycleEClass,
 		   source,
 		   new String[] {
-			   "documentation", " ---- Definitions (the workflow side) ----"
+			   "documentation", "A lifecycle definition: a named set of stages and the transitions\nbetween them - a Jira workflow as data. Authored once, versioned,\nshipped as a Maven artifact, referenced by many staged elements\n(an editorial lifecycle, a capability maturity lifecycle, a\ndeprecation lifecycle). Reclaims and generalizes the Product\nManagement model\'s Lifecycle enumeration."
 		   });
 		addAnnotation
 		  (getLifecycle_Initial(),
@@ -514,7 +514,7 @@ public class LifecyclePackageImpl extends EPackageImpl implements LifecyclePacka
 		  (sojournEClass,
 		   source,
 		   new String[] {
-			   "documentation", " ---- Occupancy (the record side) ----"
+			   "documentation", "A period an element spends in a stage: dated, attributable, and - as a\nSealedElement - signable, so approvals ride on the record that needed\nthem. An unset end means the element is currently in the stage.\nSojourns are never rewritten; a correction is a new sojourn."
 		   });
 		addAnnotation
 		  (getSojourn_End(),
@@ -538,7 +538,7 @@ public class LifecyclePackageImpl extends EPackageImpl implements LifecyclePacka
 		  (stagedEClass,
 		   source,
 		   new String[] {
-			   "documentation", " ---- Staged elements ----"
+			   "documentation", "The aspect extension point: anything with a lifecycle. A domain class\nextends this to acquire stage occupancy alongside access control,\nsealing, and signatures. One element may participate in several\nlifecycles (a document with an editorial and a compliance lifecycle);\nits sojourn history is one list, its current stages one per lifecycle.\nA Staged element with no sojourns simply has no lifecycle record yet,\nso the aspect costs nothing until the first transition."
 		   });
 		addAnnotation
 		  (getStaged_Lifecycles(),

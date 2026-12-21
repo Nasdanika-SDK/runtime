@@ -825,7 +825,7 @@ public class SealPackageImpl extends EPackageImpl implements SealPackage {
 		  (keyEClass,
 		   source,
 		   new String[] {
-			   "documentation", " ---- Keys (the distribution graph) ----"
+			   "documentation", "A public key or a reference to one, bound to an IAM Subject: a\nPrincipal\'s personal key, a Group\'s key (a subscription tier, a review\nboard, a trust domain boundary). Group membership in IAM is thereby the\nkey distribution graph. Private counterparts never enter the model."
 		   });
 		addAnnotation
 		  (getKey_Algorithm(),
@@ -867,7 +867,7 @@ public class SealPackageImpl extends EPackageImpl implements SealPackage {
 		  (wrappedKeyEClass,
 		   source,
 		   new String[] {
-			   "documentation", " ---- Encryption (for whom) ----"
+			   "documentation", "A content key wrapped to one recipient\'s public key. The recipient is\nkey.subject; the answer to \"for whom was this encrypted\" is the set of\nWrappedKey recipients on the EncryptedValue."
 		   });
 		addAnnotation
 		  (getWrappedKey_Value(),
@@ -909,7 +909,7 @@ public class SealPackageImpl extends EPackageImpl implements SealPackage {
 		  (variantFeatureEClass,
 		   source,
 		   new String[] {
-			   "documentation", " ---- Variant features (which value, not how much of it) ----"
+			   "documentation", "One slot, many values, selected by the reading principal: encryption\nturned inside out. Values need not be encrypted (a tax rate is public\nbut differs by jurisdiction) but each variant is signable so the value\na reader resolves is attributable and tamper-evident."
 		   });
 		addAnnotation
 		  (getVariantFeature_Feature(),
@@ -933,7 +933,7 @@ public class SealPackageImpl extends EPackageImpl implements SealPackage {
 		  (authorEClass,
 		   source,
 		   new String[] {
-			   "documentation", " ---- Signatures (who signed, and why) ----"
+			   "documentation", "A responsible party in Git author form. Authors own the decision; they\nneed not hold keys and need not be the signer (Co-authored-by at the\nfeature level). The optional subject reference links a free-form\nidentity to a modeled IAM Principal when one exists."
 		   });
 		addAnnotation
 		  (getAuthor_Identity(),
@@ -987,7 +987,7 @@ public class SealPackageImpl extends EPackageImpl implements SealPackage {
 		  (sealedElementEClass,
 		   source,
 		   new String[] {
-			   "documentation", " ---- Sealed elements ----"
+			   "documentation", "The aspect extension point, cryptographic counterpart of IAM\'s\nAccessControlled (which it extends: sealing enforces an effective\nvisibility that IAM defines). A domain class extends this to acquire\nsealed features, variant features, and signatures alongside access\ncontrol entries. A SealedElement with none of them is simply\nunprotected, so the aspect costs nothing until sharing begins."
 		   });
 	}
 

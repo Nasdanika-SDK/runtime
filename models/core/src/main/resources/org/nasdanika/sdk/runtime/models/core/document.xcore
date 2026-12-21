@@ -1,13 +1,3 @@
-@Ecore(nsURI="https://runtime.sdk.nasdanika.org/models/core/document", nsPrefix="org.nasdanika.sdk.runtime.models.core.document")
-@GenModel(
-    modelDirectory="/org.nasdanika.sdk.runtime.models.core/src-gen",
-    featureDelegation="Dynamic",
-    complianceLevel="25",
-    suppressGenModelAnnotations="false",
-    copyrightFields="false",
-    operationReflection="true",
-    importOrganizing="true"
-)
 /*
  * SKETCH. Documents: structure in the model, text in a named format.
  *
@@ -34,6 +24,16 @@
  * such as the results that an evaluation run wrote. A reference is for showing a frame more than
  * once. Such a frame is held by the document, in its frames, or in a resource of its own.
  */
+@Ecore(nsURI="https://runtime.sdk.nasdanika.org/models/core/document", nsPrefix="org.nasdanika.sdk.runtime.models.core.document")
+@GenModel(
+    modelDirectory="/org.nasdanika.sdk.runtime.models.core/src-gen",
+    featureDelegation="Dynamic",
+    complianceLevel="25",
+    suppressGenModelAnnotations="false",
+    copyrightFields="false",
+    operationReflection="true",
+    importOrganizing="true"
+)
 package org.nasdanika.sdk.runtime.models.core.document
 
 import org.nasdanika.sdk.runtime.models.core.enterprise.Representation

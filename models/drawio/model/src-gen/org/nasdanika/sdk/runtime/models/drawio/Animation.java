@@ -13,7 +13,8 @@ import org.eclipse.emf.ecore.EObject;
  *
  * <!-- begin-model-doc -->
  * Page-level animation:
- *  *     {"animation": {"enabled": true, "loop": true, "steps": [ ... ]}}
+ * 
+ *     {"animation": {"enabled": true, "loop": true, "steps": [ ... ]}}
  * <!-- end-model-doc -->
  *
  * <p>

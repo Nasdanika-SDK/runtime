@@ -10,9 +10,8 @@ import org.eclipse.emf.common.util.EList;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- *  ===========================================================================
- * PACKAGES AND TYPES
- * ===========================================================================
+ * A package. `name` is the fully qualified dotted name; the unnamed package has
+ * an empty name.
  * <!-- end-model-doc -->
  *
  * <p>

@@ -1,3 +1,9 @@
+/*
+ * Bootstrap navigation components: navs, navbars, tabs, breadcrumbs, pagination
+ * and dropdowns. https://getbootstrap.com/docs/5.3/components/navs-tabs/
+ *
+ * Dropdowns, collapsing navbars and tabs need the Bootstrap JavaScript bundle.
+ */
 @Ecore(
     nsURI="https://runtime.sdk.nasdanika.org/models/html/bootstrap/components/navigation",
 	nsPrefix="org.nasdanika.sdk.runtime.models.html.bootstrap.components.navigation")
@@ -11,12 +17,6 @@
     operationReflection="true",
     importOrganizing="true"
 )
-/*
- * Bootstrap navigation components: navs, navbars, tabs, breadcrumbs, pagination
- * and dropdowns. https://getbootstrap.com/docs/5.3/components/navs-tabs/
- *
- * Dropdowns, collapsing navbars and tabs need the Bootstrap JavaScript bundle.
- */
 package org.nasdanika.sdk.runtime.models.html.bootstrap.components.navigation
 
 import org.nasdanika.sdk.runtime.models.html.Node

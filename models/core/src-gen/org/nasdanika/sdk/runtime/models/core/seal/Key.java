@@ -14,7 +14,10 @@ import org.nasdanika.sdk.runtime.models.core.iam.Subject;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- *  ---- Keys (the distribution graph) ----
+ * A public key or a reference to one, bound to an IAM Subject: a
+ * Principal's personal key, a Group's key (a subscription tier, a review
+ * board, a trust domain boundary). Group membership in IAM is thereby the
+ * key distribution graph. Private counterparts never enter the model.
  * <!-- end-model-doc -->
  *
  * <p>

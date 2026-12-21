@@ -24,6 +24,32 @@ import org.nasdanika.sdk.runtime.models.core.enterprise.EnterprisePackage;
  *   <li>and each data type</li>
  * </ul>
  * <!-- end-user-doc -->
+ * <!-- begin-model-doc -->
+ * Charts: a frame of data and the series drawn from it, as a block of a document.
+ * 
+ * The classes and the defaults are those of Recharts, where Recharts has one, so that a chart reads
+ * the same to someone who knows it and an HTML writer is a near copy. What Recharts has for the DOM
+ * (tab indexes, ARIA flags, CSS classes, event handlers, computed positions) is left out: a chart is
+ * also written to SVG, Draw.io, a terminal and Markdown. A writer that needs more reads it from the
+ * attributes a chart has as a block, under a prefix of its own: "echarts.", "recharts.".
+ * 
+ * The data is a frame of the document nano-model: named columns of equal length. A series names the
+ * column it draws, as a dataKey does in Recharts. A table can show the same frame, by reference, so
+ * "a chart replaced a table" changes the representation and not the data.
+ * 
+ * The model has no dependencies beyond the document nano-model. Writers do, and they are modules of
+ * their own: SVG and Draw.io from one computed layout, a terminal through TamboUI's chart widgets,
+ * HTML through ECharts or Recharts, and Markdown as the frame's table with the alternative text.
+ * 
+ * Departures from Recharts:
+ *   - The x axis is the axis of categories and the y axes of values in either layout. A vertical
+ *     layout turns the chart, so horizontal bars do not swap the types of the axes.
+ *   - The start and end angles of a pie are 0 and 360, as in Recharts. The older Nasdanika model
+ *     had them the other way round.
+ *   - A cell names the category it styles, where a Recharts cell is matched by position.
+ *   - A scatter holds its z axis, where a Recharts chart holds it and a scatter names it by id. A
+ *     shade and a border by column are not in Recharts, which sets them with a cell per point.
+ * <!-- end-model-doc -->
  * @see org.nasdanika.sdk.runtime.models.core.chart.ChartFactory
  * @model kind="package"
  *        annotation="http://www.eclipse.org/emf/2002/GenModel modelDirectory='/org.nasdanika.sdk.runtime.models.core/src-gen' featureDelegation='Dynamic' complianceLevel='25' suppressGenModelAnnotations='false' copyrightFields='false' operationReflection='true' importOrganizing='true' basePackage='org.nasdanika.sdk.runtime.models.core'"

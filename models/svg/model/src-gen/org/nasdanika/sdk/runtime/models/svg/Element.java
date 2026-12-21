@@ -10,9 +10,7 @@ import org.eclipse.emf.ecore.EObject;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- *  ============================================================================
- * Common attributes
- * ============================================================================
+ *  id, class, style and transform, which every element of the subset can have.
  * <!-- end-model-doc -->
  *
  * <p>

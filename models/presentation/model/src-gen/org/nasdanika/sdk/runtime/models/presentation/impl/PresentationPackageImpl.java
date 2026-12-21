@@ -913,12 +913,6 @@ public class PresentationPackageImpl extends EPackageImpl implements Presentatio
 			   "documentation", "Speaker notes. Also the primary annotation carrier for composability:\na conventional YAML/JSON block in notes is parsed on load into diagram\nproperties / modelElement bindings and re-emitted on save."
 		   });
 		addAnnotation
-		  (shapeEClass,
-		   source,
-		   new String[] {
-			   "documentation", " ---- Shared shape taxonomy ----"
-		   });
-		addAnnotation
 		  (getShape_Order(),
 		   source,
 		   new String[] {

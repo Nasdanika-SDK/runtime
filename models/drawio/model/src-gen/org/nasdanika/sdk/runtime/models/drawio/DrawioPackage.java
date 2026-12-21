@@ -26,6 +26,25 @@ import org.nasdanika.sdk.runtime.models.presentation.PresentationPackage;
  *   <li>and each data type</li>
  * </ul>
  * <!-- end-user-doc -->
+ * <!-- begin-model-doc -->
+ * A Draw.io document as a model, on the presentation and diagram models: a document is a
+ * presentation, a page is a slide, layers, nodes and connections are their diagram namesakes.
+ * The model holds what makes Draw.io Draw.io, and inherits the rest.
+ * 
+ * Loaded and saved through the runtime's Draw.io API by the resource contents handler in
+ * org.nasdanika.sdk.runtime.models.drawio.resource, for .drawio files and for PNG and SVG images
+ * with the document embedded (.drawio.png, .drawio.svg).
+ * 
+ * What maps where:
+ *   - label        -> ModelElement.label as written (HTML if the style says html=1), and its text
+ *                     in DiagramElement.name
+ *   - tooltip      -> documentation, from core's Documented
+ *   - properties   -> attributes, from core's Attributed (the <object> wrapper's attributes)
+ *   - style        -> ModelElement.style, an ordered map
+ *   - tags         -> Page.tags and ModelElement.tags
+ *   - link         -> ModelElement.link
+ *   - geometry     -> Node.bounds, relative to the parent node, and Connection.waypoints
+ * <!-- end-model-doc -->
  * @see org.nasdanika.sdk.runtime.models.drawio.DrawioFactory
  * @model kind="package"
  *        annotation="http://www.eclipse.org/emf/2002/GenModel modelDirectory='/model/src-gen' featureDelegation='Dynamic' complianceLevel='25' suppressGenModelAnnotations='false' copyrightFields='false' operationReflection='true' importOrganizing='true' basePackage='org.nasdanika.sdk.runtime.models'"

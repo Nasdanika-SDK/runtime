@@ -21,6 +21,29 @@ import org.nasdanika.sdk.runtime.models.core.CorePackage;
  *   <li>and each data type</li>
  * </ul>
  * <!-- end-user-doc -->
+ * <!-- begin-model-doc -->
+ * The first model of any effort: who the stakeholders are, what concerns them, and what
+ * each of them is shown, in what format and over what channel.
+ * 
+ * The vocabulary is that of ISO/IEC/IEEE 42010, with formats and channels added. The kinds of the
+ * full enterprise model collapse into EMF: a kind of semantic element is an EClass, a semantic
+ * element is any EObject, and a kind of representation element is the EClass of a representation
+ * model, such as a table in the document model. What is left is small.
+ * 
+ * Two uses:
+ *   - Documenting an enterprise. Concerns are rarely written down and viewpoints rarely explained.
+ *     A "monthly statement" viewpoint can say how to read a statement.
+ *   - Asking for a view. A request names a viewpoint, a format and a channel, and the polymorphic
+ *     UI builds the view. A rendered view can then link to its viewpoint as help.
+ * 
+ * A message is not a view. It has parts, as a MIME message does, and each part is a view in a
+ * format, the view contained or referenced. A message is delivered to stakeholders at times: one
+ * view can go out in many messages, and one message to many stakeholders, at once or at different
+ * times, and to the same stakeholder more than once. The Nasdanika Enterprise model before the SDK
+ * had Message extend View, and that is not carried over.
+ * 
+ * Open: whether a viewpoint refers to channels, and better names for the representation classes.
+ * <!-- end-model-doc -->
  * @see org.nasdanika.sdk.runtime.models.core.enterprise.EnterpriseFactory
  * @model kind="package"
  *        annotation="http://www.eclipse.org/emf/2002/GenModel modelDirectory='/org.nasdanika.sdk.runtime.models.core/src-gen' featureDelegation='Dynamic' complianceLevel='25' suppressGenModelAnnotations='false' copyrightFields='false' operationReflection='true' importOrganizing='true' basePackage='org.nasdanika.sdk.runtime.models.core'"

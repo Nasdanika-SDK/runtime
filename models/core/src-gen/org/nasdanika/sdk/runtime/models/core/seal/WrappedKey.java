@@ -10,7 +10,9 @@ import org.eclipse.emf.ecore.EObject;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- *  ---- Encryption (for whom) ----
+ * A content key wrapped to one recipient's public key. The recipient is
+ * key.subject; the answer to "for whom was this encrypted" is the set of
+ * WrappedKey recipients on the EncryptedValue.
  * <!-- end-model-doc -->
  *
  * <p>

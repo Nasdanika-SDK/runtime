@@ -1,13 +1,3 @@
-@Ecore(nsURI="https://runtime.sdk.nasdanika.org/models/core/kind", nsPrefix="org.nasdanika.sdk.runtime.models.core.kind")
-@GenModel(
-    modelDirectory="/org.nasdanika.sdk.runtime.models.core/src-gen",
-    featureDelegation="Dynamic",
-    complianceLevel="25",
-    suppressGenModelAnnotations="false",
-    copyrightFields="false",
-    operationReflection="true",
-    importOrganizing="true"
-)
 /*
  * Kinds: classification as data.
  *
@@ -25,6 +15,16 @@
  * EMF containment can cross resources, a reference class is needed only where the user of a kind
  * has something of its own to say about the use.
  */
+@Ecore(nsURI="https://runtime.sdk.nasdanika.org/models/core/kind", nsPrefix="org.nasdanika.sdk.runtime.models.core.kind")
+@GenModel(
+    modelDirectory="/org.nasdanika.sdk.runtime.models.core/src-gen",
+    featureDelegation="Dynamic",
+    complianceLevel="25",
+    suppressGenModelAnnotations="false",
+    copyrightFields="false",
+    operationReflection="true",
+    importOrganizing="true"
+)
 package org.nasdanika.sdk.runtime.models.core.kind
 
 import org.nasdanika.sdk.runtime.models.core.change.Changing

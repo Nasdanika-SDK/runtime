@@ -10,9 +10,10 @@ import org.eclipse.emf.ecore.EObject;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- *  ============================================================================
- * Link targets
- * ============================================================================
+ * Something a link can point at - a Page or a ModelElement.
+ * 
+ * Mirrors org.nasdanika.sdk.runtime.drawio.LinkTarget in the Java API, which is likewise the
+ * common supertype of Page and ModelElement.
  * <!-- end-model-doc -->
  *
  *

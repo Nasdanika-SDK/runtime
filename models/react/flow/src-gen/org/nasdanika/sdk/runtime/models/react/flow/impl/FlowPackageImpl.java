@@ -2298,6 +2298,7 @@ public class FlowPackageImpl extends EPackageImpl implements FlowPackage {
 		  (this,
 		   source,
 		   new String[] {
+			   "documentation", "React Flow (https://reactflow.dev/) technology model on top of the React model:\nflows of nodes and edges, the React Flow component and its plugins, custom node building\nblocks and hooks. Targets @xyflow/react 12.\n\nComponents and hooks are React model library components and library hooks, nodes and\nedges are value objects - all rendered reflectively from \"urn:org.nasdanika:react\"\nannotations, see LibraryComponent and LibraryHook in the React model.\n\nUncontrolled flows: nodes and edges of the ReactFlow component are its defaultNodes and\ndefaultEdges, and React Flow keeps their state. Controlled flows: NodesState and\nEdgesState hooks with initial nodes and edges, and nodes, edges and change handlers as\nJSX attributes of the ReactFlow component.\n\nCustom node and edge types: a module level constant initialized with a ValueBlock of\nFlowTypes, referenced by nodeTypes or edgeTypes - so it is the same object on every render.",
 			   "modelDirectory", "/flow/src-gen",
 			   "featureDelegation", "Dynamic",
 			   "complianceLevel", "25",

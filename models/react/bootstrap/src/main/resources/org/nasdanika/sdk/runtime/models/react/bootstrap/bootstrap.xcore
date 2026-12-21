@@ -1,3 +1,13 @@
+/*
+ * React Bootstrap (https://react-bootstrap.netlify.app/) technology model - core:
+ * the base class, vocabulary shared by forms and components, and layout.
+ * Targets react-bootstrap 2.10 and Bootstrap 5.3.
+ *
+ * Classes are React model library components, rendered reflectively from
+ * "urn:org.nasdanika:react" annotations - see LibraryComponent in the React model.
+ * Typed features cover static props and structure; expressions, event handlers and
+ * dynamic children are JSX attributes and children of the library component.
+ */
 @Ecore(
     nsURI="https://runtime.sdk.nasdanika.org/models/react/bootstrap",
 	nsPrefix="org.nasdanika.sdk.runtime.models.react.bootstrap")
@@ -11,16 +21,6 @@
     operationReflection="true",
     importOrganizing="true"
 )
-/*
- * React Bootstrap (https://react-bootstrap.netlify.app/) technology model - core:
- * the base class, vocabulary shared by forms and components, and layout.
- * Targets react-bootstrap 2.10 and Bootstrap 5.3.
- *
- * Classes are React model library components, rendered reflectively from
- * "urn:org.nasdanika:react" annotations - see LibraryComponent in the React model.
- * Typed features cover static props and structure; expressions, event handlers and
- * dynamic children are JSX attributes and children of the library component.
- */
 package org.nasdanika.sdk.runtime.models.react.bootstrap
 
 import org.nasdanika.sdk.runtime.models.core.StringToStringMapEntry

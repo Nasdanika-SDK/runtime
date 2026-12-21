@@ -74,10 +74,10 @@ class JsxBlock extends CodeBlock {
     contains JsxNode root
 }
 
-/* ---------------------------------------------------------------------------
- * Hooks. Declarations only: what is called, what it binds, what it depends on.
- * Bodies are opaque code, which is where application logic belongs.
- * --------------------------------------------------------------------------- */
+// ---------------------------------------------------------------------------
+// Hooks. Declarations only: what is called, what it binds, what it depends on.
+// Bodies are opaque code, which is where application logic belongs.
+// ---------------------------------------------------------------------------
 
 abstract class Hook extends ReactElement {
     /*
@@ -133,9 +133,9 @@ class ContextDeclaration extends Declaration {
     contains CodeBlock defaultValue
 }
 
-/* ---------------------------------------------------------------------------
- * JSX
- * --------------------------------------------------------------------------- */
+// ---------------------------------------------------------------------------
+// JSX
+// ---------------------------------------------------------------------------
 
 abstract class JsxNode extends ReactElement {
 }
@@ -241,9 +241,9 @@ class JsxContent extends org.nasdanika.sdk.runtime.models.html.Node {
     contains JsxNode node
 }
 
-/* ---------------------------------------------------------------------------
- * Component libraries
- * --------------------------------------------------------------------------- */
+// ---------------------------------------------------------------------------
+// Component libraries
+// ---------------------------------------------------------------------------
 
 /*
  * A component of a component library, e.g. React Bootstrap, modeled as an EClass and
@@ -284,18 +284,16 @@ abstract class LibraryComponent extends JsxContainer {
     contains JsxAttribute[] attributes
 }
 
-/*
- * More feature rules of library components, value objects, hooks and value blocks:
- * - Many-valued containments of value objects without a key are arrays.
- * - Containments of code blocks are expressions, e.g. a typed event handler.
- * - Non-containment references to declarations render the local name of the declaration,
- *   which is imported if it is in another module, e.g. nodeTypes={nodeTypes}. Other
- *   non-containment references need a ref annotation - the name of the attribute of the
- *   target to render, e.g. ref="id" for source="a".
- * - enum and module on an enum attribute: the value is a member of an exported TypeScript
- *   enum named by the enum literal name, e.g. position={Position.Top}. The enum is imported.
- * - required="true": an unset feature renders as an empty array or undefined.
- */
+// More feature rules of library components, value objects, hooks and value blocks:
+// - Many-valued containments of value objects without a key are arrays.
+// - Containments of code blocks are expressions, e.g. a typed event handler.
+// - Non-containment references to declarations render the local name of the declaration,
+//   which is imported if it is in another module, e.g. nodeTypes={nodeTypes}. Other
+//   non-containment references need a ref annotation - the name of the attribute of the
+//   target to render, e.g. ref="id" for source="a".
+// - enum and module on an enum attribute: the value is a member of an exported TypeScript
+//   enum named by the enum literal name, e.g. position={Position.Top}. The enum is imported.
+// - required="true": an unset feature renders as an empty array or undefined.
 
 /*
  * A hook of a component library, e.g. useNodesState of React Flow, rendered reflectively:
@@ -320,9 +318,9 @@ class ValueBlock extends CodeBlock {
     contains org.eclipse.emf.ecore.EObject value
 }
 
-/* ---------------------------------------------------------------------------
- * Attributes
- * --------------------------------------------------------------------------- */
+// ---------------------------------------------------------------------------
+// Attributes
+// ---------------------------------------------------------------------------
 
 abstract class JsxAttribute extends ReactElement {
     /* JSX attribute name: className, htmlFor, value, onClick, data-bs-theme. */

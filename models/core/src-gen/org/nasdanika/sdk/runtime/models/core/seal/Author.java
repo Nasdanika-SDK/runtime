@@ -12,7 +12,10 @@ import org.nasdanika.sdk.runtime.models.core.iam.Subject;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- *  ---- Signatures (who signed, and why) ----
+ * A responsible party in Git author form. Authors own the decision; they
+ * need not hold keys and need not be the signer (Co-authored-by at the
+ * feature level). The optional subject reference links a free-form
+ * identity to a modeled IAM Principal when one exists.
  * <!-- end-model-doc -->
  *
  * <p>

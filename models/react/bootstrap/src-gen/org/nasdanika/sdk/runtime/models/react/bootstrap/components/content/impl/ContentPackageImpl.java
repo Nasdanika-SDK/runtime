@@ -2098,6 +2098,7 @@ public class ContentPackageImpl extends EPackageImpl implements ContentPackage {
 		  (this,
 		   source,
 		   new String[] {
+			   "documentation", "React Bootstrap content components: alerts, badges, buttons, cards, list groups,\ntables, progress bars, spinners, placeholders, accordions and carousels.\nhttps://react-bootstrap.netlify.app/docs/components/accordion",
 			   "modelDirectory", "/bootstrap/src-gen",
 			   "featureDelegation", "Dynamic",
 			   "complianceLevel", "25",

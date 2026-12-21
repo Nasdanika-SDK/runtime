@@ -22,6 +22,26 @@ import org.nasdanika.sdk.runtime.models.core.CorePackage;
  *   <li>and each data type</li>
  * </ul>
  * <!-- end-user-doc -->
+ * <!-- begin-model-doc -->
+ * Changes as data.
+ * 
+ * Inspired by EMF Change, with two differences. A change finds what it changes with a selector, an
+ * evaluator run in the context of a host object, where EMF Change holds a reference to the object.
+ * And a new value can be computed from that context, where EMF Change holds the value. So a change
+ * can be written before the objects it applies to exist, kept in a catalog, and applied to many
+ * hosts: a kind applies its changes to whatever it classifies, and a transition applies its changes
+ * to what moves.
+ * 
+ * A change is a plan: it can be validated, shown and approved before anything is applied. Applying
+ * it is recorded by the ChangeRecorder of EMF, whose ChangeDescription is the reverse delta.
+ * 
+ * Rules, from the roadmap:
+ *   - Changes apply in order, and each sees the result of those before it.
+ *   - A change sets values in the structure its host has, and never adds to that structure. A
+ *     feature that the class of the host does not have is a diagnostic.
+ *   - Selectors and values are side-effect free. XPath is the default language for catalogs that
+ *     are not trusted to run scripts.
+ * <!-- end-model-doc -->
  * @see org.nasdanika.sdk.runtime.models.core.change.ChangeFactory
  * @model kind="package"
  *        annotation="http://www.eclipse.org/emf/2002/GenModel modelDirectory='/org.nasdanika.sdk.runtime.models.core/src-gen' featureDelegation='Dynamic' complianceLevel='25' suppressGenModelAnnotations='false' copyrightFields='false' operationReflection='true' importOrganizing='true' basePackage='org.nasdanika.sdk.runtime.models.core'"

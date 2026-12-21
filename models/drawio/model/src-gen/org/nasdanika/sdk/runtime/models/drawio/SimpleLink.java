@@ -12,7 +12,8 @@ package org.nasdanika.sdk.runtime.models.drawio;
  * A link that is stored and used verbatim: an http(s) URL, a mailto:, a relative
  * path, a data: URI this model does not interpret, custom actions (data:action/json,...)
  * until Actions are loaded, and a page or element link whose target is not in the document.
- *  * Anything not recognised as a CustomLink or a SpelLink lands here, which
+ * 
+ * Anything not recognised as a CustomLink or a SpelLink lands here, which
  * is what keeps the round trip lossless.
  * <!-- end-model-doc -->
  *

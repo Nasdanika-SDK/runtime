@@ -15,7 +15,8 @@ import org.nasdanika.sdk.runtime.models.core.occupancy.Situated;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- *  ---- Authorization statements ----
+ * Resource-side statement, contained in the protected element: who may
+ * (or may not) do what, on which part of the element.
  * <!-- end-model-doc -->
  *
  * <p>

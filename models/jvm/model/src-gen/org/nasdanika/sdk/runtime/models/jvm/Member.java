@@ -8,12 +8,6 @@ package org.nasdanika.sdk.runtime.models.jvm;
  * A representation of the model object '<em><b>Member</b></em>'.
  * <!-- end-user-doc -->
  *
- * <!-- begin-model-doc -->
- *  ===========================================================================
- * MEMBERS
- * ===========================================================================
- * <!-- end-model-doc -->
- *
  * <p>
  * The following features are supported:
  * </p>

@@ -602,6 +602,7 @@ public class ChangePackageImpl extends EPackageImpl implements ChangePackage {
 		  (this,
 		   source,
 		   new String[] {
+			   "documentation", "Changes as data.\n\nInspired by EMF Change, with two differences. A change finds what it changes with a selector, an\nevaluator run in the context of a host object, where EMF Change holds a reference to the object.\nAnd a new value can be computed from that context, where EMF Change holds the value. So a change\ncan be written before the objects it applies to exist, kept in a catalog, and applied to many\nhosts: a kind applies its changes to whatever it classifies, and a transition applies its changes\nto what moves.\n\nA change is a plan: it can be validated, shown and approved before anything is applied. Applying\nit is recorded by the ChangeRecorder of EMF, whose ChangeDescription is the reverse delta.\n\nRules, from the roadmap:\n  - Changes apply in order, and each sees the result of those before it.\n  - A change sets values in the structure its host has, and never adds to that structure. A\n    feature that the class of the host does not have is a diagnostic.\n  - Selectors and values are side-effect free. XPath is the default language for catalogs that\n    are not trusted to run scripts.",
 			   "modelDirectory", "/org.nasdanika.sdk.runtime.models.core/src-gen",
 			   "featureDelegation", "Dynamic",
 			   "complianceLevel", "25",

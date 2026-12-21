@@ -14,7 +14,9 @@ import org.nasdanika.sdk.runtime.models.core.occupancy.Situated;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- *  ---- Subjects (who) ----
+ * Anyone or anything access can be granted to or denied. Subjects can be
+ * assigned IAM roles and can carry subject-side permissions directly,
+ * though permissions usually live on roles.
  * <!-- end-model-doc -->
  *
  * <p>

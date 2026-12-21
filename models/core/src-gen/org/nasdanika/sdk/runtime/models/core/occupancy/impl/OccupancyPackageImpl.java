@@ -669,6 +669,7 @@ public class OccupancyPackageImpl extends EPackageImpl implements OccupancyPacka
 		  (this,
 		   source,
 		   new String[] {
+			   "documentation", "Where and when: a subject occupies a box in dimensions.\n\nTime is one dimension among others: a jurisdiction, a version, a sensitivity level, a floor\nnumber. A region is a box, at most one extent per dimension, and an occupancy is the recorded\nfact that a subject is in a region. Plans, the current state and history are one model read at\ndifferent coordinates.\n\nRules, from the design:\n  - A dimension that a region does not mention is unconstrained, not unknown.\n  - Whether a bound is inclusive is stored, never assumed.\n  - Shapes are unions of boxes: two occupancies, not a polygon.\n  - Occupancies are records. A correction is a new occupancy that names its predecessors.\n\nAn occupancy is Related, so it can have transitions to other occupancies, and a transition is\nChanging, so it can say what changes in what moves.",
 			   "modelDirectory", "/org.nasdanika.sdk.runtime.models.core/src-gen",
 			   "featureDelegation", "Dynamic",
 			   "complianceLevel", "25",

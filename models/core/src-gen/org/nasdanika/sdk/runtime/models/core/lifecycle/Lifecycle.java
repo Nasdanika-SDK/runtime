@@ -12,7 +12,12 @@ import org.nasdanika.sdk.runtime.models.core.seal.SealedElement;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- *  ---- Definitions (the workflow side) ----
+ * A lifecycle definition: a named set of stages and the transitions
+ * between them - a Jira workflow as data. Authored once, versioned,
+ * shipped as a Maven artifact, referenced by many staged elements
+ * (an editorial lifecycle, a capability maturity lifecycle, a
+ * deprecation lifecycle). Reclaims and generalizes the Product
+ * Management model's Lifecycle enumeration.
  * <!-- end-model-doc -->
  *
  * <p>

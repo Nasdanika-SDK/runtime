@@ -431,6 +431,7 @@ public class ExamplePackageImpl extends EPackageImpl implements ExamplePackage {
 		  (this,
 		   source,
 		   new String[] {
+			   "documentation", "Examples: an input, the output expected for it, and why.\n\nExamples are everywhere, on tools, operations, mappings, prompts and viewpoints, so they are a\nnano-model in core rather than a part of each model that has them. The package is \"example\",\nsingular, as the other nano-models are named.\n\nThree uses of the same data:\n  - Teaching. Examples become a few-shot prompt, or a section of documentation.\n  - Conformance. An input and its expected output is a test case, so a published set of\n    examples is a conformance suite for whatever it describes.\n  - Mocking. Replaying the outputs runs a loop offline, with no provider.\n\nAnd they break loudly: where the thing exemplified has a schema, the input of an example\nconforms to it, so changing the schema invalidates the examples written against the old shape.",
 			   "modelDirectory", "/org.nasdanika.sdk.runtime.models.core/src-gen",
 			   "featureDelegation", "Dynamic",
 			   "complianceLevel", "25",

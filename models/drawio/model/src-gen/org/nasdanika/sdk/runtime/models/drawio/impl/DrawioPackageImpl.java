@@ -1791,6 +1791,7 @@ public class DrawioPackageImpl extends EPackageImpl implements DrawioPackage {
 		  (this,
 		   source,
 		   new String[] {
+			   "documentation", "A Draw.io document as a model, on the presentation and diagram models: a document is a\npresentation, a page is a slide, layers, nodes and connections are their diagram namesakes.\nThe model holds what makes Draw.io Draw.io, and inherits the rest.\n\nLoaded and saved through the runtime\'s Draw.io API by the resource contents handler in\norg.nasdanika.sdk.runtime.models.drawio.resource, for .drawio files and for PNG and SVG images\nwith the document embedded (.drawio.png, .drawio.svg).\n\nWhat maps where:\n  - label        -> ModelElement.label as written (HTML if the style says html=1), and its text\n                    in DiagramElement.name\n  - tooltip      -> documentation, from core\'s Documented\n  - properties   -> attributes, from core\'s Attributed (the <object> wrapper\'s attributes)\n  - style        -> ModelElement.style, an ordered map\n  - tags         -> Page.tags and ModelElement.tags\n  - link         -> ModelElement.link\n  - geometry     -> Node.bounds, relative to the parent node, and Connection.waypoints",
 			   "modelDirectory", "/model/src-gen",
 			   "featureDelegation", "Dynamic",
 			   "complianceLevel", "25",
@@ -1804,7 +1805,7 @@ public class DrawioPackageImpl extends EPackageImpl implements DrawioPackage {
 		  (documentEClass,
 		   source,
 		   new String[] {
-			   "documentation", "A Draw.io document as a model, on the presentation and diagram models: a document is a\npresentation, a page is a slide, layers, nodes and connections are their diagram namesakes.\nThe model holds what makes Draw.io Draw.io, and inherits the rest.\n * Loaded and saved through the runtime\'s Draw.io API by the resource contents handler in\norg.nasdanika.sdk.runtime.models.drawio.resource, for .drawio files and for PNG and SVG images\nwith the document embedded (.drawio.png, .drawio.svg).\n * What maps where:\n  - label        -> ModelElement.label as written (HTML if the style says html=1), and its text\n                    in DiagramElement.name\n  - tooltip      -> documentation, from core\'s Documented\n  - properties   -> attributes, from core\'s Attributed (the <object> wrapper\'s attributes)\n  - style        -> ModelElement.style, an ordered map\n  - tags         -> Page.tags and ModelElement.tags\n  - link         -> ModelElement.link\n  - geometry     -> Node.bounds, relative to the parent node, and Connection.waypoints"
+			   "documentation", " mxfile"
 		   });
 		addAnnotation
 		  (getDocument_Pages(),
@@ -1817,7 +1818,7 @@ public class DrawioPackageImpl extends EPackageImpl implements DrawioPackage {
 		  (linkTargetEClass,
 		   source,
 		   new String[] {
-			   "documentation", " ============================================================================\nLink targets\n============================================================================"
+			   "documentation", "Something a link can point at - a Page or a ModelElement.\n\nMirrors org.nasdanika.sdk.runtime.drawio.LinkTarget in the Java API, which is likewise the\ncommon supertype of Page and ModelElement."
 		   });
 		addAnnotation
 		  (pageEClass,
@@ -1879,7 +1880,7 @@ public class DrawioPackageImpl extends EPackageImpl implements DrawioPackage {
 		  (getModelElement_Link(),
 		   source,
 		   new String[] {
-			   "documentation", "The \'link\' attribute, parsed. Null when the element has no link.\n     * Containment rather than an attribute because a link is either a target or a\nscript - see AbstractLink."
+			   "documentation", "The \'link\' attribute, parsed. Null when the element has no link.\n\nContainment rather than an attribute because a link is either a target or a\nscript - see AbstractLink."
 		   });
 		addAnnotation
 		  (getModelElement_Tags(),
@@ -1903,7 +1904,7 @@ public class DrawioPackageImpl extends EPackageImpl implements DrawioPackage {
 		  (tagEClass,
 		   source,
 		   new String[] {
-			   "documentation", "A Draw.io tag. Its id is its name.\n * Tags matter more here than they look: the in-browser viewer can filter by them\nwith no server involved, and custom actions can target them, so a tag is the\ncheapest way to say \"this group of shapes moves together\"."
+			   "documentation", "A Draw.io tag. Its id is its name.\n\nTags matter more here than they look: the in-browser viewer can filter by them\nwith no server involved, and custom actions can target them, so a tag is the\ncheapest way to say \"this group of shapes moves together\"."
 		   });
 		addAnnotation
 		  (getTag_Elements(),
@@ -1915,25 +1916,25 @@ public class DrawioPackageImpl extends EPackageImpl implements DrawioPackage {
 		  (abstractLinkEClass,
 		   source,
 		   new String[] {
-			   "documentation", " ============================================================================\nLinks\n============================================================================"
+			   "documentation", "Base class for the contents of the \'link\' attribute.\n\nDraw.io puts three different things in that one attribute - an ordinary URL, a\ndata: URI naming a page or an element, or a JSON blob of custom actions - so a\nsingle polymorphic reference is a more honest model than three optional\nattributes, and it keeps \"what happens when this shape is clicked\" answerable\nwith one question."
 		   });
 		addAnnotation
 		  (simpleLinkEClass,
 		   source,
 		   new String[] {
-			   "documentation", "A link that is stored and used verbatim: an http(s) URL, a mailto:, a relative\npath, a data: URI this model does not interpret, custom actions (data:action/json,...)\nuntil Actions are loaded, and a page or element link whose target is not in the document.\n * Anything not recognised as a CustomLink or a SpelLink lands here, which\nis what keeps the round trip lossless."
+			   "documentation", "A link that is stored and used verbatim: an http(s) URL, a mailto:, a relative\npath, a data: URI this model does not interpret, custom actions (data:action/json,...)\nuntil Actions are loaded, and a page or element link whose target is not in the document.\n\nAnything not recognised as a CustomLink or a SpelLink lands here, which\nis what keeps the round trip lossless."
 		   });
 		addAnnotation
 		  (selectorTypeEEnum,
 		   source,
 		   new String[] {
-			   "documentation", "How a page or an element is picked out by a selector.\n * ID and NAME are the two qualified forms in the notation - \'id,\' and \'name,\'."
+			   "documentation", "How a page or an element is picked out by a selector.\n\nID and NAME are the two qualified forms in the notation - \'id,\' and \'name,\'."
 		   });
 		addAnnotation
 		  (customLinkEClass,
 		   source,
 		   new String[] {
-			   "documentation", "The Nasdanika extended link notation, which widens Draw.io\'s page linking into\nelement linking and cross-document linking:\n *     data:page/id,<page id>\n    data:page/name,<url encoded page name>\n    data:element/id,[<page selector>/]<element id>\n    data:element/name,[<page selector>/]<url encoded label>\n * with an optional document URI before a \'#\', resolved relative to the URI of the\ncontaining document. A page selector is \'id,<page id>\' or \'name,<page name>\'.\n * The resolved references are the point of modelling this at all: \"what links to this\ncomponent\" is a getReferrers query rather than a text search. Links within the document\nare loaded as custom links with their targets; links into other documents are loaded as\nsimple links. [PLANNED] Targets in other documents of the resource set.\n * The selectors are kept alongside the target so that saving reproduces the notation the\nauthor wrote. A custom link with a target and no selectors is saved by id."
+			   "documentation", "The Nasdanika extended link notation, which widens Draw.io\'s page linking into\nelement linking and cross-document linking:\n\n    data:page/id,<page id>\n    data:page/name,<url encoded page name>\n    data:element/id,[<page selector>/]<element id>\n    data:element/name,[<page selector>/]<url encoded label>\n\nwith an optional document URI before a \'#\', resolved relative to the URI of the\ncontaining document. A page selector is \'id,<page id>\' or \'name,<page name>\'.\n\nThe resolved references are the point of modelling this at all: \"what links to this\ncomponent\" is a getReferrers query rather than a text search. Links within the document\nare loaded as custom links with their targets; links into other documents are loaded as\nsimple links. [PLANNED] Targets in other documents of the resource set.\n\nThe selectors are kept alongside the target so that saving reproduces the notation the\nauthor wrote. A custom link with a target and no selectors is saved by id."
 		   });
 		addAnnotation
 		  (getCustomLink_Resource(),
@@ -1963,13 +1964,13 @@ public class DrawioPackageImpl extends EPackageImpl implements DrawioPackage {
 		  (spelLinkEClass,
 		   source,
 		   new String[] {
-			   "documentation", "data:spel,<expression>\n * A link computed by a SpEL expression evaluated against the element it sits on,\nso a shape can decide at generation time where it points. Loaded and saved, not evaluated."
+			   "documentation", "data:spel,<expression>\n\nA link computed by a SpEL expression evaluated against the element it sits on,\nso a shape can decide at generation time where it points. Loaded and saved, not evaluated."
 		   });
 		addAnnotation
 		  (actionsEClass,
 		   source,
 		   new String[] {
-			   "documentation", " ============================================================================\nCustom actions and animations [PLANNED]\n * The vocabulary of Draw.io\'s custom actions, as typed objects whose cells, layers and\ntags are references. Not loaded or saved yet: custom actions in links are loaded as\nsimple links, so they round-trip as text.\n * Draw.io\'s docs use \"action\" and \"effect\" more or less interchangeably; the JSON\ncalls them actions, so the model does too.\n * Two carriers, one vocabulary:\n  - Actions   - attached to an element, run when it is clicked.\n  - Animation - attached to a page, runs on load, optionally looping.\n============================================================================"
+			   "documentation", "A named sequence of actions in an element\'s link:\n\n    {\"title\": \"Show the failure path\", \"actions\": [ ... ]}"
 		   });
 		addAnnotation
 		  (getActions_Title(),
@@ -1981,13 +1982,13 @@ public class DrawioPackageImpl extends EPackageImpl implements DrawioPackage {
 		  (animationEClass,
 		   source,
 		   new String[] {
-			   "documentation", "Page-level animation:\n *     {\"animation\": {\"enabled\": true, \"loop\": true, \"steps\": [ ... ]}}"
+			   "documentation", "Page-level animation:\n\n    {\"animation\": {\"enabled\": true, \"loop\": true, \"steps\": [ ... ]}}"
 		   });
 		addAnnotation
 		  (actionEClass,
 		   source,
 		   new String[] {
-			   "documentation", "One step of a sequence.\n * Draw.io steps carry a \'transient\' flag which, when set to false, persists the\nstep\'s changes into the model instead of only affecting the view. It is modelled\nas persistChanges on the actions that support it (see PersistableAction) rather\nthan as \'transient\', because that word is an Xcore feature modifier and a Java\nkeyword, and the inverted name reads better than an escaped one."
+			   "documentation", "One step of a sequence.\n\nDraw.io steps carry a \'transient\' flag which, when set to false, persists the\nstep\'s changes into the model instead of only affecting the view. It is modelled\nas persistChanges on the actions that support it (see PersistableAction) rather\nthan as \'transient\', because that word is an Xcore feature modifier and a Java\nkeyword, and the inverted name reads better than an escaped one."
 		   });
 		addAnnotation
 		  (getAction_Immediate(),
@@ -2011,7 +2012,7 @@ public class DrawioPackageImpl extends EPackageImpl implements DrawioPackage {
 		  (targetedActionEClass,
 		   source,
 		   new String[] {
-			   "documentation", "Base for every action that selects the cells it applies to.\n * The selector is the reason this is worth modelling rather than storing as a\nstring: \'cells\', \'layers\', and \'tags\' are identifiers in the JSON, and as\nreferences they survive a rename, break a build when the target is deleted, and\nlet a generator say \"animate the elements depicting this service\" instead of\nhand-assembling a list of ids."
+			   "documentation", "Base for every action that selects the cells it applies to.\n\nThe selector is the reason this is worth modelling rather than storing as a\nstring: \'cells\', \'layers\', and \'tags\' are identifiers in the JSON, and as\nreferences they survive a rename, break a build when the target is deleted, and\nlet a generator say \"animate the elements depicting this service\" instead of\nhand-assembling a list of ids."
 		   });
 		addAnnotation
 		  (getTargetedAction_Cells(),
@@ -2059,7 +2060,7 @@ public class DrawioPackageImpl extends EPackageImpl implements DrawioPackage {
 		  (showEClass,
 		   source,
 		   new String[] {
-			   "documentation", " ---- Visibility ----"
+			   "documentation", " Make the cells visible - opacity 1."
 		   });
 		addAnnotation
 		  (hideEClass,
@@ -2083,7 +2084,7 @@ public class DrawioPackageImpl extends EPackageImpl implements DrawioPackage {
 		  (transitionEffectEClass,
 		   source,
 		   new String[] {
-			   "documentation", " ---- Transitions ----"
+			   "documentation", "Animated effects. \'delay\' is the JSON \"delay\" in milliseconds - how long the\ntransition takes."
 		   });
 		addAnnotation
 		  (fadeInEClass,
@@ -2131,7 +2132,7 @@ public class DrawioPackageImpl extends EPackageImpl implements DrawioPackage {
 		  (setStyleEClass,
 		   source,
 		   new String[] {
-			   "documentation", " ---- Style ----"
+			   "documentation", "Set one style key - the JSON {\"style\": {\"key\": \"fillColor\", \"value\": \"#d5e8d4\"}}."
 		   });
 		addAnnotation
 		  (toggleStyleEClass,
@@ -2179,7 +2180,7 @@ public class DrawioPackageImpl extends EPackageImpl implements DrawioPackage {
 		  (selectEClass,
 		   source,
 		   new String[] {
-			   "documentation", " ---- Navigation ----"
+			   "documentation", " Select the cells on the canvas."
 		   });
 		addAnnotation
 		  (scrollEClass,
@@ -2203,7 +2204,7 @@ public class DrawioPackageImpl extends EPackageImpl implements DrawioPackage {
 		  (tagsActionEClass,
 		   source,
 		   new String[] {
-			   "documentation", " ---- Tags ----"
+			   "documentation", "Change which tags are visible - {\"tags\": {\"toggle\": [], \"hidden\": [], \"visible\": []}}."
 		   });
 	}
 

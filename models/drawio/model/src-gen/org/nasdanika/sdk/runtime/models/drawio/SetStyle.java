@@ -9,7 +9,7 @@ package org.nasdanika.sdk.runtime.models.drawio;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- *  ---- Style ----
+ * Set one style key - the JSON {"style": {"key": "fillColor", "value": "#d5e8d4"}}.
  * <!-- end-model-doc -->
  *
  * <p>

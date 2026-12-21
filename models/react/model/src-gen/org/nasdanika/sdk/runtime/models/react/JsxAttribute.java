@@ -8,12 +8,6 @@ package org.nasdanika.sdk.runtime.models.react;
  * A representation of the model object '<em><b>Jsx Attribute</b></em>'.
  * <!-- end-user-doc -->
  *
- * <!-- begin-model-doc -->
- *  ---------------------------------------------------------------------------
- * Attributes
- * ---------------------------------------------------------------------------
- * <!-- end-model-doc -->
- *
  * <p>
  * The following features are supported:
  * </p>

@@ -1,3 +1,9 @@
+/*
+ * React Bootstrap forms: https://react-bootstrap.netlify.app/docs/forms/overview
+ *
+ * Field values are uncontrolled defaults (defaultValue, defaultChecked). Controlled fields
+ * set value or checked and onChange as JSX attributes, which win over typed features.
+ */
 @Ecore(
     nsURI="https://runtime.sdk.nasdanika.org/models/react/bootstrap/forms",
 	nsPrefix="org.nasdanika.sdk.runtime.models.react.bootstrap.forms")
@@ -11,12 +17,6 @@
     operationReflection="true",
     importOrganizing="true"
 )
-/*
- * React Bootstrap forms: https://react-bootstrap.netlify.app/docs/forms/overview
- *
- * Field values are uncontrolled defaults (defaultValue, defaultChecked). Controlled fields
- * set value or checked and onChange as JSX attributes, which win over typed features.
- */
 package org.nasdanika.sdk.runtime.models.react.bootstrap.forms
 
 import org.nasdanika.sdk.runtime.models.html.Option

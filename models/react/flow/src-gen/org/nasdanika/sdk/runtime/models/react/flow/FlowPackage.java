@@ -22,6 +22,23 @@ import org.nasdanika.sdk.runtime.models.react.ReactPackage;
  *   <li>and each data type</li>
  * </ul>
  * <!-- end-user-doc -->
+ * <!-- begin-model-doc -->
+ * React Flow (https://reactflow.dev/) technology model on top of the React model:
+ * flows of nodes and edges, the React Flow component and its plugins, custom node building
+ * blocks and hooks. Targets @xyflow/react 12.
+ * 
+ * Components and hooks are React model library components and library hooks, nodes and
+ * edges are value objects - all rendered reflectively from "urn:org.nasdanika:react"
+ * annotations, see LibraryComponent and LibraryHook in the React model.
+ * 
+ * Uncontrolled flows: nodes and edges of the ReactFlow component are its defaultNodes and
+ * defaultEdges, and React Flow keeps their state. Controlled flows: NodesState and
+ * EdgesState hooks with initial nodes and edges, and nodes, edges and change handlers as
+ * JSX attributes of the ReactFlow component.
+ * 
+ * Custom node and edge types: a module level constant initialized with a ValueBlock of
+ * FlowTypes, referenced by nodeTypes or edgeTypes - so it is the same object on every render.
+ * <!-- end-model-doc -->
  * @see org.nasdanika.sdk.runtime.models.react.flow.FlowFactory
  * @model kind="package"
  *        annotation="http://www.eclipse.org/emf/2002/GenModel modelDirectory='/flow/src-gen' featureDelegation='Dynamic' complianceLevel='25' suppressGenModelAnnotations='false' copyrightFields='false' operationReflection='true' importOrganizing='true' basePackage='org.nasdanika.sdk.runtime.models.react'"

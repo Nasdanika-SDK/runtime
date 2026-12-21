@@ -10,7 +10,7 @@ import org.eclipse.emf.common.util.EList;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- *  ---- Tags ----
+ * Change which tags are visible - {"tags": {"toggle": [], "hidden": [], "visible": []}}.
  * <!-- end-model-doc -->
  *
  * <p>

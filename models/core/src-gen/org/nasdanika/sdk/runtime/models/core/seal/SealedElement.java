@@ -12,7 +12,12 @@ import org.nasdanika.sdk.runtime.models.core.iam.AccessControlled;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- *  ---- Sealed elements ----
+ * The aspect extension point, cryptographic counterpart of IAM's
+ * AccessControlled (which it extends: sealing enforces an effective
+ * visibility that IAM defines). A domain class extends this to acquire
+ * sealed features, variant features, and signatures alongside access
+ * control entries. A SealedElement with none of them is simply
+ * unprotected, so the aspect costs nothing until sharing begins.
  * <!-- end-model-doc -->
  *
  * <p>

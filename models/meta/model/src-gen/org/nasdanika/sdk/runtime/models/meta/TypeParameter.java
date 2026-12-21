@@ -8,12 +8,6 @@ package org.nasdanika.sdk.runtime.models.meta;
  * A representation of the model object '<em><b>Type Parameter</b></em>'.
  * <!-- end-user-doc -->
  *
- * <!-- begin-model-doc -->
- *  ---------------------------------------------------------------------------
- * Types
- * ---------------------------------------------------------------------------
- * <!-- end-model-doc -->
- *
  * <p>
  * The following features are supported:
  * </p>

@@ -256,6 +256,7 @@ public class RelatedPackageImpl extends EPackageImpl implements RelatedPackage {
 		  (this,
 		   source,
 		   new String[] {
+			   "documentation", "Relationships as model elements.\n\nA reference says that two elements are related. A relationship says so and can be asked about:\nit has an identity, documentation and provenance, and other nano-models give it more. Occupancy\nmakes a transition out of it, and kind gives it a kind, so \"depends on\", \"succeeds\" and \"is part\nof\" are data in a catalog and not classes.\n\nWith Related in core, the architecture model has little left to define: elements, containment\nand reified relationships are here.",
 			   "modelDirectory", "/org.nasdanika.sdk.runtime.models.core/src-gen",
 			   "featureDelegation", "Dynamic",
 			   "complianceLevel", "25",

@@ -9,10 +9,6 @@ import org.nasdanika.sdk.runtime.models.diagram.Node;
  * A representation of the model object '<em><b>Shape</b></em>'.
  * <!-- end-user-doc -->
  *
- * <!-- begin-model-doc -->
- *  ---- Shared shape taxonomy ----
- * <!-- end-model-doc -->
- *
  * <p>
  * The following features are supported:
  * </p>

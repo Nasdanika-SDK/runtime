@@ -1593,7 +1593,7 @@ public class JvmPackageImpl extends EPackageImpl implements JvmPackage {
 		  (jvmElementEClass,
 		   source,
 		   new String[] {
-			   "documentation", " ===========================================================================\nROOT AND BASE\n==========================================================================="
+			   "documentation", "The shared base. Everything here is named and carries NxCore identity,\ndocumentation and markers, and a jvm-specific base gives the query surface one\nlabel that matches every element in the model."
 		   });
 		addAnnotation
 		  (javaVirtualMachineEClass,
@@ -1648,12 +1648,6 @@ public class JvmPackageImpl extends EPackageImpl implements JvmPackage {
 		   source,
 		   new String[] {
 			   "documentation", " The loader\'s own class, as a binary name, e.g. jdk.internal.loader.ClassLoaders$AppClassLoader."
-		   });
-		addAnnotation
-		  (moduleModifierEEnum,
-		   source,
-		   new String[] {
-			   "documentation", " ===========================================================================\nMODULES\n==========================================================================="
 		   });
 		addAnnotation
 		  (moduleEClass,
@@ -1755,7 +1749,7 @@ public class JvmPackageImpl extends EPackageImpl implements JvmPackage {
 		  (packageEClass,
 		   source,
 		   new String[] {
-			   "documentation", " ===========================================================================\nPACKAGES AND TYPES\n==========================================================================="
+			   "documentation", "A package. `name` is the fully qualified dotted name; the unnamed package has\nan empty name."
 		   });
 		addAnnotation
 		  (typeKindEEnum.getELiterals().get(5),
@@ -1810,12 +1804,6 @@ public class JvmPackageImpl extends EPackageImpl implements JvmPackage {
 		   source,
 		   new String[] {
 			   "documentation", " Convenience back-reference; the containing package is the container."
-		   });
-		addAnnotation
-		  (memberEClass,
-		   source,
-		   new String[] {
-			   "documentation", " ===========================================================================\nMEMBERS\n==========================================================================="
 		   });
 		addAnnotation
 		  (getMember_Descriptor(),

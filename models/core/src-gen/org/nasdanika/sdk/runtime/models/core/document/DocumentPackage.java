@@ -24,6 +24,32 @@ import org.nasdanika.sdk.runtime.models.core.enterprise.EnterprisePackage;
  *   <li>and each data type</li>
  * </ul>
  * <!-- end-user-doc -->
+ * <!-- begin-model-doc -->
+ * SKETCH. Documents: structure in the model, text in a named format.
+ * 
+ * Replaces Section and Content of Documented in the core model. A document is a view and a section
+ * is a representation, from the enterprise nano-model, so a document says which viewpoint it was
+ * made from and each part says which model elements it shows.
+ * 
+ * The model is a pivot, as the one in Pandoc is: Markdown and Word are read into it, and AsciiDoc,
+ * Markdown and HTML are written from it, N readers and N writers and not N by N converters. The
+ * model owns structure and the formats own text: a text block keeps its text in the format it was
+ * written in.
+ * 
+ * A widget context can build this model where another writes Markdown, and a document can be
+ * played back through the widget kinds into any other context.
+ * 
+ * Data is a frame: named columns of equal length, as a data frame of pandas or a table of Arrow. A
+ * table can be made from a frame, and a chart of the chart nano-model is always made from one. A
+ * block that shows a frame holds an AbstractFrame: the frame itself, or a reference to a frame that
+ * is held elsewhere, so a table and a chart can show the same data. The kind nano-model has the
+ * same pattern.
+ * 
+ * Two things are kept apart. A frame that lives in a file of its own needs no reference: the
+ * containments of frames resolve proxies, so the contained frame can be saved in its own resource,
+ * such as the results that an evaluation run wrote. A reference is for showing a frame more than
+ * once. Such a frame is held by the document, in its frames, or in a resource of its own.
+ * <!-- end-model-doc -->
  * @see org.nasdanika.sdk.runtime.models.core.document.DocumentFactory
  * @model kind="package"
  *        annotation="http://www.eclipse.org/emf/2002/GenModel modelDirectory='/org.nasdanika.sdk.runtime.models.core/src-gen' featureDelegation='Dynamic' complianceLevel='25' suppressGenModelAnnotations='false' copyrightFields='false' operationReflection='true' importOrganizing='true' basePackage='org.nasdanika.sdk.runtime.models.core'"

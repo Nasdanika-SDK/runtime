@@ -1,13 +1,3 @@
-@Ecore(nsURI="https://runtime.sdk.nasdanika.org/models/core/related", nsPrefix="org.nasdanika.sdk.runtime.models.core.related")
-@GenModel(
-    modelDirectory="/org.nasdanika.sdk.runtime.models.core/src-gen",
-    featureDelegation="Dynamic",
-    complianceLevel="25",
-    suppressGenModelAnnotations="false",
-    copyrightFields="false",
-    operationReflection="true",
-    importOrganizing="true"
-)
 /*
  * Relationships as model elements.
  *
@@ -19,6 +9,16 @@
  * With Related in core, the architecture model has little left to define: elements, containment
  * and reified relationships are here.
  */
+@Ecore(nsURI="https://runtime.sdk.nasdanika.org/models/core/related", nsPrefix="org.nasdanika.sdk.runtime.models.core.related")
+@GenModel(
+    modelDirectory="/org.nasdanika.sdk.runtime.models.core/src-gen",
+    featureDelegation="Dynamic",
+    complianceLevel="25",
+    suppressGenModelAnnotations="false",
+    copyrightFields="false",
+    operationReflection="true",
+    importOrganizing="true"
+)
 package org.nasdanika.sdk.runtime.models.core.related
 
 import org.eclipse.emf.ecore.EObject

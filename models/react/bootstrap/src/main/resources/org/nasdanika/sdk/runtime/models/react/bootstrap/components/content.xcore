@@ -1,3 +1,8 @@
+/*
+ * React Bootstrap content components: alerts, badges, buttons, cards, list groups,
+ * tables, progress bars, spinners, placeholders, accordions and carousels.
+ * https://react-bootstrap.netlify.app/docs/components/accordion
+ */
 @Ecore(
     nsURI="https://runtime.sdk.nasdanika.org/models/react/bootstrap/components/content",
 	nsPrefix="org.nasdanika.sdk.runtime.models.react.bootstrap.components.content")
@@ -11,11 +16,6 @@
     operationReflection="true",
     importOrganizing="true"
 )
-/*
- * React Bootstrap content components: alerts, badges, buttons, cards, list groups,
- * tables, progress bars, spinners, placeholders, accordions and carousels.
- * https://react-bootstrap.netlify.app/docs/components/accordion
- */
 package org.nasdanika.sdk.runtime.models.react.bootstrap.components.content
 
 import org.nasdanika.sdk.runtime.models.html.TableBody

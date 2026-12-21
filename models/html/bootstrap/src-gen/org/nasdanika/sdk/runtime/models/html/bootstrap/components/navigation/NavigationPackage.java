@@ -22,6 +22,12 @@ import org.nasdanika.sdk.runtime.models.html.bootstrap.BootstrapPackage;
  *   <li>and each data type</li>
  * </ul>
  * <!-- end-user-doc -->
+ * <!-- begin-model-doc -->
+ * Bootstrap navigation components: navs, navbars, tabs, breadcrumbs, pagination
+ * and dropdowns. https://getbootstrap.com/docs/5.3/components/navs-tabs/
+ * 
+ * Dropdowns, collapsing navbars and tabs need the Bootstrap JavaScript bundle.
+ * <!-- end-model-doc -->
  * @see org.nasdanika.sdk.runtime.models.html.bootstrap.components.navigation.NavigationFactory
  * @model kind="package"
  *        annotation="http://www.eclipse.org/emf/2002/GenModel modelDirectory='/bootstrap/src-gen' featureDelegation='Dynamic' complianceLevel='25' suppressGenModelAnnotations='false' copyrightFields='false' operationReflection='true' importOrganizing='true' basePackage='org.nasdanika.sdk.runtime.models.html.bootstrap.components'"

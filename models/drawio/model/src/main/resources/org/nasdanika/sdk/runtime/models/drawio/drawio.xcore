@@ -1,3 +1,22 @@
+/*
+ * A Draw.io document as a model, on the presentation and diagram models: a document is a
+ * presentation, a page is a slide, layers, nodes and connections are their diagram namesakes.
+ * The model holds what makes Draw.io Draw.io, and inherits the rest.
+ *
+ * Loaded and saved through the runtime's Draw.io API by the resource contents handler in
+ * org.nasdanika.sdk.runtime.models.drawio.resource, for .drawio files and for PNG and SVG images
+ * with the document embedded (.drawio.png, .drawio.svg).
+ *
+ * What maps where:
+ *   - label        -> ModelElement.label as written (HTML if the style says html=1), and its text
+ *                     in DiagramElement.name
+ *   - tooltip      -> documentation, from core's Documented
+ *   - properties   -> attributes, from core's Attributed (the <object> wrapper's attributes)
+ *   - style        -> ModelElement.style, an ordered map
+ *   - tags         -> Page.tags and ModelElement.tags
+ *   - link         -> ModelElement.link
+ *   - geometry     -> Node.bounds, relative to the parent node, and Connection.waypoints
+ */
 @Ecore(
    	nsURI="https://runtime.sdk.nasdanika.org/models/drawio",
 	nsPrefix="org.nasdanika.sdk.runtime.models.drawio")
@@ -23,26 +42,6 @@ annotation "http://www.eclipse.org/emf/2002/Ecore" as Ecore
 annotation "http://www.eclipse.org/emf/2002/GenModel" as GenModel
 annotation "urn:org.nasdanika" as Nasdanika
 
-/*
- * A Draw.io document as a model, on the presentation and diagram models: a document is a
- * presentation, a page is a slide, layers, nodes and connections are their diagram namesakes.
- * The model holds what makes Draw.io Draw.io, and inherits the rest.
- *
- * Loaded and saved through the runtime's Draw.io API by the resource contents handler in
- * org.nasdanika.sdk.runtime.models.drawio.resource, for .drawio files and for PNG and SVG images
- * with the document embedded (.drawio.png, .drawio.svg).
- *
- * What maps where:
- *   - label        -> ModelElement.label as written (HTML if the style says html=1), and its text
- *                     in DiagramElement.name
- *   - tooltip      -> documentation, from core's Documented
- *   - properties   -> attributes, from core's Attributed (the <object> wrapper's attributes)
- *   - style        -> ModelElement.style, an ordered map
- *   - tags         -> Page.tags and ModelElement.tags
- *   - link         -> ModelElement.link
- *   - geometry     -> Node.bounds, relative to the parent node, and Connection.waypoints
- */
-
 /* mxfile */
 class Document extends Presentation {
     String host
@@ -60,9 +59,9 @@ class Document extends Presentation {
     }
 }
 
-/* ============================================================================
- * Link targets
- * ============================================================================ */
+// ============================================================================
+// Link targets
+// ============================================================================
 
 /*
  * Something a link can point at - a Page or a ModelElement.
@@ -178,9 +177,9 @@ class Tag extends org.nasdanika.sdk.runtime.models.core.StringIdentity {
     refers ModelElement[] elements opposite tags
 }
 
-/* ============================================================================
- * Links
- * ============================================================================ */
+// ============================================================================
+// Links
+// ============================================================================
 
 /*
  * Base class for the contents of the 'link' attribute.
@@ -267,20 +266,20 @@ class SpelLink extends AbstractLink {
     String expression
 }
 
-/* ============================================================================
- * Custom actions and animations [PLANNED]
- *
- * The vocabulary of Draw.io's custom actions, as typed objects whose cells, layers and
- * tags are references. Not loaded or saved yet: custom actions in links are loaded as
- * simple links, so they round-trip as text.
- *
- * Draw.io's docs use "action" and "effect" more or less interchangeably; the JSON
- * calls them actions, so the model does too.
- *
- * Two carriers, one vocabulary:
- *   - Actions   - attached to an element, run when it is clicked.
- *   - Animation - attached to a page, runs on load, optionally looping.
- * ============================================================================ */
+// ============================================================================
+// Custom actions and animations [PLANNED]
+//
+// The vocabulary of Draw.io's custom actions, as typed objects whose cells, layers and
+// tags are references. Not loaded or saved yet: custom actions in links are loaded as
+// simple links, so they round-trip as text.
+//
+// Draw.io's docs use "action" and "effect" more or less interchangeably; the JSON
+// calls them actions, so the model does too.
+//
+// Two carriers, one vocabulary:
+//   - Actions   - attached to an element, run when it is clicked.
+//   - Animation - attached to a page, runs on load, optionally looping.
+// ============================================================================
 
 /*
  * A named sequence of actions in an element's link:
@@ -370,7 +369,7 @@ abstract class PersistableAction extends TargetedAction {
     boolean persistChanges
 }
 
-/* ---- Visibility ---- */
+// ---- Visibility ----
 
 /* Make the cells visible - opacity 1. */
 class Show extends PersistableAction {
@@ -389,7 +388,7 @@ class SetOpacity extends TargetedAction {
     double opacity
 }
 
-/* ---- Transitions ---- */
+// ---- Transitions ----
 
 /*
  * Animated effects. 'delay' is the JSON "delay" in milliseconds - how long the
@@ -428,7 +427,7 @@ class PopIn extends TransitionEffect {
 class PopOut extends TransitionEffect {
 }
 
-/* ---- Style ---- */
+// ---- Style ----
 
 /*
  * Set one style key - the JSON {"style": {"key": "fillColor", "value": "#d5e8d4"}}.
@@ -469,7 +468,7 @@ class Flow extends TargetedAction {
     FlowMode mode = "TOGGLE"
 }
 
-/* ---- Navigation ---- */
+// ---- Navigation ----
 
 /* Select the cells on the canvas. */
 class Select extends TargetedAction {
@@ -491,7 +490,7 @@ class Open extends Action {
     contains AbstractLink target
 }
 
-/* ---- Tags ---- */
+// ---- Tags ----
 
 /*
  * Change which tags are visible - {"tags": {"toggle": [], "hidden": [], "visible": []}}.

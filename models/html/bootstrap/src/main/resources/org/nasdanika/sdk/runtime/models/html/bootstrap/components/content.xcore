@@ -1,3 +1,8 @@
+/*
+ * Bootstrap content components: alerts, badges, buttons, cards, list groups, tables,
+ * progress bars, spinners, placeholders, accordions and carousels.
+ * https://getbootstrap.com/docs/5.3/components/accordion/
+ */
 @Ecore(
     nsURI="https://runtime.sdk.nasdanika.org/models/html/bootstrap/components/content",
 	nsPrefix="org.nasdanika.sdk.runtime.models.html.bootstrap.components.content")
@@ -11,11 +16,6 @@
     operationReflection="true",
     importOrganizing="true"
 )
-/*
- * Bootstrap content components: alerts, badges, buttons, cards, list groups, tables,
- * progress bars, spinners, placeholders, accordions and carousels.
- * https://getbootstrap.com/docs/5.3/components/accordion/
- */
 package org.nasdanika.sdk.runtime.models.html.bootstrap.components.content
 
 import org.nasdanika.sdk.runtime.models.html.Node

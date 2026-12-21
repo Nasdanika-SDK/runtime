@@ -96,7 +96,8 @@ public interface ModelElement extends LinkTarget {
 	 * <!-- end-user-doc -->
 	 * <!-- begin-model-doc -->
 	 * The 'link' attribute, parsed. Null when the element has no link.
-	 *      * Containment rather than an attribute because a link is either a target or a
+	 * 
+	 * Containment rather than an attribute because a link is either a target or a
 	 * script - see AbstractLink.
 	 * <!-- end-model-doc -->
 	 * @return the value of the '<em>Link</em>' containment reference.

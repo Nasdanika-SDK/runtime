@@ -9,9 +9,8 @@ package org.nasdanika.sdk.runtime.models.svg;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- *  ============================================================================
- * Shapes
- * ============================================================================
+ * A shape. Shapes can have a title and a description as children, so they are containers too:
+ * a rectangle with a title has a tooltip in a browser.
  * <!-- end-model-doc -->
  *
  *

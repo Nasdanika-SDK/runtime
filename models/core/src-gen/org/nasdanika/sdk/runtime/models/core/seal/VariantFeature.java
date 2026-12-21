@@ -12,7 +12,10 @@ import org.nasdanika.sdk.runtime.models.core.ModelElement;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- *  ---- Variant features (which value, not how much of it) ----
+ * One slot, many values, selected by the reading principal: encryption
+ * turned inside out. Values need not be encrypted (a tax rate is public
+ * but differs by jurisdiction) but each variant is signable so the value
+ * a reader resolves is attributable and tamper-evident.
  * <!-- end-model-doc -->
  *
  * <p>

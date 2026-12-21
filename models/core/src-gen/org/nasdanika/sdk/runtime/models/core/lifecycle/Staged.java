@@ -12,7 +12,13 @@ import org.nasdanika.sdk.runtime.models.core.seal.SealedElement;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- *  ---- Staged elements ----
+ * The aspect extension point: anything with a lifecycle. A domain class
+ * extends this to acquire stage occupancy alongside access control,
+ * sealing, and signatures. One element may participate in several
+ * lifecycles (a document with an editorial and a compliance lifecycle);
+ * its sojourn history is one list, its current stages one per lifecycle.
+ * A Staged element with no sojourns simply has no lifecycle record yet,
+ * so the aspect costs nothing until the first transition.
  * <!-- end-model-doc -->
  *
  * <p>

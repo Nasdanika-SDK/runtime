@@ -9,7 +9,7 @@ package org.nasdanika.sdk.runtime.models.drawio;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- *  ---- Visibility ----
+ *  Make the cells visible - opacity 1.
  * <!-- end-model-doc -->
  *
  *

@@ -22,6 +22,16 @@ import org.nasdanika.sdk.runtime.models.react.ReactPackage;
  *   <li>and each data type</li>
  * </ul>
  * <!-- end-user-doc -->
+ * <!-- begin-model-doc -->
+ * React Bootstrap (https://react-bootstrap.netlify.app/) technology model - core:
+ * the base class, vocabulary shared by forms and components, and layout.
+ * Targets react-bootstrap 2.10 and Bootstrap 5.3.
+ * 
+ * Classes are React model library components, rendered reflectively from
+ * "urn:org.nasdanika:react" annotations - see LibraryComponent in the React model.
+ * Typed features cover static props and structure; expressions, event handlers and
+ * dynamic children are JSX attributes and children of the library component.
+ * <!-- end-model-doc -->
  * @see org.nasdanika.sdk.runtime.models.react.bootstrap.BootstrapFactory
  * @model kind="package"
  *        annotation="http://www.eclipse.org/emf/2002/GenModel modelDirectory='/bootstrap/src-gen' featureDelegation='Dynamic' complianceLevel='25' suppressGenModelAnnotations='false' copyrightFields='false' operationReflection='true' importOrganizing='true' basePackage='org.nasdanika.sdk.runtime.models.react'"

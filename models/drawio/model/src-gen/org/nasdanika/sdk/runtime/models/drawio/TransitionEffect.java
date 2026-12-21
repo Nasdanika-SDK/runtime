@@ -9,7 +9,8 @@ package org.nasdanika.sdk.runtime.models.drawio;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- *  ---- Transitions ----
+ * Animated effects. 'delay' is the JSON "delay" in milliseconds - how long the
+ * transition takes.
  * <!-- end-model-doc -->
  *
  * <p>

@@ -1,3 +1,15 @@
+/*
+ * Bootstrap (https://getbootstrap.com/) technology model on top of the HTML model - core:
+ * the base class, vocabulary shared by forms and components, themes, documents and layout.
+ * The static HTML counterpart of the React Bootstrap model, with a similar structure.
+ * Targets Bootstrap 5.3 and Bootswatch 5.3.
+ *
+ * Classes are HTML model library elements, rendered reflectively from "urn:org.nasdanika:html"
+ * annotations - see LibraryElement in the HTML model. Responsive classes and components which
+ * are more than one element - modals, accordions, dropdowns - are expanded to plain HTML by
+ * BootstrapStructure. Generate with new Generator(new BootstrapStructure()), or with
+ * new ReactGenerator(new BootstrapStructure()) to use these elements in React components.
+ */
 @Ecore(
     nsURI="https://runtime.sdk.nasdanika.org/models/html/bootstrap",
 	nsPrefix="org.nasdanika.sdk.runtime.models.html.bootstrap")
@@ -11,18 +23,6 @@
     operationReflection="true",
     importOrganizing="true"
 )
-/*
- * Bootstrap (https://getbootstrap.com/) technology model on top of the HTML model - core:
- * the base class, vocabulary shared by forms and components, themes, documents and layout.
- * The static HTML counterpart of the React Bootstrap model, with a similar structure.
- * Targets Bootstrap 5.3 and Bootswatch 5.3.
- *
- * Classes are HTML model library elements, rendered reflectively from "urn:org.nasdanika:html"
- * annotations - see LibraryElement in the HTML model. Responsive classes and components which
- * are more than one element - modals, accordions, dropdowns - are expanded to plain HTML by
- * BootstrapStructure. Generate with new Generator(new BootstrapStructure()), or with
- * new ReactGenerator(new BootstrapStructure()) to use these elements in React components.
- */
 package org.nasdanika.sdk.runtime.models.html.bootstrap
 
 import org.nasdanika.sdk.runtime.models.html.Document

@@ -9,7 +9,7 @@ package org.nasdanika.sdk.runtime.models.drawio;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- *  ---- Navigation ----
+ *  Select the cells on the canvas.
  * <!-- end-model-doc -->
  *
  *

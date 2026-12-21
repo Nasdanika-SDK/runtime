@@ -9,16 +9,15 @@ package org.nasdanika.sdk.runtime.models.react;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- * More feature rules of library components, value objects, hooks and value blocks:
- * - Many-valued containments of value objects without a key are arrays.
- * - Containments of code blocks are expressions, e.g. a typed event handler.
- * - Non-containment references to declarations render the local name of the declaration,
- *   which is imported if it is in another module, e.g. nodeTypes={nodeTypes}. Other
- *   non-containment references need a ref annotation - the name of the attribute of the
- *   target to render, e.g. ref="id" for source="a".
- * - enum and module on an enum attribute: the value is a member of an exported TypeScript
- *   enum named by the enum literal name, e.g. position={Position.Top}. The enum is imported.
- * - required="true": an unset feature renders as an empty array or undefined.
+ * A hook of a component library, e.g. useNodesState of React Flow, rendered reflectively:
+ * const [bindings] = hook(arguments).
+ * 
+ * On classes, looked up on the class and then its supertypes:
+ * - hook: hook function name.
+ * - module: module specifier to import the hook from.
+ * 
+ * Arguments are the features of the subclass which are set, or required, in feature order,
+ * rendered like library component props.
  * <!-- end-model-doc -->
  *
  *

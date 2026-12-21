@@ -1292,6 +1292,7 @@ public class OverlaysPackageImpl extends EPackageImpl implements OverlaysPackage
 		  (this,
 		   source,
 		   new String[] {
+			   "documentation", "React Bootstrap overlays: modals, offcanvases, toasts, tooltips and popovers.\nhttps://react-bootstrap.netlify.app/docs/components/modal\n\nOverlays are shown and hidden by state: show={state} and onHide={...} are JSX attributes\nof the overlay, with the state in a hook of the component rendering it.",
 			   "modelDirectory", "/bootstrap/src-gen",
 			   "featureDelegation", "Dynamic",
 			   "complianceLevel", "25",

@@ -1,13 +1,3 @@
-@Ecore(nsURI="https://runtime.sdk.nasdanika.org/models/core/occupancy", nsPrefix="org.nasdanika.sdk.runtime.models.core.occupancy")
-@GenModel(
-    modelDirectory="/org.nasdanika.sdk.runtime.models.core/src-gen",
-    featureDelegation="Dynamic",
-    complianceLevel="25",
-    suppressGenModelAnnotations="false",
-    copyrightFields="false",
-    operationReflection="true",
-    importOrganizing="true"
-)
 /*
  * Where and when: a subject occupies a box in dimensions.
  *
@@ -25,6 +15,16 @@
  * An occupancy is Related, so it can have transitions to other occupancies, and a transition is
  * Changing, so it can say what changes in what moves.
  */
+@Ecore(nsURI="https://runtime.sdk.nasdanika.org/models/core/occupancy", nsPrefix="org.nasdanika.sdk.runtime.models.core.occupancy")
+@GenModel(
+    modelDirectory="/org.nasdanika.sdk.runtime.models.core/src-gen",
+    featureDelegation="Dynamic",
+    complianceLevel="25",
+    suppressGenModelAnnotations="false",
+    copyrightFields="false",
+    operationReflection="true",
+    importOrganizing="true"
+)
 package org.nasdanika.sdk.runtime.models.core.occupancy
 
 import org.nasdanika.sdk.runtime.models.core.change.Changing

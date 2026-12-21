@@ -193,6 +193,12 @@
 				<version>${revision}</version>
 				<artifactId>markdown</artifactId>				
 			</dependency>
+
+			<dependency>
+				<groupId>org.nasdanika.sdk.runtime.models</groupId>
+				<version>${revision}</version>
+				<artifactId>document</artifactId>				
+			</dependency>
 	    </dependencies>
 	</dependencyManagement>
 	

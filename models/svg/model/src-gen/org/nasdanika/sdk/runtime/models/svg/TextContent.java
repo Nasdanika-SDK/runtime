@@ -10,9 +10,8 @@ import org.eclipse.emf.ecore.util.FeatureMap;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- *  ============================================================================
- * Text
- * ============================================================================
+ * Text, and spans of it. Character data and tspan children are in the mixed feature map, in
+ * document order.
  * <!-- end-model-doc -->
  *
  * <p>

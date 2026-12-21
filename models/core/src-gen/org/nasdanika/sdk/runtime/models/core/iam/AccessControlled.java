@@ -12,7 +12,16 @@ import org.eclipse.emf.ecore.EObject;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- *  ---- Protected elements ----
+ * Anything which needs protection: a capability, an agent, an MCP server,
+ * a document, a realm. Domain models extend this class (possibly alongside
+ * lifecycle, role, and governance model classes) to acquire the access
+ * control aspect.
+ * 
+ * Effective access for a (subject, action, element) triple: collect
+ * entries from the element and its AccessControlled ancestors (nearest
+ * first) whose target selector matches, plus the subject's own and
+ * role-carried permissions whose resource selector matches; explicit DENY
+ * overrides ALLOW; no match means DENY.
  * <!-- end-model-doc -->
  *
  * <p>

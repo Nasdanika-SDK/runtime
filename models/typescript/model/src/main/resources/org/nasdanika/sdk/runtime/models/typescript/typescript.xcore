@@ -111,11 +111,11 @@ class ImportBinding extends TypeScriptElement {
     String alias
 }
 
-/* ---------------------------------------------------------------------------
- * Type references. This is a reference language, not the TypeScript type system:
- * enough to write the type position of a declaration, with OpaqueTypeReference as
- * the release valve for everything else.
- * --------------------------------------------------------------------------- */
+// ---------------------------------------------------------------------------
+// Type references. This is a reference language, not the TypeScript type system:
+// enough to write the type position of a declaration, with OpaqueTypeReference as
+// the release valve for everything else.
+// ---------------------------------------------------------------------------
 
 abstract class TypeReference extends TypeScriptElement {
 }
@@ -182,9 +182,9 @@ class OpaqueTypeReference extends TypeReference {
     contains TypeReference[] references
 }
 
-/* ---------------------------------------------------------------------------
- * Declarations
- * --------------------------------------------------------------------------- */
+// ---------------------------------------------------------------------------
+// Declarations
+// ---------------------------------------------------------------------------
 
 abstract class Declaration extends TypeScriptElement {
     boolean exported
@@ -273,9 +273,9 @@ class VariableDeclaration extends Declaration, Callable {
     contains CodeBlock initializer
 }
 
-/* ---------------------------------------------------------------------------
- * Members
- * --------------------------------------------------------------------------- */
+// ---------------------------------------------------------------------------
+// Members
+// ---------------------------------------------------------------------------
 
 enum Visibility { PUBLIC PROTECTED PRIVATE }
 

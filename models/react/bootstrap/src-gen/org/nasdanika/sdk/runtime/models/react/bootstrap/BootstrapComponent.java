@@ -16,7 +16,8 @@ import org.nasdanika.sdk.runtime.models.typescript.NamedTypeReference;
  *
  * <!-- begin-model-doc -->
  * Base of React Bootstrap components. Props every component passes to its element.
- *  * Inherited model features - id, name, documentation, markers, ... - are not props.
+ * 
+ * Inherited model features - id, name, documentation, markers, ... - are not props.
  * Props with these names are features with other names and a prop annotation,
  * e.g. elementId for id and fieldName for name.
  * <!-- end-model-doc -->

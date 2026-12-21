@@ -825,13 +825,13 @@ public class IamPackageImpl extends EPackageImpl implements IamPackage {
 		  (actionEClass,
 		   source,
 		   new String[] {
-			   "documentation", " ---- Actions ----"
+			   "documentation", "Something that can be done to a protected element: view, edit, publish,\nexecute, administer. Instance data, not an enum: each realm or catalog\ndefines its own action taxonomy. Hierarchical: granting an action\nimplies its children (administer implies edit implies view, if so\nmodeled)."
 		   });
 		addAnnotation
 		  (subjectEClass,
 		   source,
 		   new String[] {
-			   "documentation", " ---- Subjects (who) ----"
+			   "documentation", "Anyone or anything access can be granted to or denied. Subjects can be\nassigned IAM roles and can carry subject-side permissions directly,\nthough permissions usually live on roles."
 		   });
 		addAnnotation
 		  (principalEClass,
@@ -885,13 +885,13 @@ public class IamPackageImpl extends EPackageImpl implements IamPackage {
 		  (realmEClass,
 		   source,
 		   new String[] {
-			   "documentation", " ---- Realms ----"
+			   "documentation", "A protection / identity domain: the container of subjects and the action\ntaxonomy they are granted against. Nests like a catalog: an organization\nrealm containing team realms, a public realm containing subscription\ntiers. A realm is itself access controlled: who may administer the\nrealm is instance data, not a special mechanism."
 		   });
 		addAnnotation
 		  (accessControlEntryEClass,
 		   source,
 		   new String[] {
-			   "documentation", " ---- Authorization statements ----"
+			   "documentation", "Resource-side statement, contained in the protected element: who may\n(or may not) do what, on which part of the element."
 		   });
 		addAnnotation
 		  (getAccessControlEntry_Subjects(),
@@ -963,7 +963,7 @@ public class IamPackageImpl extends EPackageImpl implements IamPackage {
 		  (accessControlledEClass,
 		   source,
 		   new String[] {
-			   "documentation", " ---- Protected elements ----"
+			   "documentation", "Anything which needs protection: a capability, an agent, an MCP server,\na document, a realm. Domain models extend this class (possibly alongside\nlifecycle, role, and governance model classes) to acquire the access\ncontrol aspect.\n\nEffective access for a (subject, action, element) triple: collect\nentries from the element and its AccessControlled ancestors (nearest\nfirst) whose target selector matches, plus the subject\'s own and\nrole-carried permissions whose resource selector matches; explicit DENY\noverrides ALLOW; no match means DENY."
 		   });
 		addAnnotation
 		  (contentEClass,

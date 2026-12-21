@@ -1,16 +1,3 @@
-@Ecore(
-    nsURI="https://runtime.sdk.nasdanika.org/models/react/flow",
-	nsPrefix="org.nasdanika.sdk.runtime.models.react.flow")
-
-@GenModel(
-	modelDirectory="/flow/src-gen",
-    featureDelegation="Dynamic",
-    complianceLevel="25",
-    suppressGenModelAnnotations="false",
-    copyrightFields="false",
-    operationReflection="true",
-    importOrganizing="true"
-)
 /*
  * React Flow (https://reactflow.dev/) technology model on top of the React model:
  * flows of nodes and edges, the React Flow component and its plugins, custom node building
@@ -28,6 +15,19 @@
  * Custom node and edge types: a module level constant initialized with a ValueBlock of
  * FlowTypes, referenced by nodeTypes or edgeTypes - so it is the same object on every render.
  */
+@Ecore(
+    nsURI="https://runtime.sdk.nasdanika.org/models/react/flow",
+	nsPrefix="org.nasdanika.sdk.runtime.models.react.flow")
+
+@GenModel(
+	modelDirectory="/flow/src-gen",
+    featureDelegation="Dynamic",
+    complianceLevel="25",
+    suppressGenModelAnnotations="false",
+    copyrightFields="false",
+    operationReflection="true",
+    importOrganizing="true"
+)
 package org.nasdanika.sdk.runtime.models.react.flow
 
 import org.nasdanika.sdk.runtime.models.core.StringToStringMapEntry

@@ -9,9 +9,8 @@ package org.nasdanika.sdk.runtime.models.meta;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- *  ---------------------------------------------------------------------------
- * Typed elements
- * ---------------------------------------------------------------------------
+ * Anything with a type and a multiplicity: a feature, an operation's return, a
+ * parameter.
  * <!-- end-model-doc -->
  *
  * <p>

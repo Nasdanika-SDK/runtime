@@ -25,7 +25,7 @@ enum Effect {
     DENY
 }
 
-/* ---- Actions ---- */
+// ---- Actions ----
 
 /*
  * Something that can be done to a protected element: view, edit, publish,
@@ -38,7 +38,7 @@ class Action extends ModelElement, Situated {
     contains Action[] children
 }
 
-/* ---- Subjects (who) ---- */
+// ---- Subjects (who) ----
 
 /*
  * Anyone or anything access can be granted to or denied. Subjects can be
@@ -101,7 +101,7 @@ class EngagedSubject extends Subject {
     boolean inherited
 }
 
-/* ---- Realms ---- */
+// ---- Realms ----
 
 /*
  * A protection / identity domain: the container of subjects and the action
@@ -116,7 +116,7 @@ class Realm extends NamedElement, Situated, AccessControlled {
     contains Action[] actions
 }
 
-/* ---- Authorization statements ---- */
+// ---- Authorization statements ----
 
 /*
  * Resource-side statement, contained in the protected element: who may
@@ -193,7 +193,7 @@ class Permission extends ModelElement, Situated {
     contains Evaluator condition
 }
 
-/* ---- Protected elements ---- */
+// ---- Protected elements ----
 
 /*
  * Anything which needs protection: a capability, an agent, an MCP server,

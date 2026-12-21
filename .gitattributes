@@ -1,0 +1,3 @@
+# Xcore keeps the paragraphs of a comment as documentation only if its lines end with CRLF. With LF it
+# drops the blank lines, and the paragraphs after them start with a stray asterisk, a bullet in Markdown.
+*.xcore text eol=crlf

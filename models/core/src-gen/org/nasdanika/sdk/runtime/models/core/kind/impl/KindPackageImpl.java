@@ -389,6 +389,7 @@ public class KindPackageImpl extends EPackageImpl implements KindPackage {
 		  (this,
 		   source,
 		   new String[] {
+			   "documentation", "Kinds: classification as data.\n\nA class says what an element is, for good. A kind says what it is classified as, and that can\nbe one of many, come from a catalog someone else publishes, and stop applying. A kind can also\nconfigure: it carries changes that apply to what it classifies, as the SKU of a vendor sets the\nmemory of the machines classified with it. Changes apply in the order of the specialization of\nthe kinds, linearized as C3 does it, and then in the order of the kinds of the host.\n\nThe boundary: a kind sets values in the structure its host has and never adds to it. A kind that\nwants a feature that the class of the host does not have wants to be a class.\n\nThe pattern of the nano-models is here in full: AbstractKind is what a list holds, Kind is the\ndefinition, KindCatalog publishes definitions, and KindReference uses one from a catalog. Since\nEMF containment can cross resources, a reference class is needed only where the user of a kind\nhas something of its own to say about the use.",
 			   "modelDirectory", "/org.nasdanika.sdk.runtime.models.core/src-gen",
 			   "featureDelegation", "Dynamic",
 			   "complianceLevel", "25",

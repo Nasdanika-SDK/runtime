@@ -1026,6 +1026,7 @@ public class BootstrapPackageImpl extends EPackageImpl implements BootstrapPacka
 		  (this,
 		   source,
 		   new String[] {
+			   "documentation", "React Bootstrap (https://react-bootstrap.netlify.app/) technology model - core:\nthe base class, vocabulary shared by forms and components, and layout.\nTargets react-bootstrap 2.10 and Bootstrap 5.3.\n\nClasses are React model library components, rendered reflectively from\n\"urn:org.nasdanika:react\" annotations - see LibraryComponent in the React model.\nTyped features cover static props and structure; expressions, event handlers and\ndynamic children are JSX attributes and children of the library component.",
 			   "modelDirectory", "/bootstrap/src-gen",
 			   "featureDelegation", "Dynamic",
 			   "complianceLevel", "25",
@@ -1039,7 +1040,7 @@ public class BootstrapPackageImpl extends EPackageImpl implements BootstrapPacka
 		  (bootstrapComponentEClass,
 		   source,
 		   new String[] {
-			   "documentation", "Base of React Bootstrap components. Props every component passes to its element.\n * Inherited model features - id, name, documentation, markers, ... - are not props.\nProps with these names are features with other names and a prop annotation,\ne.g. elementId for id and fieldName for name."
+			   "documentation", "Base of React Bootstrap components. Props every component passes to its element.\n\nInherited model features - id, name, documentation, markers, ... - are not props.\nProps with these names are features with other names and a prop annotation,\ne.g. elementId for id and fieldName for name."
 		   });
 		addAnnotation
 		  (getBootstrapComponent_ElementId(),

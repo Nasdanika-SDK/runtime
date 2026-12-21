@@ -21,6 +21,22 @@ import org.nasdanika.sdk.runtime.models.core.CorePackage;
  *   <li>and each data type</li>
  * </ul>
  * <!-- end-user-doc -->
+ * <!-- begin-model-doc -->
+ * Examples: an input, the output expected for it, and why.
+ * 
+ * Examples are everywhere, on tools, operations, mappings, prompts and viewpoints, so they are a
+ * nano-model in core rather than a part of each model that has them. The package is "example",
+ * singular, as the other nano-models are named.
+ * 
+ * Three uses of the same data:
+ *   - Teaching. Examples become a few-shot prompt, or a section of documentation.
+ *   - Conformance. An input and its expected output is a test case, so a published set of
+ *     examples is a conformance suite for whatever it describes.
+ *   - Mocking. Replaying the outputs runs a loop offline, with no provider.
+ * 
+ * And they break loudly: where the thing exemplified has a schema, the input of an example
+ * conforms to it, so changing the schema invalidates the examples written against the old shape.
+ * <!-- end-model-doc -->
  * @see org.nasdanika.sdk.runtime.models.core.example.ExampleFactory
  * @model kind="package"
  *        annotation="http://www.eclipse.org/emf/2002/GenModel modelDirectory='/org.nasdanika.sdk.runtime.models.core/src-gen' featureDelegation='Dynamic' complianceLevel='25' suppressGenModelAnnotations='false' copyrightFields='false' operationReflection='true' importOrganizing='true' basePackage='org.nasdanika.sdk.runtime.models.core'"

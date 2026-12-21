@@ -1,3 +1,10 @@
+/*
+ * React Bootstrap overlays: modals, offcanvases, toasts, tooltips and popovers.
+ * https://react-bootstrap.netlify.app/docs/components/modal
+ *
+ * Overlays are shown and hidden by state: show={state} and onHide={...} are JSX attributes
+ * of the overlay, with the state in a hook of the component rendering it.
+ */
 @Ecore(
     nsURI="https://runtime.sdk.nasdanika.org/models/react/bootstrap/components/overlays",
 	nsPrefix="org.nasdanika.sdk.runtime.models.react.bootstrap.components.overlays")
@@ -11,13 +18,6 @@
     operationReflection="true",
     importOrganizing="true"
 )
-/*
- * React Bootstrap overlays: modals, offcanvases, toasts, tooltips and popovers.
- * https://react-bootstrap.netlify.app/docs/components/modal
- *
- * Overlays are shown and hidden by state: show={state} and onHide={...} are JSX attributes
- * of the overlay, with the state in a hook of the component rendering it.
- */
 package org.nasdanika.sdk.runtime.models.react.bootstrap.components.overlays
 
 import org.nasdanika.sdk.runtime.models.react.JsxNode

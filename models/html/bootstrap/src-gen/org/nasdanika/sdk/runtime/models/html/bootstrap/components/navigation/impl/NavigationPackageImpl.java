@@ -1677,6 +1677,7 @@ public class NavigationPackageImpl extends EPackageImpl implements NavigationPac
 		  (this,
 		   source,
 		   new String[] {
+			   "documentation", "Bootstrap navigation components: navs, navbars, tabs, breadcrumbs, pagination\nand dropdowns. https://getbootstrap.com/docs/5.3/components/navs-tabs/\n\nDropdowns, collapsing navbars and tabs need the Bootstrap JavaScript bundle.",
 			   "modelDirectory", "/bootstrap/src-gen",
 			   "featureDelegation", "Dynamic",
 			   "complianceLevel", "25",

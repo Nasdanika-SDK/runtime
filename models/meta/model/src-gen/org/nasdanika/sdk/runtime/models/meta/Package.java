@@ -10,9 +10,12 @@ import org.eclipse.emf.common.util.EList;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- *  ---------------------------------------------------------------------------
- * Structure
- * ---------------------------------------------------------------------------
+ * A namespace of classifiers, and the unit of publication - one Package becomes
+ * one npm package and one Maven artifact.
+ * 
+ * There are no subpackages, by design: nesting exists in Ecore and XSD but adds
+ * a dimension that neither TypeScript modules nor npm packages need. A loader
+ * flattens, recording the original path in an Annotation.
  * <!-- end-model-doc -->
  *
  * <p>

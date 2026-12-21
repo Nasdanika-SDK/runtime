@@ -1,3 +1,11 @@
+/*
+ * Bootstrap overlays: modals, offcanvases, toasts, tooltips and popovers.
+ * https://getbootstrap.com/docs/5.3/components/modal/
+ *
+ * Where React Bootstrap shows and hides overlays with state, static Bootstrap does it with
+ * the Bootstrap JavaScript bundle: a Toggle opens a modal or an offcanvas, close buttons
+ * dismiss it. Tooltips and popovers are initialized by the Bootstrap document.
+ */
 @Ecore(
     nsURI="https://runtime.sdk.nasdanika.org/models/html/bootstrap/components/overlays",
 	nsPrefix="org.nasdanika.sdk.runtime.models.html.bootstrap.components.overlays")
@@ -11,14 +19,6 @@
     operationReflection="true",
     importOrganizing="true"
 )
-/*
- * Bootstrap overlays: modals, offcanvases, toasts, tooltips and popovers.
- * https://getbootstrap.com/docs/5.3/components/modal/
- *
- * Where React Bootstrap shows and hides overlays with state, static Bootstrap does it with
- * the Bootstrap JavaScript bundle: a Toggle opens a modal or an offcanvas, close buttons
- * dismiss it. Tooltips and popovers are initialized by the Bootstrap document.
- */
 package org.nasdanika.sdk.runtime.models.html.bootstrap.components.overlays
 
 import org.nasdanika.sdk.runtime.models.html.Element

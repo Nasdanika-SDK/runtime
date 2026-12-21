@@ -16,7 +16,9 @@ import org.nasdanika.sdk.runtime.models.core.StringIdentity;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- *  ---- Core ----
+ * Attributes, from core's Attributed mixin, are generic string key/value pairs: the carrier for
+ * annotations, layout options and semantic mappings, and for what a source notation carries and
+ * the model does not (same composability technique as the document model).
  * <!-- end-model-doc -->
  *
  * <p>

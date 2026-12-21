@@ -41,6 +41,7 @@
 		<module>drawio</module>
 		<module>svg</module>
 		<module>markdown</module>
+		<module>document</module>
 		<module>all</module>
 	</modules>
 </project>

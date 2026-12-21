@@ -22,6 +22,18 @@ import org.nasdanika.sdk.runtime.models.html.HtmlPackage;
  *   <li>and each data type</li>
  * </ul>
  * <!-- end-user-doc -->
+ * <!-- begin-model-doc -->
+ * Bootstrap (https://getbootstrap.com/) technology model on top of the HTML model - core:
+ * the base class, vocabulary shared by forms and components, themes, documents and layout.
+ * The static HTML counterpart of the React Bootstrap model, with a similar structure.
+ * Targets Bootstrap 5.3 and Bootswatch 5.3.
+ * 
+ * Classes are HTML model library elements, rendered reflectively from "urn:org.nasdanika:html"
+ * annotations - see LibraryElement in the HTML model. Responsive classes and components which
+ * are more than one element - modals, accordions, dropdowns - are expanded to plain HTML by
+ * BootstrapStructure. Generate with new Generator(new BootstrapStructure()), or with
+ * new ReactGenerator(new BootstrapStructure()) to use these elements in React components.
+ * <!-- end-model-doc -->
  * @see org.nasdanika.sdk.runtime.models.html.bootstrap.BootstrapFactory
  * @model kind="package"
  *        annotation="http://www.eclipse.org/emf/2002/GenModel modelDirectory='/bootstrap/src-gen' featureDelegation='Dynamic' complianceLevel='25' suppressGenModelAnnotations='false' copyrightFields='false' operationReflection='true' importOrganizing='true' basePackage='org.nasdanika.sdk.runtime.models.html'"

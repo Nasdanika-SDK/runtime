@@ -589,16 +589,10 @@ public class DiagramPackageImpl extends EPackageImpl implements DiagramPackage {
 			   "basePackage", "org.nasdanika.sdk.runtime.models"
 		   });
 		addAnnotation
-		  (pointEClass,
-		   source,
-		   new String[] {
-			   "documentation", " ---- Geometry (OMG DC-inspired) ----"
-		   });
-		addAnnotation
 		  (diagramElementEClass,
 		   source,
 		   new String[] {
-			   "documentation", " ---- Core ----"
+			   "documentation", "Attributes, from core\'s Attributed mixin, are generic string key/value pairs: the carrier for\nannotations, layout options and semantic mappings, and for what a source notation carries and\nthe model does not (same composability technique as the document model)."
 		   });
 		addAnnotation
 		  (getDiagramElement_SemanticElements(),
