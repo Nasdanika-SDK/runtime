@@ -5,13 +5,27 @@ package org.nasdanika.sdk.runtime.models.core.kind.impl;
 import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EPackage;
+import org.eclipse.emf.ecore.EReference;
 import org.eclipse.emf.ecore.EcorePackage;
 
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 
+import org.nasdanika.sdk.runtime.models.core.CorePackage;
+
+import org.nasdanika.sdk.runtime.models.core.change.ChangePackage;
+
+import org.nasdanika.sdk.runtime.models.core.kind.AbstractKind;
+import org.nasdanika.sdk.runtime.models.core.kind.Classification;
+import org.nasdanika.sdk.runtime.models.core.kind.Kind;
+import org.nasdanika.sdk.runtime.models.core.kind.KindCatalog;
 import org.nasdanika.sdk.runtime.models.core.kind.KindFactory;
 import org.nasdanika.sdk.runtime.models.core.kind.KindPackage;
+import org.nasdanika.sdk.runtime.models.core.kind.KindReference;
 import org.nasdanika.sdk.runtime.models.core.kind.Kinded;
+
+import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyPackage;
+
+import org.nasdanika.sdk.runtime.models.core.related.RelatedPackage;
 
 /**
  * <!-- begin-user-doc -->
@@ -26,6 +40,41 @@ public class KindPackageImpl extends EPackageImpl implements KindPackage {
 	 * @generated
 	 */
 	private EClass kindedEClass = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EClass abstractKindEClass = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EClass kindEClass = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EClass kindReferenceEClass = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EClass kindCatalogEClass = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EClass classificationEClass = null;
 
 	/**
 	 * Creates an instance of the model <b>Package</b>, registered with
@@ -74,7 +123,11 @@ public class KindPackageImpl extends EPackageImpl implements KindPackage {
 		isInited = true;
 
 		// Initialize simple dependencies
+		CorePackage.eINSTANCE.eClass();
+		ChangePackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();
+		OccupancyPackage.eINSTANCE.eClass();
+		RelatedPackage.eINSTANCE.eClass();
 
 		// Create package meta-data objects
 		theKindPackage.createPackageContents();
@@ -104,8 +157,107 @@ public class KindPackageImpl extends EPackageImpl implements KindPackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public EAttribute getKinded_ToTest() {
-		return (EAttribute)kindedEClass.getEStructuralFeatures().get(0);
+	public EReference getKinded_Kinds() {
+		return (EReference)kindedEClass.getEStructuralFeatures().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EClass getAbstractKind() {
+		return abstractKindEClass;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EClass getKind() {
+		return kindEClass;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EAttribute getKind_Name() {
+		return (EAttribute)kindEClass.getEStructuralFeatures().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EReference getKind_Specializes() {
+		return (EReference)kindEClass.getEStructuralFeatures().get(1);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EClass getKindReference() {
+		return kindReferenceEClass;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EReference getKindReference_Target() {
+		return (EReference)kindReferenceEClass.getEStructuralFeatures().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EClass getKindCatalog() {
+		return kindCatalogEClass;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EReference getKindCatalog_Kinds() {
+		return (EReference)kindCatalogEClass.getEStructuralFeatures().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EReference getKindCatalog_Catalogs() {
+		return (EReference)kindCatalogEClass.getEStructuralFeatures().get(1);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EClass getClassification() {
+		return classificationEClass;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EReference getClassification_Kind() {
+		return (EReference)classificationEClass.getEStructuralFeatures().get(0);
 	}
 
 	/**
@@ -137,7 +289,23 @@ public class KindPackageImpl extends EPackageImpl implements KindPackage {
 
 		// Create classes and their features
 		kindedEClass = createEClass(KINDED);
-		createEAttribute(kindedEClass, KINDED__TO_TEST);
+		createEReference(kindedEClass, KINDED__KINDS);
+
+		abstractKindEClass = createEClass(ABSTRACT_KIND);
+
+		kindEClass = createEClass(KIND);
+		createEAttribute(kindEClass, KIND__NAME);
+		createEReference(kindEClass, KIND__SPECIALIZES);
+
+		kindReferenceEClass = createEClass(KIND_REFERENCE);
+		createEReference(kindReferenceEClass, KIND_REFERENCE__TARGET);
+
+		kindCatalogEClass = createEClass(KIND_CATALOG);
+		createEReference(kindCatalogEClass, KIND_CATALOG__KINDS);
+		createEReference(kindCatalogEClass, KIND_CATALOG__CATALOGS);
+
+		classificationEClass = createEClass(CLASSIFICATION);
+		createEReference(classificationEClass, CLASSIFICATION__KIND);
 	}
 
 	/**
@@ -164,17 +332,42 @@ public class KindPackageImpl extends EPackageImpl implements KindPackage {
 		setNsURI(eNS_URI);
 
 		// Obtain other dependent packages
+		CorePackage theCorePackage = (CorePackage)EPackage.Registry.INSTANCE.getEPackage(CorePackage.eNS_URI);
+		ChangePackage theChangePackage = (ChangePackage)EPackage.Registry.INSTANCE.getEPackage(ChangePackage.eNS_URI);
 		EcorePackage theEcorePackage = (EcorePackage)EPackage.Registry.INSTANCE.getEPackage(EcorePackage.eNS_URI);
+		OccupancyPackage theOccupancyPackage = (OccupancyPackage)EPackage.Registry.INSTANCE.getEPackage(OccupancyPackage.eNS_URI);
 
 		// Create type parameters
 
 		// Set bounds for type parameters
 
 		// Add supertypes to classes
+		abstractKindEClass.getESuperTypes().add(theCorePackage.getModelElement());
+		kindEClass.getESuperTypes().add(this.getAbstractKind());
+		kindEClass.getESuperTypes().add(theChangePackage.getChanging());
+		kindReferenceEClass.getESuperTypes().add(this.getAbstractKind());
+		kindCatalogEClass.getESuperTypes().add(theCorePackage.getNamedElement());
+		classificationEClass.getESuperTypes().add(theOccupancyPackage.getOccupancy());
 
 		// Initialize classes, features, and operations; add parameters
 		initEClass(kindedEClass, Kinded.class, "Kinded", IS_ABSTRACT, IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-		initEAttribute(getKinded_ToTest(), theEcorePackage.getEInt(), "toTest", null, 0, 1, Kinded.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getKinded_Kinds(), this.getAbstractKind(), null, "kinds", null, 0, -1, Kinded.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+
+		initEClass(abstractKindEClass, AbstractKind.class, "AbstractKind", IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+
+		initEClass(kindEClass, Kind.class, "Kind", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+		initEAttribute(getKind_Name(), theEcorePackage.getEString(), "name", null, 0, 1, Kind.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getKind_Specializes(), this.getKind(), null, "specializes", null, 0, -1, Kind.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+
+		initEClass(kindReferenceEClass, KindReference.class, "KindReference", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+		initEReference(getKindReference_Target(), this.getKind(), null, "target", null, 0, 1, KindReference.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+
+		initEClass(kindCatalogEClass, KindCatalog.class, "KindCatalog", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+		initEReference(getKindCatalog_Kinds(), this.getKind(), null, "kinds", null, 0, -1, KindCatalog.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getKindCatalog_Catalogs(), this.getKindCatalog(), null, "catalogs", null, 0, -1, KindCatalog.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+
+		initEClass(classificationEClass, Classification.class, "Classification", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+		initEReference(getClassification_Kind(), this.getAbstractKind(), null, "kind", null, 0, 1, Classification.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		// Create resource
 		createResource(eNS_URI);
@@ -182,8 +375,6 @@ public class KindPackageImpl extends EPackageImpl implements KindPackage {
 		// Create annotations
 		// http://www.eclipse.org/emf/2002/GenModel
 		createGenModelAnnotations();
-		// http://www.eclipse.org/emf/2011/Xcore
-		createXcoreAnnotations();
 	}
 
 	/**
@@ -207,23 +398,29 @@ public class KindPackageImpl extends EPackageImpl implements KindPackage {
 			   "importOrganizing", "true",
 			   "basePackage", "org.nasdanika.sdk.runtime.models.core"
 		   });
-	}
-
-	/**
-	 * Initializes the annotations for <b>http://www.eclipse.org/emf/2011/Xcore</b>.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	protected void createXcoreAnnotations() {
-		String source = "http://www.eclipse.org/emf/2011/Xcore";
 		addAnnotation
-		  (this,
+		  (kindedEClass,
 		   source,
 		   new String[] {
-			   "Ecore", "http://www.eclipse.org/emf/2002/Ecore",
-			   "GenModel", "http://www.eclipse.org/emf/2002/GenModel",
-			   "Nasdanika", "urn:org.nasdanika"
+			   "documentation", "*\nAn element classified with kinds, in an order that matters when kinds configure."
+		   });
+		addAnnotation
+		  (abstractKindEClass,
+		   source,
+		   new String[] {
+			   "documentation", "*\nWhat a list of kinds holds: a kind defined in place, or a reference to one in a catalog."
+		   });
+		addAnnotation
+		  (getKind_Specializes(),
+		   source,
+		   new String[] {
+			   "documentation", "* The more general kinds. Several are allowed."
+		   });
+		addAnnotation
+		  (classificationEClass,
+		   source,
+		   new String[] {
+			   "documentation", "*\nA classification that holds in a region, such as a period: an occupancy of its subject. Ending\nit removes the layer that the changes of the kind added, since changes are overlays and not\nmutations."
 		   });
 	}
 

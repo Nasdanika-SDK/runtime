@@ -10,8 +10,7 @@
 )
 package org.nasdanika.sdk.runtime.models.core.role
 
-import org.nasdanika.sdk.runtime.models.core.NamedPeriod
-import org.nasdanika.sdk.runtime.models.core.Period
+import org.nasdanika.sdk.runtime.models.core.occupancy.Situated
 import org.nasdanika.sdk.runtime.models.core.StringIdentity
 import org.nasdanika.sdk.runtime.models.core.NamedElement
 
@@ -28,13 +27,13 @@ interface Undergoer {
     
 }
 
-class Role extends NamedPeriod {
+class Role extends NamedElement, Situated {
     
     contains RoleAssignment[] assignments 
     
 }
 
-class RoleAssignment extends Period {
+class RoleAssignment extends Situated {
     
     String comment
     
@@ -46,7 +45,7 @@ interface AbstractActor extends StringIdentity {
     
 }
 
-class Actor extends NamedPeriod, AbstractActor {
+class Actor extends NamedElement, Situated, AbstractActor {
     
 }
 
@@ -56,19 +55,19 @@ class ActorDomain extends NamedElement, AbstractActor {
     
 }
 
-// NxCore specializations
+// Core specializations
 
 /**
  * Content with roles. For example: author, editor
  */
-class Content extends org.nasdanika.models.nxcore.Content, Undergoer {
+class Content extends org.nasdanika.sdk.runtime.models.core.Content, Undergoer {
 	
 }
 
 /**
  * Section with roles. For example: author, editor
  */
-class Section extends org.nasdanika.models.nxcore.Section, Undergoer {
+class Section extends org.nasdanika.sdk.runtime.models.core.Section, Undergoer {
 	
 }
 

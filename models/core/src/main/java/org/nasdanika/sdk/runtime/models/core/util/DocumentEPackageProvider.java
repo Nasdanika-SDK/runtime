@@ -1,7 +1,7 @@
 package org.nasdanika.sdk.runtime.models.core.util;
 
 import org.eclipse.emf.ecore.EPackage;
-import org.nasdanika.sdk.roadmap.models.core.document.DocumentPackage;
+import org.nasdanika.sdk.runtime.models.core.document.DocumentPackage;
 
 /**
  * Registers the document nano-model as a service, so that a resource set finds it by its namespace.

@@ -11,8 +11,8 @@
 package org.nasdanika.sdk.runtime.models.core.iam
 
 import org.nasdanika.sdk.runtime.models.core.ModelElement
-import org.nasdanika.sdk.runtime.models.core.Period
-import org.nasdanika.sdk.runtime.models.core.NamedPeriod
+import org.nasdanika.sdk.runtime.models.core.occupancy.Situated
+import org.nasdanika.sdk.runtime.models.core.NamedElement
 import org.nasdanika.sdk.runtime.models.core.Evaluator
 
 
@@ -34,7 +34,7 @@ enum Effect {
  * implies its children (administer implies edit implies view, if so
  * modeled).
  */
-class Action extends ModelElement, Period {
+class Action extends ModelElement, Situated {
     contains Action[] children
 }
 
@@ -45,7 +45,7 @@ class Action extends ModelElement, Period {
  * assigned IAM roles and can carry subject-side permissions directly,
  * though permissions usually live on roles.
  */
-abstract class Subject extends ModelElement, Period {
+abstract class Subject extends ModelElement, Situated {
     refers Role[] roles
     contains Permission[] permissions
 }
@@ -110,7 +110,7 @@ class EngagedSubject extends Subject {
  * tiers. A realm is itself access controlled: who may administer the
  * realm is instance data, not a special mechanism.
  */
-class Realm extends NamedPeriod, AccessControlled {
+class Realm extends NamedElement, Situated, AccessControlled {
     contains Realm[] realms
     contains Subject[] subjects
     contains Action[] actions
@@ -122,7 +122,7 @@ class Realm extends NamedPeriod, AccessControlled {
  * Resource-side statement, contained in the protected element: who may
  * (or may not) do what, on which part of the element.
  */
-class AccessControlEntry extends ModelElement, Period {
+class AccessControlEntry extends ModelElement, Situated {
 	
     Effect effect
     /**
@@ -172,7 +172,7 @@ class AccessControlEntry extends ModelElement, Period {
  * Subject-side statement, contained in a subject (typically a Role):
  * what the subject may (or may not) do, on which resources.
  */
-class Permission extends ModelElement, Period {
+class Permission extends ModelElement, Situated {
 	
     Effect effect
     
@@ -218,14 +218,14 @@ interface AccessControlled {
 /**
  * Access controlled content, e.g. targeted for specific audiences
  */
-class Content extends org.nasdanika.models.role.Content, AccessControlled {
+class Content extends org.nasdanika.sdk.runtime.models.core.role.Content, AccessControlled {
 	
 }
 
 /**
  * Access controlled section, e.g. targeted for specific audiences
  */
-class Section extends org.nasdanika.models.role.Section, AccessControlled {
+class Section extends org.nasdanika.sdk.runtime.models.core.role.Section, AccessControlled {
 	
 }
 

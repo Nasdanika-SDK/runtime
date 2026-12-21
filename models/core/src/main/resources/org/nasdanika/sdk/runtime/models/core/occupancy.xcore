@@ -8,7 +8,6 @@
     operationReflection="true",
     importOrganizing="true"
 )
-package org.nasdanika.sdk.runtime.models.core.occupancy
 /*
  * Where and when: a subject occupies a box in dimensions.
  *

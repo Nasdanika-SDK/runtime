@@ -8,7 +8,6 @@
     operationReflection="true",
     importOrganizing="true"
 )
-package org.nasdanika.sdk.runtime.models.core.related
 /*
  * Relationships as model elements.
  *
@@ -20,7 +19,7 @@ package org.nasdanika.sdk.runtime.models.core.related
  * With Related in core, the architecture model has little left to define: elements, containment
  * and reified relationships are here.
  */
-package org.nasdanika.sdk.roadmap.models.core.related
+package org.nasdanika.sdk.runtime.models.core.related
 
 import org.eclipse.emf.ecore.EObject
 import org.nasdanika.sdk.runtime.models.core.ModelElement

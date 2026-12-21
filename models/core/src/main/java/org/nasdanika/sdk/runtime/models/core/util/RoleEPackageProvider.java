@@ -1,15 +1,15 @@
 package org.nasdanika.sdk.runtime.models.core.util;
 
 import org.eclipse.emf.ecore.EPackage;
-import org.nasdanika.sdk.roadmap.models.core.change.ChangePackage;
+import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
 
 /**
- * Registers the change nano-model as a service, so that a resource set finds it by its namespace.
+ * Registers the role nano-model as a service, so that a resource set finds it by its namespace.
  */
 public class RoleEPackageProvider {
 
 	public static EPackage provider() {
-		return ChangePackage.eINSTANCE;
+		return RolePackage.eINSTANCE;
 	}
 
 }

@@ -56,9 +56,53 @@ public class KindFactoryImpl extends EFactoryImpl implements KindFactory {
 	@Override
 	public EObject create(EClass eClass) {
 		switch (eClass.getClassifierID()) {
+			case KindPackage.KIND: return createKind();
+			case KindPackage.KIND_REFERENCE: return createKindReference();
+			case KindPackage.KIND_CATALOG: return createKindCatalog();
+			case KindPackage.CLASSIFICATION: return createClassification();
 			default:
 				throw new IllegalArgumentException("The class '" + eClass.getName() + "' is not a valid classifier");
 		}
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public Kind createKind() {
+		KindImpl kind = new KindImpl();
+		return kind;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public KindReference createKindReference() {
+		KindReferenceImpl kindReference = new KindReferenceImpl();
+		return kindReference;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public KindCatalog createKindCatalog() {
+		KindCatalogImpl kindCatalog = new KindCatalogImpl();
+		return kindCatalog;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public Classification createClassification() {
+		ClassificationImpl classification = new ClassificationImpl();
+		return classification;
 	}
 
 	/**
