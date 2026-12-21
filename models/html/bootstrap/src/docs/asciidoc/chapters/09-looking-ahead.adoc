@@ -6,7 +6,7 @@ Everything in this chapter is [.planned]#PLANNED#.
 === Documents
 
 A document model as a pivot: structure in the model, text in a named format.
-Markdown comes in through a ported model of its syntax, and documents go out as AsciiDoc, and as Bootstrap pages through the models of this book.
+Markdown comes in through the runtime's Markdown model, and documents go out as AsciiDoc, and as Bootstrap pages through the models of this book.
 
 === Documentation sites for models
 

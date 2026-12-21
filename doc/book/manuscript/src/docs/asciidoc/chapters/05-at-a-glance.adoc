@@ -127,6 +127,10 @@ The runtime is one Maven reactor in one Git repository, released as one unit wit
 | A subset of SVG as a model, for generated diagrams
 | `common`
 
+| `models/markdown`
+| Markdown documents as a model, with the position of every element in the text, loaded from `.md` files
+| `common`, Flexmark
+
 | `bom`, `all`
 | A bill of materials for consumers, and an aggregate of everything
 |
@@ -192,6 +196,7 @@ package "Models" {
   [presentation]
   [drawio] as drawiomodel
   [svg]
+  [markdown]
 }
 
 [volume] --> [common]
@@ -234,12 +239,13 @@ package "Models" {
 [drawiomodel] --> [presentation]
 [drawiomodel] --> [drawioapi]
 [svg] --> [common]
+[markdown] --> [common]
 ----
 
 Two things stand out.
 `common` sits under almost everything, which is why it is held to the strictest rule about what it may depend on.
 And most models do not depend on `common` at all: a model is EMF, and anything else is somebody else's concern.
-The exceptions need something only the runtime has: volumes, for the file and TypeScript models; telemetry, for the exporters and for layout with ELK; `DerivedSubsetEList`, for the slides of a presentation; and the Draw.io API and capabilities, for the resource factories of the Draw.io and SVG models; and the kinds of `widget`, for the formats of the HTML and React models, which are modules of their own beside the models.
+The exceptions need something only the runtime has: volumes, for the file and TypeScript models; telemetry, for the exporters and for layout with ELK; `DerivedSubsetEList`, for the slides of a presentation; and the Draw.io API and capabilities, for the resource factories of the Draw.io, SVG and Markdown models; and the kinds of `widget`, for the formats of the HTML and React models, which are modules of their own beside the models.
 
 === Three planes
 
@@ -492,7 +498,7 @@ runtime/
   cli-launcher/  bootstrap/  drawio/  drawio-playwright/
   models/
     core/  meta/  jvm/  file/  telemetry/  html/  typescript/  react/
-    diagram/  presentation/  drawio/  svg/
+    diagram/  presentation/  drawio/  svg/  markdown/
   tests/                multi-module tests and a demo CLI assembly
   doc/
     book/
@@ -507,7 +513,7 @@ Each model module keeps its Xcore source under `src/main/resources`, its generat
 The capabilities in this book are at three stages, and every chapter labels them.
 In short, as of {runtime-version}:
 
-[.available]#AVAILABLE#:: Resource sets configured from services, all resource formats, generic type matching and adaptation, the flow utilities, the pump and the transformer, bindings and reactive collections, waypoints with state, realms, spans and observation, the capability framework, runtime telemetry with live publishing, telemetry and change recording as models, volumes over directories with HTTP and WebDAV serving, commands as capabilities with generic wiring, the launcher and the bootstrap, the Groovy DSL, the core, Meta, JVM, telemetry, HTML, Bootstrap, TypeScript and React models with their generators, Meta's text syntax, validator, glossary and agent skill, the harness and browser walk-throughs with video, the Draw.io API and rendering with Draw.io's viewer, the diagram, Draw.io and SVG models, layout with ELK, and widgets: one view in Markdown, GitHub Flavored Markdown and on a terminal, with TamboUI and screenshots, and in HTML, Bootstrap, React and React Bootstrap.
+[.available]#AVAILABLE#:: Resource sets configured from services, all resource formats, generic type matching and adaptation, the flow utilities, the pump and the transformer, bindings and reactive collections, waypoints with state, realms, spans and observation, the capability framework, runtime telemetry with live publishing, telemetry and change recording as models, volumes over directories with HTTP and WebDAV serving, commands as capabilities with generic wiring, the launcher and the bootstrap, the Groovy DSL, the core, Meta, JVM, telemetry, HTML, Bootstrap, TypeScript and React models with their generators, Meta's text syntax, validator, glossary and agent skill, the harness and browser walk-throughs with video, the Draw.io API and rendering with Draw.io's viewer, the diagram, Draw.io, SVG and Markdown models, layout with ELK, and widgets: one view in Markdown, GitHub Flavored Markdown and on a terminal, with TamboUI and screenshots, and in HTML, Bootstrap, React and React Bootstrap.
 [.sketch]#SKETCH#:: `Operator`, a contract for units of processing with input, output and error ports; Nasdanika Commander and Nasdanika Explorer, prototypes of applications in a terminal; the file model;
  the presentation model; the reflective operations of Meta's `Object`; Meta's facets, recorded as annotations until the core model has them; the JVM model's loaders (the book shows a minimal one).
 [.planned]#PLANNED#:: Everything in <<vision>>: the polymorphic UI in React, representations and views over mounted volumes, the inference and tool models, MCP, query languages, executable graphs with state in Git.

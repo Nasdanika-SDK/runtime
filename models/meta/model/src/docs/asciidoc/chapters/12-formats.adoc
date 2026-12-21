@@ -26,7 +26,7 @@ Nothing converts from one format to another directly, so a new input format work
 | Classes as boxes and relationships as connections, so the shape of the domain is seen. The diagram is the source, not a picture of it, and it is what a workshop draws anyway
 | Attributes clutter boxes. Types and multiplicities are awkward to draw. Layout takes effort, and the XML of a diagram diffs noisily
 
-| *Markdown* (https://github.com/Nasdanika-Templates/markdown-ecore-doc[template]) [.planned]#PLANNED#
+| *Markdown*, `.nmeta.md`, on the runtime's Markdown model (https://github.com/Nasdanika-Templates/markdown-ecore-doc[template] for Ecore) [.planned]#PLANNED#
 | Prose first: definitions, examples and rationale read naturally. Renders on every Git host, and diffs well
 | Structure by headings and tables, which are easy to break. Tables of many attributes are unwieldy
 

@@ -3,7 +3,7 @@
 	nsPrefix="org.nasdanika.sdk.runtime.models.markdown"	
 )
 @GenModel(
-    modelDirectory="/org.nasdanika.sdk.runtime.models.markdown.model/src-gen",
+    modelDirectory="/org.nasdanika.sdk.runtime.models.markdown/src-gen",
     featureDelegation="Dynamic",
     complianceLevel="25",
     suppressGenModelAnnotations="false",

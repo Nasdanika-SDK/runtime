@@ -1505,7 +1505,7 @@ public class MarkdownPackageImpl extends EPackageImpl implements MarkdownPackage
 		  (this,
 		   source,
 		   new String[] {
-			   "modelDirectory", "/org.nasdanika.sdk.runtime.models.markdown.model/src-gen",
+			   "modelDirectory", "/org.nasdanika.sdk.runtime.models.markdown/src-gen",
 			   "featureDelegation", "Dynamic",
 			   "complianceLevel", "25",
 			   "suppressGenModelAnnotations", "false",
