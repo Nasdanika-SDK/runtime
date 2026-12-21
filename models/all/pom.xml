@@ -128,12 +128,8 @@
 		</dependency>
 
 		<dependency>
-			<groupId>org.nasdanika.sdk.runtime.models.markdown</groupId>
-			<artifactId>model</artifactId>				
-		</dependency>
-		<dependency>
-			<groupId>org.nasdanika.sdk.runtime.models.markdown</groupId>
-			<artifactId>handlers</artifactId>				
+			<groupId>org.nasdanika.sdk.runtime.models</groupId>
+			<artifactId>markdown</artifactId>				
 		</dependency>
 	</dependencies>
 	

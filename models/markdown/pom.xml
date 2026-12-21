@@ -1,17 +1,34 @@
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+﻿<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 	<parent>
 		<groupId>org.nasdanika.sdk.runtime.models</groupId>
-		<artifactId>parent</artifactId>
 		<version>2027.2.0-SNAPSHOT</version>
+		<artifactId>parent</artifactId>
 		<relativePath>..</relativePath>
 	</parent>
-	<groupId>org.nasdanika.sdk.runtime.models.markdown</groupId>
-	<artifactId>parent</artifactId>
-	<packaging>pom</packaging>
-	<name>Nasdanika SDK Markdown Model</name>
-	<description>Model</description>
+	<artifactId>markdown</artifactId>
+	<packaging>jar</packaging>
+	<name>Nasdanika SDK Runtime Markdown Model</name>
+	<description>
+		Markdown as an EMF model: headings, paragraphs, fenced divs, lists, tables, code blocks and links
+		with their attributes and offsets in the text. Parsed with Flexmark, .md resources are loaded as
+		documents of the model.
+	</description>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.eclipse.xtext</groupId>
+				<artifactId>xtext-maven-plugin</artifactId>
+			</plugin>
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>build-helper-maven-plugin</artifactId>
+			</plugin>
+		</plugins>
+	</build>
 
 	<dependencyManagement>
 		<dependencies>
@@ -24,9 +41,63 @@
 			</dependency>
 		</dependencies>
 	</dependencyManagement>	
-	
-	<modules>
-		<module>model</module>
-		<module>handlers</module>
-	</modules>
+
+	<dependencies>
+		<dependency>
+			<groupId>org.nasdanika.sdk.runtime</groupId>
+			<artifactId>common</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.eclipse.emf</groupId>
+			<artifactId>org.eclipse.emf.ecore</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.eclipse.xtext</groupId>
+			<artifactId>org.eclipse.xtext.xbase.lib</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.eclipse.emf</groupId>
+			<artifactId>org.eclipse.emf.ecore.xcore.lib</artifactId>
+		</dependency>
+		<dependency>
+		    <groupId>com.vladsch.flexmark</groupId>
+		    <artifactId>flexmark</artifactId>
+		</dependency>		
+		<dependency>
+		    <groupId>com.vladsch.flexmark</groupId>
+		    <artifactId>flexmark-util-ast</artifactId>
+		</dependency>		
+		<dependency>
+		    <groupId>com.vladsch.flexmark</groupId>
+		    <artifactId>flexmark-util-data</artifactId>
+		</dependency>		
+		<dependency>
+		    <groupId>com.vladsch.flexmark</groupId>
+		    <artifactId>flexmark-ext-attributes</artifactId>
+		</dependency>		
+		<dependency>
+		    <groupId>com.vladsch.flexmark</groupId>
+		    <artifactId>flexmark-ext-tables</artifactId>
+		</dependency>		
+		<dependency>
+		    <groupId>com.vladsch.flexmark</groupId>
+		    <artifactId>flexmark-ext-definition</artifactId>
+		</dependency>		
+		<dependency>
+		    <groupId>com.vladsch.flexmark</groupId>
+		    <artifactId>flexmark-ext-gfm-tasklist</artifactId>
+		</dependency>
+		<dependency>
+		    <groupId>com.vladsch.flexmark</groupId>
+		    <artifactId>flexmark-util-visitor</artifactId>
+		</dependency>
+		<dependency>
+		    <groupId>com.vladsch.flexmark</groupId>
+		    <artifactId>flexmark-util-sequence</artifactId>
+		</dependency>
+		<dependency>
+		    <groupId>com.vladsch.flexmark</groupId>
+		    <artifactId>flexmark-util-collection</artifactId>
+		</dependency>
+	</dependencies>
 </project>

@@ -189,16 +189,10 @@
 			</dependency>
 
 			<dependency>
-				<groupId>org.nasdanika.sdk.runtime.models.markdown</groupId>
+				<groupId>org.nasdanika.sdk.runtime.models</groupId>
 				<version>${revision}</version>
-				<artifactId>model</artifactId>				
+				<artifactId>markdown</artifactId>				
 			</dependency>
-			<dependency>
-				<groupId>org.nasdanika.sdk.runtime.models.markdown</groupId>
-				<version>${revision}</version>
-				<artifactId>handlers</artifactId>				
-			</dependency>
-
 	    </dependencies>
 	</dependencyManagement>
 	
