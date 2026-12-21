@@ -18,12 +18,11 @@ import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
 
 import org.eclipse.emf.ecore.util.InternalEList;
 
-import org.nasdanika.sdk.runtime.models.core.Content;
+import org.nasdanika.sdk.runtime.models.core.AbstractDocument;
 import org.nasdanika.sdk.runtime.models.core.CorePackage;
 import org.nasdanika.sdk.runtime.models.core.ExpressionEvaluator;
 import org.nasdanika.sdk.runtime.models.core.Marked;
 import org.nasdanika.sdk.runtime.models.core.Marker;
-import org.nasdanika.sdk.runtime.models.core.Section;
 
 /**
  * <!-- begin-user-doc -->
@@ -34,10 +33,7 @@ import org.nasdanika.sdk.runtime.models.core.Section;
  * </p>
  * <ul>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.ExpressionEvaluatorImpl#getDocumentation <em>Documentation</em>}</li>
- *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.ExpressionEvaluatorImpl#getDocRef <em>Doc Ref</em>}</li>
- *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.ExpressionEvaluatorImpl#getDocFormat <em>Doc Format</em>}</li>
- *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.ExpressionEvaluatorImpl#getDocContents <em>Doc Contents</em>}</li>
- *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.ExpressionEvaluatorImpl#getDocSections <em>Doc Sections</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.ExpressionEvaluatorImpl#getDocuments <em>Documents</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.ExpressionEvaluatorImpl#getMarkers <em>Markers</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.ExpressionEvaluatorImpl#getExpression <em>Expression</em>}</li>
  * </ul>
@@ -45,36 +41,6 @@ import org.nasdanika.sdk.runtime.models.core.Section;
  * @generated
  */
 public class ExpressionEvaluatorImpl extends MinimalEObjectImpl.Container implements ExpressionEvaluator {
-	/**
-	 * The default value of the '{@link #getDocumentation() <em>Documentation</em>}' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @see #getDocumentation()
-	 * @generated
-	 * @ordered
-	 */
-	protected static final String DOCUMENTATION_EDEFAULT = null;
-
-	/**
-	 * The default value of the '{@link #getDocRef() <em>Doc Ref</em>}' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @see #getDocRef()
-	 * @generated
-	 * @ordered
-	 */
-	protected static final String DOC_REF_EDEFAULT = null;
-
-	/**
-	 * The default value of the '{@link #getDocFormat() <em>Doc Format</em>}' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @see #getDocFormat()
-	 * @generated
-	 * @ordered
-	 */
-	protected static final String DOC_FORMAT_EDEFAULT = null;
-
 	/**
 	 * The default value of the '{@link #getExpression() <em>Expression</em>}' attribute.
 	 * <!-- begin-user-doc -->
@@ -119,8 +85,8 @@ public class ExpressionEvaluatorImpl extends MinimalEObjectImpl.Container implem
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public String getDocumentation() {
-		return (String)eDynamicGet(CorePackage.EXPRESSION_EVALUATOR__DOCUMENTATION, CorePackage.Literals.DOCUMENTED__DOCUMENTATION, true, true);
+	public AbstractDocument getDocumentation() {
+		return (AbstractDocument)eDynamicGet(CorePackage.EXPRESSION_EVALUATOR__DOCUMENTATION, CorePackage.Literals.DOCUMENTED__DOCUMENTATION, true, true);
 	}
 
 	/**
@@ -128,7 +94,26 @@ public class ExpressionEvaluatorImpl extends MinimalEObjectImpl.Container implem
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public void setDocumentation(String newDocumentation) {
+	public AbstractDocument basicGetDocumentation() {
+		return (AbstractDocument)eDynamicGet(CorePackage.EXPRESSION_EVALUATOR__DOCUMENTATION, CorePackage.Literals.DOCUMENTED__DOCUMENTATION, false, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public NotificationChain basicSetDocumentation(AbstractDocument newDocumentation, NotificationChain msgs) {
+		msgs = eDynamicInverseAdd((InternalEObject)newDocumentation, CorePackage.EXPRESSION_EVALUATOR__DOCUMENTATION, msgs);
+		return msgs;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public void setDocumentation(AbstractDocument newDocumentation) {
 		eDynamicSet(CorePackage.EXPRESSION_EVALUATOR__DOCUMENTATION, CorePackage.Literals.DOCUMENTED__DOCUMENTATION, newDocumentation);
 	}
 
@@ -137,55 +122,9 @@ public class ExpressionEvaluatorImpl extends MinimalEObjectImpl.Container implem
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public String getDocRef() {
-		return (String)eDynamicGet(CorePackage.EXPRESSION_EVALUATOR__DOC_REF, CorePackage.Literals.DOCUMENTED__DOC_REF, true, true);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public void setDocRef(String newDocRef) {
-		eDynamicSet(CorePackage.EXPRESSION_EVALUATOR__DOC_REF, CorePackage.Literals.DOCUMENTED__DOC_REF, newDocRef);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public String getDocFormat() {
-		return (String)eDynamicGet(CorePackage.EXPRESSION_EVALUATOR__DOC_FORMAT, CorePackage.Literals.DOCUMENTED__DOC_FORMAT, true, true);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public void setDocFormat(String newDocFormat) {
-		eDynamicSet(CorePackage.EXPRESSION_EVALUATOR__DOC_FORMAT, CorePackage.Literals.DOCUMENTED__DOC_FORMAT, newDocFormat);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
 	@SuppressWarnings("unchecked")
-	public EList<Content> getDocContents() {
-		return (EList<Content>)eDynamicGet(CorePackage.EXPRESSION_EVALUATOR__DOC_CONTENTS, CorePackage.Literals.DOCUMENTED__DOC_CONTENTS, true, true);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	@SuppressWarnings("unchecked")
-	public EList<Section> getDocSections() {
-		return (EList<Section>)eDynamicGet(CorePackage.EXPRESSION_EVALUATOR__DOC_SECTIONS, CorePackage.Literals.DOCUMENTED__DOC_SECTIONS, true, true);
+	public EList<AbstractDocument> getDocuments() {
+		return (EList<AbstractDocument>)eDynamicGet(CorePackage.EXPRESSION_EVALUATOR__DOCUMENTS, CorePackage.Literals.DOCUMENTED__DOCUMENTS, true, true);
 	}
 
 	/**
@@ -259,13 +198,31 @@ public class ExpressionEvaluatorImpl extends MinimalEObjectImpl.Container implem
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
+	public String getDocumentationText() {
+		return org.nasdanika.sdk.runtime.models.core.util.DocumentSupport.getDocumentationText(this);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public void setDocumentation(final String text) {
+		org.nasdanika.sdk.runtime.models.core.util.DocumentSupport.setDocumentation(this, text);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
 	@Override
 	public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs) {
 		switch (featureID) {
-			case CorePackage.EXPRESSION_EVALUATOR__DOC_CONTENTS:
-				return ((InternalEList<?>)getDocContents()).basicRemove(otherEnd, msgs);
-			case CorePackage.EXPRESSION_EVALUATOR__DOC_SECTIONS:
-				return ((InternalEList<?>)getDocSections()).basicRemove(otherEnd, msgs);
+			case CorePackage.EXPRESSION_EVALUATOR__DOCUMENTATION:
+				return basicSetDocumentation(null, msgs);
+			case CorePackage.EXPRESSION_EVALUATOR__DOCUMENTS:
+				return ((InternalEList<?>)getDocuments()).basicRemove(otherEnd, msgs);
 			case CorePackage.EXPRESSION_EVALUATOR__MARKERS:
 				return ((InternalEList<?>)getMarkers()).basicRemove(otherEnd, msgs);
 		}
@@ -281,15 +238,10 @@ public class ExpressionEvaluatorImpl extends MinimalEObjectImpl.Container implem
 	public Object eGet(int featureID, boolean resolve, boolean coreType) {
 		switch (featureID) {
 			case CorePackage.EXPRESSION_EVALUATOR__DOCUMENTATION:
-				return getDocumentation();
-			case CorePackage.EXPRESSION_EVALUATOR__DOC_REF:
-				return getDocRef();
-			case CorePackage.EXPRESSION_EVALUATOR__DOC_FORMAT:
-				return getDocFormat();
-			case CorePackage.EXPRESSION_EVALUATOR__DOC_CONTENTS:
-				return getDocContents();
-			case CorePackage.EXPRESSION_EVALUATOR__DOC_SECTIONS:
-				return getDocSections();
+				if (resolve) return getDocumentation();
+				return basicGetDocumentation();
+			case CorePackage.EXPRESSION_EVALUATOR__DOCUMENTS:
+				return getDocuments();
 			case CorePackage.EXPRESSION_EVALUATOR__MARKERS:
 				return getMarkers();
 			case CorePackage.EXPRESSION_EVALUATOR__EXPRESSION:
@@ -308,21 +260,11 @@ public class ExpressionEvaluatorImpl extends MinimalEObjectImpl.Container implem
 	public void eSet(int featureID, Object newValue) {
 		switch (featureID) {
 			case CorePackage.EXPRESSION_EVALUATOR__DOCUMENTATION:
-				setDocumentation((String)newValue);
+				setDocumentation((AbstractDocument)newValue);
 				return;
-			case CorePackage.EXPRESSION_EVALUATOR__DOC_REF:
-				setDocRef((String)newValue);
-				return;
-			case CorePackage.EXPRESSION_EVALUATOR__DOC_FORMAT:
-				setDocFormat((String)newValue);
-				return;
-			case CorePackage.EXPRESSION_EVALUATOR__DOC_CONTENTS:
-				getDocContents().clear();
-				getDocContents().addAll((Collection<? extends Content>)newValue);
-				return;
-			case CorePackage.EXPRESSION_EVALUATOR__DOC_SECTIONS:
-				getDocSections().clear();
-				getDocSections().addAll((Collection<? extends Section>)newValue);
+			case CorePackage.EXPRESSION_EVALUATOR__DOCUMENTS:
+				getDocuments().clear();
+				getDocuments().addAll((Collection<? extends AbstractDocument>)newValue);
 				return;
 			case CorePackage.EXPRESSION_EVALUATOR__MARKERS:
 				getMarkers().clear();
@@ -344,19 +286,10 @@ public class ExpressionEvaluatorImpl extends MinimalEObjectImpl.Container implem
 	public void eUnset(int featureID) {
 		switch (featureID) {
 			case CorePackage.EXPRESSION_EVALUATOR__DOCUMENTATION:
-				setDocumentation(DOCUMENTATION_EDEFAULT);
+				setDocumentation((AbstractDocument)null);
 				return;
-			case CorePackage.EXPRESSION_EVALUATOR__DOC_REF:
-				setDocRef(DOC_REF_EDEFAULT);
-				return;
-			case CorePackage.EXPRESSION_EVALUATOR__DOC_FORMAT:
-				setDocFormat(DOC_FORMAT_EDEFAULT);
-				return;
-			case CorePackage.EXPRESSION_EVALUATOR__DOC_CONTENTS:
-				getDocContents().clear();
-				return;
-			case CorePackage.EXPRESSION_EVALUATOR__DOC_SECTIONS:
-				getDocSections().clear();
+			case CorePackage.EXPRESSION_EVALUATOR__DOCUMENTS:
+				getDocuments().clear();
 				return;
 			case CorePackage.EXPRESSION_EVALUATOR__MARKERS:
 				getMarkers().clear();
@@ -377,15 +310,9 @@ public class ExpressionEvaluatorImpl extends MinimalEObjectImpl.Container implem
 	public boolean eIsSet(int featureID) {
 		switch (featureID) {
 			case CorePackage.EXPRESSION_EVALUATOR__DOCUMENTATION:
-				return DOCUMENTATION_EDEFAULT == null ? getDocumentation() != null : !DOCUMENTATION_EDEFAULT.equals(getDocumentation());
-			case CorePackage.EXPRESSION_EVALUATOR__DOC_REF:
-				return DOC_REF_EDEFAULT == null ? getDocRef() != null : !DOC_REF_EDEFAULT.equals(getDocRef());
-			case CorePackage.EXPRESSION_EVALUATOR__DOC_FORMAT:
-				return DOC_FORMAT_EDEFAULT == null ? getDocFormat() != null : !DOC_FORMAT_EDEFAULT.equals(getDocFormat());
-			case CorePackage.EXPRESSION_EVALUATOR__DOC_CONTENTS:
-				return !getDocContents().isEmpty();
-			case CorePackage.EXPRESSION_EVALUATOR__DOC_SECTIONS:
-				return !getDocSections().isEmpty();
+				return basicGetDocumentation() != null;
+			case CorePackage.EXPRESSION_EVALUATOR__DOCUMENTS:
+				return !getDocuments().isEmpty();
 			case CorePackage.EXPRESSION_EVALUATOR__MARKERS:
 				return !getMarkers().isEmpty();
 			case CorePackage.EXPRESSION_EVALUATOR__EXPRESSION:
@@ -443,6 +370,11 @@ public class ExpressionEvaluatorImpl extends MinimalEObjectImpl.Container implem
 				return evaluate((Map<String, Object>)arguments.get(0));
 			case CorePackage.EXPRESSION_EVALUATOR___EVALUATE:
 				return evaluate();
+			case CorePackage.EXPRESSION_EVALUATOR___GET_DOCUMENTATION_TEXT:
+				return getDocumentationText();
+			case CorePackage.EXPRESSION_EVALUATOR___SET_DOCUMENTATION__STRING:
+				setDocumentation((String)arguments.get(0));
+				return null;
 		}
 		return super.eInvoke(operationID, arguments);
 	}

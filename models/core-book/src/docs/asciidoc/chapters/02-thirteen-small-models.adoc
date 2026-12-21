@@ -152,7 +152,7 @@ What acts on the structure is another matter, and it is uneven.
 | Nothing signs or encrypts [.planned]#PLANNED#. <<seals>> does both with what is in the JDK, as a demonstration.
 
 | `lifecycle`
-| Nothing moves an element or checks a guard [.planned]#PLANNED#.
+| Computing the stages that an element is in. Nothing moves an element or checks a guard yet [.planned]#PLANNED#.
 
 | `document`
 | The `document` module writes documents as AsciiDoc, and makes references of models as documents. Other formats are [.planned]#PLANNED#.
@@ -164,3 +164,12 @@ What acts on the structure is another matter, and it is uneven.
 That is less of a gap than it looks, for a reason that has to do with how such models are used.
 Most of the value of writing down who owns a policy is in the writing down, and in being able to ask.
 The rest can come one model at a time, from the runtime or from you.
+
+=== How settled they are
+
+The work goes into `document` now, and into `core`, `enterprise` and `chart` as far as documents need them.
+The others are here to be used and to be argued with, and they are not settled.
+They will be reworked one at a time, when something needs them: `related`, `occupancy` and `kind` first, and `role`, `iam`, `seal` and `lifecycle` after them.
+
+A rework can change classes and features.
+If you build on one of them, keep its version in mind, and tell me what you use it for, since that decides which one is next.

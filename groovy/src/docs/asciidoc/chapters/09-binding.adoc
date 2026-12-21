@@ -56,6 +56,10 @@ The order matters, and it is what makes the four forms work together.
 A value is tried as a *type name* first, which is why `evaluator('GroovyEvaluator')` names a type; then it is offered to `create`; and only if `create` declines is it read as a *selector*, a path or a URI.
 So a reference whose handler creates elements from strings no longer takes path selectors: it has become a reference to values, which is the point.
 
+A metamodel can have a short form of its own, for every handler.
+If a class has an operation that is named as the setter of a containment reference and takes one string, a string goes to that operation when `create` declines it.
+The runtime's core model does this for documentation: `setDocumentation(String)` makes a document of a text, so `documentation 'In *Markdown*.'` works in the script of any model built on it.
+
 Two more hooks can be overridden: `bindings()`, names added to the script's bindings, which override everything else, for example a client for the system a script loads its data from; and `mark(element, feature, line, column)`, called with where each element and feature value was authored, for hyperlinked diagnostics or navigation back to the source.
 
 === The capability factory

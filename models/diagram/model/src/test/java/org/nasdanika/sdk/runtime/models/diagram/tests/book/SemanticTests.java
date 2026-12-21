@@ -58,7 +58,7 @@ public class SemanticTests {
 		assertThat(nodes).hasSize(13);
 		Node node = nodes.stream().filter(n -> "Node".equals(n.getName())).findFirst().orElseThrow();
 		assertThat(node.getAttributes().map()).containsEntry("package", "diagram"); // <1>
-		assertThat(node.getDocumentation()).isEqualTo("A shape with bounds and ports");
+		assertThat(node.getDocumentationText()).isEqualTo("A shape with bounds and ports");
 		assertThat(node.getOutgoingConnections()) // <2>
 			.extracting(DiagramElement::getName)
 			.contains("ports", "bounds");

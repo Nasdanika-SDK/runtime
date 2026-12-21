@@ -12,6 +12,7 @@ import org.example.library.*;
 import org.nasdanika.sdk.runtime.models.core.Documented;
 import org.nasdanika.sdk.runtime.models.core.Marked;
 import org.nasdanika.sdk.runtime.models.core.ModelElement;
+import org.nasdanika.sdk.runtime.models.core.Named;
 import org.nasdanika.sdk.runtime.models.core.NamedElement;
 import org.nasdanika.sdk.runtime.models.core.Referrable;
 import org.nasdanika.sdk.runtime.models.core.StringIdentity;
@@ -78,6 +79,7 @@ public class LibrarySwitch<T> extends Switch<T> {
 				T result = caseLibrary(library);
 				if (result == null) result = caseNamedElement(library);
 				if (result == null) result = caseModelElement(library);
+				if (result == null) result = caseNamed(library);
 				if (result == null) result = caseStringIdentity(library);
 				if (result == null) result = caseDocumented(library);
 				if (result == null) result = caseMarked(library);
@@ -90,6 +92,7 @@ public class LibrarySwitch<T> extends Switch<T> {
 				T result = caseAuthor(author);
 				if (result == null) result = caseNamedElement(author);
 				if (result == null) result = caseModelElement(author);
+				if (result == null) result = caseNamed(author);
 				if (result == null) result = caseStringIdentity(author);
 				if (result == null) result = caseDocumented(author);
 				if (result == null) result = caseMarked(author);
@@ -102,6 +105,7 @@ public class LibrarySwitch<T> extends Switch<T> {
 				T result = caseBook(book);
 				if (result == null) result = caseNamedElement(book);
 				if (result == null) result = caseModelElement(book);
+				if (result == null) result = caseNamed(book);
 				if (result == null) result = caseStringIdentity(book);
 				if (result == null) result = caseDocumented(book);
 				if (result == null) result = caseMarked(book);
@@ -230,6 +234,21 @@ public class LibrarySwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseModelElement(ModelElement object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Named</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Named</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseNamed(Named object) {
 		return null;
 	}
 

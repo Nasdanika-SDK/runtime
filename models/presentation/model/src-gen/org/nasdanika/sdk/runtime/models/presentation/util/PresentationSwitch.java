@@ -11,6 +11,7 @@ import org.nasdanika.sdk.runtime.models.core.Attributed;
 import org.nasdanika.sdk.runtime.models.core.Documented;
 import org.nasdanika.sdk.runtime.models.core.Marked;
 import org.nasdanika.sdk.runtime.models.core.ModelElement;
+import org.nasdanika.sdk.runtime.models.core.Named;
 import org.nasdanika.sdk.runtime.models.core.NamedElement;
 import org.nasdanika.sdk.runtime.models.core.Referrable;
 import org.nasdanika.sdk.runtime.models.core.StringIdentity;
@@ -88,6 +89,7 @@ public class PresentationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseNamedElement(presentation);
 				if (result == null) result = caseAttributed(presentation);
 				if (result == null) result = caseModelElement(presentation);
+				if (result == null) result = caseNamed(presentation);
 				if (result == null) result = caseStringIdentity(presentation);
 				if (result == null) result = caseDocumented(presentation);
 				if (result == null) result = caseMarked(presentation);
@@ -103,6 +105,7 @@ public class PresentationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseNamedElement(slide);
 				if (result == null) result = caseAttributed(slide);
 				if (result == null) result = caseModelElement(slide);
+				if (result == null) result = caseNamed(slide);
 				if (result == null) result = caseStringIdentity(slide);
 				if (result == null) result = caseDocumented(slide);
 				if (result == null) result = caseMarked(slide);
@@ -119,6 +122,7 @@ public class PresentationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseNamedElement(masterSlide);
 				if (result == null) result = caseAttributed(masterSlide);
 				if (result == null) result = caseModelElement(masterSlide);
+				if (result == null) result = caseNamed(masterSlide);
 				if (result == null) result = caseStringIdentity(masterSlide);
 				if (result == null) result = caseDocumented(masterSlide);
 				if (result == null) result = caseMarked(masterSlide);
@@ -141,6 +145,7 @@ public class PresentationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseNamedElement(shape);
 				if (result == null) result = caseAttributed(shape);
 				if (result == null) result = caseModelElement(shape);
+				if (result == null) result = caseNamed(shape);
 				if (result == null) result = caseStringIdentity(shape);
 				if (result == null) result = caseDocumented(shape);
 				if (result == null) result = caseMarked(shape);
@@ -158,6 +163,7 @@ public class PresentationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseNamedElement(groupShape);
 				if (result == null) result = caseAttributed(groupShape);
 				if (result == null) result = caseModelElement(groupShape);
+				if (result == null) result = caseNamed(groupShape);
 				if (result == null) result = caseStringIdentity(groupShape);
 				if (result == null) result = caseDocumented(groupShape);
 				if (result == null) result = caseMarked(groupShape);
@@ -175,6 +181,7 @@ public class PresentationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseNamedElement(textShape);
 				if (result == null) result = caseAttributed(textShape);
 				if (result == null) result = caseModelElement(textShape);
+				if (result == null) result = caseNamed(textShape);
 				if (result == null) result = caseStringIdentity(textShape);
 				if (result == null) result = caseDocumented(textShape);
 				if (result == null) result = caseMarked(textShape);
@@ -204,6 +211,7 @@ public class PresentationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseNamedElement(imageShape);
 				if (result == null) result = caseAttributed(imageShape);
 				if (result == null) result = caseModelElement(imageShape);
+				if (result == null) result = caseNamed(imageShape);
 				if (result == null) result = caseStringIdentity(imageShape);
 				if (result == null) result = caseDocumented(imageShape);
 				if (result == null) result = caseMarked(imageShape);
@@ -221,6 +229,7 @@ public class PresentationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseNamedElement(mediaShape);
 				if (result == null) result = caseAttributed(mediaShape);
 				if (result == null) result = caseModelElement(mediaShape);
+				if (result == null) result = caseNamed(mediaShape);
 				if (result == null) result = caseStringIdentity(mediaShape);
 				if (result == null) result = caseDocumented(mediaShape);
 				if (result == null) result = caseMarked(mediaShape);
@@ -238,6 +247,7 @@ public class PresentationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseNamedElement(tableShape);
 				if (result == null) result = caseAttributed(tableShape);
 				if (result == null) result = caseModelElement(tableShape);
+				if (result == null) result = caseNamed(tableShape);
 				if (result == null) result = caseStringIdentity(tableShape);
 				if (result == null) result = caseDocumented(tableShape);
 				if (result == null) result = caseMarked(tableShape);
@@ -265,6 +275,7 @@ public class PresentationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseNamedElement(connectorShape);
 				if (result == null) result = caseAttributed(connectorShape);
 				if (result == null) result = caseModelElement(connectorShape);
+				if (result == null) result = caseNamed(connectorShape);
 				if (result == null) result = caseStringIdentity(connectorShape);
 				if (result == null) result = caseDocumented(connectorShape);
 				if (result == null) result = caseMarked(connectorShape);
@@ -573,6 +584,21 @@ public class PresentationSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseModelElement(ModelElement object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Named</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Named</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseNamed(Named object) {
 		return null;
 	}
 

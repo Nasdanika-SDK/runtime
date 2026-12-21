@@ -137,7 +137,7 @@ public interface ChangePackage extends EPackage {
 	int ABSTRACT_CHANGE__ID = CorePackage.MODEL_ELEMENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -146,40 +146,13 @@ public interface ChangePackage extends EPackage {
 	int ABSTRACT_CHANGE__DOCUMENTATION = CorePackage.MODEL_ELEMENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_CHANGE__DOC_REF = CorePackage.MODEL_ELEMENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int ABSTRACT_CHANGE__DOC_FORMAT = CorePackage.MODEL_ELEMENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int ABSTRACT_CHANGE__DOC_CONTENTS = CorePackage.MODEL_ELEMENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int ABSTRACT_CHANGE__DOC_SECTIONS = CorePackage.MODEL_ELEMENT__DOC_SECTIONS;
+	int ABSTRACT_CHANGE__DOCUMENTS = CorePackage.MODEL_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -236,6 +209,24 @@ public interface ChangePackage extends EPackage {
 	int ABSTRACT_CHANGE___GET_REFERRERS__EREFERENCE = CorePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_CHANGE___GET_DOCUMENTATION_TEXT = CorePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_CHANGE___SET_DOCUMENTATION__STRING = CorePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Abstract Change</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -264,7 +255,7 @@ public interface ChangePackage extends EPackage {
 	int CHANGE_SET__ID = ABSTRACT_CHANGE__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -273,40 +264,13 @@ public interface ChangePackage extends EPackage {
 	int CHANGE_SET__DOCUMENTATION = ABSTRACT_CHANGE__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int CHANGE_SET__DOC_REF = ABSTRACT_CHANGE__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CHANGE_SET__DOC_FORMAT = ABSTRACT_CHANGE__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CHANGE_SET__DOC_CONTENTS = ABSTRACT_CHANGE__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CHANGE_SET__DOC_SECTIONS = ABSTRACT_CHANGE__DOC_SECTIONS;
+	int CHANGE_SET__DOCUMENTS = ABSTRACT_CHANGE__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -372,6 +336,24 @@ public interface ChangePackage extends EPackage {
 	int CHANGE_SET___GET_REFERRERS__EREFERENCE = ABSTRACT_CHANGE___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CHANGE_SET___GET_DOCUMENTATION_TEXT = ABSTRACT_CHANGE___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CHANGE_SET___SET_DOCUMENTATION__STRING = ABSTRACT_CHANGE___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Set</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -400,7 +382,7 @@ public interface ChangePackage extends EPackage {
 	int CHANGE_REFERENCE__ID = ABSTRACT_CHANGE__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -409,40 +391,13 @@ public interface ChangePackage extends EPackage {
 	int CHANGE_REFERENCE__DOCUMENTATION = ABSTRACT_CHANGE__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int CHANGE_REFERENCE__DOC_REF = ABSTRACT_CHANGE__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CHANGE_REFERENCE__DOC_FORMAT = ABSTRACT_CHANGE__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CHANGE_REFERENCE__DOC_CONTENTS = ABSTRACT_CHANGE__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CHANGE_REFERENCE__DOC_SECTIONS = ABSTRACT_CHANGE__DOC_SECTIONS;
+	int CHANGE_REFERENCE__DOCUMENTS = ABSTRACT_CHANGE__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -508,6 +463,24 @@ public interface ChangePackage extends EPackage {
 	int CHANGE_REFERENCE___GET_REFERRERS__EREFERENCE = ABSTRACT_CHANGE___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CHANGE_REFERENCE___GET_DOCUMENTATION_TEXT = ABSTRACT_CHANGE___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CHANGE_REFERENCE___SET_DOCUMENTATION__STRING = ABSTRACT_CHANGE___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Reference</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -536,7 +509,7 @@ public interface ChangePackage extends EPackage {
 	int CHANGE__ID = ABSTRACT_CHANGE__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -545,40 +518,13 @@ public interface ChangePackage extends EPackage {
 	int CHANGE__DOCUMENTATION = ABSTRACT_CHANGE__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int CHANGE__DOC_REF = ABSTRACT_CHANGE__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CHANGE__DOC_FORMAT = ABSTRACT_CHANGE__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CHANGE__DOC_CONTENTS = ABSTRACT_CHANGE__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CHANGE__DOC_SECTIONS = ABSTRACT_CHANGE__DOC_SECTIONS;
+	int CHANGE__DOCUMENTS = ABSTRACT_CHANGE__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -653,6 +599,24 @@ public interface ChangePackage extends EPackage {
 	int CHANGE___GET_REFERRERS__EREFERENCE = ABSTRACT_CHANGE___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CHANGE___GET_DOCUMENTATION_TEXT = ABSTRACT_CHANGE___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CHANGE___SET_DOCUMENTATION__STRING = ABSTRACT_CHANGE___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Change</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -681,7 +645,7 @@ public interface ChangePackage extends EPackage {
 	int FEATURE_CHANGE__ID = CHANGE__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -690,40 +654,13 @@ public interface ChangePackage extends EPackage {
 	int FEATURE_CHANGE__DOCUMENTATION = CHANGE__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int FEATURE_CHANGE__DOC_REF = CHANGE__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int FEATURE_CHANGE__DOC_FORMAT = CHANGE__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int FEATURE_CHANGE__DOC_CONTENTS = CHANGE__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int FEATURE_CHANGE__DOC_SECTIONS = CHANGE__DOC_SECTIONS;
+	int FEATURE_CHANGE__DOCUMENTS = CHANGE__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -807,6 +744,24 @@ public interface ChangePackage extends EPackage {
 	int FEATURE_CHANGE___GET_REFERRERS__EREFERENCE = CHANGE___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FEATURE_CHANGE___GET_DOCUMENTATION_TEXT = CHANGE___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FEATURE_CHANGE___SET_DOCUMENTATION__STRING = CHANGE___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Feature Change</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -835,7 +790,7 @@ public interface ChangePackage extends EPackage {
 	int SET_CHANGE__ID = FEATURE_CHANGE__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -844,40 +799,13 @@ public interface ChangePackage extends EPackage {
 	int SET_CHANGE__DOCUMENTATION = FEATURE_CHANGE__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int SET_CHANGE__DOC_REF = FEATURE_CHANGE__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SET_CHANGE__DOC_FORMAT = FEATURE_CHANGE__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SET_CHANGE__DOC_CONTENTS = FEATURE_CHANGE__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SET_CHANGE__DOC_SECTIONS = FEATURE_CHANGE__DOC_SECTIONS;
+	int SET_CHANGE__DOCUMENTS = FEATURE_CHANGE__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -979,6 +907,24 @@ public interface ChangePackage extends EPackage {
 	int SET_CHANGE___GET_REFERRERS__EREFERENCE = FEATURE_CHANGE___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SET_CHANGE___GET_DOCUMENTATION_TEXT = FEATURE_CHANGE___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SET_CHANGE___SET_DOCUMENTATION__STRING = FEATURE_CHANGE___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Set Change</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1007,7 +953,7 @@ public interface ChangePackage extends EPackage {
 	int UNSET_CHANGE__ID = FEATURE_CHANGE__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1016,40 +962,13 @@ public interface ChangePackage extends EPackage {
 	int UNSET_CHANGE__DOCUMENTATION = FEATURE_CHANGE__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int UNSET_CHANGE__DOC_REF = FEATURE_CHANGE__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int UNSET_CHANGE__DOC_FORMAT = FEATURE_CHANGE__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int UNSET_CHANGE__DOC_CONTENTS = FEATURE_CHANGE__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int UNSET_CHANGE__DOC_SECTIONS = FEATURE_CHANGE__DOC_SECTIONS;
+	int UNSET_CHANGE__DOCUMENTS = FEATURE_CHANGE__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1133,6 +1052,24 @@ public interface ChangePackage extends EPackage {
 	int UNSET_CHANGE___GET_REFERRERS__EREFERENCE = FEATURE_CHANGE___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int UNSET_CHANGE___GET_DOCUMENTATION_TEXT = FEATURE_CHANGE___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int UNSET_CHANGE___SET_DOCUMENTATION__STRING = FEATURE_CHANGE___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Unset Change</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1161,7 +1098,7 @@ public interface ChangePackage extends EPackage {
 	int ADD_CHANGE__ID = FEATURE_CHANGE__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1170,40 +1107,13 @@ public interface ChangePackage extends EPackage {
 	int ADD_CHANGE__DOCUMENTATION = FEATURE_CHANGE__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ADD_CHANGE__DOC_REF = FEATURE_CHANGE__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int ADD_CHANGE__DOC_FORMAT = FEATURE_CHANGE__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int ADD_CHANGE__DOC_CONTENTS = FEATURE_CHANGE__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int ADD_CHANGE__DOC_SECTIONS = FEATURE_CHANGE__DOC_SECTIONS;
+	int ADD_CHANGE__DOCUMENTS = FEATURE_CHANGE__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1314,6 +1224,24 @@ public interface ChangePackage extends EPackage {
 	int ADD_CHANGE___GET_REFERRERS__EREFERENCE = FEATURE_CHANGE___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ADD_CHANGE___GET_DOCUMENTATION_TEXT = FEATURE_CHANGE___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ADD_CHANGE___SET_DOCUMENTATION__STRING = FEATURE_CHANGE___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Add Change</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1342,7 +1270,7 @@ public interface ChangePackage extends EPackage {
 	int REMOVE_CHANGE__ID = FEATURE_CHANGE__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1351,40 +1279,13 @@ public interface ChangePackage extends EPackage {
 	int REMOVE_CHANGE__DOCUMENTATION = FEATURE_CHANGE__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int REMOVE_CHANGE__DOC_REF = FEATURE_CHANGE__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int REMOVE_CHANGE__DOC_FORMAT = FEATURE_CHANGE__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int REMOVE_CHANGE__DOC_CONTENTS = FEATURE_CHANGE__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int REMOVE_CHANGE__DOC_SECTIONS = FEATURE_CHANGE__DOC_SECTIONS;
+	int REMOVE_CHANGE__DOCUMENTS = FEATURE_CHANGE__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1477,6 +1378,24 @@ public interface ChangePackage extends EPackage {
 	int REMOVE_CHANGE___GET_REFERRERS__EREFERENCE = FEATURE_CHANGE___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int REMOVE_CHANGE___GET_DOCUMENTATION_TEXT = FEATURE_CHANGE___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int REMOVE_CHANGE___SET_DOCUMENTATION__STRING = FEATURE_CHANGE___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Remove Change</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1505,7 +1424,7 @@ public interface ChangePackage extends EPackage {
 	int DELETE_CHANGE__ID = CHANGE__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1514,40 +1433,13 @@ public interface ChangePackage extends EPackage {
 	int DELETE_CHANGE__DOCUMENTATION = CHANGE__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int DELETE_CHANGE__DOC_REF = CHANGE__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DELETE_CHANGE__DOC_FORMAT = CHANGE__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DELETE_CHANGE__DOC_CONTENTS = CHANGE__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DELETE_CHANGE__DOC_SECTIONS = CHANGE__DOC_SECTIONS;
+	int DELETE_CHANGE__DOCUMENTS = CHANGE__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1622,6 +1514,24 @@ public interface ChangePackage extends EPackage {
 	int DELETE_CHANGE___GET_REFERRERS__EREFERENCE = CHANGE___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DELETE_CHANGE___GET_DOCUMENTATION_TEXT = CHANGE___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DELETE_CHANGE___SET_DOCUMENTATION__STRING = CHANGE___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Delete Change</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1650,7 +1560,7 @@ public interface ChangePackage extends EPackage {
 	int CHANGE_CATALOG__ID = CorePackage.NAMED_ELEMENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1659,40 +1569,13 @@ public interface ChangePackage extends EPackage {
 	int CHANGE_CATALOG__DOCUMENTATION = CorePackage.NAMED_ELEMENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int CHANGE_CATALOG__DOC_REF = CorePackage.NAMED_ELEMENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CHANGE_CATALOG__DOC_FORMAT = CorePackage.NAMED_ELEMENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CHANGE_CATALOG__DOC_CONTENTS = CorePackage.NAMED_ELEMENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CHANGE_CATALOG__DOC_SECTIONS = CorePackage.NAMED_ELEMENT__DOC_SECTIONS;
+	int CHANGE_CATALOG__DOCUMENTS = CorePackage.NAMED_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1774,6 +1657,24 @@ public interface ChangePackage extends EPackage {
 	 * @ordered
 	 */
 	int CHANGE_CATALOG___GET_REFERRERS__EREFERENCE = CorePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CHANGE_CATALOG___GET_DOCUMENTATION_TEXT = CorePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CHANGE_CATALOG___SET_DOCUMENTATION__STRING = CorePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Catalog</em>' class.

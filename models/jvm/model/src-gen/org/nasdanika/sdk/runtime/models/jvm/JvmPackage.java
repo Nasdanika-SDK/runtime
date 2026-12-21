@@ -81,7 +81,7 @@ public interface JvmPackage extends EPackage {
 	int JVM_ELEMENT__ID = CorePackage.NAMED_ELEMENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -90,40 +90,13 @@ public interface JvmPackage extends EPackage {
 	int JVM_ELEMENT__DOCUMENTATION = CorePackage.NAMED_ELEMENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int JVM_ELEMENT__DOC_REF = CorePackage.NAMED_ELEMENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JVM_ELEMENT__DOC_FORMAT = CorePackage.NAMED_ELEMENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JVM_ELEMENT__DOC_CONTENTS = CorePackage.NAMED_ELEMENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JVM_ELEMENT__DOC_SECTIONS = CorePackage.NAMED_ELEMENT__DOC_SECTIONS;
+	int JVM_ELEMENT__DOCUMENTS = CorePackage.NAMED_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -189,6 +162,24 @@ public interface JvmPackage extends EPackage {
 	int JVM_ELEMENT___GET_REFERRERS__EREFERENCE = CorePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int JVM_ELEMENT___GET_DOCUMENTATION_TEXT = CorePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int JVM_ELEMENT___SET_DOCUMENTATION__STRING = CorePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Element</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -217,7 +208,7 @@ public interface JvmPackage extends EPackage {
 	int JAVA_VIRTUAL_MACHINE__ID = CorePackage.MODEL_ELEMENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -226,40 +217,13 @@ public interface JvmPackage extends EPackage {
 	int JAVA_VIRTUAL_MACHINE__DOCUMENTATION = CorePackage.MODEL_ELEMENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int JAVA_VIRTUAL_MACHINE__DOC_REF = CorePackage.MODEL_ELEMENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JAVA_VIRTUAL_MACHINE__DOC_FORMAT = CorePackage.MODEL_ELEMENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JAVA_VIRTUAL_MACHINE__DOC_CONTENTS = CorePackage.MODEL_ELEMENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JAVA_VIRTUAL_MACHINE__DOC_SECTIONS = CorePackage.MODEL_ELEMENT__DOC_SECTIONS;
+	int JAVA_VIRTUAL_MACHINE__DOCUMENTS = CorePackage.MODEL_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -388,6 +352,24 @@ public interface JvmPackage extends EPackage {
 	int JAVA_VIRTUAL_MACHINE___GET_REFERRERS__EREFERENCE = CorePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int JAVA_VIRTUAL_MACHINE___GET_DOCUMENTATION_TEXT = CorePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int JAVA_VIRTUAL_MACHINE___SET_DOCUMENTATION__STRING = CorePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Java Virtual Machine</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -416,7 +398,7 @@ public interface JvmPackage extends EPackage {
 	int LAYER__ID = JVM_ELEMENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -425,40 +407,13 @@ public interface JvmPackage extends EPackage {
 	int LAYER__DOCUMENTATION = JVM_ELEMENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int LAYER__DOC_REF = JVM_ELEMENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int LAYER__DOC_FORMAT = JVM_ELEMENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int LAYER__DOC_CONTENTS = JVM_ELEMENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int LAYER__DOC_SECTIONS = JVM_ELEMENT__DOC_SECTIONS;
+	int LAYER__DOCUMENTS = JVM_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -551,6 +506,24 @@ public interface JvmPackage extends EPackage {
 	int LAYER___GET_REFERRERS__EREFERENCE = JVM_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LAYER___GET_DOCUMENTATION_TEXT = JVM_ELEMENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LAYER___SET_DOCUMENTATION__STRING = JVM_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Layer</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -579,7 +552,7 @@ public interface JvmPackage extends EPackage {
 	int CLASS_LOADER__ID = JVM_ELEMENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -588,40 +561,13 @@ public interface JvmPackage extends EPackage {
 	int CLASS_LOADER__DOCUMENTATION = JVM_ELEMENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int CLASS_LOADER__DOC_REF = JVM_ELEMENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CLASS_LOADER__DOC_FORMAT = JVM_ELEMENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CLASS_LOADER__DOC_CONTENTS = JVM_ELEMENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CLASS_LOADER__DOC_SECTIONS = JVM_ELEMENT__DOC_SECTIONS;
+	int CLASS_LOADER__DOCUMENTS = JVM_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -714,6 +660,24 @@ public interface JvmPackage extends EPackage {
 	int CLASS_LOADER___GET_REFERRERS__EREFERENCE = JVM_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASS_LOADER___GET_DOCUMENTATION_TEXT = JVM_ELEMENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASS_LOADER___SET_DOCUMENTATION__STRING = JVM_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Class Loader</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -742,7 +706,7 @@ public interface JvmPackage extends EPackage {
 	int MODULE__ID = JVM_ELEMENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -751,40 +715,13 @@ public interface JvmPackage extends EPackage {
 	int MODULE__DOCUMENTATION = JVM_ELEMENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int MODULE__DOC_REF = JVM_ELEMENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int MODULE__DOC_FORMAT = JVM_ELEMENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int MODULE__DOC_CONTENTS = JVM_ELEMENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int MODULE__DOC_SECTIONS = JVM_ELEMENT__DOC_SECTIONS;
+	int MODULE__DOCUMENTS = JVM_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -967,6 +904,24 @@ public interface JvmPackage extends EPackage {
 	int MODULE___GET_REFERRERS__EREFERENCE = JVM_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MODULE___GET_DOCUMENTATION_TEXT = JVM_ELEMENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MODULE___SET_DOCUMENTATION__STRING = JVM_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Module</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -995,7 +950,7 @@ public interface JvmPackage extends EPackage {
 	int REQUIRES__ID = JVM_ELEMENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1004,40 +959,13 @@ public interface JvmPackage extends EPackage {
 	int REQUIRES__DOCUMENTATION = JVM_ELEMENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int REQUIRES__DOC_REF = JVM_ELEMENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int REQUIRES__DOC_FORMAT = JVM_ELEMENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int REQUIRES__DOC_CONTENTS = JVM_ELEMENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int REQUIRES__DOC_SECTIONS = JVM_ELEMENT__DOC_SECTIONS;
+	int REQUIRES__DOCUMENTS = JVM_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1130,6 +1058,24 @@ public interface JvmPackage extends EPackage {
 	int REQUIRES___GET_REFERRERS__EREFERENCE = JVM_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int REQUIRES___GET_DOCUMENTATION_TEXT = JVM_ELEMENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int REQUIRES___SET_DOCUMENTATION__STRING = JVM_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Requires</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1158,7 +1104,7 @@ public interface JvmPackage extends EPackage {
 	int EXPORTS__ID = JVM_ELEMENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1167,40 +1113,13 @@ public interface JvmPackage extends EPackage {
 	int EXPORTS__DOCUMENTATION = JVM_ELEMENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int EXPORTS__DOC_REF = JVM_ELEMENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int EXPORTS__DOC_FORMAT = JVM_ELEMENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int EXPORTS__DOC_CONTENTS = JVM_ELEMENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int EXPORTS__DOC_SECTIONS = JVM_ELEMENT__DOC_SECTIONS;
+	int EXPORTS__DOCUMENTS = JVM_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1302,6 +1221,24 @@ public interface JvmPackage extends EPackage {
 	int EXPORTS___GET_REFERRERS__EREFERENCE = JVM_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int EXPORTS___GET_DOCUMENTATION_TEXT = JVM_ELEMENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int EXPORTS___SET_DOCUMENTATION__STRING = JVM_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Exports</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1330,7 +1267,7 @@ public interface JvmPackage extends EPackage {
 	int OPENS__ID = JVM_ELEMENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1339,40 +1276,13 @@ public interface JvmPackage extends EPackage {
 	int OPENS__DOCUMENTATION = JVM_ELEMENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int OPENS__DOC_REF = JVM_ELEMENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int OPENS__DOC_FORMAT = JVM_ELEMENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int OPENS__DOC_CONTENTS = JVM_ELEMENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int OPENS__DOC_SECTIONS = JVM_ELEMENT__DOC_SECTIONS;
+	int OPENS__DOCUMENTS = JVM_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1474,6 +1384,24 @@ public interface JvmPackage extends EPackage {
 	int OPENS___GET_REFERRERS__EREFERENCE = JVM_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPENS___GET_DOCUMENTATION_TEXT = JVM_ELEMENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPENS___SET_DOCUMENTATION__STRING = JVM_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Opens</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1502,7 +1430,7 @@ public interface JvmPackage extends EPackage {
 	int PROVIDES__ID = JVM_ELEMENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1511,40 +1439,13 @@ public interface JvmPackage extends EPackage {
 	int PROVIDES__DOCUMENTATION = JVM_ELEMENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int PROVIDES__DOC_REF = JVM_ELEMENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int PROVIDES__DOC_FORMAT = JVM_ELEMENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int PROVIDES__DOC_CONTENTS = JVM_ELEMENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int PROVIDES__DOC_SECTIONS = JVM_ELEMENT__DOC_SECTIONS;
+	int PROVIDES__DOCUMENTS = JVM_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1646,6 +1547,24 @@ public interface JvmPackage extends EPackage {
 	int PROVIDES___GET_REFERRERS__EREFERENCE = JVM_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PROVIDES___GET_DOCUMENTATION_TEXT = JVM_ELEMENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PROVIDES___SET_DOCUMENTATION__STRING = JVM_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Provides</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1674,7 +1593,7 @@ public interface JvmPackage extends EPackage {
 	int PACKAGE__ID = JVM_ELEMENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1683,40 +1602,13 @@ public interface JvmPackage extends EPackage {
 	int PACKAGE__DOCUMENTATION = JVM_ELEMENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int PACKAGE__DOC_REF = JVM_ELEMENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int PACKAGE__DOC_FORMAT = JVM_ELEMENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int PACKAGE__DOC_CONTENTS = JVM_ELEMENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int PACKAGE__DOC_SECTIONS = JVM_ELEMENT__DOC_SECTIONS;
+	int PACKAGE__DOCUMENTS = JVM_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1791,6 +1683,24 @@ public interface JvmPackage extends EPackage {
 	int PACKAGE___GET_REFERRERS__EREFERENCE = JVM_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE___GET_DOCUMENTATION_TEXT = JVM_ELEMENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE___SET_DOCUMENTATION__STRING = JVM_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Package</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1819,7 +1729,7 @@ public interface JvmPackage extends EPackage {
 	int TYPE__ID = JVM_ELEMENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1828,40 +1738,13 @@ public interface JvmPackage extends EPackage {
 	int TYPE__DOCUMENTATION = JVM_ELEMENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int TYPE__DOC_REF = JVM_ELEMENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TYPE__DOC_FORMAT = JVM_ELEMENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TYPE__DOC_CONTENTS = JVM_ELEMENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TYPE__DOC_SECTIONS = JVM_ELEMENT__DOC_SECTIONS;
+	int TYPE__DOCUMENTS = JVM_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -2071,6 +1954,24 @@ public interface JvmPackage extends EPackage {
 	int TYPE___GET_REFERRERS__EREFERENCE = JVM_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE___GET_DOCUMENTATION_TEXT = JVM_ELEMENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE___SET_DOCUMENTATION__STRING = JVM_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Type</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2099,7 +2000,7 @@ public interface JvmPackage extends EPackage {
 	int MEMBER__ID = JVM_ELEMENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -2108,40 +2009,13 @@ public interface JvmPackage extends EPackage {
 	int MEMBER__DOCUMENTATION = JVM_ELEMENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int MEMBER__DOC_REF = JVM_ELEMENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int MEMBER__DOC_FORMAT = JVM_ELEMENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int MEMBER__DOC_CONTENTS = JVM_ELEMENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int MEMBER__DOC_SECTIONS = JVM_ELEMENT__DOC_SECTIONS;
+	int MEMBER__DOCUMENTS = JVM_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -2261,6 +2135,24 @@ public interface JvmPackage extends EPackage {
 	int MEMBER___GET_REFERRERS__EREFERENCE = JVM_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MEMBER___GET_DOCUMENTATION_TEXT = JVM_ELEMENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MEMBER___SET_DOCUMENTATION__STRING = JVM_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Member</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2289,7 +2181,7 @@ public interface JvmPackage extends EPackage {
 	int METHOD__ID = MEMBER__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -2298,40 +2190,13 @@ public interface JvmPackage extends EPackage {
 	int METHOD__DOCUMENTATION = MEMBER__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int METHOD__DOC_REF = MEMBER__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int METHOD__DOC_FORMAT = MEMBER__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int METHOD__DOC_CONTENTS = MEMBER__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int METHOD__DOC_SECTIONS = MEMBER__DOC_SECTIONS;
+	int METHOD__DOCUMENTS = MEMBER__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -2550,6 +2415,24 @@ public interface JvmPackage extends EPackage {
 	int METHOD___GET_REFERRERS__EREFERENCE = MEMBER___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int METHOD___GET_DOCUMENTATION_TEXT = MEMBER___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int METHOD___SET_DOCUMENTATION__STRING = MEMBER___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Method</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2578,7 +2461,7 @@ public interface JvmPackage extends EPackage {
 	int FIELD__ID = MEMBER__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -2587,40 +2470,13 @@ public interface JvmPackage extends EPackage {
 	int FIELD__DOCUMENTATION = MEMBER__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int FIELD__DOC_REF = MEMBER__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int FIELD__DOC_FORMAT = MEMBER__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int FIELD__DOC_CONTENTS = MEMBER__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int FIELD__DOC_SECTIONS = MEMBER__DOC_SECTIONS;
+	int FIELD__DOCUMENTS = MEMBER__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -2785,6 +2641,24 @@ public interface JvmPackage extends EPackage {
 	int FIELD___GET_REFERRERS__EREFERENCE = MEMBER___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FIELD___GET_DOCUMENTATION_TEXT = MEMBER___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FIELD___SET_DOCUMENTATION__STRING = MEMBER___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Field</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2813,7 +2687,7 @@ public interface JvmPackage extends EPackage {
 	int PARAMETER__ID = JVM_ELEMENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -2822,40 +2696,13 @@ public interface JvmPackage extends EPackage {
 	int PARAMETER__DOCUMENTATION = JVM_ELEMENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int PARAMETER__DOC_REF = JVM_ELEMENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int PARAMETER__DOC_FORMAT = JVM_ELEMENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int PARAMETER__DOC_CONTENTS = JVM_ELEMENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int PARAMETER__DOC_SECTIONS = JVM_ELEMENT__DOC_SECTIONS;
+	int PARAMETER__DOCUMENTS = JVM_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -2973,6 +2820,24 @@ public interface JvmPackage extends EPackage {
 	 * @ordered
 	 */
 	int PARAMETER___GET_REFERRERS__EREFERENCE = JVM_ELEMENT___GET_REFERRERS__EREFERENCE;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PARAMETER___GET_DOCUMENTATION_TEXT = JVM_ELEMENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PARAMETER___SET_DOCUMENTATION__STRING = JVM_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Parameter</em>' class.

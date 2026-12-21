@@ -10,6 +10,7 @@ import org.eclipse.emf.ecore.util.Switch;
 import org.nasdanika.sdk.runtime.models.core.Documented;
 import org.nasdanika.sdk.runtime.models.core.Marked;
 import org.nasdanika.sdk.runtime.models.core.ModelElement;
+import org.nasdanika.sdk.runtime.models.core.Named;
 import org.nasdanika.sdk.runtime.models.core.NamedElement;
 import org.nasdanika.sdk.runtime.models.core.Referrable;
 import org.nasdanika.sdk.runtime.models.core.StringIdentity;
@@ -90,6 +91,7 @@ public class BootstrapSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(bootstrapComponent);
 				if (result == null) result = caseNamedElement(bootstrapComponent);
 				if (result == null) result = caseModelElement(bootstrapComponent);
+				if (result == null) result = caseNamed(bootstrapComponent);
 				if (result == null) result = caseStringIdentity(bootstrapComponent);
 				if (result == null) result = caseDocumented(bootstrapComponent);
 				if (result == null) result = caseMarked(bootstrapComponent);
@@ -126,6 +128,7 @@ public class BootstrapSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(themeProvider);
 				if (result == null) result = caseNamedElement(themeProvider);
 				if (result == null) result = caseModelElement(themeProvider);
+				if (result == null) result = caseNamed(themeProvider);
 				if (result == null) result = caseStringIdentity(themeProvider);
 				if (result == null) result = caseDocumented(themeProvider);
 				if (result == null) result = caseMarked(themeProvider);
@@ -144,6 +147,7 @@ public class BootstrapSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(container);
 				if (result == null) result = caseNamedElement(container);
 				if (result == null) result = caseModelElement(container);
+				if (result == null) result = caseNamed(container);
 				if (result == null) result = caseStringIdentity(container);
 				if (result == null) result = caseDocumented(container);
 				if (result == null) result = caseMarked(container);
@@ -162,6 +166,7 @@ public class BootstrapSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(row);
 				if (result == null) result = caseNamedElement(row);
 				if (result == null) result = caseModelElement(row);
+				if (result == null) result = caseNamed(row);
 				if (result == null) result = caseStringIdentity(row);
 				if (result == null) result = caseDocumented(row);
 				if (result == null) result = caseMarked(row);
@@ -180,6 +185,7 @@ public class BootstrapSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(col);
 				if (result == null) result = caseNamedElement(col);
 				if (result == null) result = caseModelElement(col);
+				if (result == null) result = caseNamed(col);
 				if (result == null) result = caseStringIdentity(col);
 				if (result == null) result = caseDocumented(col);
 				if (result == null) result = caseMarked(col);
@@ -198,6 +204,7 @@ public class BootstrapSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(stack);
 				if (result == null) result = caseNamedElement(stack);
 				if (result == null) result = caseModelElement(stack);
+				if (result == null) result = caseNamed(stack);
 				if (result == null) result = caseStringIdentity(stack);
 				if (result == null) result = caseDocumented(stack);
 				if (result == null) result = caseMarked(stack);
@@ -216,6 +223,7 @@ public class BootstrapSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(ratio);
 				if (result == null) result = caseNamedElement(ratio);
 				if (result == null) result = caseModelElement(ratio);
+				if (result == null) result = caseNamed(ratio);
 				if (result == null) result = caseStringIdentity(ratio);
 				if (result == null) result = caseDocumented(ratio);
 				if (result == null) result = caseMarked(ratio);
@@ -234,6 +242,7 @@ public class BootstrapSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(image);
 				if (result == null) result = caseNamedElement(image);
 				if (result == null) result = caseModelElement(image);
+				if (result == null) result = caseNamed(image);
 				if (result == null) result = caseStringIdentity(image);
 				if (result == null) result = caseDocumented(image);
 				if (result == null) result = caseMarked(image);
@@ -252,6 +261,7 @@ public class BootstrapSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(figure);
 				if (result == null) result = caseNamedElement(figure);
 				if (result == null) result = caseModelElement(figure);
+				if (result == null) result = caseNamed(figure);
 				if (result == null) result = caseStringIdentity(figure);
 				if (result == null) result = caseDocumented(figure);
 				if (result == null) result = caseMarked(figure);
@@ -271,6 +281,7 @@ public class BootstrapSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(figureImage);
 				if (result == null) result = caseNamedElement(figureImage);
 				if (result == null) result = caseModelElement(figureImage);
+				if (result == null) result = caseNamed(figureImage);
 				if (result == null) result = caseStringIdentity(figureImage);
 				if (result == null) result = caseDocumented(figureImage);
 				if (result == null) result = caseMarked(figureImage);
@@ -290,6 +301,7 @@ public class BootstrapSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(figureCaption);
 				if (result == null) result = caseNamedElement(figureCaption);
 				if (result == null) result = caseModelElement(figureCaption);
+				if (result == null) result = caseNamed(figureCaption);
 				if (result == null) result = caseStringIdentity(figureCaption);
 				if (result == null) result = caseDocumented(figureCaption);
 				if (result == null) result = caseMarked(figureCaption);
@@ -583,6 +595,21 @@ public class BootstrapSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseModelElement(ModelElement object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Named</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Named</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseNamed(Named object) {
 		return null;
 	}
 

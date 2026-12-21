@@ -10,6 +10,7 @@ import org.eclipse.emf.ecore.util.Switch;
 import org.nasdanika.sdk.runtime.models.core.Documented;
 import org.nasdanika.sdk.runtime.models.core.Marked;
 import org.nasdanika.sdk.runtime.models.core.ModelElement;
+import org.nasdanika.sdk.runtime.models.core.Named;
 import org.nasdanika.sdk.runtime.models.core.NamedElement;
 import org.nasdanika.sdk.runtime.models.core.Referrable;
 import org.nasdanika.sdk.runtime.models.core.StringIdentity;
@@ -95,6 +96,7 @@ public class ContentSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(alert);
 				if (result == null) result = caseNamedElement(alert);
 				if (result == null) result = caseModelElement(alert);
+				if (result == null) result = caseNamed(alert);
 				if (result == null) result = caseStringIdentity(alert);
 				if (result == null) result = caseDocumented(alert);
 				if (result == null) result = caseMarked(alert);
@@ -114,6 +116,7 @@ public class ContentSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(alertHeading);
 				if (result == null) result = caseNamedElement(alertHeading);
 				if (result == null) result = caseModelElement(alertHeading);
+				if (result == null) result = caseNamed(alertHeading);
 				if (result == null) result = caseStringIdentity(alertHeading);
 				if (result == null) result = caseDocumented(alertHeading);
 				if (result == null) result = caseMarked(alertHeading);
@@ -133,6 +136,7 @@ public class ContentSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(alertLink);
 				if (result == null) result = caseNamedElement(alertLink);
 				if (result == null) result = caseModelElement(alertLink);
+				if (result == null) result = caseNamed(alertLink);
 				if (result == null) result = caseStringIdentity(alertLink);
 				if (result == null) result = caseDocumented(alertLink);
 				if (result == null) result = caseMarked(alertLink);
@@ -152,6 +156,7 @@ public class ContentSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(badge);
 				if (result == null) result = caseNamedElement(badge);
 				if (result == null) result = caseModelElement(badge);
+				if (result == null) result = caseNamed(badge);
 				if (result == null) result = caseStringIdentity(badge);
 				if (result == null) result = caseDocumented(badge);
 				if (result == null) result = caseMarked(badge);
@@ -171,6 +176,7 @@ public class ContentSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(button);
 				if (result == null) result = caseNamedElement(button);
 				if (result == null) result = caseModelElement(button);
+				if (result == null) result = caseNamed(button);
 				if (result == null) result = caseStringIdentity(button);
 				if (result == null) result = caseDocumented(button);
 				if (result == null) result = caseMarked(button);
@@ -189,6 +195,7 @@ public class ContentSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(buttonGroup);
 				if (result == null) result = caseNamedElement(buttonGroup);
 				if (result == null) result = caseModelElement(buttonGroup);
+				if (result == null) result = caseNamed(buttonGroup);
 				if (result == null) result = caseStringIdentity(buttonGroup);
 				if (result == null) result = caseDocumented(buttonGroup);
 				if (result == null) result = caseMarked(buttonGroup);
@@ -207,6 +214,7 @@ public class ContentSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(buttonToolbar);
 				if (result == null) result = caseNamedElement(buttonToolbar);
 				if (result == null) result = caseModelElement(buttonToolbar);
+				if (result == null) result = caseNamed(buttonToolbar);
 				if (result == null) result = caseStringIdentity(buttonToolbar);
 				if (result == null) result = caseDocumented(buttonToolbar);
 				if (result == null) result = caseMarked(buttonToolbar);
@@ -225,6 +233,7 @@ public class ContentSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(closeButton);
 				if (result == null) result = caseNamedElement(closeButton);
 				if (result == null) result = caseModelElement(closeButton);
+				if (result == null) result = caseNamed(closeButton);
 				if (result == null) result = caseStringIdentity(closeButton);
 				if (result == null) result = caseDocumented(closeButton);
 				if (result == null) result = caseMarked(closeButton);
@@ -243,6 +252,7 @@ public class ContentSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(card);
 				if (result == null) result = caseNamedElement(card);
 				if (result == null) result = caseModelElement(card);
+				if (result == null) result = caseNamed(card);
 				if (result == null) result = caseStringIdentity(card);
 				if (result == null) result = caseDocumented(card);
 				if (result == null) result = caseMarked(card);
@@ -262,6 +272,7 @@ public class ContentSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(cardHeader);
 				if (result == null) result = caseNamedElement(cardHeader);
 				if (result == null) result = caseModelElement(cardHeader);
+				if (result == null) result = caseNamed(cardHeader);
 				if (result == null) result = caseStringIdentity(cardHeader);
 				if (result == null) result = caseDocumented(cardHeader);
 				if (result == null) result = caseMarked(cardHeader);
@@ -280,6 +291,7 @@ public class ContentSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(cardImage);
 				if (result == null) result = caseNamedElement(cardImage);
 				if (result == null) result = caseModelElement(cardImage);
+				if (result == null) result = caseNamed(cardImage);
 				if (result == null) result = caseStringIdentity(cardImage);
 				if (result == null) result = caseDocumented(cardImage);
 				if (result == null) result = caseMarked(cardImage);
@@ -298,6 +310,7 @@ public class ContentSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(cardBody);
 				if (result == null) result = caseNamedElement(cardBody);
 				if (result == null) result = caseModelElement(cardBody);
+				if (result == null) result = caseNamed(cardBody);
 				if (result == null) result = caseStringIdentity(cardBody);
 				if (result == null) result = caseDocumented(cardBody);
 				if (result == null) result = caseMarked(cardBody);
@@ -317,6 +330,7 @@ public class ContentSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(cardTitle);
 				if (result == null) result = caseNamedElement(cardTitle);
 				if (result == null) result = caseModelElement(cardTitle);
+				if (result == null) result = caseNamed(cardTitle);
 				if (result == null) result = caseStringIdentity(cardTitle);
 				if (result == null) result = caseDocumented(cardTitle);
 				if (result == null) result = caseMarked(cardTitle);
@@ -336,6 +350,7 @@ public class ContentSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(cardSubtitle);
 				if (result == null) result = caseNamedElement(cardSubtitle);
 				if (result == null) result = caseModelElement(cardSubtitle);
+				if (result == null) result = caseNamed(cardSubtitle);
 				if (result == null) result = caseStringIdentity(cardSubtitle);
 				if (result == null) result = caseDocumented(cardSubtitle);
 				if (result == null) result = caseMarked(cardSubtitle);
@@ -355,6 +370,7 @@ public class ContentSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(cardText);
 				if (result == null) result = caseNamedElement(cardText);
 				if (result == null) result = caseModelElement(cardText);
+				if (result == null) result = caseNamed(cardText);
 				if (result == null) result = caseStringIdentity(cardText);
 				if (result == null) result = caseDocumented(cardText);
 				if (result == null) result = caseMarked(cardText);
@@ -374,6 +390,7 @@ public class ContentSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(cardLink);
 				if (result == null) result = caseNamedElement(cardLink);
 				if (result == null) result = caseModelElement(cardLink);
+				if (result == null) result = caseNamed(cardLink);
 				if (result == null) result = caseStringIdentity(cardLink);
 				if (result == null) result = caseDocumented(cardLink);
 				if (result == null) result = caseMarked(cardLink);
@@ -393,6 +410,7 @@ public class ContentSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(cardFooter);
 				if (result == null) result = caseNamedElement(cardFooter);
 				if (result == null) result = caseModelElement(cardFooter);
+				if (result == null) result = caseNamed(cardFooter);
 				if (result == null) result = caseStringIdentity(cardFooter);
 				if (result == null) result = caseDocumented(cardFooter);
 				if (result == null) result = caseMarked(cardFooter);
@@ -411,6 +429,7 @@ public class ContentSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(cardGroup);
 				if (result == null) result = caseNamedElement(cardGroup);
 				if (result == null) result = caseModelElement(cardGroup);
+				if (result == null) result = caseNamed(cardGroup);
 				if (result == null) result = caseStringIdentity(cardGroup);
 				if (result == null) result = caseDocumented(cardGroup);
 				if (result == null) result = caseMarked(cardGroup);
@@ -429,6 +448,7 @@ public class ContentSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(listGroup);
 				if (result == null) result = caseNamedElement(listGroup);
 				if (result == null) result = caseModelElement(listGroup);
+				if (result == null) result = caseNamed(listGroup);
 				if (result == null) result = caseStringIdentity(listGroup);
 				if (result == null) result = caseDocumented(listGroup);
 				if (result == null) result = caseMarked(listGroup);
@@ -448,6 +468,7 @@ public class ContentSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(listGroupItem);
 				if (result == null) result = caseNamedElement(listGroupItem);
 				if (result == null) result = caseModelElement(listGroupItem);
+				if (result == null) result = caseNamed(listGroupItem);
 				if (result == null) result = caseStringIdentity(listGroupItem);
 				if (result == null) result = caseDocumented(listGroupItem);
 				if (result == null) result = caseMarked(listGroupItem);
@@ -466,6 +487,7 @@ public class ContentSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(table);
 				if (result == null) result = caseNamedElement(table);
 				if (result == null) result = caseModelElement(table);
+				if (result == null) result = caseNamed(table);
 				if (result == null) result = caseStringIdentity(table);
 				if (result == null) result = caseDocumented(table);
 				if (result == null) result = caseMarked(table);
@@ -484,6 +506,7 @@ public class ContentSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(progressBar);
 				if (result == null) result = caseNamedElement(progressBar);
 				if (result == null) result = caseModelElement(progressBar);
+				if (result == null) result = caseNamed(progressBar);
 				if (result == null) result = caseStringIdentity(progressBar);
 				if (result == null) result = caseDocumented(progressBar);
 				if (result == null) result = caseMarked(progressBar);
@@ -503,6 +526,7 @@ public class ContentSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(spinner);
 				if (result == null) result = caseNamedElement(spinner);
 				if (result == null) result = caseModelElement(spinner);
+				if (result == null) result = caseNamed(spinner);
 				if (result == null) result = caseStringIdentity(spinner);
 				if (result == null) result = caseDocumented(spinner);
 				if (result == null) result = caseMarked(spinner);
@@ -521,6 +545,7 @@ public class ContentSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(placeholder);
 				if (result == null) result = caseNamedElement(placeholder);
 				if (result == null) result = caseModelElement(placeholder);
+				if (result == null) result = caseNamed(placeholder);
 				if (result == null) result = caseStringIdentity(placeholder);
 				if (result == null) result = caseDocumented(placeholder);
 				if (result == null) result = caseMarked(placeholder);
@@ -539,6 +564,7 @@ public class ContentSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(placeholderButton);
 				if (result == null) result = caseNamedElement(placeholderButton);
 				if (result == null) result = caseModelElement(placeholderButton);
+				if (result == null) result = caseNamed(placeholderButton);
 				if (result == null) result = caseStringIdentity(placeholderButton);
 				if (result == null) result = caseDocumented(placeholderButton);
 				if (result == null) result = caseMarked(placeholderButton);
@@ -557,6 +583,7 @@ public class ContentSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(accordion);
 				if (result == null) result = caseNamedElement(accordion);
 				if (result == null) result = caseModelElement(accordion);
+				if (result == null) result = caseNamed(accordion);
 				if (result == null) result = caseStringIdentity(accordion);
 				if (result == null) result = caseDocumented(accordion);
 				if (result == null) result = caseMarked(accordion);
@@ -575,6 +602,7 @@ public class ContentSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(accordionItem);
 				if (result == null) result = caseNamedElement(accordionItem);
 				if (result == null) result = caseModelElement(accordionItem);
+				if (result == null) result = caseNamed(accordionItem);
 				if (result == null) result = caseStringIdentity(accordionItem);
 				if (result == null) result = caseDocumented(accordionItem);
 				if (result == null) result = caseMarked(accordionItem);
@@ -594,6 +622,7 @@ public class ContentSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(accordionHeader);
 				if (result == null) result = caseNamedElement(accordionHeader);
 				if (result == null) result = caseModelElement(accordionHeader);
+				if (result == null) result = caseNamed(accordionHeader);
 				if (result == null) result = caseStringIdentity(accordionHeader);
 				if (result == null) result = caseDocumented(accordionHeader);
 				if (result == null) result = caseMarked(accordionHeader);
@@ -613,6 +642,7 @@ public class ContentSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(accordionBody);
 				if (result == null) result = caseNamedElement(accordionBody);
 				if (result == null) result = caseModelElement(accordionBody);
+				if (result == null) result = caseNamed(accordionBody);
 				if (result == null) result = caseStringIdentity(accordionBody);
 				if (result == null) result = caseDocumented(accordionBody);
 				if (result == null) result = caseMarked(accordionBody);
@@ -631,6 +661,7 @@ public class ContentSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(carousel);
 				if (result == null) result = caseNamedElement(carousel);
 				if (result == null) result = caseModelElement(carousel);
+				if (result == null) result = caseNamed(carousel);
 				if (result == null) result = caseStringIdentity(carousel);
 				if (result == null) result = caseDocumented(carousel);
 				if (result == null) result = caseMarked(carousel);
@@ -649,6 +680,7 @@ public class ContentSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(carouselItem);
 				if (result == null) result = caseNamedElement(carouselItem);
 				if (result == null) result = caseModelElement(carouselItem);
+				if (result == null) result = caseNamed(carouselItem);
 				if (result == null) result = caseStringIdentity(carouselItem);
 				if (result == null) result = caseDocumented(carouselItem);
 				if (result == null) result = caseMarked(carouselItem);
@@ -667,6 +699,7 @@ public class ContentSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(carouselCaption);
 				if (result == null) result = caseNamedElement(carouselCaption);
 				if (result == null) result = caseModelElement(carouselCaption);
+				if (result == null) result = caseNamed(carouselCaption);
 				if (result == null) result = caseStringIdentity(carouselCaption);
 				if (result == null) result = caseDocumented(carouselCaption);
 				if (result == null) result = caseMarked(carouselCaption);
@@ -1230,6 +1263,21 @@ public class ContentSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseModelElement(ModelElement object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Named</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Named</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseNamed(Named object) {
 		return null;
 	}
 

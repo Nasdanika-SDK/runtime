@@ -25,11 +25,12 @@ import org.nasdanika.sdk.runtime.models.core.enterprise.EnterprisePackage;
  * </ul>
  * <!-- end-user-doc -->
  * <!-- begin-model-doc -->
- * SKETCH. Documents: structure in the model, text in a named format.
+ * Documents: structure in the model, text in a named format.
  * 
- * Replaces Section and Content of Documented in the core model. A document is a view and a section
- * is a representation, from the enterprise nano-model, so a document says which viewpoint it was
- * made from and each part says which model elements it shows.
+ * A document is an AbstractDocument of the core model, so it can be the documentation of an element
+ * where a text is not enough. It is also a view, and a section is a representation, from the
+ * enterprise nano-model, so a document says which viewpoint it was made from and each part says
+ * which model elements it shows.
  * 
  * The model is a pivot, as the one in Pandoc is: Markdown and Word are read into it, and AsciiDoc,
  * Markdown and HTML are written from it, N readers and N writers and not N by N converters. The
@@ -108,7 +109,7 @@ public interface DocumentPackage extends EPackage {
 	int DOCUMENT__ID = EnterprisePackage.VIEW__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -117,40 +118,13 @@ public interface DocumentPackage extends EPackage {
 	int DOCUMENT__DOCUMENTATION = EnterprisePackage.VIEW__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int DOCUMENT__DOC_REF = EnterprisePackage.VIEW__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DOCUMENT__DOC_FORMAT = EnterprisePackage.VIEW__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DOCUMENT__DOC_CONTENTS = EnterprisePackage.VIEW__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DOCUMENT__DOC_SECTIONS = EnterprisePackage.VIEW__DOC_SECTIONS;
+	int DOCUMENT__DOCUMENTS = EnterprisePackage.VIEW__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -207,13 +181,22 @@ public interface DocumentPackage extends EPackage {
 	int DOCUMENT__REPRESENTATIONS = EnterprisePackage.VIEW__REPRESENTATIONS;
 
 	/**
+	 * The feature id for the '<em><b>Summary</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT__SUMMARY = EnterprisePackage.VIEW_FEATURE_COUNT + 0;
+
+	/**
 	 * The feature id for the '<em><b>Frames</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int DOCUMENT__FRAMES = EnterprisePackage.VIEW_FEATURE_COUNT + 0;
+	int DOCUMENT__FRAMES = EnterprisePackage.VIEW_FEATURE_COUNT + 1;
 
 	/**
 	 * The number of structural features of the '<em>Document</em>' class.
@@ -222,7 +205,7 @@ public interface DocumentPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DOCUMENT_FEATURE_COUNT = EnterprisePackage.VIEW_FEATURE_COUNT + 1;
+	int DOCUMENT_FEATURE_COUNT = EnterprisePackage.VIEW_FEATURE_COUNT + 2;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -241,6 +224,24 @@ public interface DocumentPackage extends EPackage {
 	 * @ordered
 	 */
 	int DOCUMENT___GET_REFERRERS__EREFERENCE = EnterprisePackage.VIEW___GET_REFERRERS__EREFERENCE;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT___GET_DOCUMENTATION_TEXT = EnterprisePackage.VIEW___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT___SET_DOCUMENTATION__STRING = EnterprisePackage.VIEW___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Document</em>' class.
@@ -271,7 +272,7 @@ public interface DocumentPackage extends EPackage {
 	int SECTION__ID = EnterprisePackage.REPRESENTATION__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -280,40 +281,13 @@ public interface DocumentPackage extends EPackage {
 	int SECTION__DOCUMENTATION = EnterprisePackage.REPRESENTATION__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int SECTION__DOC_REF = EnterprisePackage.REPRESENTATION__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SECTION__DOC_FORMAT = EnterprisePackage.REPRESENTATION__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SECTION__DOC_CONTENTS = EnterprisePackage.REPRESENTATION__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SECTION__DOC_SECTIONS = EnterprisePackage.REPRESENTATION__DOC_SECTIONS;
+	int SECTION__DOCUMENTS = EnterprisePackage.REPRESENTATION__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -406,6 +380,24 @@ public interface DocumentPackage extends EPackage {
 	int SECTION___GET_REFERRERS__EREFERENCE = EnterprisePackage.REPRESENTATION___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SECTION___GET_DOCUMENTATION_TEXT = EnterprisePackage.REPRESENTATION___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SECTION___SET_DOCUMENTATION__STRING = EnterprisePackage.REPRESENTATION___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Section</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -434,7 +426,7 @@ public interface DocumentPackage extends EPackage {
 	int BLOCK__ID = EnterprisePackage.REPRESENTATION_ELEMENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -443,40 +435,13 @@ public interface DocumentPackage extends EPackage {
 	int BLOCK__DOCUMENTATION = EnterprisePackage.REPRESENTATION_ELEMENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int BLOCK__DOC_REF = EnterprisePackage.REPRESENTATION_ELEMENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int BLOCK__DOC_FORMAT = EnterprisePackage.REPRESENTATION_ELEMENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int BLOCK__DOC_CONTENTS = EnterprisePackage.REPRESENTATION_ELEMENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int BLOCK__DOC_SECTIONS = EnterprisePackage.REPRESENTATION_ELEMENT__DOC_SECTIONS;
+	int BLOCK__DOCUMENTS = EnterprisePackage.REPRESENTATION_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -551,6 +516,24 @@ public interface DocumentPackage extends EPackage {
 	int BLOCK___GET_REFERRERS__EREFERENCE = EnterprisePackage.REPRESENTATION_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int BLOCK___GET_DOCUMENTATION_TEXT = EnterprisePackage.REPRESENTATION_ELEMENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int BLOCK___SET_DOCUMENTATION__STRING = EnterprisePackage.REPRESENTATION_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Block</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -579,7 +562,7 @@ public interface DocumentPackage extends EPackage {
 	int TEXT__ID = BLOCK__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -588,40 +571,13 @@ public interface DocumentPackage extends EPackage {
 	int TEXT__DOCUMENTATION = BLOCK__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int TEXT__DOC_REF = BLOCK__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT__DOC_FORMAT = BLOCK__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT__DOC_CONTENTS = BLOCK__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT__DOC_SECTIONS = BLOCK__DOC_SECTIONS;
+	int TEXT__DOCUMENTS = BLOCK__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -714,6 +670,24 @@ public interface DocumentPackage extends EPackage {
 	int TEXT___GET_REFERRERS__EREFERENCE = BLOCK___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TEXT___GET_DOCUMENTATION_TEXT = BLOCK___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TEXT___SET_DOCUMENTATION__STRING = BLOCK___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Text</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -742,7 +716,7 @@ public interface DocumentPackage extends EPackage {
 	int INCLUDE__ID = BLOCK__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -751,40 +725,13 @@ public interface DocumentPackage extends EPackage {
 	int INCLUDE__DOCUMENTATION = BLOCK__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int INCLUDE__DOC_REF = BLOCK__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int INCLUDE__DOC_FORMAT = BLOCK__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int INCLUDE__DOC_CONTENTS = BLOCK__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int INCLUDE__DOC_SECTIONS = BLOCK__DOC_SECTIONS;
+	int INCLUDE__DOCUMENTS = BLOCK__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -877,6 +824,24 @@ public interface DocumentPackage extends EPackage {
 	int INCLUDE___GET_REFERRERS__EREFERENCE = BLOCK___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INCLUDE___GET_DOCUMENTATION_TEXT = BLOCK___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INCLUDE___SET_DOCUMENTATION__STRING = BLOCK___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Include</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -905,7 +870,7 @@ public interface DocumentPackage extends EPackage {
 	int LINK__ID = BLOCK__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -914,40 +879,13 @@ public interface DocumentPackage extends EPackage {
 	int LINK__DOCUMENTATION = BLOCK__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int LINK__DOC_REF = BLOCK__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int LINK__DOC_FORMAT = BLOCK__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int LINK__DOC_CONTENTS = BLOCK__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int LINK__DOC_SECTIONS = BLOCK__DOC_SECTIONS;
+	int LINK__DOCUMENTS = BLOCK__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1040,6 +978,24 @@ public interface DocumentPackage extends EPackage {
 	int LINK___GET_REFERRERS__EREFERENCE = BLOCK___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LINK___GET_DOCUMENTATION_TEXT = BLOCK___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LINK___SET_DOCUMENTATION__STRING = BLOCK___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Link</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1068,7 +1024,7 @@ public interface DocumentPackage extends EPackage {
 	int ITEM_LIST__ID = BLOCK__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1077,40 +1033,13 @@ public interface DocumentPackage extends EPackage {
 	int ITEM_LIST__DOCUMENTATION = BLOCK__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ITEM_LIST__DOC_REF = BLOCK__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int ITEM_LIST__DOC_FORMAT = BLOCK__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int ITEM_LIST__DOC_CONTENTS = BLOCK__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int ITEM_LIST__DOC_SECTIONS = BLOCK__DOC_SECTIONS;
+	int ITEM_LIST__DOCUMENTS = BLOCK__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1203,6 +1132,24 @@ public interface DocumentPackage extends EPackage {
 	int ITEM_LIST___GET_REFERRERS__EREFERENCE = BLOCK___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ITEM_LIST___GET_DOCUMENTATION_TEXT = BLOCK___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ITEM_LIST___SET_DOCUMENTATION__STRING = BLOCK___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Item List</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1231,7 +1178,7 @@ public interface DocumentPackage extends EPackage {
 	int TABLE__ID = BLOCK__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1240,40 +1187,13 @@ public interface DocumentPackage extends EPackage {
 	int TABLE__DOCUMENTATION = BLOCK__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int TABLE__DOC_REF = BLOCK__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TABLE__DOC_FORMAT = BLOCK__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TABLE__DOC_CONTENTS = BLOCK__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TABLE__DOC_SECTIONS = BLOCK__DOC_SECTIONS;
+	int TABLE__DOCUMENTS = BLOCK__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1384,6 +1304,24 @@ public interface DocumentPackage extends EPackage {
 	int TABLE___GET_REFERRERS__EREFERENCE = BLOCK___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TABLE___GET_DOCUMENTATION_TEXT = BLOCK___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TABLE___SET_DOCUMENTATION__STRING = BLOCK___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Table</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1449,7 +1387,7 @@ public interface DocumentPackage extends EPackage {
 	int LISTING__ID = BLOCK__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1458,40 +1396,13 @@ public interface DocumentPackage extends EPackage {
 	int LISTING__DOCUMENTATION = BLOCK__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int LISTING__DOC_REF = BLOCK__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int LISTING__DOC_FORMAT = BLOCK__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int LISTING__DOC_CONTENTS = BLOCK__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int LISTING__DOC_SECTIONS = BLOCK__DOC_SECTIONS;
+	int LISTING__DOCUMENTS = BLOCK__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1584,6 +1495,24 @@ public interface DocumentPackage extends EPackage {
 	int LISTING___GET_REFERRERS__EREFERENCE = BLOCK___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LISTING___GET_DOCUMENTATION_TEXT = BLOCK___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LISTING___SET_DOCUMENTATION__STRING = BLOCK___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Listing</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1612,7 +1541,7 @@ public interface DocumentPackage extends EPackage {
 	int FIGURE__ID = BLOCK__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1621,40 +1550,13 @@ public interface DocumentPackage extends EPackage {
 	int FIGURE__DOCUMENTATION = BLOCK__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int FIGURE__DOC_REF = BLOCK__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int FIGURE__DOC_FORMAT = BLOCK__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int FIGURE__DOC_CONTENTS = BLOCK__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int FIGURE__DOC_SECTIONS = BLOCK__DOC_SECTIONS;
+	int FIGURE__DOCUMENTS = BLOCK__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1756,6 +1658,24 @@ public interface DocumentPackage extends EPackage {
 	int FIGURE___GET_REFERRERS__EREFERENCE = BLOCK___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FIGURE___GET_DOCUMENTATION_TEXT = BLOCK___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FIGURE___SET_DOCUMENTATION__STRING = BLOCK___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Figure</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1784,7 +1704,7 @@ public interface DocumentPackage extends EPackage {
 	int ABSTRACT_FRAME__ID = CorePackage.MODEL_ELEMENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1793,40 +1713,13 @@ public interface DocumentPackage extends EPackage {
 	int ABSTRACT_FRAME__DOCUMENTATION = CorePackage.MODEL_ELEMENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_FRAME__DOC_REF = CorePackage.MODEL_ELEMENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int ABSTRACT_FRAME__DOC_FORMAT = CorePackage.MODEL_ELEMENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int ABSTRACT_FRAME__DOC_CONTENTS = CorePackage.MODEL_ELEMENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int ABSTRACT_FRAME__DOC_SECTIONS = CorePackage.MODEL_ELEMENT__DOC_SECTIONS;
+	int ABSTRACT_FRAME__DOCUMENTS = CorePackage.MODEL_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1883,6 +1776,24 @@ public interface DocumentPackage extends EPackage {
 	int ABSTRACT_FRAME___GET_REFERRERS__EREFERENCE = CorePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_FRAME___GET_DOCUMENTATION_TEXT = CorePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_FRAME___SET_DOCUMENTATION__STRING = CorePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Abstract Frame</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1911,7 +1822,7 @@ public interface DocumentPackage extends EPackage {
 	int FRAME__ID = ABSTRACT_FRAME__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1920,40 +1831,13 @@ public interface DocumentPackage extends EPackage {
 	int FRAME__DOCUMENTATION = ABSTRACT_FRAME__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int FRAME__DOC_REF = ABSTRACT_FRAME__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int FRAME__DOC_FORMAT = ABSTRACT_FRAME__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int FRAME__DOC_CONTENTS = ABSTRACT_FRAME__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int FRAME__DOC_SECTIONS = ABSTRACT_FRAME__DOC_SECTIONS;
+	int FRAME__DOCUMENTS = ABSTRACT_FRAME__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -2037,6 +1921,24 @@ public interface DocumentPackage extends EPackage {
 	int FRAME___GET_REFERRERS__EREFERENCE = ABSTRACT_FRAME___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FRAME___GET_DOCUMENTATION_TEXT = ABSTRACT_FRAME___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FRAME___SET_DOCUMENTATION__STRING = ABSTRACT_FRAME___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Frame</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2065,7 +1967,7 @@ public interface DocumentPackage extends EPackage {
 	int FRAME_REFERENCE__ID = ABSTRACT_FRAME__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -2074,40 +1976,13 @@ public interface DocumentPackage extends EPackage {
 	int FRAME_REFERENCE__DOCUMENTATION = ABSTRACT_FRAME__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int FRAME_REFERENCE__DOC_REF = ABSTRACT_FRAME__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int FRAME_REFERENCE__DOC_FORMAT = ABSTRACT_FRAME__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int FRAME_REFERENCE__DOC_CONTENTS = ABSTRACT_FRAME__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int FRAME_REFERENCE__DOC_SECTIONS = ABSTRACT_FRAME__DOC_SECTIONS;
+	int FRAME_REFERENCE__DOCUMENTS = ABSTRACT_FRAME__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -2171,6 +2046,24 @@ public interface DocumentPackage extends EPackage {
 	 * @ordered
 	 */
 	int FRAME_REFERENCE___GET_REFERRERS__EREFERENCE = ABSTRACT_FRAME___GET_REFERRERS__EREFERENCE;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FRAME_REFERENCE___GET_DOCUMENTATION_TEXT = ABSTRACT_FRAME___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FRAME_REFERENCE___SET_DOCUMENTATION__STRING = ABSTRACT_FRAME___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Frame Reference</em>' class.

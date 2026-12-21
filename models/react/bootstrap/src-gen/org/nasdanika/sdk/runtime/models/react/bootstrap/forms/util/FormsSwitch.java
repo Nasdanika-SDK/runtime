@@ -10,6 +10,7 @@ import org.eclipse.emf.ecore.util.Switch;
 import org.nasdanika.sdk.runtime.models.core.Documented;
 import org.nasdanika.sdk.runtime.models.core.Marked;
 import org.nasdanika.sdk.runtime.models.core.ModelElement;
+import org.nasdanika.sdk.runtime.models.core.Named;
 import org.nasdanika.sdk.runtime.models.core.NamedElement;
 import org.nasdanika.sdk.runtime.models.core.Referrable;
 import org.nasdanika.sdk.runtime.models.core.StringIdentity;
@@ -107,6 +108,7 @@ public class FormsSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(form);
 				if (result == null) result = caseNamedElement(form);
 				if (result == null) result = caseModelElement(form);
+				if (result == null) result = caseNamed(form);
 				if (result == null) result = caseStringIdentity(form);
 				if (result == null) result = caseDocumented(form);
 				if (result == null) result = caseMarked(form);
@@ -125,6 +127,7 @@ public class FormsSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(formGroup);
 				if (result == null) result = caseNamedElement(formGroup);
 				if (result == null) result = caseModelElement(formGroup);
+				if (result == null) result = caseNamed(formGroup);
 				if (result == null) result = caseStringIdentity(formGroup);
 				if (result == null) result = caseDocumented(formGroup);
 				if (result == null) result = caseMarked(formGroup);
@@ -144,6 +147,7 @@ public class FormsSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(formLabel);
 				if (result == null) result = caseNamedElement(formLabel);
 				if (result == null) result = caseModelElement(formLabel);
+				if (result == null) result = caseNamed(formLabel);
 				if (result == null) result = caseStringIdentity(formLabel);
 				if (result == null) result = caseDocumented(formLabel);
 				if (result == null) result = caseMarked(formLabel);
@@ -164,6 +168,7 @@ public class FormsSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(formControl);
 				if (result == null) result = caseNamedElement(formControl);
 				if (result == null) result = caseModelElement(formControl);
+				if (result == null) result = caseNamed(formControl);
 				if (result == null) result = caseStringIdentity(formControl);
 				if (result == null) result = caseDocumented(formControl);
 				if (result == null) result = caseMarked(formControl);
@@ -184,6 +189,7 @@ public class FormsSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(formSelect);
 				if (result == null) result = caseNamedElement(formSelect);
 				if (result == null) result = caseModelElement(formSelect);
+				if (result == null) result = caseNamed(formSelect);
 				if (result == null) result = caseStringIdentity(formSelect);
 				if (result == null) result = caseDocumented(formSelect);
 				if (result == null) result = caseMarked(formSelect);
@@ -204,6 +210,7 @@ public class FormsSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(formCheck);
 				if (result == null) result = caseNamedElement(formCheck);
 				if (result == null) result = caseModelElement(formCheck);
+				if (result == null) result = caseNamed(formCheck);
 				if (result == null) result = caseStringIdentity(formCheck);
 				if (result == null) result = caseDocumented(formCheck);
 				if (result == null) result = caseMarked(formCheck);
@@ -224,6 +231,7 @@ public class FormsSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(formRange);
 				if (result == null) result = caseNamedElement(formRange);
 				if (result == null) result = caseModelElement(formRange);
+				if (result == null) result = caseNamed(formRange);
 				if (result == null) result = caseStringIdentity(formRange);
 				if (result == null) result = caseDocumented(formRange);
 				if (result == null) result = caseMarked(formRange);
@@ -243,6 +251,7 @@ public class FormsSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(formText);
 				if (result == null) result = caseNamedElement(formText);
 				if (result == null) result = caseModelElement(formText);
+				if (result == null) result = caseNamed(formText);
 				if (result == null) result = caseStringIdentity(formText);
 				if (result == null) result = caseDocumented(formText);
 				if (result == null) result = caseMarked(formText);
@@ -262,6 +271,7 @@ public class FormsSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(formControlFeedback);
 				if (result == null) result = caseNamedElement(formControlFeedback);
 				if (result == null) result = caseModelElement(formControlFeedback);
+				if (result == null) result = caseNamed(formControlFeedback);
 				if (result == null) result = caseStringIdentity(formControlFeedback);
 				if (result == null) result = caseDocumented(formControlFeedback);
 				if (result == null) result = caseMarked(formControlFeedback);
@@ -280,6 +290,7 @@ public class FormsSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(floatingLabel);
 				if (result == null) result = caseNamedElement(floatingLabel);
 				if (result == null) result = caseModelElement(floatingLabel);
+				if (result == null) result = caseNamed(floatingLabel);
 				if (result == null) result = caseStringIdentity(floatingLabel);
 				if (result == null) result = caseDocumented(floatingLabel);
 				if (result == null) result = caseMarked(floatingLabel);
@@ -298,6 +309,7 @@ public class FormsSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(inputGroup);
 				if (result == null) result = caseNamedElement(inputGroup);
 				if (result == null) result = caseModelElement(inputGroup);
+				if (result == null) result = caseNamed(inputGroup);
 				if (result == null) result = caseStringIdentity(inputGroup);
 				if (result == null) result = caseDocumented(inputGroup);
 				if (result == null) result = caseMarked(inputGroup);
@@ -317,6 +329,7 @@ public class FormsSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(inputGroupText);
 				if (result == null) result = caseNamedElement(inputGroupText);
 				if (result == null) result = caseModelElement(inputGroupText);
+				if (result == null) result = caseNamed(inputGroupText);
 				if (result == null) result = caseStringIdentity(inputGroupText);
 				if (result == null) result = caseDocumented(inputGroupText);
 				if (result == null) result = caseMarked(inputGroupText);
@@ -610,6 +623,21 @@ public class FormsSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseModelElement(ModelElement object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Named</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Named</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseNamed(Named object) {
 		return null;
 	}
 

@@ -10,6 +10,7 @@ import org.eclipse.emf.ecore.util.Switch;
 import org.nasdanika.sdk.runtime.models.core.Documented;
 import org.nasdanika.sdk.runtime.models.core.Marked;
 import org.nasdanika.sdk.runtime.models.core.ModelElement;
+import org.nasdanika.sdk.runtime.models.core.Named;
 import org.nasdanika.sdk.runtime.models.core.NamedElement;
 import org.nasdanika.sdk.runtime.models.core.Referrable;
 import org.nasdanika.sdk.runtime.models.core.StringIdentity;
@@ -100,6 +101,7 @@ public class NavigationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(nav);
 				if (result == null) result = caseNamedElement(nav);
 				if (result == null) result = caseModelElement(nav);
+				if (result == null) result = caseNamed(nav);
 				if (result == null) result = caseStringIdentity(nav);
 				if (result == null) result = caseDocumented(nav);
 				if (result == null) result = caseMarked(nav);
@@ -119,6 +121,7 @@ public class NavigationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(navItem);
 				if (result == null) result = caseNamedElement(navItem);
 				if (result == null) result = caseModelElement(navItem);
+				if (result == null) result = caseNamed(navItem);
 				if (result == null) result = caseStringIdentity(navItem);
 				if (result == null) result = caseDocumented(navItem);
 				if (result == null) result = caseMarked(navItem);
@@ -139,6 +142,7 @@ public class NavigationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(navLink);
 				if (result == null) result = caseNamedElement(navLink);
 				if (result == null) result = caseModelElement(navLink);
+				if (result == null) result = caseNamed(navLink);
 				if (result == null) result = caseStringIdentity(navLink);
 				if (result == null) result = caseDocumented(navLink);
 				if (result == null) result = caseMarked(navLink);
@@ -158,6 +162,7 @@ public class NavigationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(navDropdown);
 				if (result == null) result = caseNamedElement(navDropdown);
 				if (result == null) result = caseModelElement(navDropdown);
+				if (result == null) result = caseNamed(navDropdown);
 				if (result == null) result = caseStringIdentity(navDropdown);
 				if (result == null) result = caseDocumented(navDropdown);
 				if (result == null) result = caseMarked(navDropdown);
@@ -176,6 +181,7 @@ public class NavigationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(navbar);
 				if (result == null) result = caseNamedElement(navbar);
 				if (result == null) result = caseModelElement(navbar);
+				if (result == null) result = caseNamed(navbar);
 				if (result == null) result = caseStringIdentity(navbar);
 				if (result == null) result = caseDocumented(navbar);
 				if (result == null) result = caseMarked(navbar);
@@ -195,6 +201,7 @@ public class NavigationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(navbarBrand);
 				if (result == null) result = caseNamedElement(navbarBrand);
 				if (result == null) result = caseModelElement(navbarBrand);
+				if (result == null) result = caseNamed(navbarBrand);
 				if (result == null) result = caseStringIdentity(navbarBrand);
 				if (result == null) result = caseDocumented(navbarBrand);
 				if (result == null) result = caseMarked(navbarBrand);
@@ -213,6 +220,7 @@ public class NavigationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(navbarToggle);
 				if (result == null) result = caseNamedElement(navbarToggle);
 				if (result == null) result = caseModelElement(navbarToggle);
+				if (result == null) result = caseNamed(navbarToggle);
 				if (result == null) result = caseStringIdentity(navbarToggle);
 				if (result == null) result = caseDocumented(navbarToggle);
 				if (result == null) result = caseMarked(navbarToggle);
@@ -231,6 +239,7 @@ public class NavigationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(navbarCollapse);
 				if (result == null) result = caseNamedElement(navbarCollapse);
 				if (result == null) result = caseModelElement(navbarCollapse);
+				if (result == null) result = caseNamed(navbarCollapse);
 				if (result == null) result = caseStringIdentity(navbarCollapse);
 				if (result == null) result = caseDocumented(navbarCollapse);
 				if (result == null) result = caseMarked(navbarCollapse);
@@ -250,6 +259,7 @@ public class NavigationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(navbarText);
 				if (result == null) result = caseNamedElement(navbarText);
 				if (result == null) result = caseModelElement(navbarText);
+				if (result == null) result = caseNamed(navbarText);
 				if (result == null) result = caseStringIdentity(navbarText);
 				if (result == null) result = caseDocumented(navbarText);
 				if (result == null) result = caseMarked(navbarText);
@@ -268,6 +278,7 @@ public class NavigationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(tabs);
 				if (result == null) result = caseNamedElement(tabs);
 				if (result == null) result = caseModelElement(tabs);
+				if (result == null) result = caseNamed(tabs);
 				if (result == null) result = caseStringIdentity(tabs);
 				if (result == null) result = caseDocumented(tabs);
 				if (result == null) result = caseMarked(tabs);
@@ -287,6 +298,7 @@ public class NavigationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(tab);
 				if (result == null) result = caseNamedElement(tab);
 				if (result == null) result = caseModelElement(tab);
+				if (result == null) result = caseNamed(tab);
 				if (result == null) result = caseStringIdentity(tab);
 				if (result == null) result = caseDocumented(tab);
 				if (result == null) result = caseMarked(tab);
@@ -305,6 +317,7 @@ public class NavigationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(breadcrumb);
 				if (result == null) result = caseNamedElement(breadcrumb);
 				if (result == null) result = caseModelElement(breadcrumb);
+				if (result == null) result = caseNamed(breadcrumb);
 				if (result == null) result = caseStringIdentity(breadcrumb);
 				if (result == null) result = caseDocumented(breadcrumb);
 				if (result == null) result = caseMarked(breadcrumb);
@@ -324,6 +337,7 @@ public class NavigationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(breadcrumbItem);
 				if (result == null) result = caseNamedElement(breadcrumbItem);
 				if (result == null) result = caseModelElement(breadcrumbItem);
+				if (result == null) result = caseNamed(breadcrumbItem);
 				if (result == null) result = caseStringIdentity(breadcrumbItem);
 				if (result == null) result = caseDocumented(breadcrumbItem);
 				if (result == null) result = caseMarked(breadcrumbItem);
@@ -348,6 +362,7 @@ public class NavigationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(pagination);
 				if (result == null) result = caseNamedElement(pagination);
 				if (result == null) result = caseModelElement(pagination);
+				if (result == null) result = caseNamed(pagination);
 				if (result == null) result = caseStringIdentity(pagination);
 				if (result == null) result = caseDocumented(pagination);
 				if (result == null) result = caseMarked(pagination);
@@ -368,6 +383,7 @@ public class NavigationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(paginationLink);
 				if (result == null) result = caseNamedElement(paginationLink);
 				if (result == null) result = caseModelElement(paginationLink);
+				if (result == null) result = caseNamed(paginationLink);
 				if (result == null) result = caseStringIdentity(paginationLink);
 				if (result == null) result = caseDocumented(paginationLink);
 				if (result == null) result = caseMarked(paginationLink);
@@ -389,6 +405,7 @@ public class NavigationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(paginationItem);
 				if (result == null) result = caseNamedElement(paginationItem);
 				if (result == null) result = caseModelElement(paginationItem);
+				if (result == null) result = caseNamed(paginationItem);
 				if (result == null) result = caseStringIdentity(paginationItem);
 				if (result == null) result = caseDocumented(paginationItem);
 				if (result == null) result = caseMarked(paginationItem);
@@ -410,6 +427,7 @@ public class NavigationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(paginationFirst);
 				if (result == null) result = caseNamedElement(paginationFirst);
 				if (result == null) result = caseModelElement(paginationFirst);
+				if (result == null) result = caseNamed(paginationFirst);
 				if (result == null) result = caseStringIdentity(paginationFirst);
 				if (result == null) result = caseDocumented(paginationFirst);
 				if (result == null) result = caseMarked(paginationFirst);
@@ -431,6 +449,7 @@ public class NavigationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(paginationPrev);
 				if (result == null) result = caseNamedElement(paginationPrev);
 				if (result == null) result = caseModelElement(paginationPrev);
+				if (result == null) result = caseNamed(paginationPrev);
 				if (result == null) result = caseStringIdentity(paginationPrev);
 				if (result == null) result = caseDocumented(paginationPrev);
 				if (result == null) result = caseMarked(paginationPrev);
@@ -452,6 +471,7 @@ public class NavigationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(paginationEllipsis);
 				if (result == null) result = caseNamedElement(paginationEllipsis);
 				if (result == null) result = caseModelElement(paginationEllipsis);
+				if (result == null) result = caseNamed(paginationEllipsis);
 				if (result == null) result = caseStringIdentity(paginationEllipsis);
 				if (result == null) result = caseDocumented(paginationEllipsis);
 				if (result == null) result = caseMarked(paginationEllipsis);
@@ -473,6 +493,7 @@ public class NavigationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(paginationNext);
 				if (result == null) result = caseNamedElement(paginationNext);
 				if (result == null) result = caseModelElement(paginationNext);
+				if (result == null) result = caseNamed(paginationNext);
 				if (result == null) result = caseStringIdentity(paginationNext);
 				if (result == null) result = caseDocumented(paginationNext);
 				if (result == null) result = caseMarked(paginationNext);
@@ -494,6 +515,7 @@ public class NavigationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(paginationLast);
 				if (result == null) result = caseNamedElement(paginationLast);
 				if (result == null) result = caseModelElement(paginationLast);
+				if (result == null) result = caseNamed(paginationLast);
 				if (result == null) result = caseStringIdentity(paginationLast);
 				if (result == null) result = caseDocumented(paginationLast);
 				if (result == null) result = caseMarked(paginationLast);
@@ -518,6 +540,7 @@ public class NavigationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(dropdown);
 				if (result == null) result = caseNamedElement(dropdown);
 				if (result == null) result = caseModelElement(dropdown);
+				if (result == null) result = caseNamed(dropdown);
 				if (result == null) result = caseStringIdentity(dropdown);
 				if (result == null) result = caseDocumented(dropdown);
 				if (result == null) result = caseMarked(dropdown);
@@ -537,6 +560,7 @@ public class NavigationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(dropdownToggle);
 				if (result == null) result = caseNamedElement(dropdownToggle);
 				if (result == null) result = caseModelElement(dropdownToggle);
+				if (result == null) result = caseNamed(dropdownToggle);
 				if (result == null) result = caseStringIdentity(dropdownToggle);
 				if (result == null) result = caseDocumented(dropdownToggle);
 				if (result == null) result = caseMarked(dropdownToggle);
@@ -555,6 +579,7 @@ public class NavigationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(dropdownMenu);
 				if (result == null) result = caseNamedElement(dropdownMenu);
 				if (result == null) result = caseModelElement(dropdownMenu);
+				if (result == null) result = caseNamed(dropdownMenu);
 				if (result == null) result = caseStringIdentity(dropdownMenu);
 				if (result == null) result = caseDocumented(dropdownMenu);
 				if (result == null) result = caseMarked(dropdownMenu);
@@ -575,6 +600,7 @@ public class NavigationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(dropdownItem);
 				if (result == null) result = caseNamedElement(dropdownItem);
 				if (result == null) result = caseModelElement(dropdownItem);
+				if (result == null) result = caseNamed(dropdownItem);
 				if (result == null) result = caseStringIdentity(dropdownItem);
 				if (result == null) result = caseDocumented(dropdownItem);
 				if (result == null) result = caseMarked(dropdownItem);
@@ -595,6 +621,7 @@ public class NavigationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(dropdownHeader);
 				if (result == null) result = caseNamedElement(dropdownHeader);
 				if (result == null) result = caseModelElement(dropdownHeader);
+				if (result == null) result = caseNamed(dropdownHeader);
 				if (result == null) result = caseStringIdentity(dropdownHeader);
 				if (result == null) result = caseDocumented(dropdownHeader);
 				if (result == null) result = caseMarked(dropdownHeader);
@@ -614,6 +641,7 @@ public class NavigationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(dropdownDivider);
 				if (result == null) result = caseNamedElement(dropdownDivider);
 				if (result == null) result = caseModelElement(dropdownDivider);
+				if (result == null) result = caseNamed(dropdownDivider);
 				if (result == null) result = caseStringIdentity(dropdownDivider);
 				if (result == null) result = caseDocumented(dropdownDivider);
 				if (result == null) result = caseMarked(dropdownDivider);
@@ -634,6 +662,7 @@ public class NavigationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(dropdownItemText);
 				if (result == null) result = caseNamedElement(dropdownItemText);
 				if (result == null) result = caseModelElement(dropdownItemText);
+				if (result == null) result = caseNamed(dropdownItemText);
 				if (result == null) result = caseStringIdentity(dropdownItemText);
 				if (result == null) result = caseDocumented(dropdownItemText);
 				if (result == null) result = caseMarked(dropdownItemText);
@@ -652,6 +681,7 @@ public class NavigationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(dropdownButton);
 				if (result == null) result = caseNamedElement(dropdownButton);
 				if (result == null) result = caseModelElement(dropdownButton);
+				if (result == null) result = caseNamed(dropdownButton);
 				if (result == null) result = caseStringIdentity(dropdownButton);
 				if (result == null) result = caseDocumented(dropdownButton);
 				if (result == null) result = caseMarked(dropdownButton);
@@ -671,6 +701,7 @@ public class NavigationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(splitButton);
 				if (result == null) result = caseNamedElement(splitButton);
 				if (result == null) result = caseModelElement(splitButton);
+				if (result == null) result = caseNamed(splitButton);
 				if (result == null) result = caseStringIdentity(splitButton);
 				if (result == null) result = caseDocumented(splitButton);
 				if (result == null) result = caseMarked(splitButton);
@@ -1249,6 +1280,21 @@ public class NavigationSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseModelElement(ModelElement object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Named</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Named</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseNamed(Named object) {
 		return null;
 	}
 

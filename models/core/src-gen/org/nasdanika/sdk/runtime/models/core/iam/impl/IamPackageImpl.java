@@ -18,7 +18,7 @@ import org.nasdanika.sdk.runtime.models.core.change.ChangePackage;
 import org.nasdanika.sdk.runtime.models.core.iam.AccessControlEntry;
 import org.nasdanika.sdk.runtime.models.core.iam.AccessControlled;
 import org.nasdanika.sdk.runtime.models.core.iam.Action;
-import org.nasdanika.sdk.runtime.models.core.iam.Content;
+import org.nasdanika.sdk.runtime.models.core.iam.DocumentCatalog;
 import org.nasdanika.sdk.runtime.models.core.iam.Effect;
 import org.nasdanika.sdk.runtime.models.core.iam.EngagedSubject;
 import org.nasdanika.sdk.runtime.models.core.iam.Group;
@@ -28,9 +28,9 @@ import org.nasdanika.sdk.runtime.models.core.iam.Permission;
 import org.nasdanika.sdk.runtime.models.core.iam.Principal;
 import org.nasdanika.sdk.runtime.models.core.iam.Realm;
 import org.nasdanika.sdk.runtime.models.core.iam.Role;
-import org.nasdanika.sdk.runtime.models.core.iam.Section;
 import org.nasdanika.sdk.runtime.models.core.iam.Subject;
 import org.nasdanika.sdk.runtime.models.core.iam.SubjectSelector;
+import org.nasdanika.sdk.runtime.models.core.iam.TextDocument;
 
 import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyPackage;
 
@@ -127,14 +127,14 @@ public class IamPackageImpl extends EPackageImpl implements IamPackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	private EClass contentEClass = null;
+	private EClass textDocumentEClass = null;
 
 	/**
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	private EClass sectionEClass = null;
+	private EClass documentCatalogEClass = null;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -567,8 +567,8 @@ public class IamPackageImpl extends EPackageImpl implements IamPackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public EClass getContent() {
-		return contentEClass;
+	public EClass getTextDocument() {
+		return textDocumentEClass;
 	}
 
 	/**
@@ -576,8 +576,8 @@ public class IamPackageImpl extends EPackageImpl implements IamPackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public EClass getSection() {
-		return sectionEClass;
+	public EClass getDocumentCatalog() {
+		return documentCatalogEClass;
 	}
 
 	/**
@@ -667,9 +667,9 @@ public class IamPackageImpl extends EPackageImpl implements IamPackage {
 		accessControlledEClass = createEClass(ACCESS_CONTROLLED);
 		createEReference(accessControlledEClass, ACCESS_CONTROLLED__ACCESS_CONTROL);
 
-		contentEClass = createEClass(CONTENT);
+		textDocumentEClass = createEClass(TEXT_DOCUMENT);
 
-		sectionEClass = createEClass(SECTION);
+		documentCatalogEClass = createEClass(DOCUMENT_CATALOG);
 
 		// Create enums
 		effectEEnum = createEEnum(EFFECT);
@@ -725,10 +725,10 @@ public class IamPackageImpl extends EPackageImpl implements IamPackage {
 		accessControlEntryEClass.getESuperTypes().add(theOccupancyPackage.getSituated());
 		permissionEClass.getESuperTypes().add(theCorePackage.getModelElement());
 		permissionEClass.getESuperTypes().add(theOccupancyPackage.getSituated());
-		contentEClass.getESuperTypes().add(theRolePackage.getContent());
-		contentEClass.getESuperTypes().add(this.getAccessControlled());
-		sectionEClass.getESuperTypes().add(theRolePackage.getSection());
-		sectionEClass.getESuperTypes().add(this.getAccessControlled());
+		textDocumentEClass.getESuperTypes().add(theRolePackage.getTextDocument());
+		textDocumentEClass.getESuperTypes().add(this.getAccessControlled());
+		documentCatalogEClass.getESuperTypes().add(theRolePackage.getDocumentCatalog());
+		documentCatalogEClass.getESuperTypes().add(this.getAccessControlled());
 
 		// Initialize classes, features, and operations; add parameters
 		initEClass(actionEClass, Action.class, "Action", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
@@ -781,9 +781,9 @@ public class IamPackageImpl extends EPackageImpl implements IamPackage {
 		initEClass(accessControlledEClass, AccessControlled.class, "AccessControlled", IS_ABSTRACT, IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getAccessControlled_AccessControl(), this.getAccessControlEntry(), null, "accessControl", null, 0, -1, AccessControlled.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
-		initEClass(contentEClass, Content.class, "Content", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+		initEClass(textDocumentEClass, TextDocument.class, "TextDocument", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 
-		initEClass(sectionEClass, Section.class, "Section", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+		initEClass(documentCatalogEClass, DocumentCatalog.class, "DocumentCatalog", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 
 		// Initialize enums and add enum literals
 		initEEnum(effectEEnum, Effect.class, "Effect");
@@ -966,16 +966,16 @@ public class IamPackageImpl extends EPackageImpl implements IamPackage {
 			   "documentation", "Anything which needs protection: a capability, an agent, an MCP server,\na document, a realm. Domain models extend this class (possibly alongside\nlifecycle, role, and governance model classes) to acquire the access\ncontrol aspect.\n\nEffective access for a (subject, action, element) triple: collect\nentries from the element and its AccessControlled ancestors (nearest\nfirst) whose target selector matches, plus the subject\'s own and\nrole-carried permissions whose resource selector matches; explicit DENY\noverrides ALLOW; no match means DENY."
 		   });
 		addAnnotation
-		  (contentEClass,
+		  (textDocumentEClass,
 		   source,
 		   new String[] {
-			   "documentation", "*\nAccess controlled content, e.g. targeted for specific audiences"
+			   "documentation", "*\nAn access controlled text, e.g. targeted for specific audiences"
 		   });
 		addAnnotation
-		  (sectionEClass,
+		  (documentCatalogEClass,
 		   source,
 		   new String[] {
-			   "documentation", "*\nAccess controlled section, e.g. targeted for specific audiences"
+			   "documentation", "*\nAn access controlled catalog of documents, e.g. targeted for specific audiences"
 		   });
 	}
 

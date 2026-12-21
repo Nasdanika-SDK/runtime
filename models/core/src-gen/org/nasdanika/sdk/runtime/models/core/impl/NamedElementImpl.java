@@ -5,6 +5,7 @@ package org.nasdanika.sdk.runtime.models.core.impl;
 import org.eclipse.emf.ecore.EClass;
 
 import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.Named;
 import org.nasdanika.sdk.runtime.models.core.NamedElement;
 
 /**
@@ -56,7 +57,7 @@ public abstract class NamedElementImpl extends ModelElementImpl implements Named
 	 * @generated
 	 */
 	public String getName() {
-		return (String)eDynamicGet(CorePackage.NAMED_ELEMENT__NAME, CorePackage.Literals.NAMED_ELEMENT__NAME, true, true);
+		return (String)eDynamicGet(CorePackage.NAMED_ELEMENT__NAME, CorePackage.Literals.NAMED__NAME, true, true);
 	}
 
 	/**
@@ -65,7 +66,7 @@ public abstract class NamedElementImpl extends ModelElementImpl implements Named
 	 * @generated
 	 */
 	public void setName(String newName) {
-		eDynamicSet(CorePackage.NAMED_ELEMENT__NAME, CorePackage.Literals.NAMED_ELEMENT__NAME, newName);
+		eDynamicSet(CorePackage.NAMED_ELEMENT__NAME, CorePackage.Literals.NAMED__NAME, newName);
 	}
 
 	/**
@@ -124,6 +125,38 @@ public abstract class NamedElementImpl extends ModelElementImpl implements Named
 				return NAME_EDEFAULT == null ? getName() != null : !NAME_EDEFAULT.equals(getName());
 		}
 		return super.eIsSet(featureID);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public int eBaseStructuralFeatureID(int derivedFeatureID, Class<?> baseClass) {
+		if (baseClass == Named.class) {
+			switch (derivedFeatureID) {
+				case CorePackage.NAMED_ELEMENT__NAME: return CorePackage.NAMED__NAME;
+				default: return -1;
+			}
+		}
+		return super.eBaseStructuralFeatureID(derivedFeatureID, baseClass);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public int eDerivedStructuralFeatureID(int baseFeatureID, Class<?> baseClass) {
+		if (baseClass == Named.class) {
+			switch (baseFeatureID) {
+				case CorePackage.NAMED__NAME: return CorePackage.NAMED_ELEMENT__NAME;
+				default: return -1;
+			}
+		}
+		return super.eDerivedStructuralFeatureID(baseFeatureID, baseClass);
 	}
 
 } //NamedElementImpl

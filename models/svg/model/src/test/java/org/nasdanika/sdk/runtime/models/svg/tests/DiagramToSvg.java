@@ -116,9 +116,9 @@ public class DiagramToSvg {
 		}
 		G g = target.add(factory.createG());
 		g.setId(node.getId());
-		if (node.getDocumentation() != null) {
+		if (node.getDocumentationText() != null) {
 			Title title = g.add(factory.createTitle()); // <2>
-			title.setValue(node.getDocumentation());
+			title.setValue(node.getDocumentationText());
 		}
 		String[] colors = PALETTE.getOrDefault(node.getAttributes().get("type"), DEFAULT);
 		Rect rect = g.add(factory.createRect());

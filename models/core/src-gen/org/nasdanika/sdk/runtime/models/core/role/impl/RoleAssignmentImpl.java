@@ -110,27 +110,9 @@ public class RoleAssignmentImpl extends MinimalEObjectImpl.Container implements 
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public AbstractActor getActors() {
-		return (AbstractActor)eDynamicGet(RolePackage.ROLE_ASSIGNMENT__ACTORS, RolePackage.Literals.ROLE_ASSIGNMENT__ACTORS, true, true);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public NotificationChain basicSetActors(AbstractActor newActors, NotificationChain msgs) {
-		msgs = eDynamicInverseAdd((InternalEObject)newActors, RolePackage.ROLE_ASSIGNMENT__ACTORS, msgs);
-		return msgs;
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public void setActors(AbstractActor newActors) {
-		eDynamicSet(RolePackage.ROLE_ASSIGNMENT__ACTORS, RolePackage.Literals.ROLE_ASSIGNMENT__ACTORS, newActors);
+	@SuppressWarnings("unchecked")
+	public EList<AbstractActor> getActors() {
+		return (EList<AbstractActor>)eDynamicGet(RolePackage.ROLE_ASSIGNMENT__ACTORS, RolePackage.Literals.ROLE_ASSIGNMENT__ACTORS, true, true);
 	}
 
 	/**
@@ -159,7 +141,7 @@ public class RoleAssignmentImpl extends MinimalEObjectImpl.Container implements 
 			case RolePackage.ROLE_ASSIGNMENT__OCCUPANCIES:
 				return ((InternalEList<?>)getOccupancies()).basicRemove(otherEnd, msgs);
 			case RolePackage.ROLE_ASSIGNMENT__ACTORS:
-				return basicSetActors(null, msgs);
+				return ((InternalEList<?>)getActors()).basicRemove(otherEnd, msgs);
 		}
 		return super.eInverseRemove(otherEnd, featureID, msgs);
 	}
@@ -199,7 +181,8 @@ public class RoleAssignmentImpl extends MinimalEObjectImpl.Container implements 
 				setComment((String)newValue);
 				return;
 			case RolePackage.ROLE_ASSIGNMENT__ACTORS:
-				setActors((AbstractActor)newValue);
+				getActors().clear();
+				getActors().addAll((Collection<? extends AbstractActor>)newValue);
 				return;
 		}
 		super.eSet(featureID, newValue);
@@ -220,7 +203,7 @@ public class RoleAssignmentImpl extends MinimalEObjectImpl.Container implements 
 				setComment(COMMENT_EDEFAULT);
 				return;
 			case RolePackage.ROLE_ASSIGNMENT__ACTORS:
-				setActors((AbstractActor)null);
+				getActors().clear();
 				return;
 		}
 		super.eUnset(featureID);
@@ -239,7 +222,7 @@ public class RoleAssignmentImpl extends MinimalEObjectImpl.Container implements 
 			case RolePackage.ROLE_ASSIGNMENT__COMMENT:
 				return COMMENT_EDEFAULT == null ? getComment() != null : !COMMENT_EDEFAULT.equals(getComment());
 			case RolePackage.ROLE_ASSIGNMENT__ACTORS:
-				return getActors() != null;
+				return !getActors().isEmpty();
 		}
 		return super.eIsSet(featureID);
 	}

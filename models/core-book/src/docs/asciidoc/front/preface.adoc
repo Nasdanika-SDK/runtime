@@ -44,7 +44,7 @@ The series is named after the Bootswatch theme it is styled with, Zephyr, and ha
 ifdef::editor-notes[]
 [IMPORTANT,caption="Editor's note"]
 ====
-Editor's notes record what was found in the models while writing. They are shown in builds for the author and left out of published editions. The findings are in <<roles>>, <<access>>, <<seals>>, <<stages>>, <<views>> and <<documents>>.
+Editor's notes record what was found in the models while writing. They are shown in builds for the author and left out of published editions. The findings are in <<access>>, <<seals>>, <<stages>> and <<views>>.
 
 This book replaces the readme of the core module, `models/core/doc/readme.md`, which is deleted.
 ====

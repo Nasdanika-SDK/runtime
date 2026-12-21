@@ -11,6 +11,12 @@ import org.nasdanika.sdk.runtime.models.core.NamedElement;
  * A representation of the model object '<em><b>Actor Domain</b></em>'.
  * <!-- end-user-doc -->
  *
+ * <!-- begin-model-doc -->
+ * *
+ * Actors that belong together: a team, a unit, the people of a customer. A domain is an actor too,
+ * so a team can be in a role as one person can. Domains nest.
+ * <!-- end-model-doc -->
+ *
  * <p>
  * The following features are supported:
  * </p>
@@ -28,6 +34,11 @@ public interface ActorDomain extends NamedElement, AbstractActor {
 	 * The list contents are of type {@link org.nasdanika.sdk.runtime.models.core.role.AbstractActor}.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
+	 * <!-- begin-model-doc -->
+	 * *
+	 * The actors of the domain, defined here, or referred to if they are defined somewhere else: a
+	 * person in two teams is defined in one of them.
+	 * <!-- end-model-doc -->
 	 * @return the value of the '<em>Actors</em>' containment reference list.
 	 * @see org.nasdanika.sdk.runtime.models.core.role.RolePackage#getActorDomain_Actors()
 	 * @model containment="true"

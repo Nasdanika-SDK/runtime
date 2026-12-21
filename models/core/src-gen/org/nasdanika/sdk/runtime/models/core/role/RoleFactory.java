@@ -58,22 +58,31 @@ public interface RoleFactory extends EFactory {
 	ActorDomain createActorDomain();
 
 	/**
-	 * Returns a new object of class '<em>Content</em>'.
+	 * Returns a new object of class '<em>Actor Reference</em>'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return a new object of class '<em>Content</em>'.
+	 * @return a new object of class '<em>Actor Reference</em>'.
 	 * @generated
 	 */
-	Content createContent();
+	ActorReference createActorReference();
 
 	/**
-	 * Returns a new object of class '<em>Section</em>'.
+	 * Returns a new object of class '<em>Text Document</em>'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return a new object of class '<em>Section</em>'.
+	 * @return a new object of class '<em>Text Document</em>'.
 	 * @generated
 	 */
-	Section createSection();
+	TextDocument createTextDocument();
+
+	/**
+	 * Returns a new object of class '<em>Document Catalog</em>'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return a new object of class '<em>Document Catalog</em>'.
+	 * @generated
+	 */
+	DocumentCatalog createDocumentCatalog();
 
 	/**
 	 * Returns the package supported by this factory.

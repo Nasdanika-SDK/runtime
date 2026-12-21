@@ -99,7 +99,7 @@ public class MetaTests {
 		assertThat(shop.getNamespace()).isEqualTo("https://example.org/shop");
 		assertThat(shop.getPrefix()).isEqualTo("shop");
 		assertThat(shop.getVersion()).isEqualTo("1.0.0");
-		assertThat(shop.getDocumentation()).isEqualTo("Orders placed in the shop. Documentation is Markdown.");
+		assertThat(shop.getDocumentationText()).isEqualTo("Orders placed in the shop. Documentation is Markdown.");
 
 		DataType instant = (DataType) shop.getClassifiers().get(0);
 		assertThat(instant.getRepresentation()).isEqualTo(PrimitiveKind.DATE_TIME);
@@ -264,13 +264,13 @@ public class MetaTests {
 				}
 				""");
 		Class documented = (Class) pkg.getClassifiers().getFirst();
-		assertThat(documented.getDocumentation()).isEqualTo("A definition.\n\n- with a list");
+		assertThat(documented.getDocumentationText()).isEqualTo("A definition.\n\n- with a list");
 		Annotation schema = documented.getAnnotations().getFirst();
 		assertThat(schema.getSource()).isEqualTo("https://example.org/schema");
 		assertThat(schema.getDetails().get("definition")).isEqualTo("{\n  \"type\": \"object\"\n}\n");
 		assertThat(schema.getDetails().get("single")).isEqualTo("quoted\tescape");
 		Attribute name = (Attribute) documented.getFeatures().getFirst();
-		assertThat(name.getDocumentation()).isEqualTo("One line.");
+		assertThat(name.getDocumentationText()).isEqualTo("One line.");
 		assertThat(name.getDefaultValue()).isEqualTo("line one\n  line two");
 
 		String written = MetaWriter.write(pkg);

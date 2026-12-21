@@ -29,7 +29,7 @@ include::{examplesdir}/dsl/src/test/resources/reading-group.library.groovy[]
 <4> Values are coerced to the feature's type: `2003` to `int`, `'TECHNOLOGY'` to the enumeration literal.
 <5> A reference to an object the script holds.
 <6> A reference by path, to a book defined further down. Paths are resolved after the whole script has run, so forward references work.
-<7> The core model's documentation feature, in Markdown.
+<7> The core model's documentation, in Markdown. It is a document, and the core model says how to make one of a text.
 
 The file name selects the language.
 It is read as qualifiers from right to left (<<capabilities>>): `groovy` compiles the text to a script, and `library` binds the DSL to the library metamodel and evaluates it.

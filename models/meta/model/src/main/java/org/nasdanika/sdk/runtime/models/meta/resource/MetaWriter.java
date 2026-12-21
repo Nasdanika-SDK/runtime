@@ -525,14 +525,14 @@ public class MetaWriter {
 	}
 
 	private static boolean hasDocumentation(ModelElement element) {
-		return element.getDocumentation() != null && !element.getDocumentation().isBlank();
+		return element.getDocumentationText() != null && !element.getDocumentationText().isBlank();
 	}
 
 	private void documentation(ModelElement element, String indent) {
 		if (!hasDocumentation(element)) {
 			return;
 		}
-		String documentation = element.getDocumentation().strip().replace("*/", "*&#47;");
+		String documentation = element.getDocumentationText().strip().replace("*/", "*&#47;");
 		if (!documentation.contains("\n") && documentation.length() <= 100) {
 			out.append(indent).append("/** ").append(documentation).append(" */\n");
 			return;

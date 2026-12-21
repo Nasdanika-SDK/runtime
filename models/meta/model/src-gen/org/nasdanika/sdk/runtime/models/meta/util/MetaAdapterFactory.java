@@ -11,6 +11,7 @@ import org.eclipse.emf.ecore.EObject;
 
 import org.nasdanika.sdk.runtime.models.core.Documented;
 import org.nasdanika.sdk.runtime.models.core.Marked;
+import org.nasdanika.sdk.runtime.models.core.Named;
 import org.nasdanika.sdk.runtime.models.core.NamedElement;
 import org.nasdanika.sdk.runtime.models.core.Referrable;
 import org.nasdanika.sdk.runtime.models.core.StringIdentity;
@@ -213,6 +214,10 @@ public class MetaAdapterFactory extends AdapterFactoryImpl {
 			@Override
 			public Adapter caseCore_ModelElement(org.nasdanika.sdk.runtime.models.core.ModelElement object) {
 				return createCore_ModelElementAdapter();
+			}
+			@Override
+			public Adapter caseNamed(Named object) {
+				return createNamedAdapter();
 			}
 			@Override
 			public Adapter caseNamedElement(NamedElement object) {
@@ -655,6 +660,20 @@ public class MetaAdapterFactory extends AdapterFactoryImpl {
 	 * @generated
 	 */
 	public Adapter createCore_ModelElementAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.Named <em>Named</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.Named
+	 * @generated
+	 */
+	public Adapter createNamedAdapter() {
 		return null;
 	}
 

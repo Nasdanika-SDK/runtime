@@ -22,5 +22,5 @@
 
 * In a builder: keywords, then features, then classes.
 * At the top level: bindings contributed by the handler, then keywords, then entry points.
-* For a reference value: an element as it is; then a type name; then the handler's `create`; then a selector, a path, a closure or a URI.
+* For a reference value: an element as it is; then a type name; then the handler's `create`; then, for a string, the metamodel's own setter that takes one; then a selector, a path, a closure or a URI.
 * For a name: the current element's package first, then all packages; a more specific class supersedes the less specific ones.

@@ -12,6 +12,7 @@ import org.eclipse.emf.ecore.EReference
 import org.eclipse.emf.ecore.EStructuralFeature
 import org.eclipse.emf.ecore.resource.Resource
 import org.eclipse.emf.ecore.util.EcoreUtil
+import org.nasdanika.sdk.runtime.common.Util
 
 import io.opentelemetry.api.trace.Span
 
@@ -378,6 +379,12 @@ class ReflectiveBuilder {
                 }
                 return
             }
+        }
+        if (arg instanceof CharSequence && Util.setText(element, r, arg.toString())) {
+            // The metamodel says how to make an element from a text, with an operation such as
+            // setDocumentation(String): documentation 'Named the *Ubiquitous Language*.'
+            ctx.loading((EObject) element.eGet(r), [], null, null)
+            return
         }
         if (arg instanceof CharSequence || arg instanceof Closure) {
             Object selector = arg                              // path/URI String, or closure computing one

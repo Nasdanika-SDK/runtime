@@ -25,13 +25,12 @@ import org.eclipse.emf.ecore.resource.ResourceSet;
 
 import org.eclipse.emf.ecore.util.InternalEList;
 
-import org.nasdanika.sdk.runtime.models.core.Content;
+import org.nasdanika.sdk.runtime.models.core.AbstractDocument;
 import org.nasdanika.sdk.runtime.models.core.CorePackage;
 import org.nasdanika.sdk.runtime.models.core.Documented;
 import org.nasdanika.sdk.runtime.models.core.Marked;
 import org.nasdanika.sdk.runtime.models.core.Marker;
 import org.nasdanika.sdk.runtime.models.core.ModelElement;
-import org.nasdanika.sdk.runtime.models.core.Section;
 
 /**
  * <!-- begin-user-doc -->
@@ -43,10 +42,7 @@ import org.nasdanika.sdk.runtime.models.core.Section;
  * <ul>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.ModelElementImpl#getId <em>Id</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.ModelElementImpl#getDocumentation <em>Documentation</em>}</li>
- *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.ModelElementImpl#getDocRef <em>Doc Ref</em>}</li>
- *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.ModelElementImpl#getDocFormat <em>Doc Format</em>}</li>
- *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.ModelElementImpl#getDocContents <em>Doc Contents</em>}</li>
- *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.ModelElementImpl#getDocSections <em>Doc Sections</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.ModelElementImpl#getDocuments <em>Documents</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.ModelElementImpl#getMarkers <em>Markers</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.ModelElementImpl#getIcon <em>Icon</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.ModelElementImpl#getUris <em>Uris</em>}</li>
@@ -64,36 +60,6 @@ public abstract class ModelElementImpl extends MinimalEObjectImpl.Container impl
 	 * @ordered
 	 */
 	protected static final String ID_EDEFAULT = null;
-
-	/**
-	 * The default value of the '{@link #getDocumentation() <em>Documentation</em>}' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @see #getDocumentation()
-	 * @generated
-	 * @ordered
-	 */
-	protected static final String DOCUMENTATION_EDEFAULT = null;
-
-	/**
-	 * The default value of the '{@link #getDocRef() <em>Doc Ref</em>}' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @see #getDocRef()
-	 * @generated
-	 * @ordered
-	 */
-	protected static final String DOC_REF_EDEFAULT = null;
-
-	/**
-	 * The default value of the '{@link #getDocFormat() <em>Doc Format</em>}' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @see #getDocFormat()
-	 * @generated
-	 * @ordered
-	 */
-	protected static final String DOC_FORMAT_EDEFAULT = null;
 
 	/**
 	 * The default value of the '{@link #getIcon() <em>Icon</em>}' attribute.
@@ -157,8 +123,8 @@ public abstract class ModelElementImpl extends MinimalEObjectImpl.Container impl
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public String getDocumentation() {
-		return (String)eDynamicGet(CorePackage.MODEL_ELEMENT__DOCUMENTATION, CorePackage.Literals.DOCUMENTED__DOCUMENTATION, true, true);
+	public AbstractDocument getDocumentation() {
+		return (AbstractDocument)eDynamicGet(CorePackage.MODEL_ELEMENT__DOCUMENTATION, CorePackage.Literals.DOCUMENTED__DOCUMENTATION, true, true);
 	}
 
 	/**
@@ -166,7 +132,26 @@ public abstract class ModelElementImpl extends MinimalEObjectImpl.Container impl
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public void setDocumentation(String newDocumentation) {
+	public AbstractDocument basicGetDocumentation() {
+		return (AbstractDocument)eDynamicGet(CorePackage.MODEL_ELEMENT__DOCUMENTATION, CorePackage.Literals.DOCUMENTED__DOCUMENTATION, false, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public NotificationChain basicSetDocumentation(AbstractDocument newDocumentation, NotificationChain msgs) {
+		msgs = eDynamicInverseAdd((InternalEObject)newDocumentation, CorePackage.MODEL_ELEMENT__DOCUMENTATION, msgs);
+		return msgs;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public void setDocumentation(AbstractDocument newDocumentation) {
 		eDynamicSet(CorePackage.MODEL_ELEMENT__DOCUMENTATION, CorePackage.Literals.DOCUMENTED__DOCUMENTATION, newDocumentation);
 	}
 
@@ -175,55 +160,9 @@ public abstract class ModelElementImpl extends MinimalEObjectImpl.Container impl
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public String getDocRef() {
-		return (String)eDynamicGet(CorePackage.MODEL_ELEMENT__DOC_REF, CorePackage.Literals.DOCUMENTED__DOC_REF, true, true);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public void setDocRef(String newDocRef) {
-		eDynamicSet(CorePackage.MODEL_ELEMENT__DOC_REF, CorePackage.Literals.DOCUMENTED__DOC_REF, newDocRef);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public String getDocFormat() {
-		return (String)eDynamicGet(CorePackage.MODEL_ELEMENT__DOC_FORMAT, CorePackage.Literals.DOCUMENTED__DOC_FORMAT, true, true);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public void setDocFormat(String newDocFormat) {
-		eDynamicSet(CorePackage.MODEL_ELEMENT__DOC_FORMAT, CorePackage.Literals.DOCUMENTED__DOC_FORMAT, newDocFormat);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
 	@SuppressWarnings("unchecked")
-	public EList<Content> getDocContents() {
-		return (EList<Content>)eDynamicGet(CorePackage.MODEL_ELEMENT__DOC_CONTENTS, CorePackage.Literals.DOCUMENTED__DOC_CONTENTS, true, true);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	@SuppressWarnings("unchecked")
-	public EList<Section> getDocSections() {
-		return (EList<Section>)eDynamicGet(CorePackage.MODEL_ELEMENT__DOC_SECTIONS, CorePackage.Literals.DOCUMENTED__DOC_SECTIONS, true, true);
+	public EList<AbstractDocument> getDocuments() {
+		return (EList<AbstractDocument>)eDynamicGet(CorePackage.MODEL_ELEMENT__DOCUMENTS, CorePackage.Literals.DOCUMENTED__DOCUMENTS, true, true);
 	}
 
 	/**
@@ -262,6 +201,24 @@ public abstract class ModelElementImpl extends MinimalEObjectImpl.Container impl
 	@SuppressWarnings("unchecked")
 	public EList<String> getUris() {
 		return (EList<String>)eDynamicGet(CorePackage.MODEL_ELEMENT__URIS, CorePackage.Literals.MODEL_ELEMENT__URIS, true, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public String getDocumentationText() {
+		return org.nasdanika.sdk.runtime.models.core.util.DocumentSupport.getDocumentationText(this);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public void setDocumentation(final String text) {
+		org.nasdanika.sdk.runtime.models.core.util.DocumentSupport.setDocumentation(this, text);
 	}
 
 	/**
@@ -335,10 +292,10 @@ public abstract class ModelElementImpl extends MinimalEObjectImpl.Container impl
 	@Override
 	public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs) {
 		switch (featureID) {
-			case CorePackage.MODEL_ELEMENT__DOC_CONTENTS:
-				return ((InternalEList<?>)getDocContents()).basicRemove(otherEnd, msgs);
-			case CorePackage.MODEL_ELEMENT__DOC_SECTIONS:
-				return ((InternalEList<?>)getDocSections()).basicRemove(otherEnd, msgs);
+			case CorePackage.MODEL_ELEMENT__DOCUMENTATION:
+				return basicSetDocumentation(null, msgs);
+			case CorePackage.MODEL_ELEMENT__DOCUMENTS:
+				return ((InternalEList<?>)getDocuments()).basicRemove(otherEnd, msgs);
 			case CorePackage.MODEL_ELEMENT__MARKERS:
 				return ((InternalEList<?>)getMarkers()).basicRemove(otherEnd, msgs);
 		}
@@ -356,15 +313,10 @@ public abstract class ModelElementImpl extends MinimalEObjectImpl.Container impl
 			case CorePackage.MODEL_ELEMENT__ID:
 				return getId();
 			case CorePackage.MODEL_ELEMENT__DOCUMENTATION:
-				return getDocumentation();
-			case CorePackage.MODEL_ELEMENT__DOC_REF:
-				return getDocRef();
-			case CorePackage.MODEL_ELEMENT__DOC_FORMAT:
-				return getDocFormat();
-			case CorePackage.MODEL_ELEMENT__DOC_CONTENTS:
-				return getDocContents();
-			case CorePackage.MODEL_ELEMENT__DOC_SECTIONS:
-				return getDocSections();
+				if (resolve) return getDocumentation();
+				return basicGetDocumentation();
+			case CorePackage.MODEL_ELEMENT__DOCUMENTS:
+				return getDocuments();
 			case CorePackage.MODEL_ELEMENT__MARKERS:
 				return getMarkers();
 			case CorePackage.MODEL_ELEMENT__ICON:
@@ -388,21 +340,11 @@ public abstract class ModelElementImpl extends MinimalEObjectImpl.Container impl
 				setId((String)newValue);
 				return;
 			case CorePackage.MODEL_ELEMENT__DOCUMENTATION:
-				setDocumentation((String)newValue);
+				setDocumentation((AbstractDocument)newValue);
 				return;
-			case CorePackage.MODEL_ELEMENT__DOC_REF:
-				setDocRef((String)newValue);
-				return;
-			case CorePackage.MODEL_ELEMENT__DOC_FORMAT:
-				setDocFormat((String)newValue);
-				return;
-			case CorePackage.MODEL_ELEMENT__DOC_CONTENTS:
-				getDocContents().clear();
-				getDocContents().addAll((Collection<? extends Content>)newValue);
-				return;
-			case CorePackage.MODEL_ELEMENT__DOC_SECTIONS:
-				getDocSections().clear();
-				getDocSections().addAll((Collection<? extends Section>)newValue);
+			case CorePackage.MODEL_ELEMENT__DOCUMENTS:
+				getDocuments().clear();
+				getDocuments().addAll((Collection<? extends AbstractDocument>)newValue);
 				return;
 			case CorePackage.MODEL_ELEMENT__MARKERS:
 				getMarkers().clear();
@@ -431,19 +373,10 @@ public abstract class ModelElementImpl extends MinimalEObjectImpl.Container impl
 				setId(ID_EDEFAULT);
 				return;
 			case CorePackage.MODEL_ELEMENT__DOCUMENTATION:
-				setDocumentation(DOCUMENTATION_EDEFAULT);
+				setDocumentation((AbstractDocument)null);
 				return;
-			case CorePackage.MODEL_ELEMENT__DOC_REF:
-				setDocRef(DOC_REF_EDEFAULT);
-				return;
-			case CorePackage.MODEL_ELEMENT__DOC_FORMAT:
-				setDocFormat(DOC_FORMAT_EDEFAULT);
-				return;
-			case CorePackage.MODEL_ELEMENT__DOC_CONTENTS:
-				getDocContents().clear();
-				return;
-			case CorePackage.MODEL_ELEMENT__DOC_SECTIONS:
-				getDocSections().clear();
+			case CorePackage.MODEL_ELEMENT__DOCUMENTS:
+				getDocuments().clear();
 				return;
 			case CorePackage.MODEL_ELEMENT__MARKERS:
 				getMarkers().clear();
@@ -469,15 +402,9 @@ public abstract class ModelElementImpl extends MinimalEObjectImpl.Container impl
 			case CorePackage.MODEL_ELEMENT__ID:
 				return ID_EDEFAULT == null ? getId() != null : !ID_EDEFAULT.equals(getId());
 			case CorePackage.MODEL_ELEMENT__DOCUMENTATION:
-				return DOCUMENTATION_EDEFAULT == null ? getDocumentation() != null : !DOCUMENTATION_EDEFAULT.equals(getDocumentation());
-			case CorePackage.MODEL_ELEMENT__DOC_REF:
-				return DOC_REF_EDEFAULT == null ? getDocRef() != null : !DOC_REF_EDEFAULT.equals(getDocRef());
-			case CorePackage.MODEL_ELEMENT__DOC_FORMAT:
-				return DOC_FORMAT_EDEFAULT == null ? getDocFormat() != null : !DOC_FORMAT_EDEFAULT.equals(getDocFormat());
-			case CorePackage.MODEL_ELEMENT__DOC_CONTENTS:
-				return !getDocContents().isEmpty();
-			case CorePackage.MODEL_ELEMENT__DOC_SECTIONS:
-				return !getDocSections().isEmpty();
+				return basicGetDocumentation() != null;
+			case CorePackage.MODEL_ELEMENT__DOCUMENTS:
+				return !getDocuments().isEmpty();
 			case CorePackage.MODEL_ELEMENT__MARKERS:
 				return !getMarkers().isEmpty();
 			case CorePackage.MODEL_ELEMENT__ICON:
@@ -498,10 +425,7 @@ public abstract class ModelElementImpl extends MinimalEObjectImpl.Container impl
 		if (baseClass == Documented.class) {
 			switch (derivedFeatureID) {
 				case CorePackage.MODEL_ELEMENT__DOCUMENTATION: return CorePackage.DOCUMENTED__DOCUMENTATION;
-				case CorePackage.MODEL_ELEMENT__DOC_REF: return CorePackage.DOCUMENTED__DOC_REF;
-				case CorePackage.MODEL_ELEMENT__DOC_FORMAT: return CorePackage.DOCUMENTED__DOC_FORMAT;
-				case CorePackage.MODEL_ELEMENT__DOC_CONTENTS: return CorePackage.DOCUMENTED__DOC_CONTENTS;
-				case CorePackage.MODEL_ELEMENT__DOC_SECTIONS: return CorePackage.DOCUMENTED__DOC_SECTIONS;
+				case CorePackage.MODEL_ELEMENT__DOCUMENTS: return CorePackage.DOCUMENTED__DOCUMENTS;
 				default: return -1;
 			}
 		}
@@ -524,10 +448,7 @@ public abstract class ModelElementImpl extends MinimalEObjectImpl.Container impl
 		if (baseClass == Documented.class) {
 			switch (baseFeatureID) {
 				case CorePackage.DOCUMENTED__DOCUMENTATION: return CorePackage.MODEL_ELEMENT__DOCUMENTATION;
-				case CorePackage.DOCUMENTED__DOC_REF: return CorePackage.MODEL_ELEMENT__DOC_REF;
-				case CorePackage.DOCUMENTED__DOC_FORMAT: return CorePackage.MODEL_ELEMENT__DOC_FORMAT;
-				case CorePackage.DOCUMENTED__DOC_CONTENTS: return CorePackage.MODEL_ELEMENT__DOC_CONTENTS;
-				case CorePackage.DOCUMENTED__DOC_SECTIONS: return CorePackage.MODEL_ELEMENT__DOC_SECTIONS;
+				case CorePackage.DOCUMENTED__DOCUMENTS: return CorePackage.MODEL_ELEMENT__DOCUMENTS;
 				default: return -1;
 			}
 		}
@@ -546,9 +467,36 @@ public abstract class ModelElementImpl extends MinimalEObjectImpl.Container impl
 	 * @generated
 	 */
 	@Override
+	public int eDerivedOperationID(int baseOperationID, Class<?> baseClass) {
+		if (baseClass == Documented.class) {
+			switch (baseOperationID) {
+				case CorePackage.DOCUMENTED___GET_DOCUMENTATION_TEXT: return CorePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
+				case CorePackage.DOCUMENTED___SET_DOCUMENTATION__STRING: return CorePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+				default: return -1;
+			}
+		}
+		if (baseClass == Marked.class) {
+			switch (baseOperationID) {
+				default: return -1;
+			}
+		}
+		return super.eDerivedOperationID(baseOperationID, baseClass);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	@SuppressWarnings("unchecked")
 	public Object eInvoke(int operationID, EList<?> arguments) throws InvocationTargetException {
 		switch (operationID) {
+			case CorePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT:
+				return getDocumentationText();
+			case CorePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING:
+				setDocumentation((String)arguments.get(0));
+				return null;
 			case CorePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST:
 				collect(arguments.get(0), (EReference)arguments.get(1), (EList<EObject>)arguments.get(2));
 				return null;

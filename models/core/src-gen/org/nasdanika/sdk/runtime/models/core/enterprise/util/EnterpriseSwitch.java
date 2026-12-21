@@ -10,6 +10,7 @@ import org.eclipse.emf.ecore.util.Switch;
 import org.nasdanika.sdk.runtime.models.core.Documented;
 import org.nasdanika.sdk.runtime.models.core.Marked;
 import org.nasdanika.sdk.runtime.models.core.ModelElement;
+import org.nasdanika.sdk.runtime.models.core.Named;
 import org.nasdanika.sdk.runtime.models.core.NamedElement;
 import org.nasdanika.sdk.runtime.models.core.Referrable;
 import org.nasdanika.sdk.runtime.models.core.StringIdentity;
@@ -78,6 +79,7 @@ public class EnterpriseSwitch<T> extends Switch<T> {
 				T result = caseStakeholder(stakeholder);
 				if (result == null) result = caseNamedElement(stakeholder);
 				if (result == null) result = caseModelElement(stakeholder);
+				if (result == null) result = caseNamed(stakeholder);
 				if (result == null) result = caseStringIdentity(stakeholder);
 				if (result == null) result = caseDocumented(stakeholder);
 				if (result == null) result = caseMarked(stakeholder);
@@ -90,6 +92,7 @@ public class EnterpriseSwitch<T> extends Switch<T> {
 				T result = caseConcern(concern);
 				if (result == null) result = caseNamedElement(concern);
 				if (result == null) result = caseModelElement(concern);
+				if (result == null) result = caseNamed(concern);
 				if (result == null) result = caseStringIdentity(concern);
 				if (result == null) result = caseDocumented(concern);
 				if (result == null) result = caseMarked(concern);
@@ -102,6 +105,7 @@ public class EnterpriseSwitch<T> extends Switch<T> {
 				T result = caseViewpoint(viewpoint);
 				if (result == null) result = caseNamedElement(viewpoint);
 				if (result == null) result = caseModelElement(viewpoint);
+				if (result == null) result = caseNamed(viewpoint);
 				if (result == null) result = caseStringIdentity(viewpoint);
 				if (result == null) result = caseDocumented(viewpoint);
 				if (result == null) result = caseMarked(viewpoint);
@@ -114,6 +118,7 @@ public class EnterpriseSwitch<T> extends Switch<T> {
 				T result = caseFormat(format);
 				if (result == null) result = caseNamedElement(format);
 				if (result == null) result = caseModelElement(format);
+				if (result == null) result = caseNamed(format);
 				if (result == null) result = caseStringIdentity(format);
 				if (result == null) result = caseDocumented(format);
 				if (result == null) result = caseMarked(format);
@@ -126,6 +131,7 @@ public class EnterpriseSwitch<T> extends Switch<T> {
 				T result = caseChannel(channel);
 				if (result == null) result = caseNamedElement(channel);
 				if (result == null) result = caseModelElement(channel);
+				if (result == null) result = caseNamed(channel);
 				if (result == null) result = caseStringIdentity(channel);
 				if (result == null) result = caseDocumented(channel);
 				if (result == null) result = caseMarked(channel);
@@ -173,6 +179,7 @@ public class EnterpriseSwitch<T> extends Switch<T> {
 				if (result == null) result = caseNamedElement(view);
 				if (result == null) result = caseAbstractView(view);
 				if (result == null) result = caseModelElement(view);
+				if (result == null) result = caseNamed(view);
 				if (result == null) result = caseStringIdentity(view);
 				if (result == null) result = caseDocumented(view);
 				if (result == null) result = caseMarked(view);
@@ -197,6 +204,7 @@ public class EnterpriseSwitch<T> extends Switch<T> {
 				T result = caseMessage(message);
 				if (result == null) result = caseNamedElement(message);
 				if (result == null) result = caseModelElement(message);
+				if (result == null) result = caseNamed(message);
 				if (result == null) result = caseStringIdentity(message);
 				if (result == null) result = caseDocumented(message);
 				if (result == null) result = caseMarked(message);
@@ -231,6 +239,7 @@ public class EnterpriseSwitch<T> extends Switch<T> {
 				T result = caseEnterpriseCatalog(enterpriseCatalog);
 				if (result == null) result = caseNamedElement(enterpriseCatalog);
 				if (result == null) result = caseModelElement(enterpriseCatalog);
+				if (result == null) result = caseNamed(enterpriseCatalog);
 				if (result == null) result = caseStringIdentity(enterpriseCatalog);
 				if (result == null) result = caseDocumented(enterpriseCatalog);
 				if (result == null) result = caseMarked(enterpriseCatalog);
@@ -524,6 +533,21 @@ public class EnterpriseSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseModelElement(ModelElement object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Named</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Named</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseNamed(Named object) {
 		return null;
 	}
 

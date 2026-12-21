@@ -49,7 +49,8 @@ class TestPolymorphicUi {
 				CorePackage.Literals.STRING_IDENTITY,
 				CorePackage.Literals.REFERRABLE, 
 				CorePackage.Literals.DOCUMENTED,
-				CorePackage.Literals.MARKED);
+				CorePackage.Literals.MARKED,
+				CorePackage.Literals.NAMED);
 		// end::lineage[]
 	}
 

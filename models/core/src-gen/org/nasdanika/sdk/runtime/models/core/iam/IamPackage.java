@@ -83,7 +83,7 @@ public interface IamPackage extends EPackage {
 	int ACTION__ID = CorePackage.MODEL_ELEMENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -92,40 +92,13 @@ public interface IamPackage extends EPackage {
 	int ACTION__DOCUMENTATION = CorePackage.MODEL_ELEMENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ACTION__DOC_REF = CorePackage.MODEL_ELEMENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int ACTION__DOC_FORMAT = CorePackage.MODEL_ELEMENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int ACTION__DOC_CONTENTS = CorePackage.MODEL_ELEMENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int ACTION__DOC_SECTIONS = CorePackage.MODEL_ELEMENT__DOC_SECTIONS;
+	int ACTION__DOCUMENTS = CorePackage.MODEL_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -200,6 +173,24 @@ public interface IamPackage extends EPackage {
 	int ACTION___GET_REFERRERS__EREFERENCE = CorePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ACTION___GET_DOCUMENTATION_TEXT = CorePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ACTION___SET_DOCUMENTATION__STRING = CorePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Action</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -228,7 +219,7 @@ public interface IamPackage extends EPackage {
 	int SUBJECT__ID = CorePackage.MODEL_ELEMENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -237,40 +228,13 @@ public interface IamPackage extends EPackage {
 	int SUBJECT__DOCUMENTATION = CorePackage.MODEL_ELEMENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int SUBJECT__DOC_REF = CorePackage.MODEL_ELEMENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SUBJECT__DOC_FORMAT = CorePackage.MODEL_ELEMENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SUBJECT__DOC_CONTENTS = CorePackage.MODEL_ELEMENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SUBJECT__DOC_SECTIONS = CorePackage.MODEL_ELEMENT__DOC_SECTIONS;
+	int SUBJECT__DOCUMENTS = CorePackage.MODEL_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -354,6 +318,24 @@ public interface IamPackage extends EPackage {
 	int SUBJECT___GET_REFERRERS__EREFERENCE = CorePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SUBJECT___GET_DOCUMENTATION_TEXT = CorePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SUBJECT___SET_DOCUMENTATION__STRING = CorePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Subject</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -382,7 +364,7 @@ public interface IamPackage extends EPackage {
 	int PRINCIPAL__ID = SUBJECT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -391,40 +373,13 @@ public interface IamPackage extends EPackage {
 	int PRINCIPAL__DOCUMENTATION = SUBJECT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int PRINCIPAL__DOC_REF = SUBJECT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int PRINCIPAL__DOC_FORMAT = SUBJECT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int PRINCIPAL__DOC_CONTENTS = SUBJECT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int PRINCIPAL__DOC_SECTIONS = SUBJECT__DOC_SECTIONS;
+	int PRINCIPAL__DOCUMENTS = SUBJECT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -517,6 +472,24 @@ public interface IamPackage extends EPackage {
 	int PRINCIPAL___GET_REFERRERS__EREFERENCE = SUBJECT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PRINCIPAL___GET_DOCUMENTATION_TEXT = SUBJECT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PRINCIPAL___SET_DOCUMENTATION__STRING = SUBJECT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Principal</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -545,7 +518,7 @@ public interface IamPackage extends EPackage {
 	int GROUP__ID = SUBJECT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -554,40 +527,13 @@ public interface IamPackage extends EPackage {
 	int GROUP__DOCUMENTATION = SUBJECT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int GROUP__DOC_REF = SUBJECT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int GROUP__DOC_FORMAT = SUBJECT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int GROUP__DOC_CONTENTS = SUBJECT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int GROUP__DOC_SECTIONS = SUBJECT__DOC_SECTIONS;
+	int GROUP__DOCUMENTS = SUBJECT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -680,6 +626,24 @@ public interface IamPackage extends EPackage {
 	int GROUP___GET_REFERRERS__EREFERENCE = SUBJECT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int GROUP___GET_DOCUMENTATION_TEXT = SUBJECT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int GROUP___SET_DOCUMENTATION__STRING = SUBJECT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Group</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -708,7 +672,7 @@ public interface IamPackage extends EPackage {
 	int ROLE__ID = SUBJECT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -717,40 +681,13 @@ public interface IamPackage extends EPackage {
 	int ROLE__DOCUMENTATION = SUBJECT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ROLE__DOC_REF = SUBJECT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int ROLE__DOC_FORMAT = SUBJECT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int ROLE__DOC_CONTENTS = SUBJECT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int ROLE__DOC_SECTIONS = SUBJECT__DOC_SECTIONS;
+	int ROLE__DOCUMENTS = SUBJECT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -834,6 +771,24 @@ public interface IamPackage extends EPackage {
 	int ROLE___GET_REFERRERS__EREFERENCE = SUBJECT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ROLE___GET_DOCUMENTATION_TEXT = SUBJECT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ROLE___SET_DOCUMENTATION__STRING = SUBJECT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Role</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -862,7 +817,7 @@ public interface IamPackage extends EPackage {
 	int SUBJECT_SELECTOR__ID = SUBJECT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -871,40 +826,13 @@ public interface IamPackage extends EPackage {
 	int SUBJECT_SELECTOR__DOCUMENTATION = SUBJECT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int SUBJECT_SELECTOR__DOC_REF = SUBJECT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SUBJECT_SELECTOR__DOC_FORMAT = SUBJECT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SUBJECT_SELECTOR__DOC_CONTENTS = SUBJECT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SUBJECT_SELECTOR__DOC_SECTIONS = SUBJECT__DOC_SECTIONS;
+	int SUBJECT_SELECTOR__DOCUMENTS = SUBJECT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -997,6 +925,24 @@ public interface IamPackage extends EPackage {
 	int SUBJECT_SELECTOR___GET_REFERRERS__EREFERENCE = SUBJECT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SUBJECT_SELECTOR___GET_DOCUMENTATION_TEXT = SUBJECT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SUBJECT_SELECTOR___SET_DOCUMENTATION__STRING = SUBJECT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Subject Selector</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1025,7 +971,7 @@ public interface IamPackage extends EPackage {
 	int ENGAGED_SUBJECT__ID = SUBJECT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1034,40 +980,13 @@ public interface IamPackage extends EPackage {
 	int ENGAGED_SUBJECT__DOCUMENTATION = SUBJECT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ENGAGED_SUBJECT__DOC_REF = SUBJECT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int ENGAGED_SUBJECT__DOC_FORMAT = SUBJECT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int ENGAGED_SUBJECT__DOC_CONTENTS = SUBJECT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int ENGAGED_SUBJECT__DOC_SECTIONS = SUBJECT__DOC_SECTIONS;
+	int ENGAGED_SUBJECT__DOCUMENTS = SUBJECT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1169,6 +1088,24 @@ public interface IamPackage extends EPackage {
 	int ENGAGED_SUBJECT___GET_REFERRERS__EREFERENCE = SUBJECT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENGAGED_SUBJECT___GET_DOCUMENTATION_TEXT = SUBJECT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENGAGED_SUBJECT___SET_DOCUMENTATION__STRING = SUBJECT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Engaged Subject</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1197,7 +1134,7 @@ public interface IamPackage extends EPackage {
 	int REALM__ID = CorePackage.NAMED_ELEMENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1206,40 +1143,13 @@ public interface IamPackage extends EPackage {
 	int REALM__DOCUMENTATION = CorePackage.NAMED_ELEMENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int REALM__DOC_REF = CorePackage.NAMED_ELEMENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int REALM__DOC_FORMAT = CorePackage.NAMED_ELEMENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int REALM__DOC_CONTENTS = CorePackage.NAMED_ELEMENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int REALM__DOC_SECTIONS = CorePackage.NAMED_ELEMENT__DOC_SECTIONS;
+	int REALM__DOCUMENTS = CorePackage.NAMED_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1350,6 +1260,24 @@ public interface IamPackage extends EPackage {
 	int REALM___GET_REFERRERS__EREFERENCE = CorePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int REALM___GET_DOCUMENTATION_TEXT = CorePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int REALM___SET_DOCUMENTATION__STRING = CorePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Realm</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1378,7 +1306,7 @@ public interface IamPackage extends EPackage {
 	int ACCESS_CONTROL_ENTRY__ID = CorePackage.MODEL_ELEMENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1387,40 +1315,13 @@ public interface IamPackage extends EPackage {
 	int ACCESS_CONTROL_ENTRY__DOCUMENTATION = CorePackage.MODEL_ELEMENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ACCESS_CONTROL_ENTRY__DOC_REF = CorePackage.MODEL_ELEMENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int ACCESS_CONTROL_ENTRY__DOC_FORMAT = CorePackage.MODEL_ELEMENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int ACCESS_CONTROL_ENTRY__DOC_CONTENTS = CorePackage.MODEL_ELEMENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int ACCESS_CONTROL_ENTRY__DOC_SECTIONS = CorePackage.MODEL_ELEMENT__DOC_SECTIONS;
+	int ACCESS_CONTROL_ENTRY__DOCUMENTS = CorePackage.MODEL_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1576,6 +1477,24 @@ public interface IamPackage extends EPackage {
 	int ACCESS_CONTROL_ENTRY___GET_REFERRERS__EREFERENCE = CorePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ACCESS_CONTROL_ENTRY___GET_DOCUMENTATION_TEXT = CorePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ACCESS_CONTROL_ENTRY___SET_DOCUMENTATION__STRING = CorePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Access Control Entry</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1604,7 +1523,7 @@ public interface IamPackage extends EPackage {
 	int PERMISSION__ID = CorePackage.MODEL_ELEMENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1613,40 +1532,13 @@ public interface IamPackage extends EPackage {
 	int PERMISSION__DOCUMENTATION = CorePackage.MODEL_ELEMENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int PERMISSION__DOC_REF = CorePackage.MODEL_ELEMENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int PERMISSION__DOC_FORMAT = CorePackage.MODEL_ELEMENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int PERMISSION__DOC_CONTENTS = CorePackage.MODEL_ELEMENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int PERMISSION__DOC_SECTIONS = CorePackage.MODEL_ELEMENT__DOC_SECTIONS;
+	int PERMISSION__DOCUMENTS = CorePackage.MODEL_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1766,6 +1658,24 @@ public interface IamPackage extends EPackage {
 	int PERMISSION___GET_REFERRERS__EREFERENCE = CorePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PERMISSION___GET_DOCUMENTATION_TEXT = CorePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PERMISSION___SET_DOCUMENTATION__STRING = CorePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Permission</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1812,96 +1722,14 @@ public interface IamPackage extends EPackage {
 	int ACCESS_CONTROLLED_OPERATION_COUNT = 0;
 
 	/**
-	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.iam.impl.ContentImpl <em>Content</em>}' class.
+	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.iam.impl.TextDocumentImpl <em>Text Document</em>}' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @see org.nasdanika.sdk.runtime.models.core.iam.impl.ContentImpl
-	 * @see org.nasdanika.sdk.runtime.models.core.iam.impl.IamPackageImpl#getContent()
+	 * @see org.nasdanika.sdk.runtime.models.core.iam.impl.TextDocumentImpl
+	 * @see org.nasdanika.sdk.runtime.models.core.iam.impl.IamPackageImpl#getTextDocument()
 	 * @generated
 	 */
-	int CONTENT = 11;
-
-	/**
-	 * The feature id for the '<em><b>Content</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CONTENT__CONTENT = RolePackage.CONTENT__CONTENT;
-
-	/**
-	 * The feature id for the '<em><b>Content Ref</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CONTENT__CONTENT_REF = RolePackage.CONTENT__CONTENT_REF;
-
-	/**
-	 * The feature id for the '<em><b>Content Type</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CONTENT__CONTENT_TYPE = RolePackage.CONTENT__CONTENT_TYPE;
-
-	/**
-	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CONTENT__ROLES = RolePackage.CONTENT__ROLES;
-
-	/**
-	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CONTENT__ACCESS_CONTROL = RolePackage.CONTENT_FEATURE_COUNT + 0;
-
-	/**
-	 * The number of structural features of the '<em>Content</em>' class.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CONTENT_FEATURE_COUNT = RolePackage.CONTENT_FEATURE_COUNT + 1;
-
-	/**
-	 * The number of operations of the '<em>Content</em>' class.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CONTENT_OPERATION_COUNT = RolePackage.CONTENT_OPERATION_COUNT + 0;
-
-	/**
-	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.iam.impl.SectionImpl <em>Section</em>}' class.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @see org.nasdanika.sdk.runtime.models.core.iam.impl.SectionImpl
-	 * @see org.nasdanika.sdk.runtime.models.core.iam.impl.IamPackageImpl#getSection()
-	 * @generated
-	 */
-	int SECTION = 12;
-
-	/**
-	 * The feature id for the '<em><b>Title</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SECTION__TITLE = RolePackage.SECTION__TITLE;
+	int TEXT_DOCUMENT = 11;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -1910,25 +1738,61 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SECTION__ID = RolePackage.SECTION__ID;
+	int TEXT_DOCUMENT__ID = RolePackage.TEXT_DOCUMENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Children</b></em>' containment reference list.
+	 * The feature id for the '<em><b>Name</b></em>' attribute.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int SECTION__CHILDREN = RolePackage.SECTION__CHILDREN;
+	int TEXT_DOCUMENT__NAME = RolePackage.TEXT_DOCUMENT__NAME;
 
 	/**
-	 * The feature id for the '<em><b>Contents</b></em>' containment reference list.
+	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int SECTION__CONTENTS = RolePackage.SECTION__CONTENTS;
+	int TEXT_DOCUMENT__MARKERS = RolePackage.TEXT_DOCUMENT__MARKERS;
+
+	/**
+	 * The feature id for the '<em><b>Summary</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TEXT_DOCUMENT__SUMMARY = RolePackage.TEXT_DOCUMENT__SUMMARY;
+
+	/**
+	 * The feature id for the '<em><b>Content</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TEXT_DOCUMENT__CONTENT = RolePackage.TEXT_DOCUMENT__CONTENT;
+
+	/**
+	 * The feature id for the '<em><b>Content Ref</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TEXT_DOCUMENT__CONTENT_REF = RolePackage.TEXT_DOCUMENT__CONTENT_REF;
+
+	/**
+	 * The feature id for the '<em><b>Format</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TEXT_DOCUMENT__FORMAT = RolePackage.TEXT_DOCUMENT__FORMAT;
 
 	/**
 	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
@@ -1937,7 +1801,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SECTION__ROLES = RolePackage.SECTION__ROLES;
+	int TEXT_DOCUMENT__ROLES = RolePackage.TEXT_DOCUMENT__ROLES;
 
 	/**
 	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
@@ -1946,25 +1810,197 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SECTION__ACCESS_CONTROL = RolePackage.SECTION_FEATURE_COUNT + 0;
+	int TEXT_DOCUMENT__ACCESS_CONTROL = RolePackage.TEXT_DOCUMENT_FEATURE_COUNT + 0;
 
 	/**
-	 * The number of structural features of the '<em>Section</em>' class.
+	 * The number of structural features of the '<em>Text Document</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int SECTION_FEATURE_COUNT = RolePackage.SECTION_FEATURE_COUNT + 1;
+	int TEXT_DOCUMENT_FEATURE_COUNT = RolePackage.TEXT_DOCUMENT_FEATURE_COUNT + 1;
 
 	/**
-	 * The number of operations of the '<em>Section</em>' class.
+	 * The operation id for the '<em>Collect</em>' operation.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int SECTION_OPERATION_COUNT = RolePackage.SECTION_OPERATION_COUNT + 0;
+	int TEXT_DOCUMENT___COLLECT__OBJECT_EREFERENCE_ELIST = RolePackage.TEXT_DOCUMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+
+	/**
+	 * The operation id for the '<em>Get Referrers</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TEXT_DOCUMENT___GET_REFERRERS__EREFERENCE = RolePackage.TEXT_DOCUMENT___GET_REFERRERS__EREFERENCE;
+
+	/**
+	 * The operation id for the '<em>Get Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TEXT_DOCUMENT___GET_TEXT = RolePackage.TEXT_DOCUMENT___GET_TEXT;
+
+	/**
+	 * The operation id for the '<em>Get Text Format</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TEXT_DOCUMENT___GET_TEXT_FORMAT = RolePackage.TEXT_DOCUMENT___GET_TEXT_FORMAT;
+
+	/**
+	 * The number of operations of the '<em>Text Document</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TEXT_DOCUMENT_OPERATION_COUNT = RolePackage.TEXT_DOCUMENT_OPERATION_COUNT + 0;
+
+	/**
+	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.iam.impl.DocumentCatalogImpl <em>Document Catalog</em>}' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see org.nasdanika.sdk.runtime.models.core.iam.impl.DocumentCatalogImpl
+	 * @see org.nasdanika.sdk.runtime.models.core.iam.impl.IamPackageImpl#getDocumentCatalog()
+	 * @generated
+	 */
+	int DOCUMENT_CATALOG = 12;
+
+	/**
+	 * The feature id for the '<em><b>Id</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT_CATALOG__ID = RolePackage.DOCUMENT_CATALOG__ID;
+
+	/**
+	 * The feature id for the '<em><b>Name</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT_CATALOG__NAME = RolePackage.DOCUMENT_CATALOG__NAME;
+
+	/**
+	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT_CATALOG__MARKERS = RolePackage.DOCUMENT_CATALOG__MARKERS;
+
+	/**
+	 * The feature id for the '<em><b>Summary</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT_CATALOG__SUMMARY = RolePackage.DOCUMENT_CATALOG__SUMMARY;
+
+	/**
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT_CATALOG__DOCUMENTATION = RolePackage.DOCUMENT_CATALOG__DOCUMENTATION;
+
+	/**
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT_CATALOG__DOCUMENTS = RolePackage.DOCUMENT_CATALOG__DOCUMENTS;
+
+	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT_CATALOG__ROLES = RolePackage.DOCUMENT_CATALOG__ROLES;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT_CATALOG__ACCESS_CONTROL = RolePackage.DOCUMENT_CATALOG_FEATURE_COUNT + 0;
+
+	/**
+	 * The number of structural features of the '<em>Document Catalog</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT_CATALOG_FEATURE_COUNT = RolePackage.DOCUMENT_CATALOG_FEATURE_COUNT + 1;
+
+	/**
+	 * The operation id for the '<em>Collect</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT_CATALOG___COLLECT__OBJECT_EREFERENCE_ELIST = RolePackage.DOCUMENT_CATALOG___COLLECT__OBJECT_EREFERENCE_ELIST;
+
+	/**
+	 * The operation id for the '<em>Get Referrers</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT_CATALOG___GET_REFERRERS__EREFERENCE = RolePackage.DOCUMENT_CATALOG___GET_REFERRERS__EREFERENCE;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT_CATALOG___GET_DOCUMENTATION_TEXT = RolePackage.DOCUMENT_CATALOG___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT_CATALOG___SET_DOCUMENTATION__STRING = RolePackage.DOCUMENT_CATALOG___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The number of operations of the '<em>Document Catalog</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT_CATALOG_OPERATION_COUNT = RolePackage.DOCUMENT_CATALOG_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.iam.Effect <em>Effect</em>}' enum.
@@ -2396,24 +2432,24 @@ public interface IamPackage extends EPackage {
 	EReference getAccessControlled_AccessControl();
 
 	/**
-	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.core.iam.Content <em>Content</em>}'.
+	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.core.iam.TextDocument <em>Text Document</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return the meta object for class '<em>Content</em>'.
-	 * @see org.nasdanika.sdk.runtime.models.core.iam.Content
+	 * @return the meta object for class '<em>Text Document</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.core.iam.TextDocument
 	 * @generated
 	 */
-	EClass getContent();
+	EClass getTextDocument();
 
 	/**
-	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.core.iam.Section <em>Section</em>}'.
+	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.core.iam.DocumentCatalog <em>Document Catalog</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return the meta object for class '<em>Section</em>'.
-	 * @see org.nasdanika.sdk.runtime.models.core.iam.Section
+	 * @return the meta object for class '<em>Document Catalog</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.core.iam.DocumentCatalog
 	 * @generated
 	 */
-	EClass getSection();
+	EClass getDocumentCatalog();
 
 	/**
 	 * Returns the meta object for enum '{@link org.nasdanika.sdk.runtime.models.core.iam.Effect <em>Effect</em>}'.
@@ -2783,24 +2819,24 @@ public interface IamPackage extends EPackage {
 		EReference ACCESS_CONTROLLED__ACCESS_CONTROL = eINSTANCE.getAccessControlled_AccessControl();
 
 		/**
-		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.core.iam.impl.ContentImpl <em>Content</em>}' class.
+		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.core.iam.impl.TextDocumentImpl <em>Text Document</em>}' class.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
-		 * @see org.nasdanika.sdk.runtime.models.core.iam.impl.ContentImpl
-		 * @see org.nasdanika.sdk.runtime.models.core.iam.impl.IamPackageImpl#getContent()
+		 * @see org.nasdanika.sdk.runtime.models.core.iam.impl.TextDocumentImpl
+		 * @see org.nasdanika.sdk.runtime.models.core.iam.impl.IamPackageImpl#getTextDocument()
 		 * @generated
 		 */
-		EClass CONTENT = eINSTANCE.getContent();
+		EClass TEXT_DOCUMENT = eINSTANCE.getTextDocument();
 
 		/**
-		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.core.iam.impl.SectionImpl <em>Section</em>}' class.
+		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.core.iam.impl.DocumentCatalogImpl <em>Document Catalog</em>}' class.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
-		 * @see org.nasdanika.sdk.runtime.models.core.iam.impl.SectionImpl
-		 * @see org.nasdanika.sdk.runtime.models.core.iam.impl.IamPackageImpl#getSection()
+		 * @see org.nasdanika.sdk.runtime.models.core.iam.impl.DocumentCatalogImpl
+		 * @see org.nasdanika.sdk.runtime.models.core.iam.impl.IamPackageImpl#getDocumentCatalog()
 		 * @generated
 		 */
-		EClass SECTION = eINSTANCE.getSection();
+		EClass DOCUMENT_CATALOG = eINSTANCE.getDocumentCatalog();
 
 		/**
 		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.core.iam.Effect <em>Effect</em>}' enum.

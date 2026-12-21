@@ -80,7 +80,7 @@ public interface PresentationPackage extends EPackage {
 	int PRESENTATION__ID = DiagramPackage.DIAGRAM__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -89,40 +89,13 @@ public interface PresentationPackage extends EPackage {
 	int PRESENTATION__DOCUMENTATION = DiagramPackage.DIAGRAM__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int PRESENTATION__DOC_REF = DiagramPackage.DIAGRAM__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int PRESENTATION__DOC_FORMAT = DiagramPackage.DIAGRAM__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int PRESENTATION__DOC_CONTENTS = DiagramPackage.DIAGRAM__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int PRESENTATION__DOC_SECTIONS = DiagramPackage.DIAGRAM__DOC_SECTIONS;
+	int PRESENTATION__DOCUMENTS = DiagramPackage.DIAGRAM__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -251,6 +224,24 @@ public interface PresentationPackage extends EPackage {
 	int PRESENTATION___GET_REFERRERS__EREFERENCE = DiagramPackage.DIAGRAM___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PRESENTATION___GET_DOCUMENTATION_TEXT = DiagramPackage.DIAGRAM___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PRESENTATION___SET_DOCUMENTATION__STRING = DiagramPackage.DIAGRAM___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Presentation</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -279,7 +270,7 @@ public interface PresentationPackage extends EPackage {
 	int SLIDE__ID = DiagramPackage.DIAGRAM__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -288,40 +279,13 @@ public interface PresentationPackage extends EPackage {
 	int SLIDE__DOCUMENTATION = DiagramPackage.DIAGRAM__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int SLIDE__DOC_REF = DiagramPackage.DIAGRAM__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SLIDE__DOC_FORMAT = DiagramPackage.DIAGRAM__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SLIDE__DOC_CONTENTS = DiagramPackage.DIAGRAM__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SLIDE__DOC_SECTIONS = DiagramPackage.DIAGRAM__DOC_SECTIONS;
+	int SLIDE__DOCUMENTS = DiagramPackage.DIAGRAM__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -441,6 +405,24 @@ public interface PresentationPackage extends EPackage {
 	int SLIDE___GET_REFERRERS__EREFERENCE = DiagramPackage.DIAGRAM___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SLIDE___GET_DOCUMENTATION_TEXT = DiagramPackage.DIAGRAM___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SLIDE___SET_DOCUMENTATION__STRING = DiagramPackage.DIAGRAM___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Slide</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -469,7 +451,7 @@ public interface PresentationPackage extends EPackage {
 	int MASTER_SLIDE__ID = SLIDE__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -478,40 +460,13 @@ public interface PresentationPackage extends EPackage {
 	int MASTER_SLIDE__DOCUMENTATION = SLIDE__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int MASTER_SLIDE__DOC_REF = SLIDE__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int MASTER_SLIDE__DOC_FORMAT = SLIDE__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int MASTER_SLIDE__DOC_CONTENTS = SLIDE__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int MASTER_SLIDE__DOC_SECTIONS = SLIDE__DOC_SECTIONS;
+	int MASTER_SLIDE__DOCUMENTS = SLIDE__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -631,6 +586,24 @@ public interface PresentationPackage extends EPackage {
 	int MASTER_SLIDE___GET_REFERRERS__EREFERENCE = SLIDE___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MASTER_SLIDE___GET_DOCUMENTATION_TEXT = SLIDE___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MASTER_SLIDE___SET_DOCUMENTATION__STRING = SLIDE___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Master Slide</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -696,7 +669,7 @@ public interface PresentationPackage extends EPackage {
 	int SHAPE__ID = DiagramPackage.NODE__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -705,40 +678,13 @@ public interface PresentationPackage extends EPackage {
 	int SHAPE__DOCUMENTATION = DiagramPackage.NODE__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int SHAPE__DOC_REF = DiagramPackage.NODE__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SHAPE__DOC_FORMAT = DiagramPackage.NODE__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SHAPE__DOC_CONTENTS = DiagramPackage.NODE__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SHAPE__DOC_SECTIONS = DiagramPackage.NODE__DOC_SECTIONS;
+	int SHAPE__DOCUMENTS = DiagramPackage.NODE__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -903,6 +849,24 @@ public interface PresentationPackage extends EPackage {
 	int SHAPE___GET_REFERRERS__EREFERENCE = DiagramPackage.NODE___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SHAPE___GET_DOCUMENTATION_TEXT = DiagramPackage.NODE___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SHAPE___SET_DOCUMENTATION__STRING = DiagramPackage.NODE___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Shape</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -931,7 +895,7 @@ public interface PresentationPackage extends EPackage {
 	int GROUP_SHAPE__ID = SHAPE__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -940,40 +904,13 @@ public interface PresentationPackage extends EPackage {
 	int GROUP_SHAPE__DOCUMENTATION = SHAPE__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int GROUP_SHAPE__DOC_REF = SHAPE__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int GROUP_SHAPE__DOC_FORMAT = SHAPE__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int GROUP_SHAPE__DOC_CONTENTS = SHAPE__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int GROUP_SHAPE__DOC_SECTIONS = SHAPE__DOC_SECTIONS;
+	int GROUP_SHAPE__DOCUMENTS = SHAPE__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1138,6 +1075,24 @@ public interface PresentationPackage extends EPackage {
 	int GROUP_SHAPE___GET_REFERRERS__EREFERENCE = SHAPE___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int GROUP_SHAPE___GET_DOCUMENTATION_TEXT = SHAPE___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int GROUP_SHAPE___SET_DOCUMENTATION__STRING = SHAPE___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Group Shape</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1166,7 +1121,7 @@ public interface PresentationPackage extends EPackage {
 	int TEXT_SHAPE__ID = SHAPE__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1175,40 +1130,13 @@ public interface PresentationPackage extends EPackage {
 	int TEXT_SHAPE__DOCUMENTATION = SHAPE__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int TEXT_SHAPE__DOC_REF = SHAPE__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT_SHAPE__DOC_FORMAT = SHAPE__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT_SHAPE__DOC_CONTENTS = SHAPE__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT_SHAPE__DOC_SECTIONS = SHAPE__DOC_SECTIONS;
+	int TEXT_SHAPE__DOCUMENTS = SHAPE__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1380,6 +1308,24 @@ public interface PresentationPackage extends EPackage {
 	 * @ordered
 	 */
 	int TEXT_SHAPE___GET_REFERRERS__EREFERENCE = SHAPE___GET_REFERRERS__EREFERENCE;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TEXT_SHAPE___GET_DOCUMENTATION_TEXT = SHAPE___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TEXT_SHAPE___SET_DOCUMENTATION__STRING = SHAPE___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Text Shape</em>' class.
@@ -1565,7 +1511,7 @@ public interface PresentationPackage extends EPackage {
 	int IMAGE_SHAPE__ID = SHAPE__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1574,40 +1520,13 @@ public interface PresentationPackage extends EPackage {
 	int IMAGE_SHAPE__DOCUMENTATION = SHAPE__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int IMAGE_SHAPE__DOC_REF = SHAPE__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int IMAGE_SHAPE__DOC_FORMAT = SHAPE__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int IMAGE_SHAPE__DOC_CONTENTS = SHAPE__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int IMAGE_SHAPE__DOC_SECTIONS = SHAPE__DOC_SECTIONS;
+	int IMAGE_SHAPE__DOCUMENTS = SHAPE__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1790,6 +1709,24 @@ public interface PresentationPackage extends EPackage {
 	int IMAGE_SHAPE___GET_REFERRERS__EREFERENCE = SHAPE___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int IMAGE_SHAPE___GET_DOCUMENTATION_TEXT = SHAPE___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int IMAGE_SHAPE___SET_DOCUMENTATION__STRING = SHAPE___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Image Shape</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1818,7 +1755,7 @@ public interface PresentationPackage extends EPackage {
 	int MEDIA_SHAPE__ID = SHAPE__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1827,40 +1764,13 @@ public interface PresentationPackage extends EPackage {
 	int MEDIA_SHAPE__DOCUMENTATION = SHAPE__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int MEDIA_SHAPE__DOC_REF = SHAPE__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int MEDIA_SHAPE__DOC_FORMAT = SHAPE__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int MEDIA_SHAPE__DOC_CONTENTS = SHAPE__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int MEDIA_SHAPE__DOC_SECTIONS = SHAPE__DOC_SECTIONS;
+	int MEDIA_SHAPE__DOCUMENTS = SHAPE__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -2043,6 +1953,24 @@ public interface PresentationPackage extends EPackage {
 	int MEDIA_SHAPE___GET_REFERRERS__EREFERENCE = SHAPE___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MEDIA_SHAPE___GET_DOCUMENTATION_TEXT = SHAPE___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MEDIA_SHAPE___SET_DOCUMENTATION__STRING = SHAPE___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Media Shape</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2071,7 +1999,7 @@ public interface PresentationPackage extends EPackage {
 	int TABLE_SHAPE__ID = SHAPE__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -2080,40 +2008,13 @@ public interface PresentationPackage extends EPackage {
 	int TABLE_SHAPE__DOCUMENTATION = SHAPE__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int TABLE_SHAPE__DOC_REF = SHAPE__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TABLE_SHAPE__DOC_FORMAT = SHAPE__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TABLE_SHAPE__DOC_CONTENTS = SHAPE__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TABLE_SHAPE__DOC_SECTIONS = SHAPE__DOC_SECTIONS;
+	int TABLE_SHAPE__DOCUMENTS = SHAPE__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -2287,6 +2188,24 @@ public interface PresentationPackage extends EPackage {
 	int TABLE_SHAPE___GET_REFERRERS__EREFERENCE = SHAPE___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TABLE_SHAPE___GET_DOCUMENTATION_TEXT = SHAPE___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TABLE_SHAPE___SET_DOCUMENTATION__STRING = SHAPE___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Table Shape</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2416,7 +2335,7 @@ public interface PresentationPackage extends EPackage {
 	int CONNECTOR_SHAPE__ID = DiagramPackage.CONNECTION__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -2425,40 +2344,13 @@ public interface PresentationPackage extends EPackage {
 	int CONNECTOR_SHAPE__DOCUMENTATION = DiagramPackage.CONNECTION__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int CONNECTOR_SHAPE__DOC_REF = DiagramPackage.CONNECTION__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CONNECTOR_SHAPE__DOC_FORMAT = DiagramPackage.CONNECTION__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CONNECTOR_SHAPE__DOC_CONTENTS = DiagramPackage.CONNECTION__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CONNECTOR_SHAPE__DOC_SECTIONS = DiagramPackage.CONNECTION__DOC_SECTIONS;
+	int CONNECTOR_SHAPE__DOCUMENTS = DiagramPackage.CONNECTION__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -2576,6 +2468,24 @@ public interface PresentationPackage extends EPackage {
 	 * @ordered
 	 */
 	int CONNECTOR_SHAPE___GET_REFERRERS__EREFERENCE = DiagramPackage.CONNECTION___GET_REFERRERS__EREFERENCE;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTOR_SHAPE___GET_DOCUMENTATION_TEXT = DiagramPackage.CONNECTION___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTOR_SHAPE___SET_DOCUMENTATION__STRING = DiagramPackage.CONNECTION___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Connector Shape</em>' class.

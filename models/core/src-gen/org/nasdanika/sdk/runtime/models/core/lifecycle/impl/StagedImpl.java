@@ -3,6 +3,7 @@
 package org.nasdanika.sdk.runtime.models.core.lifecycle.impl;
 
 import java.util.Collection;
+import java.util.LinkedHashSet;
 
 import org.eclipse.emf.common.notify.NotificationChain;
 
@@ -11,10 +12,15 @@ import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.InternalEObject;
 
+import org.eclipse.emf.ecore.util.EcoreEList.UnmodifiableEList;
+
 import org.eclipse.emf.ecore.util.InternalEList;
 
 import org.nasdanika.sdk.runtime.models.core.lifecycle.Lifecycle;
 import org.nasdanika.sdk.runtime.models.core.lifecycle.LifecyclePackage;
+
+import org.nasdanika.sdk.runtime.models.core.lifecycle.LifecyclePackage.Literals;
+
 import org.nasdanika.sdk.runtime.models.core.lifecycle.Sojourn;
 import org.nasdanika.sdk.runtime.models.core.lifecycle.Stage;
 import org.nasdanika.sdk.runtime.models.core.lifecycle.Staged;
@@ -82,7 +88,20 @@ public abstract class StagedImpl extends SealedElementImpl implements Staged {
 	 * @generated
 	 */
 	public EList<Stage> getCurrent() {
-		return null;
+		UnmodifiableEList<Stage> _xblockexpression = null;
+		{
+			final LinkedHashSet<Stage> stages = new LinkedHashSet<Stage>();
+			EList<Sojourn> _sojourns = this.getSojourns();
+			for (final Sojourn sojourn : _sojourns) {
+				if (((sojourn.getEnd() == null) && (sojourn.getStage() != null))) {
+					stages.add(sojourn.getStage());
+				}
+			}
+			int _size = stages.size();
+			Object[] _array = stages.toArray();
+			_xblockexpression = new UnmodifiableEList<Stage>(((InternalEObject) this), Literals.STAGED__CURRENT, _size, _array);
+		}
+		return _xblockexpression;
 	}
 
 	/**

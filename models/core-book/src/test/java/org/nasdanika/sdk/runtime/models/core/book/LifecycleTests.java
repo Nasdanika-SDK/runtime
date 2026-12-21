@@ -3,12 +3,18 @@ package org.nasdanika.sdk.runtime.models.core.book;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.Instant;
 import java.util.Date;
 import java.util.List;
 
+import org.eclipse.emf.ecore.resource.Resource;
+import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.example.policy.Policy;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.nasdanika.sdk.runtime.models.core.iam.Subject;
 import org.nasdanika.sdk.runtime.models.core.lifecycle.Lifecycle;
 import org.nasdanika.sdk.runtime.models.core.lifecycle.LifecycleFactory;
@@ -64,18 +70,11 @@ class LifecycleTests {
 	// end::enter[]
 
 	// tag::current[]
-	static List<Stage> current(Staged element) {
-		return element.getSojourns().stream()
-				.filter(sojourn -> sojourn.getEnd() == null)
-				.map(Sojourn::getStage)
-				.toList();
-	}
-
 	static List<Transition> available(Staged element) {
-		List<Stage> current = current(element);
+		List<Stage> current = element.getCurrent(); // <1>
 		return element.getLifecycles().stream()
 				.flatMap(lifecycle -> lifecycle.getTransitions().stream())
-				.filter(transition -> transition.getFrom().isEmpty() // <1>
+				.filter(transition -> transition.getFrom().isEmpty() // <2>
 						|| transition.getFrom().stream().anyMatch(current::contains))
 				.toList();
 	}
@@ -92,21 +91,50 @@ class LifecycleTests {
 		enter(policy, review, tom, "2026-12-01T09:00:00Z")
 				.setComment("Ready. The archive agrees with **P7Y** for invoices.");
 		// end::history[]
-		assertThat(current(policy)).containsExactly(review);
+		assertThat(policy.getCurrent()).containsExactly(review);
 		assertThat(available(policy)).hasSize(2).contains(approve);
 
 		enter(policy, inForce, nadia, "2026-12-18T15:00:00Z");
-		assertThat(current(policy)).containsExactly(inForce);
+		assertThat(policy.getCurrent()).containsExactly(inForce);
 		assertThat(available(policy)).isEmpty();
 		assertThat(policy.getSojourns()).hasSize(3).extracting(Sojourn::getBy).containsExactly(tom, tom, nadia);
 	}
 
 	@Test
-	void theCurrentStageIsNotComputedYet() {
-		// What the editor's note of the chapter says. Fails when the model computes the current stages
+	void anElementIsInAStageOfEachLifecycle() {
+		Stage dueForReview = LifecycleFactory.eINSTANCE.createStage();
 		Policy policy = Retention.policy();
-		assertThat(policy.getCurrent()).isNull();
-		assertThatThrownBy(() -> policy.eIsSet(LifecyclePackage.Literals.STAGED__CURRENT)).isInstanceOf(NullPointerException.class);
+		assertThat(policy.getCurrent()).isEmpty();
+		assertThat(policy.eIsSet(LifecyclePackage.Literals.STAGED__CURRENT)).isFalse();
+
+		policy.getSojourns().add(LifecycleFactory.eINSTANCE.createSojourn()); // Of no stage yet
+		assertThat(policy.getCurrent()).isEmpty();
+
+		Subject tom = IamTests.principal("tom");
+		enter(policy, draft, tom, "2026-11-03T09:00:00Z");
+		enter(policy, inForce, tom, "2026-12-18T15:00:00Z");
+		Sojourn review = LifecycleFactory.eINSTANCE.createSojourn();
+		review.setStage(dueForReview);
+		policy.getSojourns().add(review);
+		assertThat(policy.getCurrent()).containsExactly(inForce, dueForReview);
+		assertThat(policy.eIsSet(LifecyclePackage.Literals.STAGED__CURRENT)).isTrue();
+		assertThat(policy.eGet(LifecyclePackage.Literals.STAGED__CURRENT)).isEqualTo(policy.getCurrent());
+	}
+
+	@Test
+	void theCurrentStagesAreReadOnlyAndNotSaved(@TempDir Path directory) throws IOException {
+		Policy policy = Retention.policy();
+		enter(policy, draft, null, "2026-11-03T09:00:00Z");
+		assertThat(LifecyclePackage.Literals.STAGED__CURRENT.isChangeable()).isFalse();
+		assertThatThrownBy(() -> policy.getCurrent().add(review)).isInstanceOf(UnsupportedOperationException.class);
+
+		Resource resource = Retention.resourceSet().createResource(Retention.uri(directory, "retention.xmi"));
+		resource.getContents().addAll(List.of(policy, editorial));
+		resource.save(null);
+		assertThat(Files.readString(directory.resolve("retention.xmi"))).contains("sojourns").doesNotContain("current");
+		Policy loaded = (Policy) Retention.resourceSet().getResource(resource.getURI(), true).getContents().get(0);
+		assertThat(loaded.getCurrent()).hasSize(1);
+		assertThat(EcoreUtil.copy(policy).getCurrent()).containsExactly(draft);
 	}
 
 }

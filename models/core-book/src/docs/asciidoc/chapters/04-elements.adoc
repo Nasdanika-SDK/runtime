@@ -9,9 +9,10 @@ The package `core` is the base of the others.
 In one sentence: elements that are identified, named and documented, that can be found by what refers to them, and that know where they came from.
 
 .What an element is made of
-image::elements.svg["NamedElement extends ModelElement, which extends Marked, Documented and StringIdentity. StringIdentity extends Referrable.",pdfwidth=77%]
+image::elements.svg["NamedElement extends ModelElement and Named. ModelElement extends Marked and StringIdentity. StringIdentity extends Referrable.",pdfwidth=77%]
 
 `ModelElement` puts the pieces together, and `NamedElement` adds a name.
+One more piece, `Documented`, has a figure of its own below.
 A class of a model extends one of the two, as a rule.
 The pieces can be taken separately as well: an element of a web page has markers and no id, so in the runtime's HTML model it is `Marked` and nothing else.
 
@@ -44,30 +45,50 @@ A method that is not called costs nothing.
 === Documentation
 
 Most formats have documentation as one string.
-A string cannot be divided into sections, and it cannot point to a file next to the model.
-Here, documentation is as short or as long as it has to be:
+A string cannot be divided, and it cannot point to a file next to the model.
+Here, documentation is a document, and an element can have more of them beside it:
 
-.One sentence, a file, and a section (`CoreTests.java`)
+.What documentation is made of
+image::documents.svg["Documented contains AbstractDocuments: one as its documentation, and any number as its documents. AbstractDocument is extended by TextDocument, DocumentReference and DocumentCatalog. DocumentCatalog extends Documented too, and DocumentReference refers to an AbstractDocument.",pdfwidth=77%]
+
+.One sentence, a file, and a folder (`CoreTests.java`)
 [source,java]
 ----
 include::{booktests}/CoreTests.java[tag=documentation,indent=0]
 ----
-<1> A string, in Markdown unless `docFormat` says otherwise.
-<2> A file, relative to the file of the element. Its format follows from its extension unless `docFormat` says otherwise.
-<3> Contents after that: each of them text or the address of a text, with a type.
-<4> And sections, each with contents and sections of its own.
+<1> A text is enough: this makes a `TextDocument` with the string as its content, in Markdown.
+<2> A file, relative to the file of the element.
+<3> A catalog is a folder. It has documents, which can be catalogs, and documentation of its own, which is what `README.md` is to a directory.
+<4> The document about legal holds is in one place, and is the documentation of another policy too.
 
 A sentence stays with the element, a chapter goes to a file that people edit as any other, and both are found from the element that they are about.
+A directory of Markdown files has the same shape, so moving one into a model takes no decisions: the directory is a catalog, `README.md` is its documentation, and the other files are its documents.
 
-A section is an object, and that has a use that comes up later in the book.
-A section can have an author (<<roles>>), and it can be shown to some readers only (<<access>>).
+Whatever the documentation is made of, a program can ask for its text:
+
+.The text and its format (`CoreTests.java`)
+[source,java]
+----
+include::{booktests}/CoreTests.java[tag=documentation-text,indent=0]
+----
+<1> A reference is followed. The answer is `null` for an element without documentation, and for documentation that is not a text.
+<2> The format of a file follows from its extension, unless `format` names one.
+
+A document can be kept in a file of its own as well, as the frame in <<documents>> is, and is loaded when somebody asks for it.
+
+An element has documents and is not one.
+Where a document is expected, a policy or a person cannot be put by mistake.
+
+A document is an object, and that has a use that comes up later in the book.
+It can have an author (<<roles>>), and it can be shown to some readers only (<<access>>).
+And where a text is not enough, a document with sections, tables and figures goes in the same place (<<documents>>).
 
 === Where it came from
 
 A marker records where an element, or one feature of it, came from.
 
-.What markers, sections and attributes are made of
-image::parts.svg["GitMarker extends Marker, which contains child markers. Section extends SectionReference and contains sections and contents. Attributed contains entries of string keys and values.",pdfwidth=91%]
+.What markers and attributes are made of
+image::parts.svg["GitMarker extends Marker, which contains child markers. Attributed contains entries of string keys and values.",pdfwidth=91%]
 
 .A line in a file, and the minutes of a meeting (`CoreTests.java`)
 [source,java]

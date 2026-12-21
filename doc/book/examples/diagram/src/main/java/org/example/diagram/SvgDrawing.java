@@ -45,8 +45,8 @@ public final class SvgDrawing {
 				width = Math.max(width, b.getX() + b.getWidth());
 				height = Math.max(height, b.getY() + b.getHeight());
 				G g = svg.add(factory.createG());
-				if (node.getDocumentation() != null) {
-					g.add(factory.createTitle()).setValue(node.getDocumentation());     // <2>
+				if (node.getDocumentationText() != null) {
+					g.add(factory.createTitle()).setValue(node.getDocumentationText());     // <2>
 				}
 				Rect rect = g.add(factory.createRect());
 				rect.setX(round(MARGIN + b.getX()));

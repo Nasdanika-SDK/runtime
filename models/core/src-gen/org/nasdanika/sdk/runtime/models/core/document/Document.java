@@ -4,6 +4,8 @@ package org.nasdanika.sdk.runtime.models.core.document;
 
 import org.eclipse.emf.common.util.EList;
 
+import org.nasdanika.sdk.runtime.models.core.AbstractDocument;
+
 import org.nasdanika.sdk.runtime.models.core.enterprise.View;
 
 /**
@@ -22,7 +24,7 @@ import org.nasdanika.sdk.runtime.models.core.enterprise.View;
  * @model
  * @generated
  */
-public interface Document extends View {
+public interface Document extends View, AbstractDocument {
 	/**
 	 * Returns the value of the '<em><b>Frames</b></em>' containment reference list.
 	 * The list contents are of type {@link org.nasdanika.sdk.runtime.models.core.document.Frame}.

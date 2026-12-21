@@ -109,12 +109,12 @@ The example refuses entries that have a condition or a selector, because it cann
 
 === One source, several audiences
 
-`Section` and `Content` of this model extend those of the role model, so a part of the documentation of an element can be for some readers:
+`TextDocument` and `DocumentCatalog` of this model extend those of the role model, so a part of the documentation of an element can be for some readers:
 
-.A section for the records group (`IamTests.java`)
+.A document for the records group (`IamTests.java`)
 [source,java]
 ----
-include::{booktests}/IamTests.java[tag=section,indent=0]
+include::{booktests}/IamTests.java[tag=document,indent=0]
 ----
 
 A generator that is told for whom it generates can leave out the rest: an edition for the staff and one for the records group, from one source.

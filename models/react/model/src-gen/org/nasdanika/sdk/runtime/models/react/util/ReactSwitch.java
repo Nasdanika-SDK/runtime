@@ -10,6 +10,7 @@ import org.eclipse.emf.ecore.util.Switch;
 import org.nasdanika.sdk.runtime.models.core.Documented;
 import org.nasdanika.sdk.runtime.models.core.Marked;
 import org.nasdanika.sdk.runtime.models.core.ModelElement;
+import org.nasdanika.sdk.runtime.models.core.Named;
 import org.nasdanika.sdk.runtime.models.core.NamedElement;
 import org.nasdanika.sdk.runtime.models.core.Referrable;
 import org.nasdanika.sdk.runtime.models.core.StringIdentity;
@@ -87,6 +88,7 @@ public class ReactSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(reactElement);
 				if (result == null) result = caseNamedElement(reactElement);
 				if (result == null) result = caseModelElement(reactElement);
+				if (result == null) result = caseNamed(reactElement);
 				if (result == null) result = caseStringIdentity(reactElement);
 				if (result == null) result = caseDocumented(reactElement);
 				if (result == null) result = caseMarked(reactElement);
@@ -101,6 +103,7 @@ public class ReactSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(tsxModule);
 				if (result == null) result = caseNamedElement(tsxModule);
 				if (result == null) result = caseModelElement(tsxModule);
+				if (result == null) result = caseNamed(tsxModule);
 				if (result == null) result = caseStringIdentity(tsxModule);
 				if (result == null) result = caseDocumented(tsxModule);
 				if (result == null) result = caseMarked(tsxModule);
@@ -117,6 +120,7 @@ public class ReactSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(componentDeclaration);
 				if (result == null) result = caseNamedElement(componentDeclaration);
 				if (result == null) result = caseModelElement(componentDeclaration);
+				if (result == null) result = caseNamed(componentDeclaration);
 				if (result == null) result = caseStringIdentity(componentDeclaration);
 				if (result == null) result = caseDocumented(componentDeclaration);
 				if (result == null) result = caseMarked(componentDeclaration);
@@ -131,6 +135,7 @@ public class ReactSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(jsxBlock);
 				if (result == null) result = caseNamedElement(jsxBlock);
 				if (result == null) result = caseModelElement(jsxBlock);
+				if (result == null) result = caseNamed(jsxBlock);
 				if (result == null) result = caseStringIdentity(jsxBlock);
 				if (result == null) result = caseDocumented(jsxBlock);
 				if (result == null) result = caseMarked(jsxBlock);
@@ -145,6 +150,7 @@ public class ReactSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(hook);
 				if (result == null) result = caseNamedElement(hook);
 				if (result == null) result = caseModelElement(hook);
+				if (result == null) result = caseNamed(hook);
 				if (result == null) result = caseStringIdentity(hook);
 				if (result == null) result = caseDocumented(hook);
 				if (result == null) result = caseMarked(hook);
@@ -160,6 +166,7 @@ public class ReactSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(stateHook);
 				if (result == null) result = caseNamedElement(stateHook);
 				if (result == null) result = caseModelElement(stateHook);
+				if (result == null) result = caseNamed(stateHook);
 				if (result == null) result = caseStringIdentity(stateHook);
 				if (result == null) result = caseDocumented(stateHook);
 				if (result == null) result = caseMarked(stateHook);
@@ -175,6 +182,7 @@ public class ReactSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(effectHook);
 				if (result == null) result = caseNamedElement(effectHook);
 				if (result == null) result = caseModelElement(effectHook);
+				if (result == null) result = caseNamed(effectHook);
 				if (result == null) result = caseStringIdentity(effectHook);
 				if (result == null) result = caseDocumented(effectHook);
 				if (result == null) result = caseMarked(effectHook);
@@ -190,6 +198,7 @@ public class ReactSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(memoHook);
 				if (result == null) result = caseNamedElement(memoHook);
 				if (result == null) result = caseModelElement(memoHook);
+				if (result == null) result = caseNamed(memoHook);
 				if (result == null) result = caseStringIdentity(memoHook);
 				if (result == null) result = caseDocumented(memoHook);
 				if (result == null) result = caseMarked(memoHook);
@@ -205,6 +214,7 @@ public class ReactSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(contextHook);
 				if (result == null) result = caseNamedElement(contextHook);
 				if (result == null) result = caseModelElement(contextHook);
+				if (result == null) result = caseNamed(contextHook);
 				if (result == null) result = caseStringIdentity(contextHook);
 				if (result == null) result = caseDocumented(contextHook);
 				if (result == null) result = caseMarked(contextHook);
@@ -220,6 +230,7 @@ public class ReactSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(refHook);
 				if (result == null) result = caseNamedElement(refHook);
 				if (result == null) result = caseModelElement(refHook);
+				if (result == null) result = caseNamed(refHook);
 				if (result == null) result = caseStringIdentity(refHook);
 				if (result == null) result = caseDocumented(refHook);
 				if (result == null) result = caseMarked(refHook);
@@ -235,6 +246,7 @@ public class ReactSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(opaqueHook);
 				if (result == null) result = caseNamedElement(opaqueHook);
 				if (result == null) result = caseModelElement(opaqueHook);
+				if (result == null) result = caseNamed(opaqueHook);
 				if (result == null) result = caseStringIdentity(opaqueHook);
 				if (result == null) result = caseDocumented(opaqueHook);
 				if (result == null) result = caseMarked(opaqueHook);
@@ -249,6 +261,7 @@ public class ReactSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(contextDeclaration);
 				if (result == null) result = caseNamedElement(contextDeclaration);
 				if (result == null) result = caseModelElement(contextDeclaration);
+				if (result == null) result = caseNamed(contextDeclaration);
 				if (result == null) result = caseStringIdentity(contextDeclaration);
 				if (result == null) result = caseDocumented(contextDeclaration);
 				if (result == null) result = caseMarked(contextDeclaration);
@@ -263,6 +276,7 @@ public class ReactSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(jsxNode);
 				if (result == null) result = caseNamedElement(jsxNode);
 				if (result == null) result = caseModelElement(jsxNode);
+				if (result == null) result = caseNamed(jsxNode);
 				if (result == null) result = caseStringIdentity(jsxNode);
 				if (result == null) result = caseDocumented(jsxNode);
 				if (result == null) result = caseMarked(jsxNode);
@@ -278,6 +292,7 @@ public class ReactSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(jsxContainer);
 				if (result == null) result = caseNamedElement(jsxContainer);
 				if (result == null) result = caseModelElement(jsxContainer);
+				if (result == null) result = caseNamed(jsxContainer);
 				if (result == null) result = caseStringIdentity(jsxContainer);
 				if (result == null) result = caseDocumented(jsxContainer);
 				if (result == null) result = caseMarked(jsxContainer);
@@ -294,6 +309,7 @@ public class ReactSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(jsxElement);
 				if (result == null) result = caseNamedElement(jsxElement);
 				if (result == null) result = caseModelElement(jsxElement);
+				if (result == null) result = caseNamed(jsxElement);
 				if (result == null) result = caseStringIdentity(jsxElement);
 				if (result == null) result = caseDocumented(jsxElement);
 				if (result == null) result = caseMarked(jsxElement);
@@ -310,6 +326,7 @@ public class ReactSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(jsxFragment);
 				if (result == null) result = caseNamedElement(jsxFragment);
 				if (result == null) result = caseModelElement(jsxFragment);
+				if (result == null) result = caseNamed(jsxFragment);
 				if (result == null) result = caseStringIdentity(jsxFragment);
 				if (result == null) result = caseDocumented(jsxFragment);
 				if (result == null) result = caseMarked(jsxFragment);
@@ -325,6 +342,7 @@ public class ReactSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(jsxText);
 				if (result == null) result = caseNamedElement(jsxText);
 				if (result == null) result = caseModelElement(jsxText);
+				if (result == null) result = caseNamed(jsxText);
 				if (result == null) result = caseStringIdentity(jsxText);
 				if (result == null) result = caseDocumented(jsxText);
 				if (result == null) result = caseMarked(jsxText);
@@ -340,6 +358,7 @@ public class ReactSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(jsxExpression);
 				if (result == null) result = caseNamedElement(jsxExpression);
 				if (result == null) result = caseModelElement(jsxExpression);
+				if (result == null) result = caseNamed(jsxExpression);
 				if (result == null) result = caseStringIdentity(jsxExpression);
 				if (result == null) result = caseDocumented(jsxExpression);
 				if (result == null) result = caseMarked(jsxExpression);
@@ -355,6 +374,7 @@ public class ReactSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(jsxConditional);
 				if (result == null) result = caseNamedElement(jsxConditional);
 				if (result == null) result = caseModelElement(jsxConditional);
+				if (result == null) result = caseNamed(jsxConditional);
 				if (result == null) result = caseStringIdentity(jsxConditional);
 				if (result == null) result = caseDocumented(jsxConditional);
 				if (result == null) result = caseMarked(jsxConditional);
@@ -370,6 +390,7 @@ public class ReactSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(jsxIterator);
 				if (result == null) result = caseNamedElement(jsxIterator);
 				if (result == null) result = caseModelElement(jsxIterator);
+				if (result == null) result = caseNamed(jsxIterator);
 				if (result == null) result = caseStringIdentity(jsxIterator);
 				if (result == null) result = caseDocumented(jsxIterator);
 				if (result == null) result = caseMarked(jsxIterator);
@@ -386,6 +407,7 @@ public class ReactSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(contextProvider);
 				if (result == null) result = caseNamedElement(contextProvider);
 				if (result == null) result = caseModelElement(contextProvider);
+				if (result == null) result = caseNamed(contextProvider);
 				if (result == null) result = caseStringIdentity(contextProvider);
 				if (result == null) result = caseDocumented(contextProvider);
 				if (result == null) result = caseMarked(contextProvider);
@@ -401,6 +423,7 @@ public class ReactSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(opaqueJsx);
 				if (result == null) result = caseNamedElement(opaqueJsx);
 				if (result == null) result = caseModelElement(opaqueJsx);
+				if (result == null) result = caseNamed(opaqueJsx);
 				if (result == null) result = caseStringIdentity(opaqueJsx);
 				if (result == null) result = caseDocumented(opaqueJsx);
 				if (result == null) result = caseMarked(opaqueJsx);
@@ -417,6 +440,7 @@ public class ReactSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(intrinsic);
 				if (result == null) result = caseNamedElement(intrinsic);
 				if (result == null) result = caseModelElement(intrinsic);
+				if (result == null) result = caseNamed(intrinsic);
 				if (result == null) result = caseStringIdentity(intrinsic);
 				if (result == null) result = caseDocumented(intrinsic);
 				if (result == null) result = caseMarked(intrinsic);
@@ -441,6 +465,7 @@ public class ReactSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(libraryComponent);
 				if (result == null) result = caseNamedElement(libraryComponent);
 				if (result == null) result = caseModelElement(libraryComponent);
+				if (result == null) result = caseNamed(libraryComponent);
 				if (result == null) result = caseStringIdentity(libraryComponent);
 				if (result == null) result = caseDocumented(libraryComponent);
 				if (result == null) result = caseMarked(libraryComponent);
@@ -456,6 +481,7 @@ public class ReactSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(libraryHook);
 				if (result == null) result = caseNamedElement(libraryHook);
 				if (result == null) result = caseModelElement(libraryHook);
+				if (result == null) result = caseNamed(libraryHook);
 				if (result == null) result = caseStringIdentity(libraryHook);
 				if (result == null) result = caseDocumented(libraryHook);
 				if (result == null) result = caseMarked(libraryHook);
@@ -470,6 +496,7 @@ public class ReactSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(valueBlock);
 				if (result == null) result = caseNamedElement(valueBlock);
 				if (result == null) result = caseModelElement(valueBlock);
+				if (result == null) result = caseNamed(valueBlock);
 				if (result == null) result = caseStringIdentity(valueBlock);
 				if (result == null) result = caseDocumented(valueBlock);
 				if (result == null) result = caseMarked(valueBlock);
@@ -484,6 +511,7 @@ public class ReactSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(jsxAttribute);
 				if (result == null) result = caseNamedElement(jsxAttribute);
 				if (result == null) result = caseModelElement(jsxAttribute);
+				if (result == null) result = caseNamed(jsxAttribute);
 				if (result == null) result = caseStringIdentity(jsxAttribute);
 				if (result == null) result = caseDocumented(jsxAttribute);
 				if (result == null) result = caseMarked(jsxAttribute);
@@ -499,6 +527,7 @@ public class ReactSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(literalAttribute);
 				if (result == null) result = caseNamedElement(literalAttribute);
 				if (result == null) result = caseModelElement(literalAttribute);
+				if (result == null) result = caseNamed(literalAttribute);
 				if (result == null) result = caseStringIdentity(literalAttribute);
 				if (result == null) result = caseDocumented(literalAttribute);
 				if (result == null) result = caseMarked(literalAttribute);
@@ -514,6 +543,7 @@ public class ReactSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(expressionAttribute);
 				if (result == null) result = caseNamedElement(expressionAttribute);
 				if (result == null) result = caseModelElement(expressionAttribute);
+				if (result == null) result = caseNamed(expressionAttribute);
 				if (result == null) result = caseStringIdentity(expressionAttribute);
 				if (result == null) result = caseDocumented(expressionAttribute);
 				if (result == null) result = caseMarked(expressionAttribute);
@@ -529,6 +559,7 @@ public class ReactSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(eventAttribute);
 				if (result == null) result = caseNamedElement(eventAttribute);
 				if (result == null) result = caseModelElement(eventAttribute);
+				if (result == null) result = caseNamed(eventAttribute);
 				if (result == null) result = caseStringIdentity(eventAttribute);
 				if (result == null) result = caseDocumented(eventAttribute);
 				if (result == null) result = caseMarked(eventAttribute);
@@ -544,6 +575,7 @@ public class ReactSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(spreadAttribute);
 				if (result == null) result = caseNamedElement(spreadAttribute);
 				if (result == null) result = caseModelElement(spreadAttribute);
+				if (result == null) result = caseNamed(spreadAttribute);
 				if (result == null) result = caseStringIdentity(spreadAttribute);
 				if (result == null) result = caseDocumented(spreadAttribute);
 				if (result == null) result = caseMarked(spreadAttribute);
@@ -1107,6 +1139,21 @@ public class ReactSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseModelElement(ModelElement object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Named</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Named</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseNamed(Named object) {
 		return null;
 	}
 

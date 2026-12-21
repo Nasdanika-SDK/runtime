@@ -10,6 +10,7 @@ import org.eclipse.emf.ecore.util.Switch;
 import org.nasdanika.sdk.runtime.models.core.Documented;
 import org.nasdanika.sdk.runtime.models.core.Marked;
 import org.nasdanika.sdk.runtime.models.core.ModelElement;
+import org.nasdanika.sdk.runtime.models.core.Named;
 import org.nasdanika.sdk.runtime.models.core.NamedElement;
 import org.nasdanika.sdk.runtime.models.core.Referrable;
 import org.nasdanika.sdk.runtime.models.core.StringIdentity;
@@ -152,6 +153,7 @@ public class FlowSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(flowComponent);
 				if (result == null) result = caseNamedElement(flowComponent);
 				if (result == null) result = caseModelElement(flowComponent);
+				if (result == null) result = caseNamed(flowComponent);
 				if (result == null) result = caseStringIdentity(flowComponent);
 				if (result == null) result = caseDocumented(flowComponent);
 				if (result == null) result = caseMarked(flowComponent);
@@ -170,6 +172,7 @@ public class FlowSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(reactFlowProvider);
 				if (result == null) result = caseNamedElement(reactFlowProvider);
 				if (result == null) result = caseModelElement(reactFlowProvider);
+				if (result == null) result = caseNamed(reactFlowProvider);
 				if (result == null) result = caseStringIdentity(reactFlowProvider);
 				if (result == null) result = caseDocumented(reactFlowProvider);
 				if (result == null) result = caseMarked(reactFlowProvider);
@@ -188,6 +191,7 @@ public class FlowSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(reactFlow);
 				if (result == null) result = caseNamedElement(reactFlow);
 				if (result == null) result = caseModelElement(reactFlow);
+				if (result == null) result = caseNamed(reactFlow);
 				if (result == null) result = caseStringIdentity(reactFlow);
 				if (result == null) result = caseDocumented(reactFlow);
 				if (result == null) result = caseMarked(reactFlow);
@@ -206,6 +210,7 @@ public class FlowSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(background);
 				if (result == null) result = caseNamedElement(background);
 				if (result == null) result = caseModelElement(background);
+				if (result == null) result = caseNamed(background);
 				if (result == null) result = caseStringIdentity(background);
 				if (result == null) result = caseDocumented(background);
 				if (result == null) result = caseMarked(background);
@@ -224,6 +229,7 @@ public class FlowSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(controls);
 				if (result == null) result = caseNamedElement(controls);
 				if (result == null) result = caseModelElement(controls);
+				if (result == null) result = caseNamed(controls);
 				if (result == null) result = caseStringIdentity(controls);
 				if (result == null) result = caseDocumented(controls);
 				if (result == null) result = caseMarked(controls);
@@ -242,6 +248,7 @@ public class FlowSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(miniMap);
 				if (result == null) result = caseNamedElement(miniMap);
 				if (result == null) result = caseModelElement(miniMap);
+				if (result == null) result = caseNamed(miniMap);
 				if (result == null) result = caseStringIdentity(miniMap);
 				if (result == null) result = caseDocumented(miniMap);
 				if (result == null) result = caseMarked(miniMap);
@@ -260,6 +267,7 @@ public class FlowSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(panel);
 				if (result == null) result = caseNamedElement(panel);
 				if (result == null) result = caseModelElement(panel);
+				if (result == null) result = caseNamed(panel);
 				if (result == null) result = caseStringIdentity(panel);
 				if (result == null) result = caseDocumented(panel);
 				if (result == null) result = caseMarked(panel);
@@ -278,6 +286,7 @@ public class FlowSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(handle);
 				if (result == null) result = caseNamedElement(handle);
 				if (result == null) result = caseModelElement(handle);
+				if (result == null) result = caseNamed(handle);
 				if (result == null) result = caseStringIdentity(handle);
 				if (result == null) result = caseDocumented(handle);
 				if (result == null) result = caseMarked(handle);
@@ -296,6 +305,7 @@ public class FlowSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(nodeToolbar);
 				if (result == null) result = caseNamedElement(nodeToolbar);
 				if (result == null) result = caseModelElement(nodeToolbar);
+				if (result == null) result = caseNamed(nodeToolbar);
 				if (result == null) result = caseStringIdentity(nodeToolbar);
 				if (result == null) result = caseDocumented(nodeToolbar);
 				if (result == null) result = caseMarked(nodeToolbar);
@@ -314,6 +324,7 @@ public class FlowSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(nodeResizer);
 				if (result == null) result = caseNamedElement(nodeResizer);
 				if (result == null) result = caseModelElement(nodeResizer);
+				if (result == null) result = caseNamed(nodeResizer);
 				if (result == null) result = caseStringIdentity(nodeResizer);
 				if (result == null) result = caseDocumented(nodeResizer);
 				if (result == null) result = caseMarked(nodeResizer);
@@ -330,6 +341,7 @@ public class FlowSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(flowHook);
 				if (result == null) result = caseNamedElement(flowHook);
 				if (result == null) result = caseModelElement(flowHook);
+				if (result == null) result = caseNamed(flowHook);
 				if (result == null) result = caseStringIdentity(flowHook);
 				if (result == null) result = caseDocumented(flowHook);
 				if (result == null) result = caseMarked(flowHook);
@@ -347,6 +359,7 @@ public class FlowSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(nodesState);
 				if (result == null) result = caseNamedElement(nodesState);
 				if (result == null) result = caseModelElement(nodesState);
+				if (result == null) result = caseNamed(nodesState);
 				if (result == null) result = caseStringIdentity(nodesState);
 				if (result == null) result = caseDocumented(nodesState);
 				if (result == null) result = caseMarked(nodesState);
@@ -364,6 +377,7 @@ public class FlowSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(edgesState);
 				if (result == null) result = caseNamedElement(edgesState);
 				if (result == null) result = caseModelElement(edgesState);
+				if (result == null) result = caseNamed(edgesState);
 				if (result == null) result = caseStringIdentity(edgesState);
 				if (result == null) result = caseDocumented(edgesState);
 				if (result == null) result = caseMarked(edgesState);
@@ -381,6 +395,7 @@ public class FlowSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(reactFlowInstance);
 				if (result == null) result = caseNamedElement(reactFlowInstance);
 				if (result == null) result = caseModelElement(reactFlowInstance);
+				if (result == null) result = caseNamed(reactFlowInstance);
 				if (result == null) result = caseStringIdentity(reactFlowInstance);
 				if (result == null) result = caseDocumented(reactFlowInstance);
 				if (result == null) result = caseMarked(reactFlowInstance);
@@ -824,6 +839,21 @@ public class FlowSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseModelElement(ModelElement object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Named</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Named</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseNamed(Named object) {
 		return null;
 	}
 

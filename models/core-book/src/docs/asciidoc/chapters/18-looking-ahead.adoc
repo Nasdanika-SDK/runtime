@@ -2,7 +2,8 @@
 == Looking ahead
 
 The structure is here.
-What comes next is mostly what acts on it, and the order depends on what somebody needs first.
+Documents come first, with their readers and writers.
+After them comes mostly what acts on the structure, and the order depends on what somebody needs first.
 Designs are in the public roadmap, at {roadmap-site}.
 
 === Applying changes
@@ -39,11 +40,12 @@ Finding the repository of a file when it is loaded, and marking each element wit
 Role, access, seal and lifecycle are older than occupancy and kinds, and came to this module as they were, on new foundations.
 An assignment of a role and a stay in a stage are both a subject in a region, with one more reference.
 Written that way, the models get smaller, which is the test that what is below them is right.
+That comes after relationships, occupancy and kinds are reworked themselves.
 
 === Writers and readers
 
 [.planned]#PLANNED#.
-Markdown read into documents, documents written as Markdown and HTML, and charts drawn as SVG, in Draw.io and on a terminal.
+Markdown read into documents, a directory of Markdown files read into a catalog, documents written as Markdown and HTML, and charts drawn as SVG, in Draw.io and on a terminal.
 
 === Catalogs
 
@@ -53,5 +55,5 @@ Formats, channels, a few lifecycles and the dimension of calendar time, publishe
 === What you can do
 
 If you extend one of these models, tell me which one, and what you had to add that you think it should have had.
-Names are the hard part of small models, and the part that cannot be changed after a release.
+Names are the hard part of small models, and the part that is hardest to change after a release.
 Issues are at {runtime-repo}.

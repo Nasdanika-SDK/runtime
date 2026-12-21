@@ -21,12 +21,13 @@ import org.nasdanika.sdk.runtime.models.core.related.RelatedPackage;
 import org.nasdanika.sdk.runtime.models.core.role.AbstractActor;
 import org.nasdanika.sdk.runtime.models.core.role.Actor;
 import org.nasdanika.sdk.runtime.models.core.role.ActorDomain;
-import org.nasdanika.sdk.runtime.models.core.role.Content;
+import org.nasdanika.sdk.runtime.models.core.role.ActorReference;
+import org.nasdanika.sdk.runtime.models.core.role.DocumentCatalog;
 import org.nasdanika.sdk.runtime.models.core.role.Role;
 import org.nasdanika.sdk.runtime.models.core.role.RoleAssignment;
 import org.nasdanika.sdk.runtime.models.core.role.RoleFactory;
 import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
-import org.nasdanika.sdk.runtime.models.core.role.Section;
+import org.nasdanika.sdk.runtime.models.core.role.TextDocument;
 import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
 
 /**
@@ -83,14 +84,21 @@ public class RolePackageImpl extends EPackageImpl implements RolePackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	private EClass contentEClass = null;
+	private EClass actorReferenceEClass = null;
 
 	/**
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	private EClass sectionEClass = null;
+	private EClass textDocumentEClass = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EClass documentCatalogEClass = null;
 
 	/**
 	 * Creates an instance of the model <b>Package</b>, registered with
@@ -263,8 +271,8 @@ public class RolePackageImpl extends EPackageImpl implements RolePackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public EClass getContent() {
-		return contentEClass;
+	public EClass getActorReference() {
+		return actorReferenceEClass;
 	}
 
 	/**
@@ -272,8 +280,26 @@ public class RolePackageImpl extends EPackageImpl implements RolePackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public EClass getSection() {
-		return sectionEClass;
+	public EReference getActorReference_Target() {
+		return (EReference)actorReferenceEClass.getEStructuralFeatures().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EClass getTextDocument() {
+		return textDocumentEClass;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EClass getDocumentCatalog() {
+		return documentCatalogEClass;
 	}
 
 	/**
@@ -321,9 +347,12 @@ public class RolePackageImpl extends EPackageImpl implements RolePackage {
 		actorDomainEClass = createEClass(ACTOR_DOMAIN);
 		createEReference(actorDomainEClass, ACTOR_DOMAIN__ACTORS);
 
-		contentEClass = createEClass(CONTENT);
+		actorReferenceEClass = createEClass(ACTOR_REFERENCE);
+		createEReference(actorReferenceEClass, ACTOR_REFERENCE__TARGET);
 
-		sectionEClass = createEClass(SECTION);
+		textDocumentEClass = createEClass(TEXT_DOCUMENT);
+
+		documentCatalogEClass = createEClass(DOCUMENT_CATALOG);
 	}
 
 	/**
@@ -368,10 +397,12 @@ public class RolePackageImpl extends EPackageImpl implements RolePackage {
 		actorEClass.getESuperTypes().add(this.getAbstractActor());
 		actorDomainEClass.getESuperTypes().add(theCorePackage.getNamedElement());
 		actorDomainEClass.getESuperTypes().add(this.getAbstractActor());
-		contentEClass.getESuperTypes().add(theCorePackage.getContent());
-		contentEClass.getESuperTypes().add(this.getUndergoer());
-		sectionEClass.getESuperTypes().add(theCorePackage.getSection());
-		sectionEClass.getESuperTypes().add(this.getUndergoer());
+		actorReferenceEClass.getESuperTypes().add(theCorePackage.getModelElement());
+		actorReferenceEClass.getESuperTypes().add(this.getAbstractActor());
+		textDocumentEClass.getESuperTypes().add(theCorePackage.getTextDocument());
+		textDocumentEClass.getESuperTypes().add(this.getUndergoer());
+		documentCatalogEClass.getESuperTypes().add(theCorePackage.getDocumentCatalog());
+		documentCatalogEClass.getESuperTypes().add(this.getUndergoer());
 
 		// Initialize classes, features, and operations; add parameters
 		initEClass(undergoerEClass, Undergoer.class, "Undergoer", IS_ABSTRACT, IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
@@ -382,7 +413,7 @@ public class RolePackageImpl extends EPackageImpl implements RolePackage {
 
 		initEClass(roleAssignmentEClass, RoleAssignment.class, "RoleAssignment", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEAttribute(getRoleAssignment_Comment(), theEcorePackage.getEString(), "comment", null, 0, 1, RoleAssignment.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEReference(getRoleAssignment_Actors(), this.getAbstractActor(), null, "actors", null, 0, 1, RoleAssignment.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getRoleAssignment_Actors(), this.getAbstractActor(), null, "actors", null, 0, -1, RoleAssignment.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		initEClass(abstractActorEClass, AbstractActor.class, "AbstractActor", IS_ABSTRACT, IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 
@@ -391,9 +422,12 @@ public class RolePackageImpl extends EPackageImpl implements RolePackage {
 		initEClass(actorDomainEClass, ActorDomain.class, "ActorDomain", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getActorDomain_Actors(), this.getAbstractActor(), null, "actors", null, 0, -1, ActorDomain.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
-		initEClass(contentEClass, Content.class, "Content", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+		initEClass(actorReferenceEClass, ActorReference.class, "ActorReference", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+		initEReference(getActorReference_Target(), this.getAbstractActor(), null, "target", null, 0, 1, ActorReference.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
-		initEClass(sectionEClass, Section.class, "Section", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+		initEClass(textDocumentEClass, TextDocument.class, "TextDocument", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+
+		initEClass(documentCatalogEClass, DocumentCatalog.class, "DocumentCatalog", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 
 		// Create resource
 		createResource(eNS_URI);
@@ -417,6 +451,7 @@ public class RolePackageImpl extends EPackageImpl implements RolePackage {
 		  (this,
 		   source,
 		   new String[] {
+			   "documentation", "Who is responsible for what, in what capacity, and since when.\n\nAn undergoer is what somebody is responsible for: a policy, a system, a section of a document.\nA role is the capacity: owner, reviewer, author. An actor is who is in it. An assignment puts\nactors in a role, and since it is situated, for a time: a change of owner is an assignment that\nends and another one that starts, and who was responsible last year remains known.\n\nResponsibility is not access. The roles of this model say who answers for an element, and those\nof the iam model are permissions under a name. An entry of iam can refer to a role of this model,\nso that an owner may edit.\n\nAbstractActor is what a list of actors holds: an actor defined in place, a domain of actors, or a\nreference to one that is defined somewhere else. An actor is contained in one place, usually a\ndomain, and is referred to from all the others.",
 			   "modelDirectory", "/org.nasdanika.sdk.runtime.models.core/src-gen",
 			   "featureDelegation", "Dynamic",
 			   "complianceLevel", "25",
@@ -430,19 +465,85 @@ public class RolePackageImpl extends EPackageImpl implements RolePackage {
 		  (undergoerEClass,
 		   source,
 		   new String[] {
-			   "documentation", "*"
+			   "documentation", "*\nSomething that somebody is responsible for: a policy, a system, a section of a document. An\nelement without roles has nobody, which is worth asking about."
 		   });
 		addAnnotation
-		  (contentEClass,
+		  (getUndergoer_Roles(),
 		   source,
 		   new String[] {
-			   "documentation", "*\nContent with roles. For example: author, editor"
+			   "documentation", "* The capacities in which somebody is responsible for this element."
 		   });
 		addAnnotation
-		  (sectionEClass,
+		  (roleEClass,
 		   source,
 		   new String[] {
-			   "documentation", "*\nSection with roles. For example: author, editor"
+			   "documentation", "*\nA capacity in which somebody is responsible for an element: its name is \"Owner\", \"Reviewer\" or\n\"Author\". A role is a part of its element, so two policies have two roles named \"Owner\". A role\nwith no assignments, or with none that holds now, is vacant.\n\nThe occupancies of a role are when and where the element has it, whoever is in it: a reviewer\nfor a pilot only."
+		   });
+		addAnnotation
+		  (getRole_Assignments(),
+		   source,
+		   new String[] {
+			   "documentation", "* Who is in the role, and who was. An assignment that is over stays, as the history of the role."
+		   });
+		addAnnotation
+		  (roleAssignmentEClass,
+		   source,
+		   new String[] {
+			   "documentation", "*\nActors in a role, for a time. The occupancies of an assignment are when and where it holds.\nWithout any, it holds always and everywhere.\n\nActors who are in the role together, from the same date, are in one assignment. Actors who come\nand go separately are in assignments of their own."
+		   });
+		addAnnotation
+		  (getRoleAssignment_Comment(),
+		   source,
+		   new String[] {
+			   "documentation", "* Why these actors, and why now. Markdown."
+		   });
+		addAnnotation
+		  (getRoleAssignment_Actors(),
+		   source,
+		   new String[] {
+			   "documentation", "*\nWho is in the role. As a rule these are references, since an actor is defined once and has\nroles with many elements."
+		   });
+		addAnnotation
+		  (abstractActorEClass,
+		   source,
+		   new String[] {
+			   "documentation", "*\nWho can be in a role: an actor, a domain of actors, or a reference to either. A class of another\nmodel, such as an employee or a unit of an organization, can implement it, and is then assigned\nto roles through a reference."
+		   });
+		addAnnotation
+		  (actorEClass,
+		   source,
+		   new String[] {
+			   "documentation", "*\nA person, a team, a service or an agent. The occupancies of an actor are when and where there is\none: an employee since a date, in one country.\n\nHow an actor proves who they are is not said here. The iam model has principals for that."
+		   });
+		addAnnotation
+		  (actorDomainEClass,
+		   source,
+		   new String[] {
+			   "documentation", "*\nActors that belong together: a team, a unit, the people of a customer. A domain is an actor too,\nso a team can be in a role as one person can. Domains nest."
+		   });
+		addAnnotation
+		  (getActorDomain_Actors(),
+		   source,
+		   new String[] {
+			   "documentation", "*\nThe actors of the domain, defined here, or referred to if they are defined somewhere else: a\nperson in two teams is defined in one of them."
+		   });
+		addAnnotation
+		  (actorReferenceEClass,
+		   source,
+		   new String[] {
+			   "documentation", "*\nA use of an actor or a domain that is defined somewhere else, in the same file or in another. The\nreference can have documentation of its own, about this use.\n\nThe referrers of an actor answer what they are responsible for: from the reference to its\nassignment, its role and the element."
+		   });
+		addAnnotation
+		  (textDocumentEClass,
+		   source,
+		   new String[] {
+			   "documentation", "*\nA text with roles of its own, such as an author or an editor. It goes wherever a text document of\nthe core model goes."
+		   });
+		addAnnotation
+		  (documentCatalogEClass,
+		   source,
+		   new String[] {
+			   "documentation", "*\nA catalog of documents with roles of its own, such as an owner. It goes wherever a catalog of the\ncore model goes."
 		   });
 	}
 

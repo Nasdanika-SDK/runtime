@@ -24,8 +24,8 @@ public class NamedElementView extends View<NamedElement> {
 		Paragraph paragraph = HTML.createParagraph();
 		paragraph.getClasses().add("named-element");
 		paragraph.getContents().add(name);
-		if (element.getDocumentation() != null) {
-			paragraph.getContents().add(text(": " + element.getDocumentation()));
+		if (element.getDocumentationText() != null) {
+			paragraph.getContents().add(text(": " + element.getDocumentationText()));
 		}
 		return paragraph;
 	}

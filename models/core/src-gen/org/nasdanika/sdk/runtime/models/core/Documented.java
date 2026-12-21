@@ -11,15 +11,17 @@ import org.eclipse.emf.ecore.EObject;
  * A representation of the model object '<em><b>Documented</b></em>'.
  * <!-- end-user-doc -->
  *
+ * <!-- begin-model-doc -->
+ * Something that can have documentation: one document that is read first, and any number of others.
+ * A documented element has documents and is not one itself.
+ * <!-- end-model-doc -->
+ *
  * <p>
  * The following features are supported:
  * </p>
  * <ul>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.Documented#getDocumentation <em>Documentation</em>}</li>
- *   <li>{@link org.nasdanika.sdk.runtime.models.core.Documented#getDocRef <em>Doc Ref</em>}</li>
- *   <li>{@link org.nasdanika.sdk.runtime.models.core.Documented#getDocFormat <em>Doc Format</em>}</li>
- *   <li>{@link org.nasdanika.sdk.runtime.models.core.Documented#getDocContents <em>Doc Contents</em>}</li>
- *   <li>{@link org.nasdanika.sdk.runtime.models.core.Documented#getDocSections <em>Doc Sections</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.core.Documented#getDocuments <em>Documents</em>}</li>
  * </ul>
  *
  * @see org.nasdanika.sdk.runtime.models.core.CorePackage#getDocumented()
@@ -28,115 +30,68 @@ import org.eclipse.emf.ecore.EObject;
  */
 public interface Documented extends EObject {
 	/**
-	 * Returns the value of the '<em><b>Documentation</b></em>' attribute.
+	 * Returns the value of the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * <!-- begin-model-doc -->
-	 * *
-	 * Inline documentation
+	 * The primary documentation. It can be in a resource of its own.
 	 * <!-- end-model-doc -->
-	 * @return the value of the '<em>Documentation</em>' attribute.
-	 * @see #setDocumentation(String)
+	 * @return the value of the '<em>Documentation</em>' containment reference.
+	 * @see #setDocumentation(AbstractDocument)
 	 * @see org.nasdanika.sdk.runtime.models.core.CorePackage#getDocumented_Documentation()
-	 * @model unique="false"
+	 * @model containment="true" resolveProxies="true"
 	 * @generated
 	 */
-	String getDocumentation();
+	AbstractDocument getDocumentation();
 
 	/**
-	 * Sets the value of the '{@link org.nasdanika.sdk.runtime.models.core.Documented#getDocumentation <em>Documentation</em>}' attribute.
+	 * Sets the value of the '{@link org.nasdanika.sdk.runtime.models.core.Documented#getDocumentation <em>Documentation</em>}' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @param value the new value of the '<em>Documentation</em>' attribute.
+	 * @param value the new value of the '<em>Documentation</em>' containment reference.
 	 * @see #getDocumentation()
 	 * @generated
 	 */
-	void setDocumentation(String value);
+	void setDocumentation(AbstractDocument value);
 
 	/**
-	 * Returns the value of the '<em><b>Doc Ref</b></em>' attribute.
+	 * Returns the value of the '<em><b>Documents</b></em>' containment reference list.
+	 * The list contents are of type {@link org.nasdanika.sdk.runtime.models.core.AbstractDocument}.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * <!-- begin-model-doc -->
-	 * *
-	 * Documentation resource URI resolved relative to this model element resource URI.
-	 * Documentation format is derived from extension if not set.
+	 * More documents, organized with catalogs if there are many. Each can be in a resource of its
+	 * own.
 	 * <!-- end-model-doc -->
-	 * @return the value of the '<em>Doc Ref</em>' attribute.
-	 * @see #setDocRef(String)
-	 * @see org.nasdanika.sdk.runtime.models.core.CorePackage#getDocumented_DocRef()
-	 * @model unique="false"
+	 * @return the value of the '<em>Documents</em>' containment reference list.
+	 * @see org.nasdanika.sdk.runtime.models.core.CorePackage#getDocumented_Documents()
+	 * @model containment="true" resolveProxies="true"
 	 * @generated
 	 */
-	String getDocRef();
+	EList<AbstractDocument> getDocuments();
 
 	/**
-	 * Sets the value of the '{@link org.nasdanika.sdk.runtime.models.core.Documented#getDocRef <em>Doc Ref</em>}' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @param value the new value of the '<em>Doc Ref</em>' attribute.
-	 * @see #getDocRef()
-	 * @generated
-	 */
-	void setDocRef(String value);
-
-	/**
-	 * Returns the value of the '<em><b>Doc Format</b></em>' attribute.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * <!-- begin-model-doc -->
-	 * *
-	 * Documentation format. If not set, defaults to markdown for inline documentation and is
-	 * derived from the documentation resource extension for docRef
+	 * The text of the primary documentation: that of a text document or of what a reference leads
+	 * to. Null if there is no documentation, and if it is not a text but has structure.
 	 * <!-- end-model-doc -->
-	 * @return the value of the '<em>Doc Format</em>' attribute.
-	 * @see #setDocFormat(String)
-	 * @see org.nasdanika.sdk.runtime.models.core.CorePackage#getDocumented_DocFormat()
-	 * @model unique="false"
+	 * @model kind="operation" unique="false"
 	 * @generated
 	 */
-	String getDocFormat();
+	String getDocumentationText();
 
 	/**
-	 * Sets the value of the '{@link org.nasdanika.sdk.runtime.models.core.Documented#getDocFormat <em>Doc Format</em>}' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @param value the new value of the '<em>Doc Format</em>' attribute.
-	 * @see #getDocFormat()
-	 * @generated
-	 */
-	void setDocFormat(String value);
-
-	/**
-	 * Returns the value of the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * The list contents are of type {@link org.nasdanika.sdk.runtime.models.core.Content}.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * <!-- begin-model-doc -->
-	 * *
-	 * Documentation contents - follows after the own documentation/docRef
+	 * Makes a Markdown text the primary documentation, in place of the one there is. Null removes
+	 * the documentation.
 	 * <!-- end-model-doc -->
-	 * @return the value of the '<em>Doc Contents</em>' containment reference list.
-	 * @see org.nasdanika.sdk.runtime.models.core.CorePackage#getDocumented_DocContents()
-	 * @model containment="true"
+	 * @model textUnique="false"
 	 * @generated
 	 */
-	EList<Content> getDocContents();
-
-	/**
-	 * Returns the value of the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * The list contents are of type {@link org.nasdanika.sdk.runtime.models.core.Section}.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * <!-- begin-model-doc -->
-	 * *
-	 * Documentation sections, follow after docContents
-	 * <!-- end-model-doc -->
-	 * @return the value of the '<em>Doc Sections</em>' containment reference list.
-	 * @see org.nasdanika.sdk.runtime.models.core.CorePackage#getDocumented_DocSections()
-	 * @model containment="true"
-	 * @generated
-	 */
-	EList<Section> getDocSections();
+	void setDocumentation(String text);
 
 } // Documented

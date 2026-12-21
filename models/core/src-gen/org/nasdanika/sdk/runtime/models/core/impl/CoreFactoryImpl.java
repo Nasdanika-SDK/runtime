@@ -65,9 +65,9 @@ public class CoreFactoryImpl extends EFactoryImpl implements CoreFactory {
 			case CorePackage.STRING_TO_STRING_MAP_ENTRY: return (EObject)createStringToStringMapEntry();
 			case CorePackage.MARKER: return createMarker();
 			case CorePackage.GIT_MARKER: return createGitMarker();
-			case CorePackage.CONTENT: return createContent();
-			case CorePackage.SECTION_REFERENCE: return createSectionReference();
-			case CorePackage.SECTION: return createSection();
+			case CorePackage.TEXT_DOCUMENT: return createTextDocument();
+			case CorePackage.DOCUMENT_REFERENCE: return createDocumentReference();
+			case CorePackage.DOCUMENT_CATALOG: return createDocumentCatalog();
 			case CorePackage.EXPRESSION_EVALUATOR: return createExpressionEvaluator();
 			case CorePackage.SPEL_EVALUATOR: return createSpelEvaluator();
 			case CorePackage.XPATH_EVALUATOR: return createXPathEvaluator();
@@ -159,9 +159,9 @@ public class CoreFactoryImpl extends EFactoryImpl implements CoreFactory {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public Content createContent() {
-		ContentImpl content = new ContentImpl();
-		return content;
+	public TextDocument createTextDocument() {
+		TextDocumentImpl textDocument = new TextDocumentImpl();
+		return textDocument;
 	}
 
 	/**
@@ -169,9 +169,9 @@ public class CoreFactoryImpl extends EFactoryImpl implements CoreFactory {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public SectionReference createSectionReference() {
-		SectionReferenceImpl sectionReference = new SectionReferenceImpl();
-		return sectionReference;
+	public DocumentReference createDocumentReference() {
+		DocumentReferenceImpl documentReference = new DocumentReferenceImpl();
+		return documentReference;
 	}
 
 	/**
@@ -179,9 +179,9 @@ public class CoreFactoryImpl extends EFactoryImpl implements CoreFactory {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public Section createSection() {
-		SectionImpl section = new SectionImpl();
-		return section;
+	public DocumentCatalog createDocumentCatalog() {
+		DocumentCatalogImpl documentCatalog = new DocumentCatalogImpl();
+		return documentCatalog;
 	}
 
 	/**

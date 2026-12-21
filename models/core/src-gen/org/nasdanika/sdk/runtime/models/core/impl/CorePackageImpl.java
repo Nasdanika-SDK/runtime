@@ -19,10 +19,12 @@ import org.eclipse.emf.ecore.EcorePackage;
 
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 
+import org.nasdanika.sdk.runtime.models.core.AbstractDocument;
 import org.nasdanika.sdk.runtime.models.core.Attributed;
-import org.nasdanika.sdk.runtime.models.core.Content;
 import org.nasdanika.sdk.runtime.models.core.CoreFactory;
 import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.DocumentCatalog;
+import org.nasdanika.sdk.runtime.models.core.DocumentReference;
 import org.nasdanika.sdk.runtime.models.core.Documented;
 import org.nasdanika.sdk.runtime.models.core.Evaluator;
 import org.nasdanika.sdk.runtime.models.core.ExpressionEvaluator;
@@ -31,14 +33,14 @@ import org.nasdanika.sdk.runtime.models.core.GroovyEvaluator;
 import org.nasdanika.sdk.runtime.models.core.Marked;
 import org.nasdanika.sdk.runtime.models.core.Marker;
 import org.nasdanika.sdk.runtime.models.core.ModelElement;
+import org.nasdanika.sdk.runtime.models.core.Named;
 import org.nasdanika.sdk.runtime.models.core.NamedElement;
 import org.nasdanika.sdk.runtime.models.core.Referrable;
 import org.nasdanika.sdk.runtime.models.core.ScriptEvaluator;
-import org.nasdanika.sdk.runtime.models.core.Section;
-import org.nasdanika.sdk.runtime.models.core.SectionReference;
 import org.nasdanika.sdk.runtime.models.core.SourceEvaluator;
 import org.nasdanika.sdk.runtime.models.core.SpelEvaluator;
 import org.nasdanika.sdk.runtime.models.core.StringIdentity;
+import org.nasdanika.sdk.runtime.models.core.TextDocument;
 import org.nasdanika.sdk.runtime.models.core.XPathEvaluator;
 
 /**
@@ -102,21 +104,35 @@ public class CorePackageImpl extends EPackageImpl implements CorePackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	private EClass contentEClass = null;
+	private EClass namedEClass = null;
 
 	/**
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	private EClass sectionReferenceEClass = null;
+	private EClass abstractDocumentEClass = null;
 
 	/**
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	private EClass sectionEClass = null;
+	private EClass textDocumentEClass = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EClass documentReferenceEClass = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EClass documentCatalogEClass = null;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -525,8 +541,8 @@ public class CorePackageImpl extends EPackageImpl implements CorePackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public EClass getContent() {
-		return contentEClass;
+	public EClass getNamed() {
+		return namedEClass;
 	}
 
 	/**
@@ -534,8 +550,8 @@ public class CorePackageImpl extends EPackageImpl implements CorePackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public EAttribute getContent_Content() {
-		return (EAttribute)contentEClass.getEStructuralFeatures().get(0);
+	public EAttribute getNamed_Name() {
+		return (EAttribute)namedEClass.getEStructuralFeatures().get(0);
 	}
 
 	/**
@@ -543,8 +559,8 @@ public class CorePackageImpl extends EPackageImpl implements CorePackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public EAttribute getContent_ContentRef() {
-		return (EAttribute)contentEClass.getEStructuralFeatures().get(1);
+	public EClass getAbstractDocument() {
+		return abstractDocumentEClass;
 	}
 
 	/**
@@ -552,8 +568,8 @@ public class CorePackageImpl extends EPackageImpl implements CorePackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public EAttribute getContent_ContentType() {
-		return (EAttribute)contentEClass.getEStructuralFeatures().get(2);
+	public EAttribute getAbstractDocument_Summary() {
+		return (EAttribute)abstractDocumentEClass.getEStructuralFeatures().get(0);
 	}
 
 	/**
@@ -561,8 +577,8 @@ public class CorePackageImpl extends EPackageImpl implements CorePackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public EClass getSectionReference() {
-		return sectionReferenceEClass;
+	public EClass getTextDocument() {
+		return textDocumentEClass;
 	}
 
 	/**
@@ -570,8 +586,8 @@ public class CorePackageImpl extends EPackageImpl implements CorePackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public EAttribute getSectionReference_Title() {
-		return (EAttribute)sectionReferenceEClass.getEStructuralFeatures().get(0);
+	public EAttribute getTextDocument_Content() {
+		return (EAttribute)textDocumentEClass.getEStructuralFeatures().get(0);
 	}
 
 	/**
@@ -579,8 +595,8 @@ public class CorePackageImpl extends EPackageImpl implements CorePackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public EAttribute getSectionReference_Id() {
-		return (EAttribute)sectionReferenceEClass.getEStructuralFeatures().get(1);
+	public EAttribute getTextDocument_ContentRef() {
+		return (EAttribute)textDocumentEClass.getEStructuralFeatures().get(1);
 	}
 
 	/**
@@ -588,8 +604,8 @@ public class CorePackageImpl extends EPackageImpl implements CorePackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public EClass getSection() {
-		return sectionEClass;
+	public EAttribute getTextDocument_Format() {
+		return (EAttribute)textDocumentEClass.getEStructuralFeatures().get(2);
 	}
 
 	/**
@@ -597,8 +613,8 @@ public class CorePackageImpl extends EPackageImpl implements CorePackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public EReference getSection_Children() {
-		return (EReference)sectionEClass.getEStructuralFeatures().get(0);
+	public EOperation getTextDocument__GetText() {
+		return textDocumentEClass.getEOperations().get(0);
 	}
 
 	/**
@@ -606,8 +622,35 @@ public class CorePackageImpl extends EPackageImpl implements CorePackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public EReference getSection_Contents() {
-		return (EReference)sectionEClass.getEStructuralFeatures().get(1);
+	public EOperation getTextDocument__GetTextFormat() {
+		return textDocumentEClass.getEOperations().get(1);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EClass getDocumentReference() {
+		return documentReferenceEClass;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EReference getDocumentReference_Target() {
+		return (EReference)documentReferenceEClass.getEStructuralFeatures().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EClass getDocumentCatalog() {
+		return documentCatalogEClass;
 	}
 
 	/**
@@ -624,8 +667,8 @@ public class CorePackageImpl extends EPackageImpl implements CorePackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public EAttribute getDocumented_Documentation() {
-		return (EAttribute)documentedEClass.getEStructuralFeatures().get(0);
+	public EReference getDocumented_Documentation() {
+		return (EReference)documentedEClass.getEStructuralFeatures().get(0);
 	}
 
 	/**
@@ -633,8 +676,8 @@ public class CorePackageImpl extends EPackageImpl implements CorePackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public EAttribute getDocumented_DocRef() {
-		return (EAttribute)documentedEClass.getEStructuralFeatures().get(1);
+	public EReference getDocumented_Documents() {
+		return (EReference)documentedEClass.getEStructuralFeatures().get(1);
 	}
 
 	/**
@@ -642,8 +685,8 @@ public class CorePackageImpl extends EPackageImpl implements CorePackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public EAttribute getDocumented_DocFormat() {
-		return (EAttribute)documentedEClass.getEStructuralFeatures().get(2);
+	public EOperation getDocumented__GetDocumentationText() {
+		return documentedEClass.getEOperations().get(0);
 	}
 
 	/**
@@ -651,17 +694,8 @@ public class CorePackageImpl extends EPackageImpl implements CorePackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public EReference getDocumented_DocContents() {
-		return (EReference)documentedEClass.getEStructuralFeatures().get(3);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public EReference getDocumented_DocSections() {
-		return (EReference)documentedEClass.getEStructuralFeatures().get(4);
+	public EOperation getDocumented__SetDocumentation__String() {
+		return documentedEClass.getEOperations().get(1);
 	}
 
 	/**
@@ -698,15 +732,6 @@ public class CorePackageImpl extends EPackageImpl implements CorePackage {
 	 */
 	public EClass getNamedElement() {
 		return namedElementEClass;
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public EAttribute getNamedElement_Name() {
-		return (EAttribute)namedElementEClass.getEStructuralFeatures().get(0);
 	}
 
 	/**
@@ -986,32 +1011,35 @@ public class CorePackageImpl extends EPackageImpl implements CorePackage {
 		markedEClass = createEClass(MARKED);
 		createEReference(markedEClass, MARKED__MARKERS);
 
-		contentEClass = createEClass(CONTENT);
-		createEAttribute(contentEClass, CONTENT__CONTENT);
-		createEAttribute(contentEClass, CONTENT__CONTENT_REF);
-		createEAttribute(contentEClass, CONTENT__CONTENT_TYPE);
+		namedEClass = createEClass(NAMED);
+		createEAttribute(namedEClass, NAMED__NAME);
 
-		sectionReferenceEClass = createEClass(SECTION_REFERENCE);
-		createEAttribute(sectionReferenceEClass, SECTION_REFERENCE__TITLE);
-		createEAttribute(sectionReferenceEClass, SECTION_REFERENCE__ID);
+		abstractDocumentEClass = createEClass(ABSTRACT_DOCUMENT);
+		createEAttribute(abstractDocumentEClass, ABSTRACT_DOCUMENT__SUMMARY);
 
-		sectionEClass = createEClass(SECTION);
-		createEReference(sectionEClass, SECTION__CHILDREN);
-		createEReference(sectionEClass, SECTION__CONTENTS);
+		textDocumentEClass = createEClass(TEXT_DOCUMENT);
+		createEAttribute(textDocumentEClass, TEXT_DOCUMENT__CONTENT);
+		createEAttribute(textDocumentEClass, TEXT_DOCUMENT__CONTENT_REF);
+		createEAttribute(textDocumentEClass, TEXT_DOCUMENT__FORMAT);
+		createEOperation(textDocumentEClass, TEXT_DOCUMENT___GET_TEXT);
+		createEOperation(textDocumentEClass, TEXT_DOCUMENT___GET_TEXT_FORMAT);
+
+		documentReferenceEClass = createEClass(DOCUMENT_REFERENCE);
+		createEReference(documentReferenceEClass, DOCUMENT_REFERENCE__TARGET);
+
+		documentCatalogEClass = createEClass(DOCUMENT_CATALOG);
 
 		documentedEClass = createEClass(DOCUMENTED);
-		createEAttribute(documentedEClass, DOCUMENTED__DOCUMENTATION);
-		createEAttribute(documentedEClass, DOCUMENTED__DOC_REF);
-		createEAttribute(documentedEClass, DOCUMENTED__DOC_FORMAT);
-		createEReference(documentedEClass, DOCUMENTED__DOC_CONTENTS);
-		createEReference(documentedEClass, DOCUMENTED__DOC_SECTIONS);
+		createEReference(documentedEClass, DOCUMENTED__DOCUMENTATION);
+		createEReference(documentedEClass, DOCUMENTED__DOCUMENTS);
+		createEOperation(documentedEClass, DOCUMENTED___GET_DOCUMENTATION_TEXT);
+		createEOperation(documentedEClass, DOCUMENTED___SET_DOCUMENTATION__STRING);
 
 		modelElementEClass = createEClass(MODEL_ELEMENT);
 		createEAttribute(modelElementEClass, MODEL_ELEMENT__ICON);
 		createEAttribute(modelElementEClass, MODEL_ELEMENT__URIS);
 
 		namedElementEClass = createEClass(NAMED_ELEMENT);
-		createEAttribute(namedElementEClass, NAMED_ELEMENT__NAME);
 
 		evaluatorEClass = createEClass(EVALUATOR);
 		createEOperation(evaluatorEClass, EVALUATOR___EVALUATE__CLASS_MAP);
@@ -1083,11 +1111,18 @@ public class CorePackageImpl extends EPackageImpl implements CorePackage {
 		// Add supertypes to classes
 		stringIdentityEClass.getESuperTypes().add(this.getReferrable());
 		gitMarkerEClass.getESuperTypes().add(this.getMarker());
-		sectionEClass.getESuperTypes().add(this.getSectionReference());
+		abstractDocumentEClass.getESuperTypes().add(this.getStringIdentity());
+		abstractDocumentEClass.getESuperTypes().add(this.getNamed());
+		abstractDocumentEClass.getESuperTypes().add(this.getMarked());
+		textDocumentEClass.getESuperTypes().add(this.getAbstractDocument());
+		documentReferenceEClass.getESuperTypes().add(this.getAbstractDocument());
+		documentCatalogEClass.getESuperTypes().add(this.getAbstractDocument());
+		documentCatalogEClass.getESuperTypes().add(this.getDocumented());
 		modelElementEClass.getESuperTypes().add(this.getStringIdentity());
 		modelElementEClass.getESuperTypes().add(this.getDocumented());
 		modelElementEClass.getESuperTypes().add(this.getMarked());
 		namedElementEClass.getESuperTypes().add(this.getModelElement());
+		namedElementEClass.getESuperTypes().add(this.getNamed());
 		evaluatorEClass.getESuperTypes().add(this.getDocumented());
 		evaluatorEClass.getESuperTypes().add(this.getMarked());
 		sourceEvaluatorEClass.getESuperTypes().add(this.getEvaluator());
@@ -1137,32 +1172,40 @@ public class CorePackageImpl extends EPackageImpl implements CorePackage {
 		initEClass(markedEClass, Marked.class, "Marked", IS_ABSTRACT, IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getMarked_Markers(), this.getMarker(), null, "markers", null, 0, -1, Marked.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
-		initEClass(contentEClass, Content.class, "Content", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-		initEAttribute(getContent_Content(), theEcorePackage.getEString(), "content", null, 0, 1, Content.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEAttribute(getContent_ContentRef(), theEcorePackage.getEString(), "contentRef", null, 0, 1, Content.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEAttribute(getContent_ContentType(), theEcorePackage.getEString(), "contentType", null, 0, 1, Content.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEClass(namedEClass, Named.class, "Named", IS_ABSTRACT, IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+		initEAttribute(getNamed_Name(), theEcorePackage.getEString(), "name", null, 0, 1, Named.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
-		initEClass(sectionReferenceEClass, SectionReference.class, "SectionReference", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-		initEAttribute(getSectionReference_Title(), theEcorePackage.getEString(), "title", null, 0, 1, SectionReference.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEAttribute(getSectionReference_Id(), theEcorePackage.getEString(), "id", null, 0, 1, SectionReference.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEClass(abstractDocumentEClass, AbstractDocument.class, "AbstractDocument", IS_ABSTRACT, IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+		initEAttribute(getAbstractDocument_Summary(), theEcorePackage.getEString(), "summary", null, 0, 1, AbstractDocument.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
-		initEClass(sectionEClass, Section.class, "Section", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-		initEReference(getSection_Children(), this.getSection(), null, "children", null, 0, -1, Section.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEReference(getSection_Contents(), this.getContent(), null, "contents", null, 0, -1, Section.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEClass(textDocumentEClass, TextDocument.class, "TextDocument", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+		initEAttribute(getTextDocument_Content(), theEcorePackage.getEString(), "content", null, 0, 1, TextDocument.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEAttribute(getTextDocument_ContentRef(), theEcorePackage.getEString(), "contentRef", null, 0, 1, TextDocument.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEAttribute(getTextDocument_Format(), theEcorePackage.getEString(), "format", null, 0, 1, TextDocument.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+
+		initEOperation(getTextDocument__GetText(), theEcorePackage.getEString(), "getText", 0, 1, !IS_UNIQUE, IS_ORDERED);
+
+		initEOperation(getTextDocument__GetTextFormat(), theEcorePackage.getEString(), "getTextFormat", 0, 1, !IS_UNIQUE, IS_ORDERED);
+
+		initEClass(documentReferenceEClass, DocumentReference.class, "DocumentReference", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+		initEReference(getDocumentReference_Target(), this.getAbstractDocument(), null, "target", null, 0, 1, DocumentReference.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+
+		initEClass(documentCatalogEClass, DocumentCatalog.class, "DocumentCatalog", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 
 		initEClass(documentedEClass, Documented.class, "Documented", IS_ABSTRACT, IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-		initEAttribute(getDocumented_Documentation(), theEcorePackage.getEString(), "documentation", null, 0, 1, Documented.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEAttribute(getDocumented_DocRef(), theEcorePackage.getEString(), "docRef", null, 0, 1, Documented.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEAttribute(getDocumented_DocFormat(), theEcorePackage.getEString(), "docFormat", null, 0, 1, Documented.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEReference(getDocumented_DocContents(), this.getContent(), null, "docContents", null, 0, -1, Documented.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEReference(getDocumented_DocSections(), this.getSection(), null, "docSections", null, 0, -1, Documented.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getDocumented_Documentation(), this.getAbstractDocument(), null, "documentation", null, 0, 1, Documented.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getDocumented_Documents(), this.getAbstractDocument(), null, "documents", null, 0, -1, Documented.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+
+		initEOperation(getDocumented__GetDocumentationText(), theEcorePackage.getEString(), "getDocumentationText", 0, 1, !IS_UNIQUE, IS_ORDERED);
+
+		op = initEOperation(getDocumented__SetDocumentation__String(), null, "setDocumentation", 0, 1, !IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, theEcorePackage.getEString(), "text", 0, 1, !IS_UNIQUE, IS_ORDERED);
 
 		initEClass(modelElementEClass, ModelElement.class, "ModelElement", IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEAttribute(getModelElement_Icon(), theEcorePackage.getEString(), "icon", null, 0, 1, ModelElement.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEAttribute(getModelElement_Uris(), theEcorePackage.getEString(), "uris", null, 0, -1, ModelElement.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		initEClass(namedElementEClass, NamedElement.class, "NamedElement", IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-		initEAttribute(getNamedElement_Name(), theEcorePackage.getEString(), "name", null, 0, 1, NamedElement.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		initEClass(evaluatorEClass, Evaluator.class, "Evaluator", IS_ABSTRACT, IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 
@@ -1381,40 +1424,98 @@ public class CorePackageImpl extends EPackageImpl implements CorePackage {
 			   "documentation", "*\nRefs on the head commit excluding the head itself. E.g. branch, tags."
 		   });
 		addAnnotation
-		  (contentEClass,
+		  (abstractDocumentEClass,
 		   source,
 		   new String[] {
-			   "documentation", "*\nSection/documentation content"
+			   "documentation", "Something to read about an element.\n\nWhat is here is a foundation, and in many cases it is enough: a text, kept in the model or in a\nfile of its own, several of them in catalogs, and references to documents that are kept\nelsewhere. A document of the document model, with sections, tables and data, is an abstract\ndocument too, so it goes wherever a text goes when a text is no longer enough.\n\nThe name of a document is its title, and the id is its anchor. The markers say where it came\nfrom. What contains it is its eContainer(), also when it is in a resource of its own."
+		   });
+		addAnnotation
+		  (getAbstractDocument_Summary(),
+		   source,
+		   new String[] {
+			   "documentation", "What the document is about, in a sentence or two. This is what a list of documents shows."
+		   });
+		addAnnotation
+		  (textDocumentEClass,
+		   source,
+		   new String[] {
+			   "documentation", "A document that is a text, in the model or by reference."
+		   });
+		addAnnotation
+		  (getTextDocument__GetText(),
+		   source,
+		   new String[] {
+			   "documentation", "The text, loaded if it is by reference, or null if there is none.",
+			   "body", "return org.nasdanika.sdk.runtime.models.core.util.DocumentSupport.getText(this);"
+		   });
+		addAnnotation
+		  (getTextDocument__GetTextFormat(),
+		   source,
+		   new String[] {
+			   "documentation", "The format if it is set, and what it follows from otherwise.",
+			   "body", "return org.nasdanika.sdk.runtime.models.core.util.DocumentSupport.getTextFormat(this);"
+		   });
+		addAnnotation
+		  (getTextDocument_Content(),
+		   source,
+		   new String[] {
+			   "documentation", "The text. Either this or contentRef is set."
+		   });
+		addAnnotation
+		  (getTextDocument_ContentRef(),
+		   source,
+		   new String[] {
+			   "documentation", "URI of the text, resolved relative to the URI of the resource of this document."
+		   });
+		addAnnotation
+		  (getTextDocument_Format(),
+		   source,
+		   new String[] {
+			   "documentation", "The format of the text, such as markdown, asciidoc, html or plain. If it is not set, the\nextension of contentRef says what it is, and a text in the model is Markdown."
+		   });
+		addAnnotation
+		  (documentReferenceEClass,
+		   source,
+		   new String[] {
+			   "documentation", "A document that is kept elsewhere, for having one document in several catalogs. A name and a\nsummary given here are for this place, instead of those of the target."
+		   });
+		addAnnotation
+		  (documentCatalogEClass,
+		   source,
+		   new String[] {
+			   "documentation", "Documents that are kept together, as a folder keeps files. Catalogs nest. The documentation of a\ncatalog is its first page, as README.md is that of a folder, and its documents are the rest."
+		   });
+		addAnnotation
+		  (documentedEClass,
+		   source,
+		   new String[] {
+			   "documentation", "Something that can have documentation: one document that is read first, and any number of others.\nA documented element has documents and is not one itself."
+		   });
+		addAnnotation
+		  (getDocumented__GetDocumentationText(),
+		   source,
+		   new String[] {
+			   "documentation", "The text of the primary documentation: that of a text document or of what a reference leads\nto. Null if there is no documentation, and if it is not a text but has structure.",
+			   "body", "return org.nasdanika.sdk.runtime.models.core.util.DocumentSupport.getDocumentationText(this);"
+		   });
+		addAnnotation
+		  (getDocumented__SetDocumentation__String(),
+		   source,
+		   new String[] {
+			   "documentation", "Makes a Markdown text the primary documentation, in place of the one there is. Null removes\nthe documentation.",
+			   "body", "org.nasdanika.sdk.runtime.models.core.util.DocumentSupport.setDocumentation(this, text);"
 		   });
 		addAnnotation
 		  (getDocumented_Documentation(),
 		   source,
 		   new String[] {
-			   "documentation", "*\nInline documentation"
+			   "documentation", "The primary documentation. It can be in a resource of its own."
 		   });
 		addAnnotation
-		  (getDocumented_DocRef(),
+		  (getDocumented_Documents(),
 		   source,
 		   new String[] {
-			   "documentation", "*\nDocumentation resource URI resolved relative to this model element resource URI.\nDocumentation format is derived from extension if not set."
-		   });
-		addAnnotation
-		  (getDocumented_DocFormat(),
-		   source,
-		   new String[] {
-			   "documentation", "*\nDocumentation format. If not set, defaults to markdown for inline documentation and is\nderived from the documentation resource extension for docRef"
-		   });
-		addAnnotation
-		  (getDocumented_DocContents(),
-		   source,
-		   new String[] {
-			   "documentation", "*\nDocumentation contents - follows after the own documentation/docRef"
-		   });
-		addAnnotation
-		  (getDocumented_DocSections(),
-		   source,
-		   new String[] {
-			   "documentation", "*\nDocumentation sections, follow after docContents"
+			   "documentation", "More documents, organized with catalogs if there are many. Each can be in a resource of its\nown."
 		   });
 		addAnnotation
 		  (getModelElement_Icon(),

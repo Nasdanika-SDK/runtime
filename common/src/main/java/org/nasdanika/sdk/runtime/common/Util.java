@@ -1,5 +1,6 @@
 package org.nasdanika.sdk.runtime.common;
 
+import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -13,7 +14,11 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.BiFunction;
 
+import org.eclipse.emf.common.util.ECollections;
 import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.EObject;
+import org.eclipse.emf.ecore.EOperation;
+import org.eclipse.emf.ecore.EReference;
 
 import io.leangen.geantyref.GenericTypeReflector;
 
@@ -241,6 +246,36 @@ public class Util {
 			}
 		}
 		throw new IllegalStateException("Cyclic supertypes: " + pending);
+	}
+
+	/**
+	 * Sets a reference that contains one object from a text, if the class of the element says how:
+	 * by an operation that is named as the setter of the reference and takes one string.
+	 * Documentation in the core model is such a reference: {@code setDocumentation(String)} makes a
+	 * document of the text. Formats that people write, such as YAML and the Groovy DSL, use this to
+	 * read a text where an object is expected.
+	 *
+	 * @return {@code false} if the class has no such operation, and nothing is set
+	 */
+	public static boolean setText(EObject element, EReference reference, String text) {
+		if (reference.isMany() || !reference.isContainment()) {
+			return false;
+		}
+		String name = "set" + Character.toUpperCase(reference.getName().charAt(0)) + reference.getName().substring(1);
+		for (EOperation operation: element.eClass().getEAllOperations()) {
+			if (operation.getName().equals(name)
+					&& operation.getEParameters().size() == 1
+					&& !operation.getEParameters().getFirst().isMany()
+					&& operation.getEParameters().getFirst().getEType().getInstanceClass() == String.class) {
+				try {
+					element.eInvoke(operation, ECollections.singletonEList(text));
+				} catch (InvocationTargetException e) {
+					throw new NasdanikaException("Cannot set " + reference.getName() + " of " + element + " from a text", e);
+				}
+				return true;
+			}
+		}
+		return false;
 	}
 
 }

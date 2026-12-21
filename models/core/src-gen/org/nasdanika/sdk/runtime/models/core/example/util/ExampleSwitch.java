@@ -10,6 +10,7 @@ import org.eclipse.emf.ecore.util.Switch;
 import org.nasdanika.sdk.runtime.models.core.Documented;
 import org.nasdanika.sdk.runtime.models.core.Marked;
 import org.nasdanika.sdk.runtime.models.core.ModelElement;
+import org.nasdanika.sdk.runtime.models.core.Named;
 import org.nasdanika.sdk.runtime.models.core.NamedElement;
 import org.nasdanika.sdk.runtime.models.core.Referrable;
 import org.nasdanika.sdk.runtime.models.core.StringIdentity;
@@ -125,6 +126,7 @@ public class ExampleSwitch<T> extends Switch<T> {
 				T result = caseExampleCatalog(exampleCatalog);
 				if (result == null) result = caseNamedElement(exampleCatalog);
 				if (result == null) result = caseModelElement(exampleCatalog);
+				if (result == null) result = caseNamed(exampleCatalog);
 				if (result == null) result = caseStringIdentity(exampleCatalog);
 				if (result == null) result = caseDocumented(exampleCatalog);
 				if (result == null) result = caseMarked(exampleCatalog);
@@ -298,6 +300,21 @@ public class ExampleSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseModelElement(ModelElement object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Named</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Named</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseNamed(Named object) {
 		return null;
 	}
 

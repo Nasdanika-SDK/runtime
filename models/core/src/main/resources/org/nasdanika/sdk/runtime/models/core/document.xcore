@@ -1,9 +1,10 @@
 /*
- * SKETCH. Documents: structure in the model, text in a named format.
+ * Documents: structure in the model, text in a named format.
  *
- * Replaces Section and Content of Documented in the core model. A document is a view and a section
- * is a representation, from the enterprise nano-model, so a document says which viewpoint it was
- * made from and each part says which model elements it shows.
+ * A document is an AbstractDocument of the core model, so it can be the documentation of an element
+ * where a text is not enough. It is also a view, and a section is a representation, from the
+ * enterprise nano-model, so a document says which viewpoint it was made from and each part says
+ * which model elements it shows.
  *
  * The model is a pivot, as the one in Pandoc is: Markdown and Word are read into it, and AsciiDoc,
  * Markdown and HTML are written from it, N readers and N writers and not N by N converters. The
@@ -39,10 +40,11 @@ package org.nasdanika.sdk.runtime.models.core.document
 import org.nasdanika.sdk.runtime.models.core.enterprise.Representation
 import org.nasdanika.sdk.runtime.models.core.enterprise.RepresentationElement
 import org.nasdanika.sdk.runtime.models.core.enterprise.View
+import org.nasdanika.sdk.runtime.models.core.AbstractDocument
 import org.nasdanika.sdk.runtime.models.core.Attributed
 import org.nasdanika.sdk.runtime.models.core.ModelElement
 
-class Document extends View {
+class Document extends View, AbstractDocument {
 
 	/** Data that blocks refer to: frames shown more than once, or not shown yet. */
 	contains resolving Frame[] frames

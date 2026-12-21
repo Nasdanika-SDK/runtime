@@ -10,6 +10,7 @@ import org.eclipse.emf.ecore.util.Switch;
 import org.nasdanika.sdk.runtime.models.core.Documented;
 import org.nasdanika.sdk.runtime.models.core.Marked;
 import org.nasdanika.sdk.runtime.models.core.ModelElement;
+import org.nasdanika.sdk.runtime.models.core.Named;
 import org.nasdanika.sdk.runtime.models.core.NamedElement;
 import org.nasdanika.sdk.runtime.models.core.Referrable;
 import org.nasdanika.sdk.runtime.models.core.StringIdentity;
@@ -109,6 +110,7 @@ public class TypescriptSwitch<T> extends Switch<T> {
 				T result = caseTypeScriptElement(typeScriptElement);
 				if (result == null) result = caseNamedElement(typeScriptElement);
 				if (result == null) result = caseModelElement(typeScriptElement);
+				if (result == null) result = caseNamed(typeScriptElement);
 				if (result == null) result = caseStringIdentity(typeScriptElement);
 				if (result == null) result = caseDocumented(typeScriptElement);
 				if (result == null) result = caseMarked(typeScriptElement);
@@ -122,6 +124,7 @@ public class TypescriptSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(package_);
 				if (result == null) result = caseNamedElement(package_);
 				if (result == null) result = caseModelElement(package_);
+				if (result == null) result = caseNamed(package_);
 				if (result == null) result = caseStringIdentity(package_);
 				if (result == null) result = caseDocumented(package_);
 				if (result == null) result = caseMarked(package_);
@@ -135,6 +138,7 @@ public class TypescriptSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(module);
 				if (result == null) result = caseNamedElement(module);
 				if (result == null) result = caseModelElement(module);
+				if (result == null) result = caseNamed(module);
 				if (result == null) result = caseStringIdentity(module);
 				if (result == null) result = caseDocumented(module);
 				if (result == null) result = caseMarked(module);
@@ -148,6 +152,7 @@ public class TypescriptSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(import_);
 				if (result == null) result = caseNamedElement(import_);
 				if (result == null) result = caseModelElement(import_);
+				if (result == null) result = caseNamed(import_);
 				if (result == null) result = caseStringIdentity(import_);
 				if (result == null) result = caseDocumented(import_);
 				if (result == null) result = caseMarked(import_);
@@ -161,6 +166,7 @@ public class TypescriptSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(importBinding);
 				if (result == null) result = caseNamedElement(importBinding);
 				if (result == null) result = caseModelElement(importBinding);
+				if (result == null) result = caseNamed(importBinding);
 				if (result == null) result = caseStringIdentity(importBinding);
 				if (result == null) result = caseDocumented(importBinding);
 				if (result == null) result = caseMarked(importBinding);
@@ -174,6 +180,7 @@ public class TypescriptSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(typeReference);
 				if (result == null) result = caseNamedElement(typeReference);
 				if (result == null) result = caseModelElement(typeReference);
+				if (result == null) result = caseNamed(typeReference);
 				if (result == null) result = caseStringIdentity(typeReference);
 				if (result == null) result = caseDocumented(typeReference);
 				if (result == null) result = caseMarked(typeReference);
@@ -188,6 +195,7 @@ public class TypescriptSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(primitiveTypeReference);
 				if (result == null) result = caseNamedElement(primitiveTypeReference);
 				if (result == null) result = caseModelElement(primitiveTypeReference);
+				if (result == null) result = caseNamed(primitiveTypeReference);
 				if (result == null) result = caseStringIdentity(primitiveTypeReference);
 				if (result == null) result = caseDocumented(primitiveTypeReference);
 				if (result == null) result = caseMarked(primitiveTypeReference);
@@ -202,6 +210,7 @@ public class TypescriptSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(namedTypeReference);
 				if (result == null) result = caseNamedElement(namedTypeReference);
 				if (result == null) result = caseModelElement(namedTypeReference);
+				if (result == null) result = caseNamed(namedTypeReference);
 				if (result == null) result = caseStringIdentity(namedTypeReference);
 				if (result == null) result = caseDocumented(namedTypeReference);
 				if (result == null) result = caseMarked(namedTypeReference);
@@ -216,6 +225,7 @@ public class TypescriptSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(arrayTypeReference);
 				if (result == null) result = caseNamedElement(arrayTypeReference);
 				if (result == null) result = caseModelElement(arrayTypeReference);
+				if (result == null) result = caseNamed(arrayTypeReference);
 				if (result == null) result = caseStringIdentity(arrayTypeReference);
 				if (result == null) result = caseDocumented(arrayTypeReference);
 				if (result == null) result = caseMarked(arrayTypeReference);
@@ -230,6 +240,7 @@ public class TypescriptSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(unionTypeReference);
 				if (result == null) result = caseNamedElement(unionTypeReference);
 				if (result == null) result = caseModelElement(unionTypeReference);
+				if (result == null) result = caseNamed(unionTypeReference);
 				if (result == null) result = caseStringIdentity(unionTypeReference);
 				if (result == null) result = caseDocumented(unionTypeReference);
 				if (result == null) result = caseMarked(unionTypeReference);
@@ -244,6 +255,7 @@ public class TypescriptSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(intersectionTypeReference);
 				if (result == null) result = caseNamedElement(intersectionTypeReference);
 				if (result == null) result = caseModelElement(intersectionTypeReference);
+				if (result == null) result = caseNamed(intersectionTypeReference);
 				if (result == null) result = caseStringIdentity(intersectionTypeReference);
 				if (result == null) result = caseDocumented(intersectionTypeReference);
 				if (result == null) result = caseMarked(intersectionTypeReference);
@@ -258,6 +270,7 @@ public class TypescriptSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(literalTypeReference);
 				if (result == null) result = caseNamedElement(literalTypeReference);
 				if (result == null) result = caseModelElement(literalTypeReference);
+				if (result == null) result = caseNamed(literalTypeReference);
 				if (result == null) result = caseStringIdentity(literalTypeReference);
 				if (result == null) result = caseDocumented(literalTypeReference);
 				if (result == null) result = caseMarked(literalTypeReference);
@@ -272,6 +285,7 @@ public class TypescriptSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(typeLiteralReference);
 				if (result == null) result = caseNamedElement(typeLiteralReference);
 				if (result == null) result = caseModelElement(typeLiteralReference);
+				if (result == null) result = caseNamed(typeLiteralReference);
 				if (result == null) result = caseStringIdentity(typeLiteralReference);
 				if (result == null) result = caseDocumented(typeLiteralReference);
 				if (result == null) result = caseMarked(typeLiteralReference);
@@ -286,6 +300,7 @@ public class TypescriptSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(functionTypeReference);
 				if (result == null) result = caseNamedElement(functionTypeReference);
 				if (result == null) result = caseModelElement(functionTypeReference);
+				if (result == null) result = caseNamed(functionTypeReference);
 				if (result == null) result = caseStringIdentity(functionTypeReference);
 				if (result == null) result = caseDocumented(functionTypeReference);
 				if (result == null) result = caseMarked(functionTypeReference);
@@ -300,6 +315,7 @@ public class TypescriptSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(opaqueTypeReference);
 				if (result == null) result = caseNamedElement(opaqueTypeReference);
 				if (result == null) result = caseModelElement(opaqueTypeReference);
+				if (result == null) result = caseNamed(opaqueTypeReference);
 				if (result == null) result = caseStringIdentity(opaqueTypeReference);
 				if (result == null) result = caseDocumented(opaqueTypeReference);
 				if (result == null) result = caseMarked(opaqueTypeReference);
@@ -313,6 +329,7 @@ public class TypescriptSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(declaration);
 				if (result == null) result = caseNamedElement(declaration);
 				if (result == null) result = caseModelElement(declaration);
+				if (result == null) result = caseNamed(declaration);
 				if (result == null) result = caseStringIdentity(declaration);
 				if (result == null) result = caseDocumented(declaration);
 				if (result == null) result = caseMarked(declaration);
@@ -326,6 +343,7 @@ public class TypescriptSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(typeParameter);
 				if (result == null) result = caseNamedElement(typeParameter);
 				if (result == null) result = caseModelElement(typeParameter);
+				if (result == null) result = caseNamed(typeParameter);
 				if (result == null) result = caseStringIdentity(typeParameter);
 				if (result == null) result = caseDocumented(typeParameter);
 				if (result == null) result = caseMarked(typeParameter);
@@ -339,6 +357,7 @@ public class TypescriptSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(callable);
 				if (result == null) result = caseNamedElement(callable);
 				if (result == null) result = caseModelElement(callable);
+				if (result == null) result = caseNamed(callable);
 				if (result == null) result = caseStringIdentity(callable);
 				if (result == null) result = caseDocumented(callable);
 				if (result == null) result = caseMarked(callable);
@@ -352,6 +371,7 @@ public class TypescriptSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(parameter);
 				if (result == null) result = caseNamedElement(parameter);
 				if (result == null) result = caseModelElement(parameter);
+				if (result == null) result = caseNamed(parameter);
 				if (result == null) result = caseStringIdentity(parameter);
 				if (result == null) result = caseDocumented(parameter);
 				if (result == null) result = caseMarked(parameter);
@@ -365,6 +385,7 @@ public class TypescriptSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(codeBlock);
 				if (result == null) result = caseNamedElement(codeBlock);
 				if (result == null) result = caseModelElement(codeBlock);
+				if (result == null) result = caseNamed(codeBlock);
 				if (result == null) result = caseStringIdentity(codeBlock);
 				if (result == null) result = caseDocumented(codeBlock);
 				if (result == null) result = caseMarked(codeBlock);
@@ -379,6 +400,7 @@ public class TypescriptSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(interfaceDeclaration);
 				if (result == null) result = caseNamedElement(interfaceDeclaration);
 				if (result == null) result = caseModelElement(interfaceDeclaration);
+				if (result == null) result = caseNamed(interfaceDeclaration);
 				if (result == null) result = caseStringIdentity(interfaceDeclaration);
 				if (result == null) result = caseDocumented(interfaceDeclaration);
 				if (result == null) result = caseMarked(interfaceDeclaration);
@@ -393,6 +415,7 @@ public class TypescriptSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(classDeclaration);
 				if (result == null) result = caseNamedElement(classDeclaration);
 				if (result == null) result = caseModelElement(classDeclaration);
+				if (result == null) result = caseNamed(classDeclaration);
 				if (result == null) result = caseStringIdentity(classDeclaration);
 				if (result == null) result = caseDocumented(classDeclaration);
 				if (result == null) result = caseMarked(classDeclaration);
@@ -407,6 +430,7 @@ public class TypescriptSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(typeAliasDeclaration);
 				if (result == null) result = caseNamedElement(typeAliasDeclaration);
 				if (result == null) result = caseModelElement(typeAliasDeclaration);
+				if (result == null) result = caseNamed(typeAliasDeclaration);
 				if (result == null) result = caseStringIdentity(typeAliasDeclaration);
 				if (result == null) result = caseDocumented(typeAliasDeclaration);
 				if (result == null) result = caseMarked(typeAliasDeclaration);
@@ -421,6 +445,7 @@ public class TypescriptSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(enumDeclaration);
 				if (result == null) result = caseNamedElement(enumDeclaration);
 				if (result == null) result = caseModelElement(enumDeclaration);
+				if (result == null) result = caseNamed(enumDeclaration);
 				if (result == null) result = caseStringIdentity(enumDeclaration);
 				if (result == null) result = caseDocumented(enumDeclaration);
 				if (result == null) result = caseMarked(enumDeclaration);
@@ -434,6 +459,7 @@ public class TypescriptSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(enumMember);
 				if (result == null) result = caseNamedElement(enumMember);
 				if (result == null) result = caseModelElement(enumMember);
+				if (result == null) result = caseNamed(enumMember);
 				if (result == null) result = caseStringIdentity(enumMember);
 				if (result == null) result = caseDocumented(enumMember);
 				if (result == null) result = caseMarked(enumMember);
@@ -449,6 +475,7 @@ public class TypescriptSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(functionDeclaration);
 				if (result == null) result = caseNamedElement(functionDeclaration);
 				if (result == null) result = caseModelElement(functionDeclaration);
+				if (result == null) result = caseNamed(functionDeclaration);
 				if (result == null) result = caseStringIdentity(functionDeclaration);
 				if (result == null) result = caseDocumented(functionDeclaration);
 				if (result == null) result = caseMarked(functionDeclaration);
@@ -464,6 +491,7 @@ public class TypescriptSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(variableDeclaration);
 				if (result == null) result = caseNamedElement(variableDeclaration);
 				if (result == null) result = caseModelElement(variableDeclaration);
+				if (result == null) result = caseNamed(variableDeclaration);
 				if (result == null) result = caseStringIdentity(variableDeclaration);
 				if (result == null) result = caseDocumented(variableDeclaration);
 				if (result == null) result = caseMarked(variableDeclaration);
@@ -477,6 +505,7 @@ public class TypescriptSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(member);
 				if (result == null) result = caseNamedElement(member);
 				if (result == null) result = caseModelElement(member);
+				if (result == null) result = caseNamed(member);
 				if (result == null) result = caseStringIdentity(member);
 				if (result == null) result = caseDocumented(member);
 				if (result == null) result = caseMarked(member);
@@ -491,6 +520,7 @@ public class TypescriptSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(property);
 				if (result == null) result = caseNamedElement(property);
 				if (result == null) result = caseModelElement(property);
+				if (result == null) result = caseNamed(property);
 				if (result == null) result = caseStringIdentity(property);
 				if (result == null) result = caseDocumented(property);
 				if (result == null) result = caseMarked(property);
@@ -506,6 +536,7 @@ public class TypescriptSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(method);
 				if (result == null) result = caseNamedElement(method);
 				if (result == null) result = caseModelElement(method);
+				if (result == null) result = caseNamed(method);
 				if (result == null) result = caseStringIdentity(method);
 				if (result == null) result = caseDocumented(method);
 				if (result == null) result = caseMarked(method);
@@ -520,6 +551,7 @@ public class TypescriptSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(constructor);
 				if (result == null) result = caseNamedElement(constructor);
 				if (result == null) result = caseModelElement(constructor);
+				if (result == null) result = caseNamed(constructor);
 				if (result == null) result = caseStringIdentity(constructor);
 				if (result == null) result = caseDocumented(constructor);
 				if (result == null) result = caseMarked(constructor);
@@ -535,6 +567,7 @@ public class TypescriptSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(accessor);
 				if (result == null) result = caseNamedElement(accessor);
 				if (result == null) result = caseModelElement(accessor);
+				if (result == null) result = caseNamed(accessor);
 				if (result == null) result = caseStringIdentity(accessor);
 				if (result == null) result = caseDocumented(accessor);
 				if (result == null) result = caseMarked(accessor);
@@ -549,6 +582,7 @@ public class TypescriptSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(opaqueMember);
 				if (result == null) result = caseNamedElement(opaqueMember);
 				if (result == null) result = caseModelElement(opaqueMember);
+				if (result == null) result = caseNamed(opaqueMember);
 				if (result == null) result = caseStringIdentity(opaqueMember);
 				if (result == null) result = caseDocumented(opaqueMember);
 				if (result == null) result = caseMarked(opaqueMember);
@@ -1127,6 +1161,21 @@ public class TypescriptSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseModelElement(ModelElement object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Named</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Named</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseNamed(Named object) {
 		return null;
 	}
 

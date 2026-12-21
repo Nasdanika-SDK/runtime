@@ -10,6 +10,7 @@ import org.eclipse.emf.ecore.util.Switch;
 import org.nasdanika.sdk.runtime.models.core.Documented;
 import org.nasdanika.sdk.runtime.models.core.Marked;
 import org.nasdanika.sdk.runtime.models.core.ModelElement;
+import org.nasdanika.sdk.runtime.models.core.Named;
 import org.nasdanika.sdk.runtime.models.core.NamedElement;
 import org.nasdanika.sdk.runtime.models.core.Referrable;
 import org.nasdanika.sdk.runtime.models.core.StringIdentity;
@@ -90,6 +91,7 @@ public class JvmSwitch<T> extends Switch<T> {
 				T result = caseJvmElement(jvmElement);
 				if (result == null) result = caseNamedElement(jvmElement);
 				if (result == null) result = caseModelElement(jvmElement);
+				if (result == null) result = caseNamed(jvmElement);
 				if (result == null) result = caseStringIdentity(jvmElement);
 				if (result == null) result = caseDocumented(jvmElement);
 				if (result == null) result = caseMarked(jvmElement);
@@ -114,6 +116,7 @@ public class JvmSwitch<T> extends Switch<T> {
 				if (result == null) result = caseJvmElement(layer);
 				if (result == null) result = caseNamedElement(layer);
 				if (result == null) result = caseModelElement(layer);
+				if (result == null) result = caseNamed(layer);
 				if (result == null) result = caseStringIdentity(layer);
 				if (result == null) result = caseDocumented(layer);
 				if (result == null) result = caseMarked(layer);
@@ -127,6 +130,7 @@ public class JvmSwitch<T> extends Switch<T> {
 				if (result == null) result = caseJvmElement(classLoader);
 				if (result == null) result = caseNamedElement(classLoader);
 				if (result == null) result = caseModelElement(classLoader);
+				if (result == null) result = caseNamed(classLoader);
 				if (result == null) result = caseStringIdentity(classLoader);
 				if (result == null) result = caseDocumented(classLoader);
 				if (result == null) result = caseMarked(classLoader);
@@ -140,6 +144,7 @@ public class JvmSwitch<T> extends Switch<T> {
 				if (result == null) result = caseJvmElement(module);
 				if (result == null) result = caseNamedElement(module);
 				if (result == null) result = caseModelElement(module);
+				if (result == null) result = caseNamed(module);
 				if (result == null) result = caseStringIdentity(module);
 				if (result == null) result = caseDocumented(module);
 				if (result == null) result = caseMarked(module);
@@ -153,6 +158,7 @@ public class JvmSwitch<T> extends Switch<T> {
 				if (result == null) result = caseJvmElement(requires);
 				if (result == null) result = caseNamedElement(requires);
 				if (result == null) result = caseModelElement(requires);
+				if (result == null) result = caseNamed(requires);
 				if (result == null) result = caseStringIdentity(requires);
 				if (result == null) result = caseDocumented(requires);
 				if (result == null) result = caseMarked(requires);
@@ -166,6 +172,7 @@ public class JvmSwitch<T> extends Switch<T> {
 				if (result == null) result = caseJvmElement(exports);
 				if (result == null) result = caseNamedElement(exports);
 				if (result == null) result = caseModelElement(exports);
+				if (result == null) result = caseNamed(exports);
 				if (result == null) result = caseStringIdentity(exports);
 				if (result == null) result = caseDocumented(exports);
 				if (result == null) result = caseMarked(exports);
@@ -179,6 +186,7 @@ public class JvmSwitch<T> extends Switch<T> {
 				if (result == null) result = caseJvmElement(opens);
 				if (result == null) result = caseNamedElement(opens);
 				if (result == null) result = caseModelElement(opens);
+				if (result == null) result = caseNamed(opens);
 				if (result == null) result = caseStringIdentity(opens);
 				if (result == null) result = caseDocumented(opens);
 				if (result == null) result = caseMarked(opens);
@@ -192,6 +200,7 @@ public class JvmSwitch<T> extends Switch<T> {
 				if (result == null) result = caseJvmElement(provides);
 				if (result == null) result = caseNamedElement(provides);
 				if (result == null) result = caseModelElement(provides);
+				if (result == null) result = caseNamed(provides);
 				if (result == null) result = caseStringIdentity(provides);
 				if (result == null) result = caseDocumented(provides);
 				if (result == null) result = caseMarked(provides);
@@ -205,6 +214,7 @@ public class JvmSwitch<T> extends Switch<T> {
 				if (result == null) result = caseJvmElement(package_);
 				if (result == null) result = caseNamedElement(package_);
 				if (result == null) result = caseModelElement(package_);
+				if (result == null) result = caseNamed(package_);
 				if (result == null) result = caseStringIdentity(package_);
 				if (result == null) result = caseDocumented(package_);
 				if (result == null) result = caseMarked(package_);
@@ -218,6 +228,7 @@ public class JvmSwitch<T> extends Switch<T> {
 				if (result == null) result = caseJvmElement(type);
 				if (result == null) result = caseNamedElement(type);
 				if (result == null) result = caseModelElement(type);
+				if (result == null) result = caseNamed(type);
 				if (result == null) result = caseStringIdentity(type);
 				if (result == null) result = caseDocumented(type);
 				if (result == null) result = caseMarked(type);
@@ -231,6 +242,7 @@ public class JvmSwitch<T> extends Switch<T> {
 				if (result == null) result = caseJvmElement(member);
 				if (result == null) result = caseNamedElement(member);
 				if (result == null) result = caseModelElement(member);
+				if (result == null) result = caseNamed(member);
 				if (result == null) result = caseStringIdentity(member);
 				if (result == null) result = caseDocumented(member);
 				if (result == null) result = caseMarked(member);
@@ -245,6 +257,7 @@ public class JvmSwitch<T> extends Switch<T> {
 				if (result == null) result = caseJvmElement(method);
 				if (result == null) result = caseNamedElement(method);
 				if (result == null) result = caseModelElement(method);
+				if (result == null) result = caseNamed(method);
 				if (result == null) result = caseStringIdentity(method);
 				if (result == null) result = caseDocumented(method);
 				if (result == null) result = caseMarked(method);
@@ -259,6 +272,7 @@ public class JvmSwitch<T> extends Switch<T> {
 				if (result == null) result = caseJvmElement(field);
 				if (result == null) result = caseNamedElement(field);
 				if (result == null) result = caseModelElement(field);
+				if (result == null) result = caseNamed(field);
 				if (result == null) result = caseStringIdentity(field);
 				if (result == null) result = caseDocumented(field);
 				if (result == null) result = caseMarked(field);
@@ -272,6 +286,7 @@ public class JvmSwitch<T> extends Switch<T> {
 				if (result == null) result = caseJvmElement(parameter);
 				if (result == null) result = caseNamedElement(parameter);
 				if (result == null) result = caseModelElement(parameter);
+				if (result == null) result = caseNamed(parameter);
 				if (result == null) result = caseStringIdentity(parameter);
 				if (result == null) result = caseDocumented(parameter);
 				if (result == null) result = caseMarked(parameter);
@@ -580,6 +595,21 @@ public class JvmSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseModelElement(ModelElement object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Named</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Named</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseNamed(Named object) {
 		return null;
 	}
 

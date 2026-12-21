@@ -114,13 +114,13 @@ class IamTests {
 
 	@Test
 	void documentationCanBeForSomeReaders() {
-		// tag::section[]
-		var internal = IamFactory.eINSTANCE.createSection();
-		internal.setTitle("Where the archive is");
+		// tag::document[]
+		var internal = IamFactory.eINSTANCE.createTextDocument();
+		internal.setName("Where the archive is");
 		internal.getAccessControl().add(entry(Effect.ALLOW, view, records));
 		Policy policy = Retention.policy();
-		policy.getDocSections().add(internal);
-		// end::section[]
+		policy.getDocuments().add(internal);
+		// end::document[]
 		Retention.resourceSet().createResource(URI.createURI("company.xmi")).getContents().addAll(List.of(company, policy));
 
 		assertThat(Access.allowed(nadia, view, internal)).isTrue();

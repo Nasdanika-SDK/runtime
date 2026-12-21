@@ -927,7 +927,7 @@ public interface FlowPackage extends EPackage {
 	int FLOW_COMPONENT__ID = ReactPackage.LIBRARY_COMPONENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -936,40 +936,13 @@ public interface FlowPackage extends EPackage {
 	int FLOW_COMPONENT__DOCUMENTATION = ReactPackage.LIBRARY_COMPONENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int FLOW_COMPONENT__DOC_REF = ReactPackage.LIBRARY_COMPONENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int FLOW_COMPONENT__DOC_FORMAT = ReactPackage.LIBRARY_COMPONENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int FLOW_COMPONENT__DOC_CONTENTS = ReactPackage.LIBRARY_COMPONENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int FLOW_COMPONENT__DOC_SECTIONS = ReactPackage.LIBRARY_COMPONENT__DOC_SECTIONS;
+	int FLOW_COMPONENT__DOCUMENTS = ReactPackage.LIBRARY_COMPONENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1053,6 +1026,24 @@ public interface FlowPackage extends EPackage {
 	int FLOW_COMPONENT___GET_REFERRERS__EREFERENCE = ReactPackage.LIBRARY_COMPONENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FLOW_COMPONENT___GET_DOCUMENTATION_TEXT = ReactPackage.LIBRARY_COMPONENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FLOW_COMPONENT___SET_DOCUMENTATION__STRING = ReactPackage.LIBRARY_COMPONENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Component</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1081,7 +1072,7 @@ public interface FlowPackage extends EPackage {
 	int REACT_FLOW_PROVIDER__ID = FLOW_COMPONENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1090,40 +1081,13 @@ public interface FlowPackage extends EPackage {
 	int REACT_FLOW_PROVIDER__DOCUMENTATION = FLOW_COMPONENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int REACT_FLOW_PROVIDER__DOC_REF = FLOW_COMPONENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int REACT_FLOW_PROVIDER__DOC_FORMAT = FLOW_COMPONENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int REACT_FLOW_PROVIDER__DOC_CONTENTS = FLOW_COMPONENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int REACT_FLOW_PROVIDER__DOC_SECTIONS = FLOW_COMPONENT__DOC_SECTIONS;
+	int REACT_FLOW_PROVIDER__DOCUMENTS = FLOW_COMPONENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1207,6 +1171,24 @@ public interface FlowPackage extends EPackage {
 	int REACT_FLOW_PROVIDER___GET_REFERRERS__EREFERENCE = FLOW_COMPONENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int REACT_FLOW_PROVIDER___GET_DOCUMENTATION_TEXT = FLOW_COMPONENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int REACT_FLOW_PROVIDER___SET_DOCUMENTATION__STRING = FLOW_COMPONENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>React Flow Provider</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1235,7 +1217,7 @@ public interface FlowPackage extends EPackage {
 	int REACT_FLOW__ID = FLOW_COMPONENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1244,40 +1226,13 @@ public interface FlowPackage extends EPackage {
 	int REACT_FLOW__DOCUMENTATION = FLOW_COMPONENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int REACT_FLOW__DOC_REF = FLOW_COMPONENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int REACT_FLOW__DOC_FORMAT = FLOW_COMPONENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int REACT_FLOW__DOC_CONTENTS = FLOW_COMPONENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int REACT_FLOW__DOC_SECTIONS = FLOW_COMPONENT__DOC_SECTIONS;
+	int REACT_FLOW__DOCUMENTS = FLOW_COMPONENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1577,6 +1532,24 @@ public interface FlowPackage extends EPackage {
 	int REACT_FLOW___GET_REFERRERS__EREFERENCE = FLOW_COMPONENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int REACT_FLOW___GET_DOCUMENTATION_TEXT = FLOW_COMPONENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int REACT_FLOW___SET_DOCUMENTATION__STRING = FLOW_COMPONENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>React Flow</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1605,7 +1578,7 @@ public interface FlowPackage extends EPackage {
 	int BACKGROUND__ID = FLOW_COMPONENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1614,40 +1587,13 @@ public interface FlowPackage extends EPackage {
 	int BACKGROUND__DOCUMENTATION = FLOW_COMPONENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int BACKGROUND__DOC_REF = FLOW_COMPONENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int BACKGROUND__DOC_FORMAT = FLOW_COMPONENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int BACKGROUND__DOC_CONTENTS = FLOW_COMPONENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int BACKGROUND__DOC_SECTIONS = FLOW_COMPONENT__DOC_SECTIONS;
+	int BACKGROUND__DOCUMENTS = FLOW_COMPONENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1794,6 +1740,24 @@ public interface FlowPackage extends EPackage {
 	int BACKGROUND___GET_REFERRERS__EREFERENCE = FLOW_COMPONENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int BACKGROUND___GET_DOCUMENTATION_TEXT = FLOW_COMPONENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int BACKGROUND___SET_DOCUMENTATION__STRING = FLOW_COMPONENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Background</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1822,7 +1786,7 @@ public interface FlowPackage extends EPackage {
 	int CONTROLS__ID = FLOW_COMPONENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1831,40 +1795,13 @@ public interface FlowPackage extends EPackage {
 	int CONTROLS__DOCUMENTATION = FLOW_COMPONENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int CONTROLS__DOC_REF = FLOW_COMPONENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CONTROLS__DOC_FORMAT = FLOW_COMPONENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CONTROLS__DOC_CONTENTS = FLOW_COMPONENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CONTROLS__DOC_SECTIONS = FLOW_COMPONENT__DOC_SECTIONS;
+	int CONTROLS__DOCUMENTS = FLOW_COMPONENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1993,6 +1930,24 @@ public interface FlowPackage extends EPackage {
 	int CONTROLS___GET_REFERRERS__EREFERENCE = FLOW_COMPONENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONTROLS___GET_DOCUMENTATION_TEXT = FLOW_COMPONENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONTROLS___SET_DOCUMENTATION__STRING = FLOW_COMPONENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Controls</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2021,7 +1976,7 @@ public interface FlowPackage extends EPackage {
 	int MINI_MAP__ID = FLOW_COMPONENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -2030,40 +1985,13 @@ public interface FlowPackage extends EPackage {
 	int MINI_MAP__DOCUMENTATION = FLOW_COMPONENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int MINI_MAP__DOC_REF = FLOW_COMPONENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int MINI_MAP__DOC_FORMAT = FLOW_COMPONENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int MINI_MAP__DOC_CONTENTS = FLOW_COMPONENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int MINI_MAP__DOC_SECTIONS = FLOW_COMPONENT__DOC_SECTIONS;
+	int MINI_MAP__DOCUMENTS = FLOW_COMPONENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -2219,6 +2147,24 @@ public interface FlowPackage extends EPackage {
 	int MINI_MAP___GET_REFERRERS__EREFERENCE = FLOW_COMPONENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MINI_MAP___GET_DOCUMENTATION_TEXT = FLOW_COMPONENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MINI_MAP___SET_DOCUMENTATION__STRING = FLOW_COMPONENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Mini Map</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2247,7 +2193,7 @@ public interface FlowPackage extends EPackage {
 	int PANEL__ID = FLOW_COMPONENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -2256,40 +2202,13 @@ public interface FlowPackage extends EPackage {
 	int PANEL__DOCUMENTATION = FLOW_COMPONENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int PANEL__DOC_REF = FLOW_COMPONENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int PANEL__DOC_FORMAT = FLOW_COMPONENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int PANEL__DOC_CONTENTS = FLOW_COMPONENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int PANEL__DOC_SECTIONS = FLOW_COMPONENT__DOC_SECTIONS;
+	int PANEL__DOCUMENTS = FLOW_COMPONENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -2382,6 +2301,24 @@ public interface FlowPackage extends EPackage {
 	int PANEL___GET_REFERRERS__EREFERENCE = FLOW_COMPONENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PANEL___GET_DOCUMENTATION_TEXT = FLOW_COMPONENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PANEL___SET_DOCUMENTATION__STRING = FLOW_COMPONENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Panel</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2410,7 +2347,7 @@ public interface FlowPackage extends EPackage {
 	int HANDLE__ID = FLOW_COMPONENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -2419,40 +2356,13 @@ public interface FlowPackage extends EPackage {
 	int HANDLE__DOCUMENTATION = FLOW_COMPONENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int HANDLE__DOC_REF = FLOW_COMPONENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int HANDLE__DOC_FORMAT = FLOW_COMPONENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int HANDLE__DOC_CONTENTS = FLOW_COMPONENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int HANDLE__DOC_SECTIONS = FLOW_COMPONENT__DOC_SECTIONS;
+	int HANDLE__DOCUMENTS = FLOW_COMPONENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -2572,6 +2482,24 @@ public interface FlowPackage extends EPackage {
 	int HANDLE___GET_REFERRERS__EREFERENCE = FLOW_COMPONENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int HANDLE___GET_DOCUMENTATION_TEXT = FLOW_COMPONENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int HANDLE___SET_DOCUMENTATION__STRING = FLOW_COMPONENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Handle</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2600,7 +2528,7 @@ public interface FlowPackage extends EPackage {
 	int NODE_TOOLBAR__ID = FLOW_COMPONENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -2609,40 +2537,13 @@ public interface FlowPackage extends EPackage {
 	int NODE_TOOLBAR__DOCUMENTATION = FLOW_COMPONENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int NODE_TOOLBAR__DOC_REF = FLOW_COMPONENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int NODE_TOOLBAR__DOC_FORMAT = FLOW_COMPONENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int NODE_TOOLBAR__DOC_CONTENTS = FLOW_COMPONENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int NODE_TOOLBAR__DOC_SECTIONS = FLOW_COMPONENT__DOC_SECTIONS;
+	int NODE_TOOLBAR__DOCUMENTS = FLOW_COMPONENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -2762,6 +2663,24 @@ public interface FlowPackage extends EPackage {
 	int NODE_TOOLBAR___GET_REFERRERS__EREFERENCE = FLOW_COMPONENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NODE_TOOLBAR___GET_DOCUMENTATION_TEXT = FLOW_COMPONENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NODE_TOOLBAR___SET_DOCUMENTATION__STRING = FLOW_COMPONENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Node Toolbar</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2790,7 +2709,7 @@ public interface FlowPackage extends EPackage {
 	int NODE_RESIZER__ID = FLOW_COMPONENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -2799,40 +2718,13 @@ public interface FlowPackage extends EPackage {
 	int NODE_RESIZER__DOCUMENTATION = FLOW_COMPONENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int NODE_RESIZER__DOC_REF = FLOW_COMPONENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int NODE_RESIZER__DOC_FORMAT = FLOW_COMPONENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int NODE_RESIZER__DOC_CONTENTS = FLOW_COMPONENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int NODE_RESIZER__DOC_SECTIONS = FLOW_COMPONENT__DOC_SECTIONS;
+	int NODE_RESIZER__DOCUMENTS = FLOW_COMPONENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -2961,6 +2853,24 @@ public interface FlowPackage extends EPackage {
 	int NODE_RESIZER___GET_REFERRERS__EREFERENCE = FLOW_COMPONENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NODE_RESIZER___GET_DOCUMENTATION_TEXT = FLOW_COMPONENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NODE_RESIZER___SET_DOCUMENTATION__STRING = FLOW_COMPONENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Node Resizer</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2989,7 +2899,7 @@ public interface FlowPackage extends EPackage {
 	int FLOW_HOOK__ID = ReactPackage.LIBRARY_HOOK__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -2998,40 +2908,13 @@ public interface FlowPackage extends EPackage {
 	int FLOW_HOOK__DOCUMENTATION = ReactPackage.LIBRARY_HOOK__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int FLOW_HOOK__DOC_REF = ReactPackage.LIBRARY_HOOK__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int FLOW_HOOK__DOC_FORMAT = ReactPackage.LIBRARY_HOOK__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int FLOW_HOOK__DOC_CONTENTS = ReactPackage.LIBRARY_HOOK__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int FLOW_HOOK__DOC_SECTIONS = ReactPackage.LIBRARY_HOOK__DOC_SECTIONS;
+	int FLOW_HOOK__DOCUMENTS = ReactPackage.LIBRARY_HOOK__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -3106,6 +2989,24 @@ public interface FlowPackage extends EPackage {
 	int FLOW_HOOK___GET_REFERRERS__EREFERENCE = ReactPackage.LIBRARY_HOOK___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FLOW_HOOK___GET_DOCUMENTATION_TEXT = ReactPackage.LIBRARY_HOOK___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FLOW_HOOK___SET_DOCUMENTATION__STRING = ReactPackage.LIBRARY_HOOK___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Hook</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3134,7 +3035,7 @@ public interface FlowPackage extends EPackage {
 	int NODES_STATE__ID = FLOW_HOOK__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -3143,40 +3044,13 @@ public interface FlowPackage extends EPackage {
 	int NODES_STATE__DOCUMENTATION = FLOW_HOOK__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int NODES_STATE__DOC_REF = FLOW_HOOK__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int NODES_STATE__DOC_FORMAT = FLOW_HOOK__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int NODES_STATE__DOC_CONTENTS = FLOW_HOOK__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int NODES_STATE__DOC_SECTIONS = FLOW_HOOK__DOC_SECTIONS;
+	int NODES_STATE__DOCUMENTS = FLOW_HOOK__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -3260,6 +3134,24 @@ public interface FlowPackage extends EPackage {
 	int NODES_STATE___GET_REFERRERS__EREFERENCE = FLOW_HOOK___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NODES_STATE___GET_DOCUMENTATION_TEXT = FLOW_HOOK___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NODES_STATE___SET_DOCUMENTATION__STRING = FLOW_HOOK___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Nodes State</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3288,7 +3180,7 @@ public interface FlowPackage extends EPackage {
 	int EDGES_STATE__ID = FLOW_HOOK__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -3297,40 +3189,13 @@ public interface FlowPackage extends EPackage {
 	int EDGES_STATE__DOCUMENTATION = FLOW_HOOK__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int EDGES_STATE__DOC_REF = FLOW_HOOK__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int EDGES_STATE__DOC_FORMAT = FLOW_HOOK__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int EDGES_STATE__DOC_CONTENTS = FLOW_HOOK__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int EDGES_STATE__DOC_SECTIONS = FLOW_HOOK__DOC_SECTIONS;
+	int EDGES_STATE__DOCUMENTS = FLOW_HOOK__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -3414,6 +3279,24 @@ public interface FlowPackage extends EPackage {
 	int EDGES_STATE___GET_REFERRERS__EREFERENCE = FLOW_HOOK___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int EDGES_STATE___GET_DOCUMENTATION_TEXT = FLOW_HOOK___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int EDGES_STATE___SET_DOCUMENTATION__STRING = FLOW_HOOK___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Edges State</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3442,7 +3325,7 @@ public interface FlowPackage extends EPackage {
 	int REACT_FLOW_INSTANCE__ID = FLOW_HOOK__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -3451,40 +3334,13 @@ public interface FlowPackage extends EPackage {
 	int REACT_FLOW_INSTANCE__DOCUMENTATION = FLOW_HOOK__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int REACT_FLOW_INSTANCE__DOC_REF = FLOW_HOOK__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int REACT_FLOW_INSTANCE__DOC_FORMAT = FLOW_HOOK__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int REACT_FLOW_INSTANCE__DOC_CONTENTS = FLOW_HOOK__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int REACT_FLOW_INSTANCE__DOC_SECTIONS = FLOW_HOOK__DOC_SECTIONS;
+	int REACT_FLOW_INSTANCE__DOCUMENTS = FLOW_HOOK__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -3557,6 +3413,24 @@ public interface FlowPackage extends EPackage {
 	 * @ordered
 	 */
 	int REACT_FLOW_INSTANCE___GET_REFERRERS__EREFERENCE = FLOW_HOOK___GET_REFERRERS__EREFERENCE;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int REACT_FLOW_INSTANCE___GET_DOCUMENTATION_TEXT = FLOW_HOOK___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int REACT_FLOW_INSTANCE___SET_DOCUMENTATION__STRING = FLOW_HOOK___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>React Flow Instance</em>' class.

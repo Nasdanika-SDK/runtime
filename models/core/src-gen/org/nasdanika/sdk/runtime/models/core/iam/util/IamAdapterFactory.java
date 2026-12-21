@@ -9,12 +9,13 @@ import org.eclipse.emf.common.notify.impl.AdapterFactoryImpl;
 
 import org.eclipse.emf.ecore.EObject;
 
+import org.nasdanika.sdk.runtime.models.core.AbstractDocument;
 import org.nasdanika.sdk.runtime.models.core.Documented;
 import org.nasdanika.sdk.runtime.models.core.Marked;
 import org.nasdanika.sdk.runtime.models.core.ModelElement;
+import org.nasdanika.sdk.runtime.models.core.Named;
 import org.nasdanika.sdk.runtime.models.core.NamedElement;
 import org.nasdanika.sdk.runtime.models.core.Referrable;
-import org.nasdanika.sdk.runtime.models.core.SectionReference;
 import org.nasdanika.sdk.runtime.models.core.StringIdentity;
 
 import org.nasdanika.sdk.runtime.models.core.iam.*;
@@ -124,12 +125,12 @@ public class IamAdapterFactory extends AdapterFactoryImpl {
 				return createAccessControlledAdapter();
 			}
 			@Override
-			public Adapter caseContent(Content object) {
-				return createContentAdapter();
+			public Adapter caseTextDocument(TextDocument object) {
+				return createTextDocumentAdapter();
 			}
 			@Override
-			public Adapter caseSection(Section object) {
-				return createSectionAdapter();
+			public Adapter caseDocumentCatalog(DocumentCatalog object) {
+				return createDocumentCatalogAdapter();
 			}
 			@Override
 			public Adapter caseReferrable(Referrable object) {
@@ -156,32 +157,36 @@ public class IamAdapterFactory extends AdapterFactoryImpl {
 				return createSituatedAdapter();
 			}
 			@Override
+			public Adapter caseNamed(Named object) {
+				return createNamedAdapter();
+			}
+			@Override
 			public Adapter caseNamedElement(NamedElement object) {
 				return createNamedElementAdapter();
 			}
 			@Override
-			public Adapter caseCore_Content(org.nasdanika.sdk.runtime.models.core.Content object) {
-				return createCore_ContentAdapter();
+			public Adapter caseAbstractDocument(AbstractDocument object) {
+				return createAbstractDocumentAdapter();
+			}
+			@Override
+			public Adapter caseCore_TextDocument(org.nasdanika.sdk.runtime.models.core.TextDocument object) {
+				return createCore_TextDocumentAdapter();
 			}
 			@Override
 			public Adapter caseUndergoer(Undergoer object) {
 				return createUndergoerAdapter();
 			}
 			@Override
-			public Adapter caseRole_Content(org.nasdanika.sdk.runtime.models.core.role.Content object) {
-				return createRole_ContentAdapter();
+			public Adapter caseRole_TextDocument(org.nasdanika.sdk.runtime.models.core.role.TextDocument object) {
+				return createRole_TextDocumentAdapter();
 			}
 			@Override
-			public Adapter caseSectionReference(SectionReference object) {
-				return createSectionReferenceAdapter();
+			public Adapter caseCore_DocumentCatalog(org.nasdanika.sdk.runtime.models.core.DocumentCatalog object) {
+				return createCore_DocumentCatalogAdapter();
 			}
 			@Override
-			public Adapter caseCore_Section(org.nasdanika.sdk.runtime.models.core.Section object) {
-				return createCore_SectionAdapter();
-			}
-			@Override
-			public Adapter caseRole_Section(org.nasdanika.sdk.runtime.models.core.role.Section object) {
-				return createRole_SectionAdapter();
+			public Adapter caseRole_DocumentCatalog(org.nasdanika.sdk.runtime.models.core.role.DocumentCatalog object) {
+				return createRole_DocumentCatalogAdapter();
 			}
 			@Override
 			public Adapter defaultCase(EObject object) {
@@ -358,30 +363,30 @@ public class IamAdapterFactory extends AdapterFactoryImpl {
 	}
 
 	/**
-	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.iam.Content <em>Content</em>}'.
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.iam.TextDocument <em>Text Document</em>}'.
 	 * <!-- begin-user-doc -->
 	 * This default implementation returns null so that we can easily ignore cases;
 	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
 	 * <!-- end-user-doc -->
 	 * @return the new adapter.
-	 * @see org.nasdanika.sdk.runtime.models.core.iam.Content
+	 * @see org.nasdanika.sdk.runtime.models.core.iam.TextDocument
 	 * @generated
 	 */
-	public Adapter createContentAdapter() {
+	public Adapter createTextDocumentAdapter() {
 		return null;
 	}
 
 	/**
-	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.iam.Section <em>Section</em>}'.
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.iam.DocumentCatalog <em>Document Catalog</em>}'.
 	 * <!-- begin-user-doc -->
 	 * This default implementation returns null so that we can easily ignore cases;
 	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
 	 * <!-- end-user-doc -->
 	 * @return the new adapter.
-	 * @see org.nasdanika.sdk.runtime.models.core.iam.Section
+	 * @see org.nasdanika.sdk.runtime.models.core.iam.DocumentCatalog
 	 * @generated
 	 */
-	public Adapter createSectionAdapter() {
+	public Adapter createDocumentCatalogAdapter() {
 		return null;
 	}
 
@@ -470,6 +475,20 @@ public class IamAdapterFactory extends AdapterFactoryImpl {
 	}
 
 	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.Named <em>Named</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.Named
+	 * @generated
+	 */
+	public Adapter createNamedAdapter() {
+		return null;
+	}
+
+	/**
 	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.NamedElement <em>Named Element</em>}'.
 	 * <!-- begin-user-doc -->
 	 * This default implementation returns null so that we can easily ignore cases;
@@ -484,16 +503,30 @@ public class IamAdapterFactory extends AdapterFactoryImpl {
 	}
 
 	/**
-	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.Content <em>Content</em>}'.
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.AbstractDocument <em>Abstract Document</em>}'.
 	 * <!-- begin-user-doc -->
 	 * This default implementation returns null so that we can easily ignore cases;
 	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
 	 * <!-- end-user-doc -->
 	 * @return the new adapter.
-	 * @see org.nasdanika.sdk.runtime.models.core.Content
+	 * @see org.nasdanika.sdk.runtime.models.core.AbstractDocument
 	 * @generated
 	 */
-	public Adapter createCore_ContentAdapter() {
+	public Adapter createAbstractDocumentAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.TextDocument <em>Text Document</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.TextDocument
+	 * @generated
+	 */
+	public Adapter createCore_TextDocumentAdapter() {
 		return null;
 	}
 
@@ -512,58 +545,44 @@ public class IamAdapterFactory extends AdapterFactoryImpl {
 	}
 
 	/**
-	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.role.Content <em>Content</em>}'.
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.role.TextDocument <em>Text Document</em>}'.
 	 * <!-- begin-user-doc -->
 	 * This default implementation returns null so that we can easily ignore cases;
 	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
 	 * <!-- end-user-doc -->
 	 * @return the new adapter.
-	 * @see org.nasdanika.sdk.runtime.models.core.role.Content
+	 * @see org.nasdanika.sdk.runtime.models.core.role.TextDocument
 	 * @generated
 	 */
-	public Adapter createRole_ContentAdapter() {
+	public Adapter createRole_TextDocumentAdapter() {
 		return null;
 	}
 
 	/**
-	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.SectionReference <em>Section Reference</em>}'.
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.DocumentCatalog <em>Document Catalog</em>}'.
 	 * <!-- begin-user-doc -->
 	 * This default implementation returns null so that we can easily ignore cases;
 	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
 	 * <!-- end-user-doc -->
 	 * @return the new adapter.
-	 * @see org.nasdanika.sdk.runtime.models.core.SectionReference
+	 * @see org.nasdanika.sdk.runtime.models.core.DocumentCatalog
 	 * @generated
 	 */
-	public Adapter createSectionReferenceAdapter() {
+	public Adapter createCore_DocumentCatalogAdapter() {
 		return null;
 	}
 
 	/**
-	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.Section <em>Section</em>}'.
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.role.DocumentCatalog <em>Document Catalog</em>}'.
 	 * <!-- begin-user-doc -->
 	 * This default implementation returns null so that we can easily ignore cases;
 	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
 	 * <!-- end-user-doc -->
 	 * @return the new adapter.
-	 * @see org.nasdanika.sdk.runtime.models.core.Section
+	 * @see org.nasdanika.sdk.runtime.models.core.role.DocumentCatalog
 	 * @generated
 	 */
-	public Adapter createCore_SectionAdapter() {
-		return null;
-	}
-
-	/**
-	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.role.Section <em>Section</em>}'.
-	 * <!-- begin-user-doc -->
-	 * This default implementation returns null so that we can easily ignore cases;
-	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
-	 * <!-- end-user-doc -->
-	 * @return the new adapter.
-	 * @see org.nasdanika.sdk.runtime.models.core.role.Section
-	 * @generated
-	 */
-	public Adapter createRole_SectionAdapter() {
+	public Adapter createRole_DocumentCatalogAdapter() {
 		return null;
 	}
 

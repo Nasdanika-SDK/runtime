@@ -754,7 +754,7 @@ public class Generator {
 	}
 
 	protected String jsDoc(org.nasdanika.sdk.runtime.models.core.ModelElement element, String prefix) {
-		String documentation = element.getDocumentation();
+		String documentation = element.getDocumentationText();
 		if (isBlank(documentation)) {
 			return "";
 		}

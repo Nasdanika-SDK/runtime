@@ -550,7 +550,8 @@ public class LifecyclePackageImpl extends EPackageImpl implements LifecyclePacka
 		  (getStaged_Current(),
 		   source,
 		   new String[] {
-			   "get", "return null;"
+			   "documentation", "The stages the element is in: those of its sojourns that have no end, in the order of the\nsojourns. Computed each time it is asked for, and read-only: an element moves by a change\nof its sojourns. There is at most one stage for each lifecycle when the sojourns are well\nformed, and none before the first sojourn.",
+			   "get", "<%org.eclipse.emf.ecore.util.EcoreEList.UnmodifiableEList%><<%org.nasdanika.sdk.runtime.models.core.lifecycle.Stage%>> _xblockexpression = null;\n{\n\tfinal <%java.util.LinkedHashSet%><<%org.nasdanika.sdk.runtime.models.core.lifecycle.Stage%>> stages = new <%java.util.LinkedHashSet%><<%org.nasdanika.sdk.runtime.models.core.lifecycle.Stage%>>();\n\t<%org.eclipse.emf.common.util.EList%><<%org.nasdanika.sdk.runtime.models.core.lifecycle.Sojourn%>> _sojourns = this.getSojourns();\n\tfor (final <%org.nasdanika.sdk.runtime.models.core.lifecycle.Sojourn%> sojourn : _sojourns)\n\t{\n\t\tif (((sojourn.getEnd() == null) && (sojourn.getStage() != null)))\n\t\t{\n\t\t\tstages.add(sojourn.getStage());\n\t\t}\n\t}\n\tint _size = stages.size();\n\t<%java.lang.Object%>[] _array = stages.toArray();\n\t_xblockexpression = new <%org.eclipse.emf.ecore.util.EcoreEList.UnmodifiableEList%><<%org.nasdanika.sdk.runtime.models.core.lifecycle.Stage%>>(((<%org.eclipse.emf.ecore.InternalEObject%>) this), <%org.nasdanika.sdk.runtime.models.core.lifecycle.LifecyclePackage.Literals%>.STAGED__CURRENT, _size, _array);\n}\nreturn _xblockexpression;"
 		   });
 	}
 

@@ -74,8 +74,8 @@ public class DrawioSaver {
 
 		org.nasdanika.sdk.runtime.drawio.Root root = target.getModel().getRoot();
 		source.getAttributes().forEach(attribute -> root.setProperty(attribute.getKey(), attribute.getValue()));
-		if (source.getDocumentation() != null) {
-			root.setTooltip(source.getDocumentation());
+		if (source.getDocumentationText() != null) {
+			root.setTooltip(source.getDocumentationText());
 		}
 
 		// A new page has a layer, which is used for the first one
@@ -144,8 +144,8 @@ public class DrawioSaver {
 		if (label != null) {
 			target.setLabel(label);
 		}
-		if (element.getDocumentation() != null) {
-			target.setTooltip(element.getDocumentation());
+		if (element.getDocumentationText() != null) {
+			target.setTooltip(element.getDocumentationText());
 		}
 		element.getAttributes().forEach(attribute -> target.setProperty(attribute.getKey(), attribute.getValue()));
 		String style = Styles.format(source.getStyle());

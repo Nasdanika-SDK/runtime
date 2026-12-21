@@ -509,14 +509,169 @@ public interface CorePackage extends EPackage {
 	int MARKED_OPERATION_COUNT = 0;
 
 	/**
-	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.impl.ContentImpl <em>Content</em>}' class.
+	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.Named <em>Named</em>}' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @see org.nasdanika.sdk.runtime.models.core.impl.ContentImpl
-	 * @see org.nasdanika.sdk.runtime.models.core.impl.CorePackageImpl#getContent()
+	 * @see org.nasdanika.sdk.runtime.models.core.Named
+	 * @see org.nasdanika.sdk.runtime.models.core.impl.CorePackageImpl#getNamed()
 	 * @generated
 	 */
-	int CONTENT = 7;
+	int NAMED = 7;
+
+	/**
+	 * The feature id for the '<em><b>Name</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NAMED__NAME = 0;
+
+	/**
+	 * The number of structural features of the '<em>Named</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NAMED_FEATURE_COUNT = 1;
+
+	/**
+	 * The number of operations of the '<em>Named</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NAMED_OPERATION_COUNT = 0;
+
+	/**
+	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.AbstractDocument <em>Abstract Document</em>}' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see org.nasdanika.sdk.runtime.models.core.AbstractDocument
+	 * @see org.nasdanika.sdk.runtime.models.core.impl.CorePackageImpl#getAbstractDocument()
+	 * @generated
+	 */
+	int ABSTRACT_DOCUMENT = 8;
+
+	/**
+	 * The feature id for the '<em><b>Id</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_DOCUMENT__ID = STRING_IDENTITY__ID;
+
+	/**
+	 * The feature id for the '<em><b>Name</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_DOCUMENT__NAME = STRING_IDENTITY_FEATURE_COUNT + 0;
+
+	/**
+	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_DOCUMENT__MARKERS = STRING_IDENTITY_FEATURE_COUNT + 1;
+
+	/**
+	 * The feature id for the '<em><b>Summary</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_DOCUMENT__SUMMARY = STRING_IDENTITY_FEATURE_COUNT + 2;
+
+	/**
+	 * The number of structural features of the '<em>Abstract Document</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_DOCUMENT_FEATURE_COUNT = STRING_IDENTITY_FEATURE_COUNT + 3;
+
+	/**
+	 * The operation id for the '<em>Collect</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_DOCUMENT___COLLECT__OBJECT_EREFERENCE_ELIST = STRING_IDENTITY___COLLECT__OBJECT_EREFERENCE_ELIST;
+
+	/**
+	 * The operation id for the '<em>Get Referrers</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_DOCUMENT___GET_REFERRERS__EREFERENCE = STRING_IDENTITY___GET_REFERRERS__EREFERENCE;
+
+	/**
+	 * The number of operations of the '<em>Abstract Document</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_DOCUMENT_OPERATION_COUNT = STRING_IDENTITY_OPERATION_COUNT + 0;
+
+	/**
+	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.impl.TextDocumentImpl <em>Text Document</em>}' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see org.nasdanika.sdk.runtime.models.core.impl.TextDocumentImpl
+	 * @see org.nasdanika.sdk.runtime.models.core.impl.CorePackageImpl#getTextDocument()
+	 * @generated
+	 */
+	int TEXT_DOCUMENT = 9;
+
+	/**
+	 * The feature id for the '<em><b>Id</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TEXT_DOCUMENT__ID = ABSTRACT_DOCUMENT__ID;
+
+	/**
+	 * The feature id for the '<em><b>Name</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TEXT_DOCUMENT__NAME = ABSTRACT_DOCUMENT__NAME;
+
+	/**
+	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TEXT_DOCUMENT__MARKERS = ABSTRACT_DOCUMENT__MARKERS;
+
+	/**
+	 * The feature id for the '<em><b>Summary</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TEXT_DOCUMENT__SUMMARY = ABSTRACT_DOCUMENT__SUMMARY;
 
 	/**
 	 * The feature id for the '<em><b>Content</b></em>' attribute.
@@ -525,7 +680,7 @@ public interface CorePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CONTENT__CONTENT = 0;
+	int TEXT_DOCUMENT__CONTENT = ABSTRACT_DOCUMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The feature id for the '<em><b>Content Ref</b></em>' attribute.
@@ -534,53 +689,80 @@ public interface CorePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CONTENT__CONTENT_REF = 1;
+	int TEXT_DOCUMENT__CONTENT_REF = ABSTRACT_DOCUMENT_FEATURE_COUNT + 1;
 
 	/**
-	 * The feature id for the '<em><b>Content Type</b></em>' attribute.
+	 * The feature id for the '<em><b>Format</b></em>' attribute.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int CONTENT__CONTENT_TYPE = 2;
+	int TEXT_DOCUMENT__FORMAT = ABSTRACT_DOCUMENT_FEATURE_COUNT + 2;
 
 	/**
-	 * The number of structural features of the '<em>Content</em>' class.
+	 * The number of structural features of the '<em>Text Document</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int CONTENT_FEATURE_COUNT = 3;
+	int TEXT_DOCUMENT_FEATURE_COUNT = ABSTRACT_DOCUMENT_FEATURE_COUNT + 3;
 
 	/**
-	 * The number of operations of the '<em>Content</em>' class.
+	 * The operation id for the '<em>Collect</em>' operation.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int CONTENT_OPERATION_COUNT = 0;
+	int TEXT_DOCUMENT___COLLECT__OBJECT_EREFERENCE_ELIST = ABSTRACT_DOCUMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
-	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.impl.SectionReferenceImpl <em>Section Reference</em>}' class.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @see org.nasdanika.sdk.runtime.models.core.impl.SectionReferenceImpl
-	 * @see org.nasdanika.sdk.runtime.models.core.impl.CorePackageImpl#getSectionReference()
-	 * @generated
-	 */
-	int SECTION_REFERENCE = 8;
-
-	/**
-	 * The feature id for the '<em><b>Title</b></em>' attribute.
+	 * The operation id for the '<em>Get Referrers</em>' operation.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int SECTION_REFERENCE__TITLE = 0;
+	int TEXT_DOCUMENT___GET_REFERRERS__EREFERENCE = ABSTRACT_DOCUMENT___GET_REFERRERS__EREFERENCE;
+
+	/**
+	 * The operation id for the '<em>Get Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TEXT_DOCUMENT___GET_TEXT = ABSTRACT_DOCUMENT_OPERATION_COUNT + 0;
+
+	/**
+	 * The operation id for the '<em>Get Text Format</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TEXT_DOCUMENT___GET_TEXT_FORMAT = ABSTRACT_DOCUMENT_OPERATION_COUNT + 1;
+
+	/**
+	 * The number of operations of the '<em>Text Document</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TEXT_DOCUMENT_OPERATION_COUNT = ABSTRACT_DOCUMENT_OPERATION_COUNT + 2;
+
+	/**
+	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.impl.DocumentReferenceImpl <em>Document Reference</em>}' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see org.nasdanika.sdk.runtime.models.core.impl.DocumentReferenceImpl
+	 * @see org.nasdanika.sdk.runtime.models.core.impl.CorePackageImpl#getDocumentReference()
+	 * @generated
+	 */
+	int DOCUMENT_REFERENCE = 10;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -589,44 +771,89 @@ public interface CorePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SECTION_REFERENCE__ID = 1;
+	int DOCUMENT_REFERENCE__ID = ABSTRACT_DOCUMENT__ID;
 
 	/**
-	 * The number of structural features of the '<em>Section Reference</em>' class.
+	 * The feature id for the '<em><b>Name</b></em>' attribute.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int SECTION_REFERENCE_FEATURE_COUNT = 2;
+	int DOCUMENT_REFERENCE__NAME = ABSTRACT_DOCUMENT__NAME;
 
 	/**
-	 * The number of operations of the '<em>Section Reference</em>' class.
+	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int SECTION_REFERENCE_OPERATION_COUNT = 0;
+	int DOCUMENT_REFERENCE__MARKERS = ABSTRACT_DOCUMENT__MARKERS;
 
 	/**
-	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.impl.SectionImpl <em>Section</em>}' class.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @see org.nasdanika.sdk.runtime.models.core.impl.SectionImpl
-	 * @see org.nasdanika.sdk.runtime.models.core.impl.CorePackageImpl#getSection()
-	 * @generated
-	 */
-	int SECTION = 9;
-
-	/**
-	 * The feature id for the '<em><b>Title</b></em>' attribute.
+	 * The feature id for the '<em><b>Summary</b></em>' attribute.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int SECTION__TITLE = SECTION_REFERENCE__TITLE;
+	int DOCUMENT_REFERENCE__SUMMARY = ABSTRACT_DOCUMENT__SUMMARY;
+
+	/**
+	 * The feature id for the '<em><b>Target</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT_REFERENCE__TARGET = ABSTRACT_DOCUMENT_FEATURE_COUNT + 0;
+
+	/**
+	 * The number of structural features of the '<em>Document Reference</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT_REFERENCE_FEATURE_COUNT = ABSTRACT_DOCUMENT_FEATURE_COUNT + 1;
+
+	/**
+	 * The operation id for the '<em>Collect</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT_REFERENCE___COLLECT__OBJECT_EREFERENCE_ELIST = ABSTRACT_DOCUMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+
+	/**
+	 * The operation id for the '<em>Get Referrers</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT_REFERENCE___GET_REFERRERS__EREFERENCE = ABSTRACT_DOCUMENT___GET_REFERRERS__EREFERENCE;
+
+	/**
+	 * The number of operations of the '<em>Document Reference</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT_REFERENCE_OPERATION_COUNT = ABSTRACT_DOCUMENT_OPERATION_COUNT + 0;
+
+	/**
+	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.impl.DocumentCatalogImpl <em>Document Catalog</em>}' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see org.nasdanika.sdk.runtime.models.core.impl.DocumentCatalogImpl
+	 * @see org.nasdanika.sdk.runtime.models.core.impl.CorePackageImpl#getDocumentCatalog()
+	 * @generated
+	 */
+	int DOCUMENT_CATALOG = 11;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -635,43 +862,106 @@ public interface CorePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SECTION__ID = SECTION_REFERENCE__ID;
+	int DOCUMENT_CATALOG__ID = ABSTRACT_DOCUMENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Children</b></em>' containment reference list.
+	 * The feature id for the '<em><b>Name</b></em>' attribute.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int SECTION__CHILDREN = SECTION_REFERENCE_FEATURE_COUNT + 0;
+	int DOCUMENT_CATALOG__NAME = ABSTRACT_DOCUMENT__NAME;
 
 	/**
-	 * The feature id for the '<em><b>Contents</b></em>' containment reference list.
+	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int SECTION__CONTENTS = SECTION_REFERENCE_FEATURE_COUNT + 1;
+	int DOCUMENT_CATALOG__MARKERS = ABSTRACT_DOCUMENT__MARKERS;
 
 	/**
-	 * The number of structural features of the '<em>Section</em>' class.
+	 * The feature id for the '<em><b>Summary</b></em>' attribute.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int SECTION_FEATURE_COUNT = SECTION_REFERENCE_FEATURE_COUNT + 2;
+	int DOCUMENT_CATALOG__SUMMARY = ABSTRACT_DOCUMENT__SUMMARY;
 
 	/**
-	 * The number of operations of the '<em>Section</em>' class.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int SECTION_OPERATION_COUNT = SECTION_REFERENCE_OPERATION_COUNT + 0;
+	int DOCUMENT_CATALOG__DOCUMENTATION = ABSTRACT_DOCUMENT_FEATURE_COUNT + 0;
+
+	/**
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT_CATALOG__DOCUMENTS = ABSTRACT_DOCUMENT_FEATURE_COUNT + 1;
+
+	/**
+	 * The number of structural features of the '<em>Document Catalog</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT_CATALOG_FEATURE_COUNT = ABSTRACT_DOCUMENT_FEATURE_COUNT + 2;
+
+	/**
+	 * The operation id for the '<em>Collect</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT_CATALOG___COLLECT__OBJECT_EREFERENCE_ELIST = ABSTRACT_DOCUMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+
+	/**
+	 * The operation id for the '<em>Get Referrers</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT_CATALOG___GET_REFERRERS__EREFERENCE = ABSTRACT_DOCUMENT___GET_REFERRERS__EREFERENCE;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT_CATALOG___GET_DOCUMENTATION_TEXT = ABSTRACT_DOCUMENT_OPERATION_COUNT + 0;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT_CATALOG___SET_DOCUMENTATION__STRING = ABSTRACT_DOCUMENT_OPERATION_COUNT + 1;
+
+	/**
+	 * The number of operations of the '<em>Document Catalog</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT_CATALOG_OPERATION_COUNT = ABSTRACT_DOCUMENT_OPERATION_COUNT + 2;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.Documented <em>Documented</em>}' class.
@@ -681,10 +971,10 @@ public interface CorePackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.core.impl.CorePackageImpl#getDocumented()
 	 * @generated
 	 */
-	int DOCUMENTED = 10;
+	int DOCUMENTED = 12;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -693,40 +983,13 @@ public interface CorePackage extends EPackage {
 	int DOCUMENTED__DOCUMENTATION = 0;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int DOCUMENTED__DOC_REF = 1;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DOCUMENTED__DOC_FORMAT = 2;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DOCUMENTED__DOC_CONTENTS = 3;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DOCUMENTED__DOC_SECTIONS = 4;
+	int DOCUMENTED__DOCUMENTS = 1;
 
 	/**
 	 * The number of structural features of the '<em>Documented</em>' class.
@@ -735,7 +998,25 @@ public interface CorePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DOCUMENTED_FEATURE_COUNT = 5;
+	int DOCUMENTED_FEATURE_COUNT = 2;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENTED___GET_DOCUMENTATION_TEXT = 0;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENTED___SET_DOCUMENTATION__STRING = 1;
 
 	/**
 	 * The number of operations of the '<em>Documented</em>' class.
@@ -744,7 +1025,7 @@ public interface CorePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DOCUMENTED_OPERATION_COUNT = 0;
+	int DOCUMENTED_OPERATION_COUNT = 2;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.impl.ModelElementImpl <em>Model Element</em>}' class.
@@ -754,7 +1035,7 @@ public interface CorePackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.core.impl.CorePackageImpl#getModelElement()
 	 * @generated
 	 */
-	int MODEL_ELEMENT = 11;
+	int MODEL_ELEMENT = 13;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -766,7 +1047,7 @@ public interface CorePackage extends EPackage {
 	int MODEL_ELEMENT__ID = STRING_IDENTITY__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -775,40 +1056,13 @@ public interface CorePackage extends EPackage {
 	int MODEL_ELEMENT__DOCUMENTATION = STRING_IDENTITY_FEATURE_COUNT + 0;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int MODEL_ELEMENT__DOC_REF = STRING_IDENTITY_FEATURE_COUNT + 1;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int MODEL_ELEMENT__DOC_FORMAT = STRING_IDENTITY_FEATURE_COUNT + 2;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int MODEL_ELEMENT__DOC_CONTENTS = STRING_IDENTITY_FEATURE_COUNT + 3;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int MODEL_ELEMENT__DOC_SECTIONS = STRING_IDENTITY_FEATURE_COUNT + 4;
+	int MODEL_ELEMENT__DOCUMENTS = STRING_IDENTITY_FEATURE_COUNT + 1;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -817,7 +1071,7 @@ public interface CorePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int MODEL_ELEMENT__MARKERS = STRING_IDENTITY_FEATURE_COUNT + 5;
+	int MODEL_ELEMENT__MARKERS = STRING_IDENTITY_FEATURE_COUNT + 2;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -826,7 +1080,7 @@ public interface CorePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int MODEL_ELEMENT__ICON = STRING_IDENTITY_FEATURE_COUNT + 6;
+	int MODEL_ELEMENT__ICON = STRING_IDENTITY_FEATURE_COUNT + 3;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -835,7 +1089,7 @@ public interface CorePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int MODEL_ELEMENT__URIS = STRING_IDENTITY_FEATURE_COUNT + 7;
+	int MODEL_ELEMENT__URIS = STRING_IDENTITY_FEATURE_COUNT + 4;
 
 	/**
 	 * The number of structural features of the '<em>Model Element</em>' class.
@@ -844,7 +1098,7 @@ public interface CorePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int MODEL_ELEMENT_FEATURE_COUNT = STRING_IDENTITY_FEATURE_COUNT + 8;
+	int MODEL_ELEMENT_FEATURE_COUNT = STRING_IDENTITY_FEATURE_COUNT + 5;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -865,13 +1119,31 @@ public interface CorePackage extends EPackage {
 	int MODEL_ELEMENT___GET_REFERRERS__EREFERENCE = STRING_IDENTITY___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MODEL_ELEMENT___GET_DOCUMENTATION_TEXT = STRING_IDENTITY_OPERATION_COUNT + 0;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MODEL_ELEMENT___SET_DOCUMENTATION__STRING = STRING_IDENTITY_OPERATION_COUNT + 1;
+
+	/**
 	 * The number of operations of the '<em>Model Element</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int MODEL_ELEMENT_OPERATION_COUNT = STRING_IDENTITY_OPERATION_COUNT + 0;
+	int MODEL_ELEMENT_OPERATION_COUNT = STRING_IDENTITY_OPERATION_COUNT + 2;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.impl.NamedElementImpl <em>Named Element</em>}' class.
@@ -881,7 +1153,7 @@ public interface CorePackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.core.impl.CorePackageImpl#getNamedElement()
 	 * @generated
 	 */
-	int NAMED_ELEMENT = 12;
+	int NAMED_ELEMENT = 14;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -893,7 +1165,7 @@ public interface CorePackage extends EPackage {
 	int NAMED_ELEMENT__ID = MODEL_ELEMENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -902,40 +1174,13 @@ public interface CorePackage extends EPackage {
 	int NAMED_ELEMENT__DOCUMENTATION = MODEL_ELEMENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int NAMED_ELEMENT__DOC_REF = MODEL_ELEMENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int NAMED_ELEMENT__DOC_FORMAT = MODEL_ELEMENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int NAMED_ELEMENT__DOC_CONTENTS = MODEL_ELEMENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int NAMED_ELEMENT__DOC_SECTIONS = MODEL_ELEMENT__DOC_SECTIONS;
+	int NAMED_ELEMENT__DOCUMENTS = MODEL_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1001,6 +1246,24 @@ public interface CorePackage extends EPackage {
 	int NAMED_ELEMENT___GET_REFERRERS__EREFERENCE = MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NAMED_ELEMENT___GET_DOCUMENTATION_TEXT = MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NAMED_ELEMENT___SET_DOCUMENTATION__STRING = MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Named Element</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1017,10 +1280,10 @@ public interface CorePackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.core.impl.CorePackageImpl#getEvaluator()
 	 * @generated
 	 */
-	int EVALUATOR = 13;
+	int EVALUATOR = 15;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1029,40 +1292,13 @@ public interface CorePackage extends EPackage {
 	int EVALUATOR__DOCUMENTATION = DOCUMENTED__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int EVALUATOR__DOC_REF = DOCUMENTED__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int EVALUATOR__DOC_FORMAT = DOCUMENTED__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int EVALUATOR__DOC_CONTENTS = DOCUMENTED__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int EVALUATOR__DOC_SECTIONS = DOCUMENTED__DOC_SECTIONS;
+	int EVALUATOR__DOCUMENTS = DOCUMENTED__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1081,6 +1317,24 @@ public interface CorePackage extends EPackage {
 	 * @ordered
 	 */
 	int EVALUATOR_FEATURE_COUNT = DOCUMENTED_FEATURE_COUNT + 1;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int EVALUATOR___GET_DOCUMENTATION_TEXT = DOCUMENTED___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int EVALUATOR___SET_DOCUMENTATION__STRING = DOCUMENTED___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The operation id for the '<em>Evaluate</em>' operation.
@@ -1135,10 +1389,10 @@ public interface CorePackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.core.impl.CorePackageImpl#getSourceEvaluator()
 	 * @generated
 	 */
-	int SOURCE_EVALUATOR = 14;
+	int SOURCE_EVALUATOR = 16;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1147,40 +1401,13 @@ public interface CorePackage extends EPackage {
 	int SOURCE_EVALUATOR__DOCUMENTATION = EVALUATOR__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int SOURCE_EVALUATOR__DOC_REF = EVALUATOR__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SOURCE_EVALUATOR__DOC_FORMAT = EVALUATOR__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SOURCE_EVALUATOR__DOC_CONTENTS = EVALUATOR__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SOURCE_EVALUATOR__DOC_SECTIONS = EVALUATOR__DOC_SECTIONS;
+	int SOURCE_EVALUATOR__DOCUMENTS = EVALUATOR__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1217,6 +1444,24 @@ public interface CorePackage extends EPackage {
 	 * @ordered
 	 */
 	int SOURCE_EVALUATOR_FEATURE_COUNT = EVALUATOR_FEATURE_COUNT + 2;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SOURCE_EVALUATOR___GET_DOCUMENTATION_TEXT = EVALUATOR___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SOURCE_EVALUATOR___SET_DOCUMENTATION__STRING = EVALUATOR___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The operation id for the '<em>Evaluate</em>' operation.
@@ -1271,10 +1516,10 @@ public interface CorePackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.core.impl.CorePackageImpl#getExpressionEvaluator()
 	 * @generated
 	 */
-	int EXPRESSION_EVALUATOR = 15;
+	int EXPRESSION_EVALUATOR = 17;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1283,40 +1528,13 @@ public interface CorePackage extends EPackage {
 	int EXPRESSION_EVALUATOR__DOCUMENTATION = EVALUATOR__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int EXPRESSION_EVALUATOR__DOC_REF = EVALUATOR__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int EXPRESSION_EVALUATOR__DOC_FORMAT = EVALUATOR__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int EXPRESSION_EVALUATOR__DOC_CONTENTS = EVALUATOR__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int EXPRESSION_EVALUATOR__DOC_SECTIONS = EVALUATOR__DOC_SECTIONS;
+	int EXPRESSION_EVALUATOR__DOCUMENTS = EVALUATOR__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1344,6 +1562,24 @@ public interface CorePackage extends EPackage {
 	 * @ordered
 	 */
 	int EXPRESSION_EVALUATOR_FEATURE_COUNT = EVALUATOR_FEATURE_COUNT + 1;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int EXPRESSION_EVALUATOR___GET_DOCUMENTATION_TEXT = EVALUATOR___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int EXPRESSION_EVALUATOR___SET_DOCUMENTATION__STRING = EVALUATOR___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The operation id for the '<em>Evaluate</em>' operation.
@@ -1398,10 +1634,10 @@ public interface CorePackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.core.impl.CorePackageImpl#getSpelEvaluator()
 	 * @generated
 	 */
-	int SPEL_EVALUATOR = 16;
+	int SPEL_EVALUATOR = 18;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1410,40 +1646,13 @@ public interface CorePackage extends EPackage {
 	int SPEL_EVALUATOR__DOCUMENTATION = EXPRESSION_EVALUATOR__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int SPEL_EVALUATOR__DOC_REF = EXPRESSION_EVALUATOR__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SPEL_EVALUATOR__DOC_FORMAT = EXPRESSION_EVALUATOR__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SPEL_EVALUATOR__DOC_CONTENTS = EXPRESSION_EVALUATOR__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SPEL_EVALUATOR__DOC_SECTIONS = EXPRESSION_EVALUATOR__DOC_SECTIONS;
+	int SPEL_EVALUATOR__DOCUMENTS = EXPRESSION_EVALUATOR__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1471,6 +1680,24 @@ public interface CorePackage extends EPackage {
 	 * @ordered
 	 */
 	int SPEL_EVALUATOR_FEATURE_COUNT = EXPRESSION_EVALUATOR_FEATURE_COUNT + 0;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SPEL_EVALUATOR___GET_DOCUMENTATION_TEXT = EXPRESSION_EVALUATOR___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SPEL_EVALUATOR___SET_DOCUMENTATION__STRING = EXPRESSION_EVALUATOR___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The operation id for the '<em>Evaluate</em>' operation.
@@ -1525,10 +1752,10 @@ public interface CorePackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.core.impl.CorePackageImpl#getXPathEvaluator()
 	 * @generated
 	 */
-	int XPATH_EVALUATOR = 17;
+	int XPATH_EVALUATOR = 19;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1537,40 +1764,13 @@ public interface CorePackage extends EPackage {
 	int XPATH_EVALUATOR__DOCUMENTATION = EXPRESSION_EVALUATOR__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int XPATH_EVALUATOR__DOC_REF = EXPRESSION_EVALUATOR__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int XPATH_EVALUATOR__DOC_FORMAT = EXPRESSION_EVALUATOR__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int XPATH_EVALUATOR__DOC_CONTENTS = EXPRESSION_EVALUATOR__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int XPATH_EVALUATOR__DOC_SECTIONS = EXPRESSION_EVALUATOR__DOC_SECTIONS;
+	int XPATH_EVALUATOR__DOCUMENTS = EXPRESSION_EVALUATOR__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1598,6 +1798,24 @@ public interface CorePackage extends EPackage {
 	 * @ordered
 	 */
 	int XPATH_EVALUATOR_FEATURE_COUNT = EXPRESSION_EVALUATOR_FEATURE_COUNT + 0;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int XPATH_EVALUATOR___GET_DOCUMENTATION_TEXT = EXPRESSION_EVALUATOR___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int XPATH_EVALUATOR___SET_DOCUMENTATION__STRING = EXPRESSION_EVALUATOR___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The operation id for the '<em>Evaluate</em>' operation.
@@ -1652,10 +1870,10 @@ public interface CorePackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.core.impl.CorePackageImpl#getScriptEvaluator()
 	 * @generated
 	 */
-	int SCRIPT_EVALUATOR = 18;
+	int SCRIPT_EVALUATOR = 20;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1664,40 +1882,13 @@ public interface CorePackage extends EPackage {
 	int SCRIPT_EVALUATOR__DOCUMENTATION = SOURCE_EVALUATOR__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int SCRIPT_EVALUATOR__DOC_REF = SOURCE_EVALUATOR__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SCRIPT_EVALUATOR__DOC_FORMAT = SOURCE_EVALUATOR__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SCRIPT_EVALUATOR__DOC_CONTENTS = SOURCE_EVALUATOR__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SCRIPT_EVALUATOR__DOC_SECTIONS = SOURCE_EVALUATOR__DOC_SECTIONS;
+	int SCRIPT_EVALUATOR__DOCUMENTS = SOURCE_EVALUATOR__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1743,6 +1934,24 @@ public interface CorePackage extends EPackage {
 	 * @ordered
 	 */
 	int SCRIPT_EVALUATOR_FEATURE_COUNT = SOURCE_EVALUATOR_FEATURE_COUNT + 1;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SCRIPT_EVALUATOR___GET_DOCUMENTATION_TEXT = SOURCE_EVALUATOR___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SCRIPT_EVALUATOR___SET_DOCUMENTATION__STRING = SOURCE_EVALUATOR___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The operation id for the '<em>Evaluate</em>' operation.
@@ -1797,10 +2006,10 @@ public interface CorePackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.core.impl.CorePackageImpl#getGroovyEvaluator()
 	 * @generated
 	 */
-	int GROOVY_EVALUATOR = 19;
+	int GROOVY_EVALUATOR = 21;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1809,40 +2018,13 @@ public interface CorePackage extends EPackage {
 	int GROOVY_EVALUATOR__DOCUMENTATION = SOURCE_EVALUATOR__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int GROOVY_EVALUATOR__DOC_REF = SOURCE_EVALUATOR__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int GROOVY_EVALUATOR__DOC_FORMAT = SOURCE_EVALUATOR__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int GROOVY_EVALUATOR__DOC_CONTENTS = SOURCE_EVALUATOR__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int GROOVY_EVALUATOR__DOC_SECTIONS = SOURCE_EVALUATOR__DOC_SECTIONS;
+	int GROOVY_EVALUATOR__DOCUMENTS = SOURCE_EVALUATOR__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1879,6 +2061,24 @@ public interface CorePackage extends EPackage {
 	 * @ordered
 	 */
 	int GROOVY_EVALUATOR_FEATURE_COUNT = SOURCE_EVALUATOR_FEATURE_COUNT + 0;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int GROOVY_EVALUATOR___GET_DOCUMENTATION_TEXT = SOURCE_EVALUATOR___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int GROOVY_EVALUATOR___SET_DOCUMENTATION__STRING = SOURCE_EVALUATOR___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The operation id for the '<em>Evaluate</em>' operation.
@@ -1933,7 +2133,7 @@ public interface CorePackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.core.impl.CorePackageImpl#getInstant()
 	 * @generated
 	 */
-	int INSTANT = 20;
+	int INSTANT = 22;
 
 	/**
 	 * The meta object id for the '<em>Duration</em>' data type.
@@ -1943,7 +2143,7 @@ public interface CorePackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.core.impl.CorePackageImpl#getDuration()
 	 * @generated
 	 */
-	int DURATION = 21;
+	int DURATION = 23;
 
 	/**
 	 * The meta object id for the '<em>Class</em>' data type.
@@ -1953,7 +2153,7 @@ public interface CorePackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.core.impl.CorePackageImpl#getClass_()
 	 * @generated
 	 */
-	int CLASS = 22;
+	int CLASS = 24;
 
 	/**
 	 * The meta object id for the '<em>Map</em>' data type.
@@ -1963,7 +2163,7 @@ public interface CorePackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.core.impl.CorePackageImpl#getMap()
 	 * @generated
 	 */
-	int MAP = 23;
+	int MAP = 25;
 
 	/**
 	 * The meta object id for the '<em>Object</em>' data type.
@@ -1973,7 +2173,7 @@ public interface CorePackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.core.impl.CorePackageImpl#getObject()
 	 * @generated
 	 */
-	int OBJECT = 24;
+	int OBJECT = 26;
 
 
 	/**
@@ -2256,111 +2456,140 @@ public interface CorePackage extends EPackage {
 	EReference getMarked_Markers();
 
 	/**
-	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.core.Content <em>Content</em>}'.
+	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.core.Named <em>Named</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return the meta object for class '<em>Content</em>'.
-	 * @see org.nasdanika.sdk.runtime.models.core.Content
+	 * @return the meta object for class '<em>Named</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.core.Named
 	 * @generated
 	 */
-	EClass getContent();
+	EClass getNamed();
 
 	/**
-	 * Returns the meta object for the attribute '{@link org.nasdanika.sdk.runtime.models.core.Content#getContent <em>Content</em>}'.
+	 * Returns the meta object for the attribute '{@link org.nasdanika.sdk.runtime.models.core.Named#getName <em>Name</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Name</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.core.Named#getName()
+	 * @see #getNamed()
+	 * @generated
+	 */
+	EAttribute getNamed_Name();
+
+	/**
+	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.core.AbstractDocument <em>Abstract Document</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for class '<em>Abstract Document</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.core.AbstractDocument
+	 * @generated
+	 */
+	EClass getAbstractDocument();
+
+	/**
+	 * Returns the meta object for the attribute '{@link org.nasdanika.sdk.runtime.models.core.AbstractDocument#getSummary <em>Summary</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Summary</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.core.AbstractDocument#getSummary()
+	 * @see #getAbstractDocument()
+	 * @generated
+	 */
+	EAttribute getAbstractDocument_Summary();
+
+	/**
+	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.core.TextDocument <em>Text Document</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for class '<em>Text Document</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.core.TextDocument
+	 * @generated
+	 */
+	EClass getTextDocument();
+
+	/**
+	 * Returns the meta object for the attribute '{@link org.nasdanika.sdk.runtime.models.core.TextDocument#getContent <em>Content</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @return the meta object for the attribute '<em>Content</em>'.
-	 * @see org.nasdanika.sdk.runtime.models.core.Content#getContent()
-	 * @see #getContent()
+	 * @see org.nasdanika.sdk.runtime.models.core.TextDocument#getContent()
+	 * @see #getTextDocument()
 	 * @generated
 	 */
-	EAttribute getContent_Content();
+	EAttribute getTextDocument_Content();
 
 	/**
-	 * Returns the meta object for the attribute '{@link org.nasdanika.sdk.runtime.models.core.Content#getContentRef <em>Content Ref</em>}'.
+	 * Returns the meta object for the attribute '{@link org.nasdanika.sdk.runtime.models.core.TextDocument#getContentRef <em>Content Ref</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @return the meta object for the attribute '<em>Content Ref</em>'.
-	 * @see org.nasdanika.sdk.runtime.models.core.Content#getContentRef()
-	 * @see #getContent()
+	 * @see org.nasdanika.sdk.runtime.models.core.TextDocument#getContentRef()
+	 * @see #getTextDocument()
 	 * @generated
 	 */
-	EAttribute getContent_ContentRef();
+	EAttribute getTextDocument_ContentRef();
 
 	/**
-	 * Returns the meta object for the attribute '{@link org.nasdanika.sdk.runtime.models.core.Content#getContentType <em>Content Type</em>}'.
+	 * Returns the meta object for the attribute '{@link org.nasdanika.sdk.runtime.models.core.TextDocument#getFormat <em>Format</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return the meta object for the attribute '<em>Content Type</em>'.
-	 * @see org.nasdanika.sdk.runtime.models.core.Content#getContentType()
-	 * @see #getContent()
+	 * @return the meta object for the attribute '<em>Format</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.core.TextDocument#getFormat()
+	 * @see #getTextDocument()
 	 * @generated
 	 */
-	EAttribute getContent_ContentType();
+	EAttribute getTextDocument_Format();
 
 	/**
-	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.core.SectionReference <em>Section Reference</em>}'.
+	 * Returns the meta object for the '{@link org.nasdanika.sdk.runtime.models.core.TextDocument#getText() <em>Get Text</em>}' operation.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return the meta object for class '<em>Section Reference</em>'.
-	 * @see org.nasdanika.sdk.runtime.models.core.SectionReference
+	 * @return the meta object for the '<em>Get Text</em>' operation.
+	 * @see org.nasdanika.sdk.runtime.models.core.TextDocument#getText()
 	 * @generated
 	 */
-	EClass getSectionReference();
+	EOperation getTextDocument__GetText();
 
 	/**
-	 * Returns the meta object for the attribute '{@link org.nasdanika.sdk.runtime.models.core.SectionReference#getTitle <em>Title</em>}'.
+	 * Returns the meta object for the '{@link org.nasdanika.sdk.runtime.models.core.TextDocument#getTextFormat() <em>Get Text Format</em>}' operation.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return the meta object for the attribute '<em>Title</em>'.
-	 * @see org.nasdanika.sdk.runtime.models.core.SectionReference#getTitle()
-	 * @see #getSectionReference()
+	 * @return the meta object for the '<em>Get Text Format</em>' operation.
+	 * @see org.nasdanika.sdk.runtime.models.core.TextDocument#getTextFormat()
 	 * @generated
 	 */
-	EAttribute getSectionReference_Title();
+	EOperation getTextDocument__GetTextFormat();
 
 	/**
-	 * Returns the meta object for the attribute '{@link org.nasdanika.sdk.runtime.models.core.SectionReference#getId <em>Id</em>}'.
+	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.core.DocumentReference <em>Document Reference</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return the meta object for the attribute '<em>Id</em>'.
-	 * @see org.nasdanika.sdk.runtime.models.core.SectionReference#getId()
-	 * @see #getSectionReference()
+	 * @return the meta object for class '<em>Document Reference</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.core.DocumentReference
 	 * @generated
 	 */
-	EAttribute getSectionReference_Id();
+	EClass getDocumentReference();
 
 	/**
-	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.core.Section <em>Section</em>}'.
+	 * Returns the meta object for the reference '{@link org.nasdanika.sdk.runtime.models.core.DocumentReference#getTarget <em>Target</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return the meta object for class '<em>Section</em>'.
-	 * @see org.nasdanika.sdk.runtime.models.core.Section
+	 * @return the meta object for the reference '<em>Target</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.core.DocumentReference#getTarget()
+	 * @see #getDocumentReference()
 	 * @generated
 	 */
-	EClass getSection();
+	EReference getDocumentReference_Target();
 
 	/**
-	 * Returns the meta object for the containment reference list '{@link org.nasdanika.sdk.runtime.models.core.Section#getChildren <em>Children</em>}'.
+	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.core.DocumentCatalog <em>Document Catalog</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return the meta object for the containment reference list '<em>Children</em>'.
-	 * @see org.nasdanika.sdk.runtime.models.core.Section#getChildren()
-	 * @see #getSection()
+	 * @return the meta object for class '<em>Document Catalog</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.core.DocumentCatalog
 	 * @generated
 	 */
-	EReference getSection_Children();
-
-	/**
-	 * Returns the meta object for the containment reference list '{@link org.nasdanika.sdk.runtime.models.core.Section#getContents <em>Contents</em>}'.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @return the meta object for the containment reference list '<em>Contents</em>'.
-	 * @see org.nasdanika.sdk.runtime.models.core.Section#getContents()
-	 * @see #getSection()
-	 * @generated
-	 */
-	EReference getSection_Contents();
+	EClass getDocumentCatalog();
 
 	/**
 	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.core.Documented <em>Documented</em>}'.
@@ -2373,59 +2602,46 @@ public interface CorePackage extends EPackage {
 	EClass getDocumented();
 
 	/**
-	 * Returns the meta object for the attribute '{@link org.nasdanika.sdk.runtime.models.core.Documented#getDocumentation <em>Documentation</em>}'.
+	 * Returns the meta object for the containment reference '{@link org.nasdanika.sdk.runtime.models.core.Documented#getDocumentation <em>Documentation</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return the meta object for the attribute '<em>Documentation</em>'.
+	 * @return the meta object for the containment reference '<em>Documentation</em>'.
 	 * @see org.nasdanika.sdk.runtime.models.core.Documented#getDocumentation()
 	 * @see #getDocumented()
 	 * @generated
 	 */
-	EAttribute getDocumented_Documentation();
+	EReference getDocumented_Documentation();
 
 	/**
-	 * Returns the meta object for the attribute '{@link org.nasdanika.sdk.runtime.models.core.Documented#getDocRef <em>Doc Ref</em>}'.
+	 * Returns the meta object for the containment reference list '{@link org.nasdanika.sdk.runtime.models.core.Documented#getDocuments <em>Documents</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return the meta object for the attribute '<em>Doc Ref</em>'.
-	 * @see org.nasdanika.sdk.runtime.models.core.Documented#getDocRef()
+	 * @return the meta object for the containment reference list '<em>Documents</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.core.Documented#getDocuments()
 	 * @see #getDocumented()
 	 * @generated
 	 */
-	EAttribute getDocumented_DocRef();
+	EReference getDocumented_Documents();
 
 	/**
-	 * Returns the meta object for the attribute '{@link org.nasdanika.sdk.runtime.models.core.Documented#getDocFormat <em>Doc Format</em>}'.
+	 * Returns the meta object for the '{@link org.nasdanika.sdk.runtime.models.core.Documented#getDocumentationText() <em>Get Documentation Text</em>}' operation.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return the meta object for the attribute '<em>Doc Format</em>'.
-	 * @see org.nasdanika.sdk.runtime.models.core.Documented#getDocFormat()
-	 * @see #getDocumented()
+	 * @return the meta object for the '<em>Get Documentation Text</em>' operation.
+	 * @see org.nasdanika.sdk.runtime.models.core.Documented#getDocumentationText()
 	 * @generated
 	 */
-	EAttribute getDocumented_DocFormat();
+	EOperation getDocumented__GetDocumentationText();
 
 	/**
-	 * Returns the meta object for the containment reference list '{@link org.nasdanika.sdk.runtime.models.core.Documented#getDocContents <em>Doc Contents</em>}'.
+	 * Returns the meta object for the '{@link org.nasdanika.sdk.runtime.models.core.Documented#setDocumentation(java.lang.String) <em>Set Documentation</em>}' operation.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return the meta object for the containment reference list '<em>Doc Contents</em>'.
-	 * @see org.nasdanika.sdk.runtime.models.core.Documented#getDocContents()
-	 * @see #getDocumented()
+	 * @return the meta object for the '<em>Set Documentation</em>' operation.
+	 * @see org.nasdanika.sdk.runtime.models.core.Documented#setDocumentation(java.lang.String)
 	 * @generated
 	 */
-	EReference getDocumented_DocContents();
-
-	/**
-	 * Returns the meta object for the containment reference list '{@link org.nasdanika.sdk.runtime.models.core.Documented#getDocSections <em>Doc Sections</em>}'.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @return the meta object for the containment reference list '<em>Doc Sections</em>'.
-	 * @see org.nasdanika.sdk.runtime.models.core.Documented#getDocSections()
-	 * @see #getDocumented()
-	 * @generated
-	 */
-	EReference getDocumented_DocSections();
+	EOperation getDocumented__SetDocumentation__String();
 
 	/**
 	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.core.ModelElement <em>Model Element</em>}'.
@@ -2468,17 +2684,6 @@ public interface CorePackage extends EPackage {
 	 * @generated
 	 */
 	EClass getNamedElement();
-
-	/**
-	 * Returns the meta object for the attribute '{@link org.nasdanika.sdk.runtime.models.core.NamedElement#getName <em>Name</em>}'.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @return the meta object for the attribute '<em>Name</em>'.
-	 * @see org.nasdanika.sdk.runtime.models.core.NamedElement#getName()
-	 * @see #getNamedElement()
-	 * @generated
-	 */
-	EAttribute getNamedElement_Name();
 
 	/**
 	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.core.Evaluator <em>Evaluator</em>}'.
@@ -2975,14 +3180,50 @@ public interface CorePackage extends EPackage {
 		EReference MARKED__MARKERS = eINSTANCE.getMarked_Markers();
 
 		/**
-		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.core.impl.ContentImpl <em>Content</em>}' class.
+		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.core.Named <em>Named</em>}' class.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
-		 * @see org.nasdanika.sdk.runtime.models.core.impl.ContentImpl
-		 * @see org.nasdanika.sdk.runtime.models.core.impl.CorePackageImpl#getContent()
+		 * @see org.nasdanika.sdk.runtime.models.core.Named
+		 * @see org.nasdanika.sdk.runtime.models.core.impl.CorePackageImpl#getNamed()
 		 * @generated
 		 */
-		EClass CONTENT = eINSTANCE.getContent();
+		EClass NAMED = eINSTANCE.getNamed();
+
+		/**
+		 * The meta object literal for the '<em><b>Name</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute NAMED__NAME = eINSTANCE.getNamed_Name();
+
+		/**
+		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.core.AbstractDocument <em>Abstract Document</em>}' class.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @see org.nasdanika.sdk.runtime.models.core.AbstractDocument
+		 * @see org.nasdanika.sdk.runtime.models.core.impl.CorePackageImpl#getAbstractDocument()
+		 * @generated
+		 */
+		EClass ABSTRACT_DOCUMENT = eINSTANCE.getAbstractDocument();
+
+		/**
+		 * The meta object literal for the '<em><b>Summary</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute ABSTRACT_DOCUMENT__SUMMARY = eINSTANCE.getAbstractDocument_Summary();
+
+		/**
+		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.core.impl.TextDocumentImpl <em>Text Document</em>}' class.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @see org.nasdanika.sdk.runtime.models.core.impl.TextDocumentImpl
+		 * @see org.nasdanika.sdk.runtime.models.core.impl.CorePackageImpl#getTextDocument()
+		 * @generated
+		 */
+		EClass TEXT_DOCUMENT = eINSTANCE.getTextDocument();
 
 		/**
 		 * The meta object literal for the '<em><b>Content</b></em>' attribute feature.
@@ -2990,7 +3231,7 @@ public interface CorePackage extends EPackage {
 		 * <!-- end-user-doc -->
 		 * @generated
 		 */
-		EAttribute CONTENT__CONTENT = eINSTANCE.getContent_Content();
+		EAttribute TEXT_DOCUMENT__CONTENT = eINSTANCE.getTextDocument_Content();
 
 		/**
 		 * The meta object literal for the '<em><b>Content Ref</b></em>' attribute feature.
@@ -2998,67 +3239,59 @@ public interface CorePackage extends EPackage {
 		 * <!-- end-user-doc -->
 		 * @generated
 		 */
-		EAttribute CONTENT__CONTENT_REF = eINSTANCE.getContent_ContentRef();
+		EAttribute TEXT_DOCUMENT__CONTENT_REF = eINSTANCE.getTextDocument_ContentRef();
 
 		/**
-		 * The meta object literal for the '<em><b>Content Type</b></em>' attribute feature.
+		 * The meta object literal for the '<em><b>Format</b></em>' attribute feature.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
 		 * @generated
 		 */
-		EAttribute CONTENT__CONTENT_TYPE = eINSTANCE.getContent_ContentType();
+		EAttribute TEXT_DOCUMENT__FORMAT = eINSTANCE.getTextDocument_Format();
 
 		/**
-		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.core.impl.SectionReferenceImpl <em>Section Reference</em>}' class.
-		 * <!-- begin-user-doc -->
-		 * <!-- end-user-doc -->
-		 * @see org.nasdanika.sdk.runtime.models.core.impl.SectionReferenceImpl
-		 * @see org.nasdanika.sdk.runtime.models.core.impl.CorePackageImpl#getSectionReference()
-		 * @generated
-		 */
-		EClass SECTION_REFERENCE = eINSTANCE.getSectionReference();
-
-		/**
-		 * The meta object literal for the '<em><b>Title</b></em>' attribute feature.
+		 * The meta object literal for the '<em><b>Get Text</b></em>' operation.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
 		 * @generated
 		 */
-		EAttribute SECTION_REFERENCE__TITLE = eINSTANCE.getSectionReference_Title();
+		EOperation TEXT_DOCUMENT___GET_TEXT = eINSTANCE.getTextDocument__GetText();
 
 		/**
-		 * The meta object literal for the '<em><b>Id</b></em>' attribute feature.
+		 * The meta object literal for the '<em><b>Get Text Format</b></em>' operation.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
 		 * @generated
 		 */
-		EAttribute SECTION_REFERENCE__ID = eINSTANCE.getSectionReference_Id();
+		EOperation TEXT_DOCUMENT___GET_TEXT_FORMAT = eINSTANCE.getTextDocument__GetTextFormat();
 
 		/**
-		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.core.impl.SectionImpl <em>Section</em>}' class.
+		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.core.impl.DocumentReferenceImpl <em>Document Reference</em>}' class.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
-		 * @see org.nasdanika.sdk.runtime.models.core.impl.SectionImpl
-		 * @see org.nasdanika.sdk.runtime.models.core.impl.CorePackageImpl#getSection()
+		 * @see org.nasdanika.sdk.runtime.models.core.impl.DocumentReferenceImpl
+		 * @see org.nasdanika.sdk.runtime.models.core.impl.CorePackageImpl#getDocumentReference()
 		 * @generated
 		 */
-		EClass SECTION = eINSTANCE.getSection();
+		EClass DOCUMENT_REFERENCE = eINSTANCE.getDocumentReference();
 
 		/**
-		 * The meta object literal for the '<em><b>Children</b></em>' containment reference list feature.
-		 * <!-- begin-user-doc -->
-		 * <!-- end-user-doc -->
-		 * @generated
-		 */
-		EReference SECTION__CHILDREN = eINSTANCE.getSection_Children();
-
-		/**
-		 * The meta object literal for the '<em><b>Contents</b></em>' containment reference list feature.
+		 * The meta object literal for the '<em><b>Target</b></em>' reference feature.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
 		 * @generated
 		 */
-		EReference SECTION__CONTENTS = eINSTANCE.getSection_Contents();
+		EReference DOCUMENT_REFERENCE__TARGET = eINSTANCE.getDocumentReference_Target();
+
+		/**
+		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.core.impl.DocumentCatalogImpl <em>Document Catalog</em>}' class.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @see org.nasdanika.sdk.runtime.models.core.impl.DocumentCatalogImpl
+		 * @see org.nasdanika.sdk.runtime.models.core.impl.CorePackageImpl#getDocumentCatalog()
+		 * @generated
+		 */
+		EClass DOCUMENT_CATALOG = eINSTANCE.getDocumentCatalog();
 
 		/**
 		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.core.Documented <em>Documented</em>}' class.
@@ -3071,44 +3304,36 @@ public interface CorePackage extends EPackage {
 		EClass DOCUMENTED = eINSTANCE.getDocumented();
 
 		/**
-		 * The meta object literal for the '<em><b>Documentation</b></em>' attribute feature.
+		 * The meta object literal for the '<em><b>Documentation</b></em>' containment reference feature.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
 		 * @generated
 		 */
-		EAttribute DOCUMENTED__DOCUMENTATION = eINSTANCE.getDocumented_Documentation();
+		EReference DOCUMENTED__DOCUMENTATION = eINSTANCE.getDocumented_Documentation();
 
 		/**
-		 * The meta object literal for the '<em><b>Doc Ref</b></em>' attribute feature.
+		 * The meta object literal for the '<em><b>Documents</b></em>' containment reference list feature.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
 		 * @generated
 		 */
-		EAttribute DOCUMENTED__DOC_REF = eINSTANCE.getDocumented_DocRef();
+		EReference DOCUMENTED__DOCUMENTS = eINSTANCE.getDocumented_Documents();
 
 		/**
-		 * The meta object literal for the '<em><b>Doc Format</b></em>' attribute feature.
+		 * The meta object literal for the '<em><b>Get Documentation Text</b></em>' operation.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
 		 * @generated
 		 */
-		EAttribute DOCUMENTED__DOC_FORMAT = eINSTANCE.getDocumented_DocFormat();
+		EOperation DOCUMENTED___GET_DOCUMENTATION_TEXT = eINSTANCE.getDocumented__GetDocumentationText();
 
 		/**
-		 * The meta object literal for the '<em><b>Doc Contents</b></em>' containment reference list feature.
+		 * The meta object literal for the '<em><b>Set Documentation</b></em>' operation.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
 		 * @generated
 		 */
-		EReference DOCUMENTED__DOC_CONTENTS = eINSTANCE.getDocumented_DocContents();
-
-		/**
-		 * The meta object literal for the '<em><b>Doc Sections</b></em>' containment reference list feature.
-		 * <!-- begin-user-doc -->
-		 * <!-- end-user-doc -->
-		 * @generated
-		 */
-		EReference DOCUMENTED__DOC_SECTIONS = eINSTANCE.getDocumented_DocSections();
+		EOperation DOCUMENTED___SET_DOCUMENTATION__STRING = eINSTANCE.getDocumented__SetDocumentation__String();
 
 		/**
 		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.core.impl.ModelElementImpl <em>Model Element</em>}' class.
@@ -3145,14 +3370,6 @@ public interface CorePackage extends EPackage {
 		 * @generated
 		 */
 		EClass NAMED_ELEMENT = eINSTANCE.getNamedElement();
-
-		/**
-		 * The meta object literal for the '<em><b>Name</b></em>' attribute feature.
-		 * <!-- begin-user-doc -->
-		 * <!-- end-user-doc -->
-		 * @generated
-		 */
-		EAttribute NAMED_ELEMENT__NAME = eINSTANCE.getNamedElement_Name();
 
 		/**
 		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.core.Evaluator <em>Evaluator</em>}' class.

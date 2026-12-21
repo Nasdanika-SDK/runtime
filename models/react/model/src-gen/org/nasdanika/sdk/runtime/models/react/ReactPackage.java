@@ -82,7 +82,7 @@ public interface ReactPackage extends EPackage {
 	int REACT_ELEMENT__ID = TypescriptPackage.TYPE_SCRIPT_ELEMENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -91,40 +91,13 @@ public interface ReactPackage extends EPackage {
 	int REACT_ELEMENT__DOCUMENTATION = TypescriptPackage.TYPE_SCRIPT_ELEMENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int REACT_ELEMENT__DOC_REF = TypescriptPackage.TYPE_SCRIPT_ELEMENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int REACT_ELEMENT__DOC_FORMAT = TypescriptPackage.TYPE_SCRIPT_ELEMENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int REACT_ELEMENT__DOC_CONTENTS = TypescriptPackage.TYPE_SCRIPT_ELEMENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int REACT_ELEMENT__DOC_SECTIONS = TypescriptPackage.TYPE_SCRIPT_ELEMENT__DOC_SECTIONS;
+	int REACT_ELEMENT__DOCUMENTS = TypescriptPackage.TYPE_SCRIPT_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -190,6 +163,24 @@ public interface ReactPackage extends EPackage {
 	int REACT_ELEMENT___GET_REFERRERS__EREFERENCE = TypescriptPackage.TYPE_SCRIPT_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int REACT_ELEMENT___GET_DOCUMENTATION_TEXT = TypescriptPackage.TYPE_SCRIPT_ELEMENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int REACT_ELEMENT___SET_DOCUMENTATION__STRING = TypescriptPackage.TYPE_SCRIPT_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Element</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -218,7 +209,7 @@ public interface ReactPackage extends EPackage {
 	int TSX_MODULE__ID = TypescriptPackage.MODULE__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -227,40 +218,13 @@ public interface ReactPackage extends EPackage {
 	int TSX_MODULE__DOCUMENTATION = TypescriptPackage.MODULE__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int TSX_MODULE__DOC_REF = TypescriptPackage.MODULE__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TSX_MODULE__DOC_FORMAT = TypescriptPackage.MODULE__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TSX_MODULE__DOC_CONTENTS = TypescriptPackage.MODULE__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TSX_MODULE__DOC_SECTIONS = TypescriptPackage.MODULE__DOC_SECTIONS;
+	int TSX_MODULE__DOCUMENTS = TypescriptPackage.MODULE__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -389,6 +353,24 @@ public interface ReactPackage extends EPackage {
 	int TSX_MODULE___GET_REFERRERS__EREFERENCE = TypescriptPackage.MODULE___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TSX_MODULE___GET_DOCUMENTATION_TEXT = TypescriptPackage.MODULE___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TSX_MODULE___SET_DOCUMENTATION__STRING = TypescriptPackage.MODULE___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Tsx Module</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -417,7 +399,7 @@ public interface ReactPackage extends EPackage {
 	int COMPONENT_DECLARATION__ID = TypescriptPackage.FUNCTION_DECLARATION__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -426,40 +408,13 @@ public interface ReactPackage extends EPackage {
 	int COMPONENT_DECLARATION__DOCUMENTATION = TypescriptPackage.FUNCTION_DECLARATION__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int COMPONENT_DECLARATION__DOC_REF = TypescriptPackage.FUNCTION_DECLARATION__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int COMPONENT_DECLARATION__DOC_FORMAT = TypescriptPackage.FUNCTION_DECLARATION__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int COMPONENT_DECLARATION__DOC_CONTENTS = TypescriptPackage.FUNCTION_DECLARATION__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int COMPONENT_DECLARATION__DOC_SECTIONS = TypescriptPackage.FUNCTION_DECLARATION__DOC_SECTIONS;
+	int COMPONENT_DECLARATION__DOCUMENTS = TypescriptPackage.FUNCTION_DECLARATION__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -633,6 +588,24 @@ public interface ReactPackage extends EPackage {
 	int COMPONENT_DECLARATION___GET_REFERRERS__EREFERENCE = TypescriptPackage.FUNCTION_DECLARATION___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int COMPONENT_DECLARATION___GET_DOCUMENTATION_TEXT = TypescriptPackage.FUNCTION_DECLARATION___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int COMPONENT_DECLARATION___SET_DOCUMENTATION__STRING = TypescriptPackage.FUNCTION_DECLARATION___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Component Declaration</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -661,7 +634,7 @@ public interface ReactPackage extends EPackage {
 	int JSX_BLOCK__ID = TypescriptPackage.CODE_BLOCK__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -670,40 +643,13 @@ public interface ReactPackage extends EPackage {
 	int JSX_BLOCK__DOCUMENTATION = TypescriptPackage.CODE_BLOCK__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int JSX_BLOCK__DOC_REF = TypescriptPackage.CODE_BLOCK__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JSX_BLOCK__DOC_FORMAT = TypescriptPackage.CODE_BLOCK__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JSX_BLOCK__DOC_CONTENTS = TypescriptPackage.CODE_BLOCK__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JSX_BLOCK__DOC_SECTIONS = TypescriptPackage.CODE_BLOCK__DOC_SECTIONS;
+	int JSX_BLOCK__DOCUMENTS = TypescriptPackage.CODE_BLOCK__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -796,6 +742,24 @@ public interface ReactPackage extends EPackage {
 	int JSX_BLOCK___GET_REFERRERS__EREFERENCE = TypescriptPackage.CODE_BLOCK___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int JSX_BLOCK___GET_DOCUMENTATION_TEXT = TypescriptPackage.CODE_BLOCK___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int JSX_BLOCK___SET_DOCUMENTATION__STRING = TypescriptPackage.CODE_BLOCK___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Jsx Block</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -824,7 +788,7 @@ public interface ReactPackage extends EPackage {
 	int HOOK__ID = REACT_ELEMENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -833,40 +797,13 @@ public interface ReactPackage extends EPackage {
 	int HOOK__DOCUMENTATION = REACT_ELEMENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int HOOK__DOC_REF = REACT_ELEMENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int HOOK__DOC_FORMAT = REACT_ELEMENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int HOOK__DOC_CONTENTS = REACT_ELEMENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int HOOK__DOC_SECTIONS = REACT_ELEMENT__DOC_SECTIONS;
+	int HOOK__DOCUMENTS = REACT_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -941,6 +878,24 @@ public interface ReactPackage extends EPackage {
 	int HOOK___GET_REFERRERS__EREFERENCE = REACT_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int HOOK___GET_DOCUMENTATION_TEXT = REACT_ELEMENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int HOOK___SET_DOCUMENTATION__STRING = REACT_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Hook</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -969,7 +924,7 @@ public interface ReactPackage extends EPackage {
 	int STATE_HOOK__ID = HOOK__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -978,40 +933,13 @@ public interface ReactPackage extends EPackage {
 	int STATE_HOOK__DOCUMENTATION = HOOK__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int STATE_HOOK__DOC_REF = HOOK__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int STATE_HOOK__DOC_FORMAT = HOOK__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int STATE_HOOK__DOC_CONTENTS = HOOK__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int STATE_HOOK__DOC_SECTIONS = HOOK__DOC_SECTIONS;
+	int STATE_HOOK__DOCUMENTS = HOOK__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1104,6 +1032,24 @@ public interface ReactPackage extends EPackage {
 	int STATE_HOOK___GET_REFERRERS__EREFERENCE = HOOK___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int STATE_HOOK___GET_DOCUMENTATION_TEXT = HOOK___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int STATE_HOOK___SET_DOCUMENTATION__STRING = HOOK___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>State Hook</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1132,7 +1078,7 @@ public interface ReactPackage extends EPackage {
 	int EFFECT_HOOK__ID = HOOK__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1141,40 +1087,13 @@ public interface ReactPackage extends EPackage {
 	int EFFECT_HOOK__DOCUMENTATION = HOOK__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int EFFECT_HOOK__DOC_REF = HOOK__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int EFFECT_HOOK__DOC_FORMAT = HOOK__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int EFFECT_HOOK__DOC_CONTENTS = HOOK__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int EFFECT_HOOK__DOC_SECTIONS = HOOK__DOC_SECTIONS;
+	int EFFECT_HOOK__DOCUMENTS = HOOK__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1285,6 +1204,24 @@ public interface ReactPackage extends EPackage {
 	int EFFECT_HOOK___GET_REFERRERS__EREFERENCE = HOOK___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int EFFECT_HOOK___GET_DOCUMENTATION_TEXT = HOOK___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int EFFECT_HOOK___SET_DOCUMENTATION__STRING = HOOK___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Effect Hook</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1313,7 +1250,7 @@ public interface ReactPackage extends EPackage {
 	int MEMO_HOOK__ID = HOOK__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1322,40 +1259,13 @@ public interface ReactPackage extends EPackage {
 	int MEMO_HOOK__DOCUMENTATION = HOOK__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int MEMO_HOOK__DOC_REF = HOOK__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int MEMO_HOOK__DOC_FORMAT = HOOK__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int MEMO_HOOK__DOC_CONTENTS = HOOK__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int MEMO_HOOK__DOC_SECTIONS = HOOK__DOC_SECTIONS;
+	int MEMO_HOOK__DOCUMENTS = HOOK__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1457,6 +1367,24 @@ public interface ReactPackage extends EPackage {
 	int MEMO_HOOK___GET_REFERRERS__EREFERENCE = HOOK___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MEMO_HOOK___GET_DOCUMENTATION_TEXT = HOOK___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MEMO_HOOK___SET_DOCUMENTATION__STRING = HOOK___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Memo Hook</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1485,7 +1413,7 @@ public interface ReactPackage extends EPackage {
 	int CONTEXT_HOOK__ID = HOOK__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1494,40 +1422,13 @@ public interface ReactPackage extends EPackage {
 	int CONTEXT_HOOK__DOCUMENTATION = HOOK__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int CONTEXT_HOOK__DOC_REF = HOOK__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CONTEXT_HOOK__DOC_FORMAT = HOOK__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CONTEXT_HOOK__DOC_CONTENTS = HOOK__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CONTEXT_HOOK__DOC_SECTIONS = HOOK__DOC_SECTIONS;
+	int CONTEXT_HOOK__DOCUMENTS = HOOK__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1611,6 +1512,24 @@ public interface ReactPackage extends EPackage {
 	int CONTEXT_HOOK___GET_REFERRERS__EREFERENCE = HOOK___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONTEXT_HOOK___GET_DOCUMENTATION_TEXT = HOOK___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONTEXT_HOOK___SET_DOCUMENTATION__STRING = HOOK___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Context Hook</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1639,7 +1558,7 @@ public interface ReactPackage extends EPackage {
 	int REF_HOOK__ID = HOOK__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1648,40 +1567,13 @@ public interface ReactPackage extends EPackage {
 	int REF_HOOK__DOCUMENTATION = HOOK__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int REF_HOOK__DOC_REF = HOOK__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int REF_HOOK__DOC_FORMAT = HOOK__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int REF_HOOK__DOC_CONTENTS = HOOK__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int REF_HOOK__DOC_SECTIONS = HOOK__DOC_SECTIONS;
+	int REF_HOOK__DOCUMENTS = HOOK__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1774,6 +1666,24 @@ public interface ReactPackage extends EPackage {
 	int REF_HOOK___GET_REFERRERS__EREFERENCE = HOOK___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int REF_HOOK___GET_DOCUMENTATION_TEXT = HOOK___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int REF_HOOK___SET_DOCUMENTATION__STRING = HOOK___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Ref Hook</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1802,7 +1712,7 @@ public interface ReactPackage extends EPackage {
 	int OPAQUE_HOOK__ID = HOOK__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1811,40 +1721,13 @@ public interface ReactPackage extends EPackage {
 	int OPAQUE_HOOK__DOCUMENTATION = HOOK__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int OPAQUE_HOOK__DOC_REF = HOOK__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int OPAQUE_HOOK__DOC_FORMAT = HOOK__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int OPAQUE_HOOK__DOC_CONTENTS = HOOK__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int OPAQUE_HOOK__DOC_SECTIONS = HOOK__DOC_SECTIONS;
+	int OPAQUE_HOOK__DOCUMENTS = HOOK__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1937,6 +1820,24 @@ public interface ReactPackage extends EPackage {
 	int OPAQUE_HOOK___GET_REFERRERS__EREFERENCE = HOOK___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPAQUE_HOOK___GET_DOCUMENTATION_TEXT = HOOK___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPAQUE_HOOK___SET_DOCUMENTATION__STRING = HOOK___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Opaque Hook</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1965,7 +1866,7 @@ public interface ReactPackage extends EPackage {
 	int CONTEXT_DECLARATION__ID = TypescriptPackage.DECLARATION__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1974,40 +1875,13 @@ public interface ReactPackage extends EPackage {
 	int CONTEXT_DECLARATION__DOCUMENTATION = TypescriptPackage.DECLARATION__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int CONTEXT_DECLARATION__DOC_REF = TypescriptPackage.DECLARATION__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CONTEXT_DECLARATION__DOC_FORMAT = TypescriptPackage.DECLARATION__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CONTEXT_DECLARATION__DOC_CONTENTS = TypescriptPackage.DECLARATION__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CONTEXT_DECLARATION__DOC_SECTIONS = TypescriptPackage.DECLARATION__DOC_SECTIONS;
+	int CONTEXT_DECLARATION__DOCUMENTS = TypescriptPackage.DECLARATION__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -2109,6 +1983,24 @@ public interface ReactPackage extends EPackage {
 	int CONTEXT_DECLARATION___GET_REFERRERS__EREFERENCE = TypescriptPackage.DECLARATION___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONTEXT_DECLARATION___GET_DOCUMENTATION_TEXT = TypescriptPackage.DECLARATION___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONTEXT_DECLARATION___SET_DOCUMENTATION__STRING = TypescriptPackage.DECLARATION___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Context Declaration</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2137,7 +2029,7 @@ public interface ReactPackage extends EPackage {
 	int JSX_NODE__ID = REACT_ELEMENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -2146,40 +2038,13 @@ public interface ReactPackage extends EPackage {
 	int JSX_NODE__DOCUMENTATION = REACT_ELEMENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int JSX_NODE__DOC_REF = REACT_ELEMENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JSX_NODE__DOC_FORMAT = REACT_ELEMENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JSX_NODE__DOC_CONTENTS = REACT_ELEMENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JSX_NODE__DOC_SECTIONS = REACT_ELEMENT__DOC_SECTIONS;
+	int JSX_NODE__DOCUMENTS = REACT_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -2245,6 +2110,24 @@ public interface ReactPackage extends EPackage {
 	int JSX_NODE___GET_REFERRERS__EREFERENCE = REACT_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int JSX_NODE___GET_DOCUMENTATION_TEXT = REACT_ELEMENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int JSX_NODE___SET_DOCUMENTATION__STRING = REACT_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Jsx Node</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2273,7 +2156,7 @@ public interface ReactPackage extends EPackage {
 	int JSX_CONTAINER__ID = JSX_NODE__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -2282,40 +2165,13 @@ public interface ReactPackage extends EPackage {
 	int JSX_CONTAINER__DOCUMENTATION = JSX_NODE__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int JSX_CONTAINER__DOC_REF = JSX_NODE__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JSX_CONTAINER__DOC_FORMAT = JSX_NODE__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JSX_CONTAINER__DOC_CONTENTS = JSX_NODE__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JSX_CONTAINER__DOC_SECTIONS = JSX_NODE__DOC_SECTIONS;
+	int JSX_CONTAINER__DOCUMENTS = JSX_NODE__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -2390,6 +2246,24 @@ public interface ReactPackage extends EPackage {
 	int JSX_CONTAINER___GET_REFERRERS__EREFERENCE = JSX_NODE___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int JSX_CONTAINER___GET_DOCUMENTATION_TEXT = JSX_NODE___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int JSX_CONTAINER___SET_DOCUMENTATION__STRING = JSX_NODE___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Jsx Container</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2418,7 +2292,7 @@ public interface ReactPackage extends EPackage {
 	int JSX_ELEMENT__ID = JSX_CONTAINER__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -2427,40 +2301,13 @@ public interface ReactPackage extends EPackage {
 	int JSX_ELEMENT__DOCUMENTATION = JSX_CONTAINER__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int JSX_ELEMENT__DOC_REF = JSX_CONTAINER__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JSX_ELEMENT__DOC_FORMAT = JSX_CONTAINER__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JSX_ELEMENT__DOC_CONTENTS = JSX_CONTAINER__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JSX_ELEMENT__DOC_SECTIONS = JSX_CONTAINER__DOC_SECTIONS;
+	int JSX_ELEMENT__DOCUMENTS = JSX_CONTAINER__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -2562,6 +2409,24 @@ public interface ReactPackage extends EPackage {
 	int JSX_ELEMENT___GET_REFERRERS__EREFERENCE = JSX_CONTAINER___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int JSX_ELEMENT___GET_DOCUMENTATION_TEXT = JSX_CONTAINER___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int JSX_ELEMENT___SET_DOCUMENTATION__STRING = JSX_CONTAINER___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Jsx Element</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2590,7 +2455,7 @@ public interface ReactPackage extends EPackage {
 	int JSX_FRAGMENT__ID = JSX_CONTAINER__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -2599,40 +2464,13 @@ public interface ReactPackage extends EPackage {
 	int JSX_FRAGMENT__DOCUMENTATION = JSX_CONTAINER__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int JSX_FRAGMENT__DOC_REF = JSX_CONTAINER__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JSX_FRAGMENT__DOC_FORMAT = JSX_CONTAINER__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JSX_FRAGMENT__DOC_CONTENTS = JSX_CONTAINER__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JSX_FRAGMENT__DOC_SECTIONS = JSX_CONTAINER__DOC_SECTIONS;
+	int JSX_FRAGMENT__DOCUMENTS = JSX_CONTAINER__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -2707,6 +2545,24 @@ public interface ReactPackage extends EPackage {
 	int JSX_FRAGMENT___GET_REFERRERS__EREFERENCE = JSX_CONTAINER___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int JSX_FRAGMENT___GET_DOCUMENTATION_TEXT = JSX_CONTAINER___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int JSX_FRAGMENT___SET_DOCUMENTATION__STRING = JSX_CONTAINER___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Jsx Fragment</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2735,7 +2591,7 @@ public interface ReactPackage extends EPackage {
 	int JSX_TEXT__ID = JSX_NODE__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -2744,40 +2600,13 @@ public interface ReactPackage extends EPackage {
 	int JSX_TEXT__DOCUMENTATION = JSX_NODE__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int JSX_TEXT__DOC_REF = JSX_NODE__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JSX_TEXT__DOC_FORMAT = JSX_NODE__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JSX_TEXT__DOC_CONTENTS = JSX_NODE__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JSX_TEXT__DOC_SECTIONS = JSX_NODE__DOC_SECTIONS;
+	int JSX_TEXT__DOCUMENTS = JSX_NODE__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -2852,6 +2681,24 @@ public interface ReactPackage extends EPackage {
 	int JSX_TEXT___GET_REFERRERS__EREFERENCE = JSX_NODE___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int JSX_TEXT___GET_DOCUMENTATION_TEXT = JSX_NODE___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int JSX_TEXT___SET_DOCUMENTATION__STRING = JSX_NODE___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Jsx Text</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2880,7 +2727,7 @@ public interface ReactPackage extends EPackage {
 	int JSX_EXPRESSION__ID = JSX_NODE__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -2889,40 +2736,13 @@ public interface ReactPackage extends EPackage {
 	int JSX_EXPRESSION__DOCUMENTATION = JSX_NODE__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int JSX_EXPRESSION__DOC_REF = JSX_NODE__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JSX_EXPRESSION__DOC_FORMAT = JSX_NODE__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JSX_EXPRESSION__DOC_CONTENTS = JSX_NODE__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JSX_EXPRESSION__DOC_SECTIONS = JSX_NODE__DOC_SECTIONS;
+	int JSX_EXPRESSION__DOCUMENTS = JSX_NODE__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -2997,6 +2817,24 @@ public interface ReactPackage extends EPackage {
 	int JSX_EXPRESSION___GET_REFERRERS__EREFERENCE = JSX_NODE___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int JSX_EXPRESSION___GET_DOCUMENTATION_TEXT = JSX_NODE___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int JSX_EXPRESSION___SET_DOCUMENTATION__STRING = JSX_NODE___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Jsx Expression</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3025,7 +2863,7 @@ public interface ReactPackage extends EPackage {
 	int JSX_CONDITIONAL__ID = JSX_NODE__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -3034,40 +2872,13 @@ public interface ReactPackage extends EPackage {
 	int JSX_CONDITIONAL__DOCUMENTATION = JSX_NODE__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int JSX_CONDITIONAL__DOC_REF = JSX_NODE__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JSX_CONDITIONAL__DOC_FORMAT = JSX_NODE__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JSX_CONDITIONAL__DOC_CONTENTS = JSX_NODE__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JSX_CONDITIONAL__DOC_SECTIONS = JSX_NODE__DOC_SECTIONS;
+	int JSX_CONDITIONAL__DOCUMENTS = JSX_NODE__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -3160,6 +2971,24 @@ public interface ReactPackage extends EPackage {
 	int JSX_CONDITIONAL___GET_REFERRERS__EREFERENCE = JSX_NODE___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int JSX_CONDITIONAL___GET_DOCUMENTATION_TEXT = JSX_NODE___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int JSX_CONDITIONAL___SET_DOCUMENTATION__STRING = JSX_NODE___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Jsx Conditional</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3188,7 +3017,7 @@ public interface ReactPackage extends EPackage {
 	int JSX_ITERATOR__ID = JSX_NODE__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -3197,40 +3026,13 @@ public interface ReactPackage extends EPackage {
 	int JSX_ITERATOR__DOCUMENTATION = JSX_NODE__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int JSX_ITERATOR__DOC_REF = JSX_NODE__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JSX_ITERATOR__DOC_FORMAT = JSX_NODE__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JSX_ITERATOR__DOC_CONTENTS = JSX_NODE__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JSX_ITERATOR__DOC_SECTIONS = JSX_NODE__DOC_SECTIONS;
+	int JSX_ITERATOR__DOCUMENTS = JSX_NODE__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -3332,6 +3134,24 @@ public interface ReactPackage extends EPackage {
 	int JSX_ITERATOR___GET_REFERRERS__EREFERENCE = JSX_NODE___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int JSX_ITERATOR___GET_DOCUMENTATION_TEXT = JSX_NODE___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int JSX_ITERATOR___SET_DOCUMENTATION__STRING = JSX_NODE___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Jsx Iterator</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3360,7 +3180,7 @@ public interface ReactPackage extends EPackage {
 	int CONTEXT_PROVIDER__ID = JSX_CONTAINER__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -3369,40 +3189,13 @@ public interface ReactPackage extends EPackage {
 	int CONTEXT_PROVIDER__DOCUMENTATION = JSX_CONTAINER__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int CONTEXT_PROVIDER__DOC_REF = JSX_CONTAINER__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CONTEXT_PROVIDER__DOC_FORMAT = JSX_CONTAINER__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CONTEXT_PROVIDER__DOC_CONTENTS = JSX_CONTAINER__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CONTEXT_PROVIDER__DOC_SECTIONS = JSX_CONTAINER__DOC_SECTIONS;
+	int CONTEXT_PROVIDER__DOCUMENTS = JSX_CONTAINER__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -3495,6 +3288,24 @@ public interface ReactPackage extends EPackage {
 	int CONTEXT_PROVIDER___GET_REFERRERS__EREFERENCE = JSX_CONTAINER___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONTEXT_PROVIDER___GET_DOCUMENTATION_TEXT = JSX_CONTAINER___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONTEXT_PROVIDER___SET_DOCUMENTATION__STRING = JSX_CONTAINER___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Context Provider</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3523,7 +3334,7 @@ public interface ReactPackage extends EPackage {
 	int OPAQUE_JSX__ID = JSX_NODE__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -3532,40 +3343,13 @@ public interface ReactPackage extends EPackage {
 	int OPAQUE_JSX__DOCUMENTATION = JSX_NODE__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int OPAQUE_JSX__DOC_REF = JSX_NODE__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int OPAQUE_JSX__DOC_FORMAT = JSX_NODE__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int OPAQUE_JSX__DOC_CONTENTS = JSX_NODE__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int OPAQUE_JSX__DOC_SECTIONS = JSX_NODE__DOC_SECTIONS;
+	int OPAQUE_JSX__DOCUMENTS = JSX_NODE__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -3649,6 +3433,24 @@ public interface ReactPackage extends EPackage {
 	int OPAQUE_JSX___GET_REFERRERS__EREFERENCE = JSX_NODE___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPAQUE_JSX___GET_DOCUMENTATION_TEXT = JSX_NODE___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPAQUE_JSX___SET_DOCUMENTATION__STRING = JSX_NODE___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Opaque Jsx</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3677,7 +3479,7 @@ public interface ReactPackage extends EPackage {
 	int INTRINSIC__ID = JSX_CONTAINER__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -3686,40 +3488,13 @@ public interface ReactPackage extends EPackage {
 	int INTRINSIC__DOCUMENTATION = JSX_CONTAINER__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int INTRINSIC__DOC_REF = JSX_CONTAINER__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int INTRINSIC__DOC_FORMAT = JSX_CONTAINER__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int INTRINSIC__DOC_CONTENTS = JSX_CONTAINER__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int INTRINSIC__DOC_SECTIONS = JSX_CONTAINER__DOC_SECTIONS;
+	int INTRINSIC__DOCUMENTS = JSX_CONTAINER__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -3812,6 +3587,24 @@ public interface ReactPackage extends EPackage {
 	int INTRINSIC___GET_REFERRERS__EREFERENCE = JSX_CONTAINER___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INTRINSIC___GET_DOCUMENTATION_TEXT = JSX_CONTAINER___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INTRINSIC___SET_DOCUMENTATION__STRING = JSX_CONTAINER___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Intrinsic</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3886,7 +3679,7 @@ public interface ReactPackage extends EPackage {
 	int LIBRARY_COMPONENT__ID = JSX_CONTAINER__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -3895,40 +3688,13 @@ public interface ReactPackage extends EPackage {
 	int LIBRARY_COMPONENT__DOCUMENTATION = JSX_CONTAINER__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int LIBRARY_COMPONENT__DOC_REF = JSX_CONTAINER__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int LIBRARY_COMPONENT__DOC_FORMAT = JSX_CONTAINER__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int LIBRARY_COMPONENT__DOC_CONTENTS = JSX_CONTAINER__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int LIBRARY_COMPONENT__DOC_SECTIONS = JSX_CONTAINER__DOC_SECTIONS;
+	int LIBRARY_COMPONENT__DOCUMENTS = JSX_CONTAINER__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -4012,6 +3778,24 @@ public interface ReactPackage extends EPackage {
 	int LIBRARY_COMPONENT___GET_REFERRERS__EREFERENCE = JSX_CONTAINER___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LIBRARY_COMPONENT___GET_DOCUMENTATION_TEXT = JSX_CONTAINER___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LIBRARY_COMPONENT___SET_DOCUMENTATION__STRING = JSX_CONTAINER___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Library Component</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -4040,7 +3824,7 @@ public interface ReactPackage extends EPackage {
 	int LIBRARY_HOOK__ID = HOOK__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -4049,40 +3833,13 @@ public interface ReactPackage extends EPackage {
 	int LIBRARY_HOOK__DOCUMENTATION = HOOK__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int LIBRARY_HOOK__DOC_REF = HOOK__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int LIBRARY_HOOK__DOC_FORMAT = HOOK__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int LIBRARY_HOOK__DOC_CONTENTS = HOOK__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int LIBRARY_HOOK__DOC_SECTIONS = HOOK__DOC_SECTIONS;
+	int LIBRARY_HOOK__DOCUMENTS = HOOK__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -4157,6 +3914,24 @@ public interface ReactPackage extends EPackage {
 	int LIBRARY_HOOK___GET_REFERRERS__EREFERENCE = HOOK___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LIBRARY_HOOK___GET_DOCUMENTATION_TEXT = HOOK___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LIBRARY_HOOK___SET_DOCUMENTATION__STRING = HOOK___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Library Hook</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -4185,7 +3960,7 @@ public interface ReactPackage extends EPackage {
 	int VALUE_BLOCK__ID = TypescriptPackage.CODE_BLOCK__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -4194,40 +3969,13 @@ public interface ReactPackage extends EPackage {
 	int VALUE_BLOCK__DOCUMENTATION = TypescriptPackage.CODE_BLOCK__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int VALUE_BLOCK__DOC_REF = TypescriptPackage.CODE_BLOCK__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int VALUE_BLOCK__DOC_FORMAT = TypescriptPackage.CODE_BLOCK__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int VALUE_BLOCK__DOC_CONTENTS = TypescriptPackage.CODE_BLOCK__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int VALUE_BLOCK__DOC_SECTIONS = TypescriptPackage.CODE_BLOCK__DOC_SECTIONS;
+	int VALUE_BLOCK__DOCUMENTS = TypescriptPackage.CODE_BLOCK__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -4320,6 +4068,24 @@ public interface ReactPackage extends EPackage {
 	int VALUE_BLOCK___GET_REFERRERS__EREFERENCE = TypescriptPackage.CODE_BLOCK___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int VALUE_BLOCK___GET_DOCUMENTATION_TEXT = TypescriptPackage.CODE_BLOCK___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int VALUE_BLOCK___SET_DOCUMENTATION__STRING = TypescriptPackage.CODE_BLOCK___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Value Block</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -4348,7 +4114,7 @@ public interface ReactPackage extends EPackage {
 	int JSX_ATTRIBUTE__ID = REACT_ELEMENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -4357,40 +4123,13 @@ public interface ReactPackage extends EPackage {
 	int JSX_ATTRIBUTE__DOCUMENTATION = REACT_ELEMENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int JSX_ATTRIBUTE__DOC_REF = REACT_ELEMENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JSX_ATTRIBUTE__DOC_FORMAT = REACT_ELEMENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JSX_ATTRIBUTE__DOC_CONTENTS = REACT_ELEMENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int JSX_ATTRIBUTE__DOC_SECTIONS = REACT_ELEMENT__DOC_SECTIONS;
+	int JSX_ATTRIBUTE__DOCUMENTS = REACT_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -4465,6 +4204,24 @@ public interface ReactPackage extends EPackage {
 	int JSX_ATTRIBUTE___GET_REFERRERS__EREFERENCE = REACT_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int JSX_ATTRIBUTE___GET_DOCUMENTATION_TEXT = REACT_ELEMENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int JSX_ATTRIBUTE___SET_DOCUMENTATION__STRING = REACT_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Jsx Attribute</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -4493,7 +4250,7 @@ public interface ReactPackage extends EPackage {
 	int LITERAL_ATTRIBUTE__ID = JSX_ATTRIBUTE__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -4502,40 +4259,13 @@ public interface ReactPackage extends EPackage {
 	int LITERAL_ATTRIBUTE__DOCUMENTATION = JSX_ATTRIBUTE__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int LITERAL_ATTRIBUTE__DOC_REF = JSX_ATTRIBUTE__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int LITERAL_ATTRIBUTE__DOC_FORMAT = JSX_ATTRIBUTE__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int LITERAL_ATTRIBUTE__DOC_CONTENTS = JSX_ATTRIBUTE__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int LITERAL_ATTRIBUTE__DOC_SECTIONS = JSX_ATTRIBUTE__DOC_SECTIONS;
+	int LITERAL_ATTRIBUTE__DOCUMENTS = JSX_ATTRIBUTE__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -4619,6 +4349,24 @@ public interface ReactPackage extends EPackage {
 	int LITERAL_ATTRIBUTE___GET_REFERRERS__EREFERENCE = JSX_ATTRIBUTE___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LITERAL_ATTRIBUTE___GET_DOCUMENTATION_TEXT = JSX_ATTRIBUTE___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LITERAL_ATTRIBUTE___SET_DOCUMENTATION__STRING = JSX_ATTRIBUTE___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Literal Attribute</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -4647,7 +4395,7 @@ public interface ReactPackage extends EPackage {
 	int EXPRESSION_ATTRIBUTE__ID = JSX_ATTRIBUTE__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -4656,40 +4404,13 @@ public interface ReactPackage extends EPackage {
 	int EXPRESSION_ATTRIBUTE__DOCUMENTATION = JSX_ATTRIBUTE__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int EXPRESSION_ATTRIBUTE__DOC_REF = JSX_ATTRIBUTE__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int EXPRESSION_ATTRIBUTE__DOC_FORMAT = JSX_ATTRIBUTE__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int EXPRESSION_ATTRIBUTE__DOC_CONTENTS = JSX_ATTRIBUTE__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int EXPRESSION_ATTRIBUTE__DOC_SECTIONS = JSX_ATTRIBUTE__DOC_SECTIONS;
+	int EXPRESSION_ATTRIBUTE__DOCUMENTS = JSX_ATTRIBUTE__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -4773,6 +4494,24 @@ public interface ReactPackage extends EPackage {
 	int EXPRESSION_ATTRIBUTE___GET_REFERRERS__EREFERENCE = JSX_ATTRIBUTE___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int EXPRESSION_ATTRIBUTE___GET_DOCUMENTATION_TEXT = JSX_ATTRIBUTE___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int EXPRESSION_ATTRIBUTE___SET_DOCUMENTATION__STRING = JSX_ATTRIBUTE___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Expression Attribute</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -4801,7 +4540,7 @@ public interface ReactPackage extends EPackage {
 	int EVENT_ATTRIBUTE__ID = JSX_ATTRIBUTE__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -4810,40 +4549,13 @@ public interface ReactPackage extends EPackage {
 	int EVENT_ATTRIBUTE__DOCUMENTATION = JSX_ATTRIBUTE__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int EVENT_ATTRIBUTE__DOC_REF = JSX_ATTRIBUTE__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int EVENT_ATTRIBUTE__DOC_FORMAT = JSX_ATTRIBUTE__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int EVENT_ATTRIBUTE__DOC_CONTENTS = JSX_ATTRIBUTE__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int EVENT_ATTRIBUTE__DOC_SECTIONS = JSX_ATTRIBUTE__DOC_SECTIONS;
+	int EVENT_ATTRIBUTE__DOCUMENTS = JSX_ATTRIBUTE__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -4927,6 +4639,24 @@ public interface ReactPackage extends EPackage {
 	int EVENT_ATTRIBUTE___GET_REFERRERS__EREFERENCE = JSX_ATTRIBUTE___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int EVENT_ATTRIBUTE___GET_DOCUMENTATION_TEXT = JSX_ATTRIBUTE___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int EVENT_ATTRIBUTE___SET_DOCUMENTATION__STRING = JSX_ATTRIBUTE___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Event Attribute</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -4955,7 +4685,7 @@ public interface ReactPackage extends EPackage {
 	int SPREAD_ATTRIBUTE__ID = JSX_ATTRIBUTE__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -4964,40 +4694,13 @@ public interface ReactPackage extends EPackage {
 	int SPREAD_ATTRIBUTE__DOCUMENTATION = JSX_ATTRIBUTE__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int SPREAD_ATTRIBUTE__DOC_REF = JSX_ATTRIBUTE__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SPREAD_ATTRIBUTE__DOC_FORMAT = JSX_ATTRIBUTE__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SPREAD_ATTRIBUTE__DOC_CONTENTS = JSX_ATTRIBUTE__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SPREAD_ATTRIBUTE__DOC_SECTIONS = JSX_ATTRIBUTE__DOC_SECTIONS;
+	int SPREAD_ATTRIBUTE__DOCUMENTS = JSX_ATTRIBUTE__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -5079,6 +4782,24 @@ public interface ReactPackage extends EPackage {
 	 * @ordered
 	 */
 	int SPREAD_ATTRIBUTE___GET_REFERRERS__EREFERENCE = JSX_ATTRIBUTE___GET_REFERRERS__EREFERENCE;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SPREAD_ATTRIBUTE___GET_DOCUMENTATION_TEXT = JSX_ATTRIBUTE___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SPREAD_ATTRIBUTE___SET_DOCUMENTATION__STRING = JSX_ATTRIBUTE___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Spread Attribute</em>' class.

@@ -66,8 +66,8 @@ public class IamFactoryImpl extends EFactoryImpl implements IamFactory {
 			case IamPackage.REALM: return createRealm();
 			case IamPackage.ACCESS_CONTROL_ENTRY: return createAccessControlEntry();
 			case IamPackage.PERMISSION: return createPermission();
-			case IamPackage.CONTENT: return createContent();
-			case IamPackage.SECTION: return createSection();
+			case IamPackage.TEXT_DOCUMENT: return createTextDocument();
+			case IamPackage.DOCUMENT_CATALOG: return createDocumentCatalog();
 			default:
 				throw new IllegalArgumentException("The class '" + eClass.getName() + "' is not a valid classifier");
 		}
@@ -198,9 +198,9 @@ public class IamFactoryImpl extends EFactoryImpl implements IamFactory {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public Content createContent() {
-		ContentImpl content = new ContentImpl();
-		return content;
+	public TextDocument createTextDocument() {
+		TextDocumentImpl textDocument = new TextDocumentImpl();
+		return textDocument;
 	}
 
 	/**
@@ -208,9 +208,9 @@ public class IamFactoryImpl extends EFactoryImpl implements IamFactory {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public Section createSection() {
-		SectionImpl section = new SectionImpl();
-		return section;
+	public DocumentCatalog createDocumentCatalog() {
+		DocumentCatalogImpl documentCatalog = new DocumentCatalogImpl();
+		return documentCatalog;
 	}
 
 	/**

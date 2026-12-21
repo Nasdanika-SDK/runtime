@@ -13,6 +13,9 @@ import org.eclipse.emf.ecore.InternalEObject;
 
 import org.eclipse.emf.ecore.util.InternalEList;
 
+import org.nasdanika.sdk.runtime.models.core.AbstractDocument;
+import org.nasdanika.sdk.runtime.models.core.CorePackage;
+
 import org.nasdanika.sdk.runtime.models.core.document.Document;
 import org.nasdanika.sdk.runtime.models.core.document.DocumentPackage;
 import org.nasdanika.sdk.runtime.models.core.document.Frame;
@@ -27,12 +30,23 @@ import org.nasdanika.sdk.runtime.models.core.enterprise.impl.ViewImpl;
  * The following features are implemented:
  * </p>
  * <ul>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.core.document.impl.DocumentImpl#getSummary <em>Summary</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.document.impl.DocumentImpl#getFrames <em>Frames</em>}</li>
  * </ul>
  *
  * @generated
  */
 public class DocumentImpl extends ViewImpl implements Document {
+	/**
+	 * The default value of the '{@link #getSummary() <em>Summary</em>}' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see #getSummary()
+	 * @generated
+	 * @ordered
+	 */
+	protected static final String SUMMARY_EDEFAULT = null;
+
 	/**
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -50,6 +64,24 @@ public class DocumentImpl extends ViewImpl implements Document {
 	@Override
 	protected EClass eStaticClass() {
 		return DocumentPackage.Literals.DOCUMENT;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public String getSummary() {
+		return (String)eDynamicGet(DocumentPackage.DOCUMENT__SUMMARY, CorePackage.Literals.ABSTRACT_DOCUMENT__SUMMARY, true, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public void setSummary(String newSummary) {
+		eDynamicSet(DocumentPackage.DOCUMENT__SUMMARY, CorePackage.Literals.ABSTRACT_DOCUMENT__SUMMARY, newSummary);
 	}
 
 	/**
@@ -84,6 +116,8 @@ public class DocumentImpl extends ViewImpl implements Document {
 	@Override
 	public Object eGet(int featureID, boolean resolve, boolean coreType) {
 		switch (featureID) {
+			case DocumentPackage.DOCUMENT__SUMMARY:
+				return getSummary();
 			case DocumentPackage.DOCUMENT__FRAMES:
 				return getFrames();
 		}
@@ -99,6 +133,9 @@ public class DocumentImpl extends ViewImpl implements Document {
 	@Override
 	public void eSet(int featureID, Object newValue) {
 		switch (featureID) {
+			case DocumentPackage.DOCUMENT__SUMMARY:
+				setSummary((String)newValue);
+				return;
 			case DocumentPackage.DOCUMENT__FRAMES:
 				getFrames().clear();
 				getFrames().addAll((Collection<? extends Frame>)newValue);
@@ -115,6 +152,9 @@ public class DocumentImpl extends ViewImpl implements Document {
 	@Override
 	public void eUnset(int featureID) {
 		switch (featureID) {
+			case DocumentPackage.DOCUMENT__SUMMARY:
+				setSummary(SUMMARY_EDEFAULT);
+				return;
 			case DocumentPackage.DOCUMENT__FRAMES:
 				getFrames().clear();
 				return;
@@ -130,10 +170,44 @@ public class DocumentImpl extends ViewImpl implements Document {
 	@Override
 	public boolean eIsSet(int featureID) {
 		switch (featureID) {
+			case DocumentPackage.DOCUMENT__SUMMARY:
+				return SUMMARY_EDEFAULT == null ? getSummary() != null : !SUMMARY_EDEFAULT.equals(getSummary());
 			case DocumentPackage.DOCUMENT__FRAMES:
 				return !getFrames().isEmpty();
 		}
 		return super.eIsSet(featureID);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public int eBaseStructuralFeatureID(int derivedFeatureID, Class<?> baseClass) {
+		if (baseClass == AbstractDocument.class) {
+			switch (derivedFeatureID) {
+				case DocumentPackage.DOCUMENT__SUMMARY: return CorePackage.ABSTRACT_DOCUMENT__SUMMARY;
+				default: return -1;
+			}
+		}
+		return super.eBaseStructuralFeatureID(derivedFeatureID, baseClass);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public int eDerivedStructuralFeatureID(int baseFeatureID, Class<?> baseClass) {
+		if (baseClass == AbstractDocument.class) {
+			switch (baseFeatureID) {
+				case CorePackage.ABSTRACT_DOCUMENT__SUMMARY: return DocumentPackage.DOCUMENT__SUMMARY;
+				default: return -1;
+			}
+		}
+		return super.eDerivedStructuralFeatureID(baseFeatureID, baseClass);
 	}
 
 } //DocumentImpl

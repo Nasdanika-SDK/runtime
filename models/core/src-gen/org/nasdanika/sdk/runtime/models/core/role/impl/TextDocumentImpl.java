@@ -13,31 +13,31 @@ import org.eclipse.emf.ecore.InternalEObject;
 
 import org.eclipse.emf.ecore.util.InternalEList;
 
-import org.nasdanika.sdk.runtime.models.core.role.Content;
 import org.nasdanika.sdk.runtime.models.core.role.Role;
 import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
+import org.nasdanika.sdk.runtime.models.core.role.TextDocument;
 import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
 
 /**
  * <!-- begin-user-doc -->
- * An implementation of the model object '<em><b>Content</b></em>'.
+ * An implementation of the model object '<em><b>Text Document</b></em>'.
  * <!-- end-user-doc -->
  * <p>
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link org.nasdanika.sdk.runtime.models.core.role.impl.ContentImpl#getRoles <em>Roles</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.core.role.impl.TextDocumentImpl#getRoles <em>Roles</em>}</li>
  * </ul>
  *
  * @generated
  */
-public class ContentImpl extends org.nasdanika.sdk.runtime.models.core.impl.ContentImpl implements Content {
+public class TextDocumentImpl extends org.nasdanika.sdk.runtime.models.core.impl.TextDocumentImpl implements TextDocument {
 	/**
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	protected ContentImpl() {
+	protected TextDocumentImpl() {
 		super();
 	}
 
@@ -48,7 +48,7 @@ public class ContentImpl extends org.nasdanika.sdk.runtime.models.core.impl.Cont
 	 */
 	@Override
 	protected EClass eStaticClass() {
-		return RolePackage.Literals.CONTENT;
+		return RolePackage.Literals.TEXT_DOCUMENT;
 	}
 
 	/**
@@ -58,7 +58,7 @@ public class ContentImpl extends org.nasdanika.sdk.runtime.models.core.impl.Cont
 	 */
 	@SuppressWarnings("unchecked")
 	public EList<Role> getRoles() {
-		return (EList<Role>)eDynamicGet(RolePackage.CONTENT__ROLES, RolePackage.Literals.UNDERGOER__ROLES, true, true);
+		return (EList<Role>)eDynamicGet(RolePackage.TEXT_DOCUMENT__ROLES, RolePackage.Literals.UNDERGOER__ROLES, true, true);
 	}
 
 	/**
@@ -69,7 +69,7 @@ public class ContentImpl extends org.nasdanika.sdk.runtime.models.core.impl.Cont
 	@Override
 	public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs) {
 		switch (featureID) {
-			case RolePackage.CONTENT__ROLES:
+			case RolePackage.TEXT_DOCUMENT__ROLES:
 				return ((InternalEList<?>)getRoles()).basicRemove(otherEnd, msgs);
 		}
 		return super.eInverseRemove(otherEnd, featureID, msgs);
@@ -83,7 +83,7 @@ public class ContentImpl extends org.nasdanika.sdk.runtime.models.core.impl.Cont
 	@Override
 	public Object eGet(int featureID, boolean resolve, boolean coreType) {
 		switch (featureID) {
-			case RolePackage.CONTENT__ROLES:
+			case RolePackage.TEXT_DOCUMENT__ROLES:
 				return getRoles();
 		}
 		return super.eGet(featureID, resolve, coreType);
@@ -98,7 +98,7 @@ public class ContentImpl extends org.nasdanika.sdk.runtime.models.core.impl.Cont
 	@Override
 	public void eSet(int featureID, Object newValue) {
 		switch (featureID) {
-			case RolePackage.CONTENT__ROLES:
+			case RolePackage.TEXT_DOCUMENT__ROLES:
 				getRoles().clear();
 				getRoles().addAll((Collection<? extends Role>)newValue);
 				return;
@@ -114,7 +114,7 @@ public class ContentImpl extends org.nasdanika.sdk.runtime.models.core.impl.Cont
 	@Override
 	public void eUnset(int featureID) {
 		switch (featureID) {
-			case RolePackage.CONTENT__ROLES:
+			case RolePackage.TEXT_DOCUMENT__ROLES:
 				getRoles().clear();
 				return;
 		}
@@ -129,7 +129,7 @@ public class ContentImpl extends org.nasdanika.sdk.runtime.models.core.impl.Cont
 	@Override
 	public boolean eIsSet(int featureID) {
 		switch (featureID) {
-			case RolePackage.CONTENT__ROLES:
+			case RolePackage.TEXT_DOCUMENT__ROLES:
 				return !getRoles().isEmpty();
 		}
 		return super.eIsSet(featureID);
@@ -144,7 +144,7 @@ public class ContentImpl extends org.nasdanika.sdk.runtime.models.core.impl.Cont
 	public int eBaseStructuralFeatureID(int derivedFeatureID, Class<?> baseClass) {
 		if (baseClass == Undergoer.class) {
 			switch (derivedFeatureID) {
-				case RolePackage.CONTENT__ROLES: return RolePackage.UNDERGOER__ROLES;
+				case RolePackage.TEXT_DOCUMENT__ROLES: return RolePackage.UNDERGOER__ROLES;
 				default: return -1;
 			}
 		}
@@ -160,11 +160,11 @@ public class ContentImpl extends org.nasdanika.sdk.runtime.models.core.impl.Cont
 	public int eDerivedStructuralFeatureID(int baseFeatureID, Class<?> baseClass) {
 		if (baseClass == Undergoer.class) {
 			switch (baseFeatureID) {
-				case RolePackage.UNDERGOER__ROLES: return RolePackage.CONTENT__ROLES;
+				case RolePackage.UNDERGOER__ROLES: return RolePackage.TEXT_DOCUMENT__ROLES;
 				default: return -1;
 			}
 		}
 		return super.eDerivedStructuralFeatureID(baseFeatureID, baseClass);
 	}
 
-} //ContentImpl
+} //TextDocumentImpl

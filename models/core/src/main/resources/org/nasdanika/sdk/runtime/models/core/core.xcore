@@ -161,64 +161,118 @@ interface Marked {
 	
 }
 
-/**
- * Section/documentation content
+interface Named {
+
+	String name
+
+}
+
+// --- Documentation ---
+
+/*
+ * Something to read about an element.
+ *
+ * What is here is a foundation, and in many cases it is enough: a text, kept in the model or in a
+ * file of its own, several of them in catalogs, and references to documents that are kept
+ * elsewhere. A document of the document model, with sections, tables and data, is an abstract
+ * document too, so it goes wherever a text goes when a text is no longer enough.
+ *
+ * The name of a document is its title, and the id is its anchor. The markers say where it came
+ * from. What contains it is its eContainer(), also when it is in a resource of its own.
  */
-class Content {
-		
+interface AbstractDocument extends StringIdentity, Named, Marked {
+
+	/*
+	 * What the document is about, in a sentence or two. This is what a list of documents shows.
+	 */
+	String summary
+
+}
+
+/*
+ * A document that is a text, in the model or by reference.
+ */
+class TextDocument extends AbstractDocument {
+
+	/*
+	 * The text. Either this or contentRef is set.
+	 */
 	String content
-	
-	String contentRef	
-	
-	String contentType
-	
+
+	/*
+	 * URI of the text, resolved relative to the URI of the resource of this document.
+	 */
+	String contentRef
+
+	/*
+	 * The format of the text, such as markdown, asciidoc, html or plain. If it is not set, the
+	 * extension of contentRef says what it is, and a text in the model is Markdown.
+	 */
+	String format
+
+	/*
+	 * The text, loaded if it is by reference, or null if there is none.
+	 */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.DocumentSupport.getText(this);")
+	op String getText()
+
+	/*
+	 * The format if it is set, and what it follows from otherwise.
+	 */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.DocumentSupport.getTextFormat(this);")
+	op String getTextFormat()
+
 }
 
-class SectionReference {
-	
-	String title
-	
-	String ^id
-	
+/*
+ * A document that is kept elsewhere, for having one document in several catalogs. A name and a
+ * summary given here are for this place, instead of those of the target.
+ */
+class DocumentReference extends AbstractDocument {
+
+	refers AbstractDocument target
+
 }
 
-class Section extends SectionReference {
-	
-	contains Section[] children
-	
-	contains Content[] contents
-	
+/*
+ * Documents that are kept together, as a folder keeps files. Catalogs nest. The documentation of a
+ * catalog is its first page, as README.md is that of a folder, and its documents are the rest.
+ */
+class DocumentCatalog extends AbstractDocument, Documented {
+
 }
 
+/*
+ * Something that can have documentation: one document that is read first, and any number of others.
+ * A documented element has documents and is not one itself.
+ */
 interface Documented {
-	
-	/**
-	 * Inline documentation
+
+	/*
+	 * The primary documentation. It can be in a resource of its own.
 	 */
-    String documentation
-    
-    /**
-     * Documentation resource URI resolved relative to this model element resource URI.
-     * Documentation format is derived from extension if not set.
-     */
-    String docRef
-    
-    /**
-     * Documentation format. If not set, defaults to markdown for inline documentation and is
-     * derived from the documentation resource extension for docRef 
-     */
-    String docFormat	
-	
-	/**
-	 * Documentation contents - follows after the own documentation/docRef
+	contains resolving AbstractDocument documentation
+
+	/*
+	 * More documents, organized with catalogs if there are many. Each can be in a resource of its
+	 * own.
 	 */
-	contains Content[] docContents
-	
-	/**
-	 * Documentation sections, follow after docContents
+	contains resolving AbstractDocument[] documents
+
+	/*
+	 * The text of the primary documentation: that of a text document or of what a reference leads
+	 * to. Null if there is no documentation, and if it is not a text but has structure.
 	 */
-	contains Section[] docSections
-	
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.DocumentSupport.getDocumentationText(this);")
+	op String getDocumentationText()
+
+	/*
+	 * Makes a Markdown text the primary documentation, in place of the one there is. Null removes
+	 * the documentation.
+	 */
+	@GenModel(body="org.nasdanika.sdk.runtime.models.core.util.DocumentSupport.setDocumentation(this, text);")
+	op void setDocumentation(String text)
+
 }
 
 abstract class ModelElement extends StringIdentity, Documented, Marked {
@@ -252,9 +306,7 @@ abstract class ModelElement extends StringIdentity, Documented, Marked {
 
 }
 
-abstract class NamedElement extends ModelElement {
-    
-    String name
+abstract class NamedElement extends ModelElement, Named {
     
 }
 

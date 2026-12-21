@@ -15,18 +15,18 @@ The claim worth making is narrower than "nobody supports documentation":
 | XML Schema | `xs:annotation/xs:documentation`: repeatable, tagged with a language, markup permitted
 | OpenAPI | `description` in CommonMark, and `externalDocs`
 | OWL and RDFS | `rdfs:comment`, `skos:definition`, extensible and tagged with a language
-| *Meta*, through the core model | `documentation`, `docFormat`, `docRef`, `docContents`, `docSections`
+| *Meta*, through the core model | `documentation`, a document, and `documents`, others beside it
 |===
 
 XML Schema, OpenAPI and OWL do respectably.
 None of them treats documentation as structure.
-A string cannot be divided into sections, cannot point to a document that lives elsewhere, and cannot declare its own format.
+A string cannot be divided into parts, cannot point to a document that lives elsewhere, and cannot declare its own format.
 
 Every Meta element is an element of the runtime's core model, so its documentation can do all three:
 
-* `documentation` is text, in the format `docFormat` names, such as Markdown;
-* `docRef` points to a document elsewhere;
-* `docContents` and `docSections` structure it, so a glossary entry can have a definition, examples and notes for implementers as separate sections.
+* a `TextDocument` has the text in its `content`, in the format that `format` names, Markdown if it names none;
+* or it points to a document elsewhere, with `contentRef`, and the format follows from the extension of the file;
+* `documents` and catalogs of them give it parts, so a glossary entry can have a definition, examples and notes for implementers as separate documents.
 
 === Where each element came from
 

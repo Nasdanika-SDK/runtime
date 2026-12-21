@@ -16,13 +16,14 @@ import org.example.policy.PolicyPackage;
 import org.example.policy.Rule;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-import org.nasdanika.sdk.runtime.models.core.Content;
 import org.nasdanika.sdk.runtime.models.core.CoreFactory;
+import org.nasdanika.sdk.runtime.models.core.DocumentCatalog;
+import org.nasdanika.sdk.runtime.models.core.DocumentReference;
 import org.nasdanika.sdk.runtime.models.core.GitMarker;
 import org.nasdanika.sdk.runtime.models.core.Marker;
 import org.nasdanika.sdk.runtime.models.core.NamedElement;
 import org.nasdanika.sdk.runtime.models.core.ScriptEvaluator;
-import org.nasdanika.sdk.runtime.models.core.Section;
+import org.nasdanika.sdk.runtime.models.core.TextDocument;
 import org.nasdanika.sdk.runtime.models.core.related.RelatedFactory;
 import org.nasdanika.sdk.runtime.models.core.related.RelatedPackage;
 import org.nasdanika.sdk.runtime.models.core.related.Relationship;
@@ -66,26 +67,37 @@ class CoreTests {
 	}
 
 	@Test
-	void documentationIsStructure() {
+	void documentationIsDocuments() {
 		// tag::documentation[]
 		Policy policy = Retention.policy();
 		policy.setDocumentation("How long we keep what we write down."); // <1>
-		policy.setDocRef("retention/policy.md"); // <2>
 
-		Content background = CoreFactory.eINSTANCE.createContent(); // <3>
-		background.setContentRef("retention/background.adoc");
-		background.setContentType("asciidoc");
-		policy.getDocContents().add(background);
+		TextDocument background = CoreFactory.eINSTANCE.createTextDocument();
+		background.setName("Background");
+		background.setSummary("Why seven years, and who asked for it");
+		background.setContentRef("retention/background.adoc"); // <2>
+		policy.getDocuments().add(background);
 
-		Section exceptions = CoreFactory.eINSTANCE.createSection(); // <4>
-		exceptions.setId("exceptions");
-		exceptions.setTitle("Exceptions");
-		Content hold = CoreFactory.eINSTANCE.createContent();
+		DocumentCatalog exceptions = CoreFactory.eINSTANCE.createDocumentCatalog(); // <3>
+		exceptions.setName("Exceptions");
+		exceptions.setDocumentation("When a document is kept for longer.");
+		TextDocument hold = CoreFactory.eINSTANCE.createTextDocument();
+		hold.setName("Legal hold");
 		hold.setContent("What a **legal hold** covers is kept until the hold ends.");
-		exceptions.getContents().add(hold);
-		policy.getDocSections().add(exceptions);
+		exceptions.getDocuments().add(hold);
+		policy.getDocuments().add(exceptions);
+
+		DocumentReference shared = CoreFactory.eINSTANCE.createDocumentReference(); // <4>
+		shared.setTarget(hold);
+		Policy mail = Retention.policy();
+		mail.setDocumentation(shared);
 		// end::documentation[]
-		assertThat(policy.getDocSections().get(0).getContents()).hasSize(1);
+
+		// tag::documentation-text[]
+		assertThat(policy.getDocumentationText()).isEqualTo("How long we keep what we write down.");
+		assertThat(mail.getDocumentationText()).startsWith("What a **legal hold** covers"); // <1>
+		assertThat(background.getTextFormat()).isEqualTo("asciidoc"); // <2>
+		// end::documentation-text[]
 	}
 
 	@Test

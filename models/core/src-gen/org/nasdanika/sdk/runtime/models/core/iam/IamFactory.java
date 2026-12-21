@@ -103,22 +103,22 @@ public interface IamFactory extends EFactory {
 	Permission createPermission();
 
 	/**
-	 * Returns a new object of class '<em>Content</em>'.
+	 * Returns a new object of class '<em>Text Document</em>'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return a new object of class '<em>Content</em>'.
+	 * @return a new object of class '<em>Text Document</em>'.
 	 * @generated
 	 */
-	Content createContent();
+	TextDocument createTextDocument();
 
 	/**
-	 * Returns a new object of class '<em>Section</em>'.
+	 * Returns a new object of class '<em>Document Catalog</em>'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return a new object of class '<em>Section</em>'.
+	 * @return a new object of class '<em>Document Catalog</em>'.
 	 * @generated
 	 */
-	Section createSection();
+	DocumentCatalog createDocumentCatalog();
 
 	/**
 	 * Returns the package supported by this factory.

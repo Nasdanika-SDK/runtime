@@ -10,6 +10,7 @@ import org.eclipse.emf.ecore.util.Switch;
 import org.nasdanika.sdk.runtime.models.core.Documented;
 import org.nasdanika.sdk.runtime.models.core.Marked;
 import org.nasdanika.sdk.runtime.models.core.ModelElement;
+import org.nasdanika.sdk.runtime.models.core.Named;
 import org.nasdanika.sdk.runtime.models.core.NamedElement;
 import org.nasdanika.sdk.runtime.models.core.Referrable;
 import org.nasdanika.sdk.runtime.models.core.StringIdentity;
@@ -83,6 +84,7 @@ public class OccupancySwitch<T> extends Switch<T> {
 				T result = caseAbstractDimension(abstractDimension);
 				if (result == null) result = caseNamedElement(abstractDimension);
 				if (result == null) result = caseModelElement(abstractDimension);
+				if (result == null) result = caseNamed(abstractDimension);
 				if (result == null) result = caseStringIdentity(abstractDimension);
 				if (result == null) result = caseDocumented(abstractDimension);
 				if (result == null) result = caseMarked(abstractDimension);
@@ -96,6 +98,7 @@ public class OccupancySwitch<T> extends Switch<T> {
 				if (result == null) result = caseAbstractDimension(dimension);
 				if (result == null) result = caseNamedElement(dimension);
 				if (result == null) result = caseModelElement(dimension);
+				if (result == null) result = caseNamed(dimension);
 				if (result == null) result = caseStringIdentity(dimension);
 				if (result == null) result = caseDocumented(dimension);
 				if (result == null) result = caseMarked(dimension);
@@ -108,6 +111,7 @@ public class OccupancySwitch<T> extends Switch<T> {
 				T result = casePosition(position);
 				if (result == null) result = caseNamedElement(position);
 				if (result == null) result = caseModelElement(position);
+				if (result == null) result = caseNamed(position);
 				if (result == null) result = caseStringIdentity(position);
 				if (result == null) result = caseDocumented(position);
 				if (result == null) result = caseMarked(position);
@@ -121,6 +125,7 @@ public class OccupancySwitch<T> extends Switch<T> {
 				if (result == null) result = caseAbstractDimension(dimensionReference);
 				if (result == null) result = caseNamedElement(dimensionReference);
 				if (result == null) result = caseModelElement(dimensionReference);
+				if (result == null) result = caseNamed(dimensionReference);
 				if (result == null) result = caseStringIdentity(dimensionReference);
 				if (result == null) result = caseDocumented(dimensionReference);
 				if (result == null) result = caseMarked(dimensionReference);
@@ -133,6 +138,7 @@ public class OccupancySwitch<T> extends Switch<T> {
 				T result = caseDimensionCatalog(dimensionCatalog);
 				if (result == null) result = caseNamedElement(dimensionCatalog);
 				if (result == null) result = caseModelElement(dimensionCatalog);
+				if (result == null) result = caseNamed(dimensionCatalog);
 				if (result == null) result = caseStringIdentity(dimensionCatalog);
 				if (result == null) result = caseDocumented(dimensionCatalog);
 				if (result == null) result = caseMarked(dimensionCatalog);
@@ -446,6 +452,21 @@ public class OccupancySwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseModelElement(ModelElement object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Named</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Named</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseNamed(Named object) {
 		return null;
 	}
 

@@ -67,6 +67,12 @@ public interface Staged extends SealedElement {
 	 * The list contents are of type {@link org.nasdanika.sdk.runtime.models.core.lifecycle.Stage}.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
+	 * <!-- begin-model-doc -->
+	 * The stages the element is in: those of its sojourns that have no end, in the order of the
+	 * sojourns. Computed each time it is asked for, and read-only: an element moves by a change
+	 * of its sojourns. There is at most one stage for each lifecycle when the sojourns are well
+	 * formed, and none before the first sojourn.
+	 * <!-- end-model-doc -->
 	 * @return the value of the '<em>Current</em>' reference list.
 	 * @see org.nasdanika.sdk.runtime.models.core.lifecycle.LifecyclePackage#getStaged_Current()
 	 * @model transient="true" changeable="false" volatile="true" derived="true"

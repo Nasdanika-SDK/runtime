@@ -10,6 +10,7 @@ import org.eclipse.emf.ecore.util.Switch;
 import org.nasdanika.sdk.runtime.models.core.Documented;
 import org.nasdanika.sdk.runtime.models.core.Marked;
 import org.nasdanika.sdk.runtime.models.core.ModelElement;
+import org.nasdanika.sdk.runtime.models.core.Named;
 import org.nasdanika.sdk.runtime.models.core.NamedElement;
 import org.nasdanika.sdk.runtime.models.core.Referrable;
 import org.nasdanika.sdk.runtime.models.core.StringIdentity;
@@ -94,6 +95,7 @@ public class OverlaysSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(modal);
 				if (result == null) result = caseNamedElement(modal);
 				if (result == null) result = caseModelElement(modal);
+				if (result == null) result = caseNamed(modal);
 				if (result == null) result = caseStringIdentity(modal);
 				if (result == null) result = caseDocumented(modal);
 				if (result == null) result = caseMarked(modal);
@@ -112,6 +114,7 @@ public class OverlaysSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(modalHeader);
 				if (result == null) result = caseNamedElement(modalHeader);
 				if (result == null) result = caseModelElement(modalHeader);
+				if (result == null) result = caseNamed(modalHeader);
 				if (result == null) result = caseStringIdentity(modalHeader);
 				if (result == null) result = caseDocumented(modalHeader);
 				if (result == null) result = caseMarked(modalHeader);
@@ -131,6 +134,7 @@ public class OverlaysSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(modalTitle);
 				if (result == null) result = caseNamedElement(modalTitle);
 				if (result == null) result = caseModelElement(modalTitle);
+				if (result == null) result = caseNamed(modalTitle);
 				if (result == null) result = caseStringIdentity(modalTitle);
 				if (result == null) result = caseDocumented(modalTitle);
 				if (result == null) result = caseMarked(modalTitle);
@@ -150,6 +154,7 @@ public class OverlaysSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(modalBody);
 				if (result == null) result = caseNamedElement(modalBody);
 				if (result == null) result = caseModelElement(modalBody);
+				if (result == null) result = caseNamed(modalBody);
 				if (result == null) result = caseStringIdentity(modalBody);
 				if (result == null) result = caseDocumented(modalBody);
 				if (result == null) result = caseMarked(modalBody);
@@ -168,6 +173,7 @@ public class OverlaysSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(modalFooter);
 				if (result == null) result = caseNamedElement(modalFooter);
 				if (result == null) result = caseModelElement(modalFooter);
+				if (result == null) result = caseNamed(modalFooter);
 				if (result == null) result = caseStringIdentity(modalFooter);
 				if (result == null) result = caseDocumented(modalFooter);
 				if (result == null) result = caseMarked(modalFooter);
@@ -186,6 +192,7 @@ public class OverlaysSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(offcanvas);
 				if (result == null) result = caseNamedElement(offcanvas);
 				if (result == null) result = caseModelElement(offcanvas);
+				if (result == null) result = caseNamed(offcanvas);
 				if (result == null) result = caseStringIdentity(offcanvas);
 				if (result == null) result = caseDocumented(offcanvas);
 				if (result == null) result = caseMarked(offcanvas);
@@ -204,6 +211,7 @@ public class OverlaysSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(offcanvasHeader);
 				if (result == null) result = caseNamedElement(offcanvasHeader);
 				if (result == null) result = caseModelElement(offcanvasHeader);
+				if (result == null) result = caseNamed(offcanvasHeader);
 				if (result == null) result = caseStringIdentity(offcanvasHeader);
 				if (result == null) result = caseDocumented(offcanvasHeader);
 				if (result == null) result = caseMarked(offcanvasHeader);
@@ -223,6 +231,7 @@ public class OverlaysSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(offcanvasTitle);
 				if (result == null) result = caseNamedElement(offcanvasTitle);
 				if (result == null) result = caseModelElement(offcanvasTitle);
+				if (result == null) result = caseNamed(offcanvasTitle);
 				if (result == null) result = caseStringIdentity(offcanvasTitle);
 				if (result == null) result = caseDocumented(offcanvasTitle);
 				if (result == null) result = caseMarked(offcanvasTitle);
@@ -242,6 +251,7 @@ public class OverlaysSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(offcanvasBody);
 				if (result == null) result = caseNamedElement(offcanvasBody);
 				if (result == null) result = caseModelElement(offcanvasBody);
+				if (result == null) result = caseNamed(offcanvasBody);
 				if (result == null) result = caseStringIdentity(offcanvasBody);
 				if (result == null) result = caseDocumented(offcanvasBody);
 				if (result == null) result = caseMarked(offcanvasBody);
@@ -260,6 +270,7 @@ public class OverlaysSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(toast);
 				if (result == null) result = caseNamedElement(toast);
 				if (result == null) result = caseModelElement(toast);
+				if (result == null) result = caseNamed(toast);
 				if (result == null) result = caseStringIdentity(toast);
 				if (result == null) result = caseDocumented(toast);
 				if (result == null) result = caseMarked(toast);
@@ -278,6 +289,7 @@ public class OverlaysSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(toastHeader);
 				if (result == null) result = caseNamedElement(toastHeader);
 				if (result == null) result = caseModelElement(toastHeader);
+				if (result == null) result = caseNamed(toastHeader);
 				if (result == null) result = caseStringIdentity(toastHeader);
 				if (result == null) result = caseDocumented(toastHeader);
 				if (result == null) result = caseMarked(toastHeader);
@@ -297,6 +309,7 @@ public class OverlaysSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(toastBody);
 				if (result == null) result = caseNamedElement(toastBody);
 				if (result == null) result = caseModelElement(toastBody);
+				if (result == null) result = caseNamed(toastBody);
 				if (result == null) result = caseStringIdentity(toastBody);
 				if (result == null) result = caseDocumented(toastBody);
 				if (result == null) result = caseMarked(toastBody);
@@ -315,6 +328,7 @@ public class OverlaysSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(toastContainer);
 				if (result == null) result = caseNamedElement(toastContainer);
 				if (result == null) result = caseModelElement(toastContainer);
+				if (result == null) result = caseNamed(toastContainer);
 				if (result == null) result = caseStringIdentity(toastContainer);
 				if (result == null) result = caseDocumented(toastContainer);
 				if (result == null) result = caseMarked(toastContainer);
@@ -333,6 +347,7 @@ public class OverlaysSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(overlayTrigger);
 				if (result == null) result = caseNamedElement(overlayTrigger);
 				if (result == null) result = caseModelElement(overlayTrigger);
+				if (result == null) result = caseNamed(overlayTrigger);
 				if (result == null) result = caseStringIdentity(overlayTrigger);
 				if (result == null) result = caseDocumented(overlayTrigger);
 				if (result == null) result = caseMarked(overlayTrigger);
@@ -352,6 +367,7 @@ public class OverlaysSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(tooltip);
 				if (result == null) result = caseNamedElement(tooltip);
 				if (result == null) result = caseModelElement(tooltip);
+				if (result == null) result = caseNamed(tooltip);
 				if (result == null) result = caseStringIdentity(tooltip);
 				if (result == null) result = caseDocumented(tooltip);
 				if (result == null) result = caseMarked(tooltip);
@@ -370,6 +386,7 @@ public class OverlaysSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(popover);
 				if (result == null) result = caseNamedElement(popover);
 				if (result == null) result = caseModelElement(popover);
+				if (result == null) result = caseNamed(popover);
 				if (result == null) result = caseStringIdentity(popover);
 				if (result == null) result = caseDocumented(popover);
 				if (result == null) result = caseMarked(popover);
@@ -389,6 +406,7 @@ public class OverlaysSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(popoverHeader);
 				if (result == null) result = caseNamedElement(popoverHeader);
 				if (result == null) result = caseModelElement(popoverHeader);
+				if (result == null) result = caseNamed(popoverHeader);
 				if (result == null) result = caseStringIdentity(popoverHeader);
 				if (result == null) result = caseDocumented(popoverHeader);
 				if (result == null) result = caseMarked(popoverHeader);
@@ -408,6 +426,7 @@ public class OverlaysSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeScriptElement(popoverBody);
 				if (result == null) result = caseNamedElement(popoverBody);
 				if (result == null) result = caseModelElement(popoverBody);
+				if (result == null) result = caseNamed(popoverBody);
 				if (result == null) result = caseStringIdentity(popoverBody);
 				if (result == null) result = caseDocumented(popoverBody);
 				if (result == null) result = caseMarked(popoverBody);
@@ -761,6 +780,21 @@ public class OverlaysSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseModelElement(ModelElement object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Named</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Named</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseNamed(Named object) {
 		return null;
 	}
 

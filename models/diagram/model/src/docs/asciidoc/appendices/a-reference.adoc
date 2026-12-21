@@ -58,8 +58,11 @@ Namespace URI `{nsuri}`, package `org.nasdanika.sdk.runtime.models.diagram`.
 | `StringIdentity`
 | `id`, and `getReferrers(reference)`, from `Referrable`, which finds the objects that refer to this one through a reference, across the resource set.
 
+| `Named`
+| `name`.
+
 | `Documented`
-| `documentation`, `docFormat`, `docRef`, `docContents`, `docSections`.
+| `documentation`, a document, and `documents`, others beside it. `getDocumentationText()` is the text of the first, and `setDocumentation(String)` makes it from a text.
 
 | `Marked`
 | `markers`: where the element came from, such as a file and a position or a Git commit.

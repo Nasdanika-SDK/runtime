@@ -22,6 +22,9 @@ The idea is that of Pandoc.
 With a model in the middle, a format needs one reader and one writer, and not a converter for each other format.
 Markdown can be read into the model and AsciiDoc written from it, and whoever knows Markdown gets numbered chapters and a PDF without having seen AsciiDoc.
 
+In the core model, the documentation of an element is a document, and a text is the simplest one (<<elements>>).
+A document of this model can be there as well: a sentence can grow into a document with sections and tables, and nothing that refers to the element changes.
+
 .The policy as a document (`EnterpriseTests.java`)
 [source,java]
 ----
@@ -91,14 +94,6 @@ include::{booktests}/EnterpriseTests.java[tag=frame-file,indent=0]
 
 AsciiDoc is the one format that is written [.available]#AVAILABLE#.
 Reading Markdown and writing Markdown and HTML are [.planned]#PLANNED#.
-
-ifdef::editor-notes[]
-[IMPORTANT,caption="Editor's note"]
-====
-The header of the model starts with "SKETCH" and says that it replaces `Section` and `Content` of the core model.
-It has not done so: elements are documented with the sections of the core model, and the role and iam models extend those and not these.
-There are four classes named `Section` in the module, and a reader of an import has to look twice.
-====
-endif::[]
+So is writing the documents of the core model, a text and a folder of texts, in the same way.
 
 The reference of the package is <<document-reference>>.

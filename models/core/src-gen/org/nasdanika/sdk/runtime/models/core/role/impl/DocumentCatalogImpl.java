@@ -1,6 +1,6 @@
 /**
  */
-package org.nasdanika.sdk.runtime.models.core.iam.impl;
+package org.nasdanika.sdk.runtime.models.core.role.impl;
 
 import java.util.Collection;
 
@@ -13,31 +13,31 @@ import org.eclipse.emf.ecore.InternalEObject;
 
 import org.eclipse.emf.ecore.util.InternalEList;
 
-import org.nasdanika.sdk.runtime.models.core.iam.AccessControlEntry;
-import org.nasdanika.sdk.runtime.models.core.iam.AccessControlled;
-import org.nasdanika.sdk.runtime.models.core.iam.IamPackage;
-import org.nasdanika.sdk.runtime.models.core.iam.Section;
+import org.nasdanika.sdk.runtime.models.core.role.DocumentCatalog;
+import org.nasdanika.sdk.runtime.models.core.role.Role;
+import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
+import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
 
 /**
  * <!-- begin-user-doc -->
- * An implementation of the model object '<em><b>Section</b></em>'.
+ * An implementation of the model object '<em><b>Document Catalog</b></em>'.
  * <!-- end-user-doc -->
  * <p>
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link org.nasdanika.sdk.runtime.models.core.iam.impl.SectionImpl#getAccessControl <em>Access Control</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.core.role.impl.DocumentCatalogImpl#getRoles <em>Roles</em>}</li>
  * </ul>
  *
  * @generated
  */
-public class SectionImpl extends org.nasdanika.sdk.runtime.models.core.role.impl.SectionImpl implements Section {
+public class DocumentCatalogImpl extends org.nasdanika.sdk.runtime.models.core.impl.DocumentCatalogImpl implements DocumentCatalog {
 	/**
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	protected SectionImpl() {
+	protected DocumentCatalogImpl() {
 		super();
 	}
 
@@ -48,7 +48,7 @@ public class SectionImpl extends org.nasdanika.sdk.runtime.models.core.role.impl
 	 */
 	@Override
 	protected EClass eStaticClass() {
-		return IamPackage.Literals.SECTION;
+		return RolePackage.Literals.DOCUMENT_CATALOG;
 	}
 
 	/**
@@ -57,8 +57,8 @@ public class SectionImpl extends org.nasdanika.sdk.runtime.models.core.role.impl
 	 * @generated
 	 */
 	@SuppressWarnings("unchecked")
-	public EList<AccessControlEntry> getAccessControl() {
-		return (EList<AccessControlEntry>)eDynamicGet(IamPackage.SECTION__ACCESS_CONTROL, IamPackage.Literals.ACCESS_CONTROLLED__ACCESS_CONTROL, true, true);
+	public EList<Role> getRoles() {
+		return (EList<Role>)eDynamicGet(RolePackage.DOCUMENT_CATALOG__ROLES, RolePackage.Literals.UNDERGOER__ROLES, true, true);
 	}
 
 	/**
@@ -69,8 +69,8 @@ public class SectionImpl extends org.nasdanika.sdk.runtime.models.core.role.impl
 	@Override
 	public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs) {
 		switch (featureID) {
-			case IamPackage.SECTION__ACCESS_CONTROL:
-				return ((InternalEList<?>)getAccessControl()).basicRemove(otherEnd, msgs);
+			case RolePackage.DOCUMENT_CATALOG__ROLES:
+				return ((InternalEList<?>)getRoles()).basicRemove(otherEnd, msgs);
 		}
 		return super.eInverseRemove(otherEnd, featureID, msgs);
 	}
@@ -83,8 +83,8 @@ public class SectionImpl extends org.nasdanika.sdk.runtime.models.core.role.impl
 	@Override
 	public Object eGet(int featureID, boolean resolve, boolean coreType) {
 		switch (featureID) {
-			case IamPackage.SECTION__ACCESS_CONTROL:
-				return getAccessControl();
+			case RolePackage.DOCUMENT_CATALOG__ROLES:
+				return getRoles();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -98,9 +98,9 @@ public class SectionImpl extends org.nasdanika.sdk.runtime.models.core.role.impl
 	@Override
 	public void eSet(int featureID, Object newValue) {
 		switch (featureID) {
-			case IamPackage.SECTION__ACCESS_CONTROL:
-				getAccessControl().clear();
-				getAccessControl().addAll((Collection<? extends AccessControlEntry>)newValue);
+			case RolePackage.DOCUMENT_CATALOG__ROLES:
+				getRoles().clear();
+				getRoles().addAll((Collection<? extends Role>)newValue);
 				return;
 		}
 		super.eSet(featureID, newValue);
@@ -114,8 +114,8 @@ public class SectionImpl extends org.nasdanika.sdk.runtime.models.core.role.impl
 	@Override
 	public void eUnset(int featureID) {
 		switch (featureID) {
-			case IamPackage.SECTION__ACCESS_CONTROL:
-				getAccessControl().clear();
+			case RolePackage.DOCUMENT_CATALOG__ROLES:
+				getRoles().clear();
 				return;
 		}
 		super.eUnset(featureID);
@@ -129,8 +129,8 @@ public class SectionImpl extends org.nasdanika.sdk.runtime.models.core.role.impl
 	@Override
 	public boolean eIsSet(int featureID) {
 		switch (featureID) {
-			case IamPackage.SECTION__ACCESS_CONTROL:
-				return !getAccessControl().isEmpty();
+			case RolePackage.DOCUMENT_CATALOG__ROLES:
+				return !getRoles().isEmpty();
 		}
 		return super.eIsSet(featureID);
 	}
@@ -142,9 +142,9 @@ public class SectionImpl extends org.nasdanika.sdk.runtime.models.core.role.impl
 	 */
 	@Override
 	public int eBaseStructuralFeatureID(int derivedFeatureID, Class<?> baseClass) {
-		if (baseClass == AccessControlled.class) {
+		if (baseClass == Undergoer.class) {
 			switch (derivedFeatureID) {
-				case IamPackage.SECTION__ACCESS_CONTROL: return IamPackage.ACCESS_CONTROLLED__ACCESS_CONTROL;
+				case RolePackage.DOCUMENT_CATALOG__ROLES: return RolePackage.UNDERGOER__ROLES;
 				default: return -1;
 			}
 		}
@@ -158,13 +158,13 @@ public class SectionImpl extends org.nasdanika.sdk.runtime.models.core.role.impl
 	 */
 	@Override
 	public int eDerivedStructuralFeatureID(int baseFeatureID, Class<?> baseClass) {
-		if (baseClass == AccessControlled.class) {
+		if (baseClass == Undergoer.class) {
 			switch (baseFeatureID) {
-				case IamPackage.ACCESS_CONTROLLED__ACCESS_CONTROL: return IamPackage.SECTION__ACCESS_CONTROL;
+				case RolePackage.UNDERGOER__ROLES: return RolePackage.DOCUMENT_CATALOG__ROLES;
 				default: return -1;
 			}
 		}
 		return super.eDerivedStructuralFeatureID(baseFeatureID, baseClass);
 	}
 
-} //SectionImpl
+} //DocumentCatalogImpl

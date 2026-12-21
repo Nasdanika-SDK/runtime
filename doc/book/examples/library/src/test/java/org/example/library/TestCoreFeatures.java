@@ -8,6 +8,7 @@ import org.example.library.services.Samples;
 import org.junit.jupiter.api.Test;
 import org.nasdanika.sdk.runtime.models.core.CoreFactory;
 import org.nasdanika.sdk.runtime.models.core.Marker;
+import org.nasdanika.sdk.runtime.models.core.TextDocument;
 
 /**
  * What the library model gets from extending the core model's NamedElement.
@@ -29,11 +30,15 @@ class TestCoreFeatures {
 				Introduced the *Ubiquitous Language* and the *Published Language*:
 				a vocabulary shared by a team, and its documented form shared with others.
 				""");                                 // <1>
-		ddd.setDocRef("ddd/review.md");               // <2>
+		TextDocument review = CoreFactory.eINSTANCE.createTextDocument();
+		review.setName("Review");
+		review.setContentRef("ddd/review.md");        // <2>
+		ddd.getDocuments().add(review);
 		ddd.setId("ddd");                             // <3>
 		ddd.setIcon("fas fa-book");                   // <4>
 		// end::documentation[]
-		assertThat(ddd.getDocumentation()).contains("Published Language");
+		assertThat(review.getTextFormat()).isEqualTo("markdown");
+		assertThat(ddd.getDocumentationText()).contains("Published Language");
 	}
 
 	@Test

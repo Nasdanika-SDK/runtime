@@ -40,31 +40,31 @@ public interface CoreFactory extends EFactory {
 	GitMarker createGitMarker();
 
 	/**
-	 * Returns a new object of class '<em>Content</em>'.
+	 * Returns a new object of class '<em>Text Document</em>'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return a new object of class '<em>Content</em>'.
+	 * @return a new object of class '<em>Text Document</em>'.
 	 * @generated
 	 */
-	Content createContent();
+	TextDocument createTextDocument();
 
 	/**
-	 * Returns a new object of class '<em>Section Reference</em>'.
+	 * Returns a new object of class '<em>Document Reference</em>'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return a new object of class '<em>Section Reference</em>'.
+	 * @return a new object of class '<em>Document Reference</em>'.
 	 * @generated
 	 */
-	SectionReference createSectionReference();
+	DocumentReference createDocumentReference();
 
 	/**
-	 * Returns a new object of class '<em>Section</em>'.
+	 * Returns a new object of class '<em>Document Catalog</em>'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return a new object of class '<em>Section</em>'.
+	 * @return a new object of class '<em>Document Catalog</em>'.
 	 * @generated
 	 */
-	Section createSection();
+	DocumentCatalog createDocumentCatalog();
 
 	/**
 	 * Returns a new object of class '<em>Expression Evaluator</em>'.

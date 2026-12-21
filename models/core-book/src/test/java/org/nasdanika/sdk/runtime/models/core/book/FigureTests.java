@@ -29,8 +29,9 @@ class FigureTests {
 	/** Models with too many classes for one figure on a page, and the classes on each of their figures. */
 	private static final Map<String, Map<String, Set<String>>> PARTS = Map.of(
 			"core", Map.of(
-					"elements", Set.of("Referrable", "StringIdentity", "Documented", "Marked", "ModelElement", "NamedElement"),
-					"parts", Set.of("Marker", "GitMarker", "Content", "SectionReference", "Section", "Attributed", "StringToStringMapEntry"),
+					"elements", Set.of("Referrable", "StringIdentity", "Named", "Marked", "ModelElement", "NamedElement"),
+					"documents", Set.of("Documented", "AbstractDocument", "TextDocument", "DocumentReference", "DocumentCatalog"),
+					"parts", Set.of("Marker", "GitMarker", "Attributed", "StringToStringMapEntry"),
 					"evaluators", Set.of("Evaluator", "SourceEvaluator", "ExpressionEvaluator", "ScriptEvaluator", "GroovyEvaluator",
 							"SpelEvaluator", "XPathEvaluator")),
 			"occupancy", Map.of(
@@ -38,7 +39,7 @@ class FigureTests {
 					"occupancies", Set.of("Situated", "Occupancy", "Region", "Extent", "Coordinate", "Transition")),
 			"iam", Map.of(
 					"subjects", Set.of("Realm", "Action", "Subject", "Principal", "Group", "Role", "SubjectSelector", "EngagedSubject"),
-					"statements", Set.of("AccessControlled", "AccessControlEntry", "Permission", "Content", "Section")),
+					"statements", Set.of("AccessControlled", "AccessControlEntry", "Permission", "TextDocument", "DocumentCatalog")),
 			"seal", Map.of(
 					"signatures", Set.of("SealedElement", "Signature", "Author", "Key", "Keyring"),
 					"encryption", Set.of("EncryptedFeature", "EncryptedValue", "WrappedKey", "VariantFeature", "Variant")),

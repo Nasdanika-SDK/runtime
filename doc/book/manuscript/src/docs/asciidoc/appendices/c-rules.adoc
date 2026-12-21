@@ -27,7 +27,7 @@ Each rule names the chapter that explains it.
 . Keep a vocabulary in Meta when it has to be projected to more than one language (<<meta>>).
 . Give a model a module of its own, a micro-model, only for a dependency the others do not want, a different set of consumers or a different maturity; otherwise add a nano-model, an `.xcore` file, to the module it changes with (<<principles>>).
 . Keep the core concepts of a model on one diagram that a newcomer understands in a quarter of an hour. A model that needs two diagrams is two models (<<principles>>).
-. Anchor long documentation to the element it describes, a page per element with `docRef`: a micro-wiki (<<core-model>>).
+. Anchor long documentation to the element it describes, a page per element in a `TextDocument` with a `contentRef`: a micro-wiki (<<core-model>>).
 
 === Types, flows and capabilities
 

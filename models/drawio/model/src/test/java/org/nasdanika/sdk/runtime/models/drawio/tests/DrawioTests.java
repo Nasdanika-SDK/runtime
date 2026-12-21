@@ -67,7 +67,7 @@ public class DrawioTests {
 		Node banking = element(document, "banking");
 		assertThat(banking.getLabel()).isEqualTo("<b>Internet Banking System</b><br>Accounts and payments"); // <1>
 		assertThat(banking.getName()).isEqualTo("Internet Banking System Accounts and payments");
-		assertThat(banking.getDocumentation()).isEqualTo("Lets customers view their accounts and make payments"); // <2>
+		assertThat(banking.getDocumentationText()).isEqualTo("Lets customers view their accounts and make payments"); // <2>
 		assertThat(banking.getAttributes().map()) // <3>
 			.containsEntry("type", "software-system")
 			.containsEntry("owner", "Digital Channels")

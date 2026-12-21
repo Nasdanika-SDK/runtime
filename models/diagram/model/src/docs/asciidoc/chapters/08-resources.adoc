@@ -29,10 +29,11 @@ This file is the system context of <<building>>, written by hand:
 include::{bookresources}/internet-banking.yaml[tag=diagram]
 ----
 
-Three things to know about the format:
+Four things to know about the format:
 
 * `eClass` names an object's class by the namespace URI of the model and the class's name. It can be left out where the type of a feature says it, as for `bounds`, `location` and `ports`.
 * References are `$ref` with a URI fragment, relative to the file. A fragment can name elements by ID, `@children[id='ibs']`, rather than by position, which keeps references valid when elements are reordered.
+* `documentation` is an object, a document, and a text is enough where one is expected. It is read as a `TextDocument` in Markdown, and written as an object with an `eClass`.
 * `"y"` is quoted because YAML 1.1 reads a bare `y` as `true`.
 
 The incoming and outgoing connections are not written: EMF sets them from the connections' sources and targets as the file loads.

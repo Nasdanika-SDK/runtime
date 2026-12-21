@@ -46,7 +46,7 @@ class TestDsl {
 		Book ddd = library.getBooks().getFirst();
 		assertThat(ddd.getAuthors()).extracting(a -> a.getName()).containsExactly("Eric Evans");
 		assertThat(ddd.getCites()).containsExactly(library.getBooks().get(1));
-		assertThat(ddd.getDocumentation()).contains("Published Language");
+		assertThat(ddd.getDocumentationText()).contains("Published Language");
 		// end::load[]
 	}
 

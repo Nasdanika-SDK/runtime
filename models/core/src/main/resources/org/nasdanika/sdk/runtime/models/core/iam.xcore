@@ -216,16 +216,16 @@ interface AccessControlled {
 // === Specializations === 
 
 /**
- * Access controlled content, e.g. targeted for specific audiences
+ * An access controlled text, e.g. targeted for specific audiences
  */
-class Content extends org.nasdanika.sdk.runtime.models.core.role.Content, AccessControlled {
+class TextDocument extends org.nasdanika.sdk.runtime.models.core.role.TextDocument, AccessControlled {
 	
 }
 
 /**
- * Access controlled section, e.g. targeted for specific audiences
+ * An access controlled catalog of documents, e.g. targeted for specific audiences
  */
-class Section extends org.nasdanika.sdk.runtime.models.core.role.Section, AccessControlled {
+class DocumentCatalog extends org.nasdanika.sdk.runtime.models.core.role.DocumentCatalog, AccessControlled {
 	
 }
 

@@ -91,7 +91,7 @@ public interface BootstrapPackage extends EPackage {
 	int BOOTSTRAP_COMPONENT__ID = ReactPackage.LIBRARY_COMPONENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -100,40 +100,13 @@ public interface BootstrapPackage extends EPackage {
 	int BOOTSTRAP_COMPONENT__DOCUMENTATION = ReactPackage.LIBRARY_COMPONENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int BOOTSTRAP_COMPONENT__DOC_REF = ReactPackage.LIBRARY_COMPONENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int BOOTSTRAP_COMPONENT__DOC_FORMAT = ReactPackage.LIBRARY_COMPONENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int BOOTSTRAP_COMPONENT__DOC_CONTENTS = ReactPackage.LIBRARY_COMPONENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int BOOTSTRAP_COMPONENT__DOC_SECTIONS = ReactPackage.LIBRARY_COMPONENT__DOC_SECTIONS;
+	int BOOTSTRAP_COMPONENT__DOCUMENTS = ReactPackage.LIBRARY_COMPONENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -260,6 +233,24 @@ public interface BootstrapPackage extends EPackage {
 	 * @ordered
 	 */
 	int BOOTSTRAP_COMPONENT___GET_REFERRERS__EREFERENCE = ReactPackage.LIBRARY_COMPONENT___GET_REFERRERS__EREFERENCE;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int BOOTSTRAP_COMPONENT___GET_DOCUMENTATION_TEXT = ReactPackage.LIBRARY_COMPONENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int BOOTSTRAP_COMPONENT___SET_DOCUMENTATION__STRING = ReactPackage.LIBRARY_COMPONENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Component</em>' class.
@@ -455,7 +446,7 @@ public interface BootstrapPackage extends EPackage {
 	int THEME_PROVIDER__ID = BOOTSTRAP_COMPONENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -464,40 +455,13 @@ public interface BootstrapPackage extends EPackage {
 	int THEME_PROVIDER__DOCUMENTATION = BOOTSTRAP_COMPONENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int THEME_PROVIDER__DOC_REF = BOOTSTRAP_COMPONENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int THEME_PROVIDER__DOC_FORMAT = BOOTSTRAP_COMPONENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int THEME_PROVIDER__DOC_CONTENTS = BOOTSTRAP_COMPONENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int THEME_PROVIDER__DOC_SECTIONS = BOOTSTRAP_COMPONENT__DOC_SECTIONS;
+	int THEME_PROVIDER__DOCUMENTS = BOOTSTRAP_COMPONENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -653,6 +617,24 @@ public interface BootstrapPackage extends EPackage {
 	int THEME_PROVIDER___GET_REFERRERS__EREFERENCE = BOOTSTRAP_COMPONENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int THEME_PROVIDER___GET_DOCUMENTATION_TEXT = BOOTSTRAP_COMPONENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int THEME_PROVIDER___SET_DOCUMENTATION__STRING = BOOTSTRAP_COMPONENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Theme Provider</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -681,7 +663,7 @@ public interface BootstrapPackage extends EPackage {
 	int CONTAINER__ID = BOOTSTRAP_COMPONENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -690,40 +672,13 @@ public interface BootstrapPackage extends EPackage {
 	int CONTAINER__DOCUMENTATION = BOOTSTRAP_COMPONENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int CONTAINER__DOC_REF = BOOTSTRAP_COMPONENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CONTAINER__DOC_FORMAT = BOOTSTRAP_COMPONENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CONTAINER__DOC_CONTENTS = BOOTSTRAP_COMPONENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CONTAINER__DOC_SECTIONS = BOOTSTRAP_COMPONENT__DOC_SECTIONS;
+	int CONTAINER__DOCUMENTS = BOOTSTRAP_COMPONENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -879,6 +834,24 @@ public interface BootstrapPackage extends EPackage {
 	int CONTAINER___GET_REFERRERS__EREFERENCE = BOOTSTRAP_COMPONENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONTAINER___GET_DOCUMENTATION_TEXT = BOOTSTRAP_COMPONENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONTAINER___SET_DOCUMENTATION__STRING = BOOTSTRAP_COMPONENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Container</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -907,7 +880,7 @@ public interface BootstrapPackage extends EPackage {
 	int ROW__ID = BOOTSTRAP_COMPONENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -916,40 +889,13 @@ public interface BootstrapPackage extends EPackage {
 	int ROW__DOCUMENTATION = BOOTSTRAP_COMPONENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ROW__DOC_REF = BOOTSTRAP_COMPONENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int ROW__DOC_FORMAT = BOOTSTRAP_COMPONENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int ROW__DOC_CONTENTS = BOOTSTRAP_COMPONENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int ROW__DOC_SECTIONS = BOOTSTRAP_COMPONENT__DOC_SECTIONS;
+	int ROW__DOCUMENTS = BOOTSTRAP_COMPONENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1096,6 +1042,24 @@ public interface BootstrapPackage extends EPackage {
 	int ROW___GET_REFERRERS__EREFERENCE = BOOTSTRAP_COMPONENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ROW___GET_DOCUMENTATION_TEXT = BOOTSTRAP_COMPONENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ROW___SET_DOCUMENTATION__STRING = BOOTSTRAP_COMPONENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Row</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1124,7 +1088,7 @@ public interface BootstrapPackage extends EPackage {
 	int COL__ID = BOOTSTRAP_COMPONENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1133,40 +1097,13 @@ public interface BootstrapPackage extends EPackage {
 	int COL__DOCUMENTATION = BOOTSTRAP_COMPONENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int COL__DOC_REF = BOOTSTRAP_COMPONENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int COL__DOC_FORMAT = BOOTSTRAP_COMPONENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int COL__DOC_CONTENTS = BOOTSTRAP_COMPONENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int COL__DOC_SECTIONS = BOOTSTRAP_COMPONENT__DOC_SECTIONS;
+	int COL__DOCUMENTS = BOOTSTRAP_COMPONENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1304,6 +1241,24 @@ public interface BootstrapPackage extends EPackage {
 	int COL___GET_REFERRERS__EREFERENCE = BOOTSTRAP_COMPONENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int COL___GET_DOCUMENTATION_TEXT = BOOTSTRAP_COMPONENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int COL___SET_DOCUMENTATION__STRING = BOOTSTRAP_COMPONENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Col</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1332,7 +1287,7 @@ public interface BootstrapPackage extends EPackage {
 	int STACK__ID = BOOTSTRAP_COMPONENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1341,40 +1296,13 @@ public interface BootstrapPackage extends EPackage {
 	int STACK__DOCUMENTATION = BOOTSTRAP_COMPONENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int STACK__DOC_REF = BOOTSTRAP_COMPONENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int STACK__DOC_FORMAT = BOOTSTRAP_COMPONENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int STACK__DOC_CONTENTS = BOOTSTRAP_COMPONENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int STACK__DOC_SECTIONS = BOOTSTRAP_COMPONENT__DOC_SECTIONS;
+	int STACK__DOCUMENTS = BOOTSTRAP_COMPONENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1521,6 +1449,24 @@ public interface BootstrapPackage extends EPackage {
 	int STACK___GET_REFERRERS__EREFERENCE = BOOTSTRAP_COMPONENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int STACK___GET_DOCUMENTATION_TEXT = BOOTSTRAP_COMPONENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int STACK___SET_DOCUMENTATION__STRING = BOOTSTRAP_COMPONENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Stack</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1549,7 +1495,7 @@ public interface BootstrapPackage extends EPackage {
 	int RATIO__ID = BOOTSTRAP_COMPONENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1558,40 +1504,13 @@ public interface BootstrapPackage extends EPackage {
 	int RATIO__DOCUMENTATION = BOOTSTRAP_COMPONENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int RATIO__DOC_REF = BOOTSTRAP_COMPONENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int RATIO__DOC_FORMAT = BOOTSTRAP_COMPONENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int RATIO__DOC_CONTENTS = BOOTSTRAP_COMPONENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int RATIO__DOC_SECTIONS = BOOTSTRAP_COMPONENT__DOC_SECTIONS;
+	int RATIO__DOCUMENTS = BOOTSTRAP_COMPONENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1729,6 +1648,24 @@ public interface BootstrapPackage extends EPackage {
 	int RATIO___GET_REFERRERS__EREFERENCE = BOOTSTRAP_COMPONENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int RATIO___GET_DOCUMENTATION_TEXT = BOOTSTRAP_COMPONENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int RATIO___SET_DOCUMENTATION__STRING = BOOTSTRAP_COMPONENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Ratio</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1757,7 +1694,7 @@ public interface BootstrapPackage extends EPackage {
 	int IMAGE__ID = BOOTSTRAP_COMPONENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1766,40 +1703,13 @@ public interface BootstrapPackage extends EPackage {
 	int IMAGE__DOCUMENTATION = BOOTSTRAP_COMPONENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int IMAGE__DOC_REF = BOOTSTRAP_COMPONENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int IMAGE__DOC_FORMAT = BOOTSTRAP_COMPONENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int IMAGE__DOC_CONTENTS = BOOTSTRAP_COMPONENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int IMAGE__DOC_SECTIONS = BOOTSTRAP_COMPONENT__DOC_SECTIONS;
+	int IMAGE__DOCUMENTS = BOOTSTRAP_COMPONENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1982,6 +1892,24 @@ public interface BootstrapPackage extends EPackage {
 	int IMAGE___GET_REFERRERS__EREFERENCE = BOOTSTRAP_COMPONENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int IMAGE___GET_DOCUMENTATION_TEXT = BOOTSTRAP_COMPONENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int IMAGE___SET_DOCUMENTATION__STRING = BOOTSTRAP_COMPONENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Image</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2010,7 +1938,7 @@ public interface BootstrapPackage extends EPackage {
 	int FIGURE__ID = BOOTSTRAP_COMPONENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -2019,40 +1947,13 @@ public interface BootstrapPackage extends EPackage {
 	int FIGURE__DOCUMENTATION = BOOTSTRAP_COMPONENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int FIGURE__DOC_REF = BOOTSTRAP_COMPONENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int FIGURE__DOC_FORMAT = BOOTSTRAP_COMPONENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int FIGURE__DOC_CONTENTS = BOOTSTRAP_COMPONENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int FIGURE__DOC_SECTIONS = BOOTSTRAP_COMPONENT__DOC_SECTIONS;
+	int FIGURE__DOCUMENTS = BOOTSTRAP_COMPONENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -2199,6 +2100,24 @@ public interface BootstrapPackage extends EPackage {
 	int FIGURE___GET_REFERRERS__EREFERENCE = BOOTSTRAP_COMPONENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FIGURE___GET_DOCUMENTATION_TEXT = BOOTSTRAP_COMPONENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FIGURE___SET_DOCUMENTATION__STRING = BOOTSTRAP_COMPONENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Figure</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2227,7 +2146,7 @@ public interface BootstrapPackage extends EPackage {
 	int FIGURE_IMAGE__ID = IMAGE__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -2236,40 +2155,13 @@ public interface BootstrapPackage extends EPackage {
 	int FIGURE_IMAGE__DOCUMENTATION = IMAGE__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int FIGURE_IMAGE__DOC_REF = IMAGE__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int FIGURE_IMAGE__DOC_FORMAT = IMAGE__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int FIGURE_IMAGE__DOC_CONTENTS = IMAGE__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int FIGURE_IMAGE__DOC_SECTIONS = IMAGE__DOC_SECTIONS;
+	int FIGURE_IMAGE__DOCUMENTS = IMAGE__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -2452,6 +2344,24 @@ public interface BootstrapPackage extends EPackage {
 	int FIGURE_IMAGE___GET_REFERRERS__EREFERENCE = IMAGE___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FIGURE_IMAGE___GET_DOCUMENTATION_TEXT = IMAGE___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FIGURE_IMAGE___SET_DOCUMENTATION__STRING = IMAGE___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Figure Image</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2480,7 +2390,7 @@ public interface BootstrapPackage extends EPackage {
 	int FIGURE_CAPTION__ID = BOOTSTRAP_COMPONENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -2489,40 +2399,13 @@ public interface BootstrapPackage extends EPackage {
 	int FIGURE_CAPTION__DOCUMENTATION = BOOTSTRAP_COMPONENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int FIGURE_CAPTION__DOC_REF = BOOTSTRAP_COMPONENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int FIGURE_CAPTION__DOC_FORMAT = BOOTSTRAP_COMPONENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int FIGURE_CAPTION__DOC_CONTENTS = BOOTSTRAP_COMPONENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int FIGURE_CAPTION__DOC_SECTIONS = BOOTSTRAP_COMPONENT__DOC_SECTIONS;
+	int FIGURE_CAPTION__DOCUMENTS = BOOTSTRAP_COMPONENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -2658,6 +2541,24 @@ public interface BootstrapPackage extends EPackage {
 	 * @ordered
 	 */
 	int FIGURE_CAPTION___GET_REFERRERS__EREFERENCE = BOOTSTRAP_COMPONENT___GET_REFERRERS__EREFERENCE;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FIGURE_CAPTION___GET_DOCUMENTATION_TEXT = BOOTSTRAP_COMPONENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FIGURE_CAPTION___SET_DOCUMENTATION__STRING = BOOTSTRAP_COMPONENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Figure Caption</em>' class.

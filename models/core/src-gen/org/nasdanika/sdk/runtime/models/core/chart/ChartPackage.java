@@ -108,7 +108,7 @@ public interface ChartPackage extends EPackage {
 	int CHART__ID = DocumentPackage.BLOCK__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -117,40 +117,13 @@ public interface ChartPackage extends EPackage {
 	int CHART__DOCUMENTATION = DocumentPackage.BLOCK__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int CHART__DOC_REF = DocumentPackage.BLOCK__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CHART__DOC_FORMAT = DocumentPackage.BLOCK__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CHART__DOC_CONTENTS = DocumentPackage.BLOCK__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CHART__DOC_SECTIONS = DocumentPackage.BLOCK__DOC_SECTIONS;
+	int CHART__DOCUMENTS = DocumentPackage.BLOCK__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -306,6 +279,24 @@ public interface ChartPackage extends EPackage {
 	int CHART___GET_REFERRERS__EREFERENCE = DocumentPackage.BLOCK___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CHART___GET_DOCUMENTATION_TEXT = DocumentPackage.BLOCK___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CHART___SET_DOCUMENTATION__STRING = DocumentPackage.BLOCK___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Chart</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -334,7 +325,7 @@ public interface ChartPackage extends EPackage {
 	int CARTESIAN_CHART__ID = CHART__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -343,40 +334,13 @@ public interface ChartPackage extends EPackage {
 	int CARTESIAN_CHART__DOCUMENTATION = CHART__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int CARTESIAN_CHART__DOC_REF = CHART__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CARTESIAN_CHART__DOC_FORMAT = CHART__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CARTESIAN_CHART__DOC_CONTENTS = CHART__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CARTESIAN_CHART__DOC_SECTIONS = CHART__DOC_SECTIONS;
+	int CARTESIAN_CHART__DOCUMENTS = CHART__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -577,6 +541,24 @@ public interface ChartPackage extends EPackage {
 	int CARTESIAN_CHART___GET_REFERRERS__EREFERENCE = CHART___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CARTESIAN_CHART___GET_DOCUMENTATION_TEXT = CHART___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CARTESIAN_CHART___SET_DOCUMENTATION__STRING = CHART___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Cartesian Chart</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -651,7 +633,7 @@ public interface ChartPackage extends EPackage {
 	int LINE_CHART__ID = CARTESIAN_CHART__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -660,40 +642,13 @@ public interface ChartPackage extends EPackage {
 	int LINE_CHART__DOCUMENTATION = CARTESIAN_CHART__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int LINE_CHART__DOC_REF = CARTESIAN_CHART__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int LINE_CHART__DOC_FORMAT = CARTESIAN_CHART__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int LINE_CHART__DOC_CONTENTS = CARTESIAN_CHART__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int LINE_CHART__DOC_SECTIONS = CARTESIAN_CHART__DOC_SECTIONS;
+	int LINE_CHART__DOCUMENTS = CARTESIAN_CHART__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -894,6 +849,24 @@ public interface ChartPackage extends EPackage {
 	int LINE_CHART___GET_REFERRERS__EREFERENCE = CARTESIAN_CHART___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LINE_CHART___GET_DOCUMENTATION_TEXT = CARTESIAN_CHART___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LINE_CHART___SET_DOCUMENTATION__STRING = CARTESIAN_CHART___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Line Chart</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -922,7 +895,7 @@ public interface ChartPackage extends EPackage {
 	int AREA_CHART__ID = CARTESIAN_CHART__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -931,40 +904,13 @@ public interface ChartPackage extends EPackage {
 	int AREA_CHART__DOCUMENTATION = CARTESIAN_CHART__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int AREA_CHART__DOC_REF = CARTESIAN_CHART__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int AREA_CHART__DOC_FORMAT = CARTESIAN_CHART__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int AREA_CHART__DOC_CONTENTS = CARTESIAN_CHART__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int AREA_CHART__DOC_SECTIONS = CARTESIAN_CHART__DOC_SECTIONS;
+	int AREA_CHART__DOCUMENTS = CARTESIAN_CHART__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1165,6 +1111,24 @@ public interface ChartPackage extends EPackage {
 	int AREA_CHART___GET_REFERRERS__EREFERENCE = CARTESIAN_CHART___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int AREA_CHART___GET_DOCUMENTATION_TEXT = CARTESIAN_CHART___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int AREA_CHART___SET_DOCUMENTATION__STRING = CARTESIAN_CHART___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Area Chart</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1193,7 +1157,7 @@ public interface ChartPackage extends EPackage {
 	int BAR_CHART__ID = CARTESIAN_CHART__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1202,40 +1166,13 @@ public interface ChartPackage extends EPackage {
 	int BAR_CHART__DOCUMENTATION = CARTESIAN_CHART__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int BAR_CHART__DOC_REF = CARTESIAN_CHART__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int BAR_CHART__DOC_FORMAT = CARTESIAN_CHART__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int BAR_CHART__DOC_CONTENTS = CARTESIAN_CHART__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int BAR_CHART__DOC_SECTIONS = CARTESIAN_CHART__DOC_SECTIONS;
+	int BAR_CHART__DOCUMENTS = CARTESIAN_CHART__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1454,6 +1391,24 @@ public interface ChartPackage extends EPackage {
 	int BAR_CHART___GET_REFERRERS__EREFERENCE = CARTESIAN_CHART___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int BAR_CHART___GET_DOCUMENTATION_TEXT = CARTESIAN_CHART___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int BAR_CHART___SET_DOCUMENTATION__STRING = CARTESIAN_CHART___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Bar Chart</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1482,7 +1437,7 @@ public interface ChartPackage extends EPackage {
 	int SCATTER_CHART__ID = CARTESIAN_CHART__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1491,40 +1446,13 @@ public interface ChartPackage extends EPackage {
 	int SCATTER_CHART__DOCUMENTATION = CARTESIAN_CHART__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int SCATTER_CHART__DOC_REF = CARTESIAN_CHART__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SCATTER_CHART__DOC_FORMAT = CARTESIAN_CHART__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SCATTER_CHART__DOC_CONTENTS = CARTESIAN_CHART__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SCATTER_CHART__DOC_SECTIONS = CARTESIAN_CHART__DOC_SECTIONS;
+	int SCATTER_CHART__DOCUMENTS = CARTESIAN_CHART__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1725,6 +1653,24 @@ public interface ChartPackage extends EPackage {
 	int SCATTER_CHART___GET_REFERRERS__EREFERENCE = CARTESIAN_CHART___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SCATTER_CHART___GET_DOCUMENTATION_TEXT = CARTESIAN_CHART___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SCATTER_CHART___SET_DOCUMENTATION__STRING = CARTESIAN_CHART___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Scatter Chart</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1753,7 +1699,7 @@ public interface ChartPackage extends EPackage {
 	int COMPOSED_CHART__ID = CARTESIAN_CHART__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -1762,40 +1708,13 @@ public interface ChartPackage extends EPackage {
 	int COMPOSED_CHART__DOCUMENTATION = CARTESIAN_CHART__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int COMPOSED_CHART__DOC_REF = CARTESIAN_CHART__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int COMPOSED_CHART__DOC_FORMAT = CARTESIAN_CHART__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int COMPOSED_CHART__DOC_CONTENTS = CARTESIAN_CHART__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int COMPOSED_CHART__DOC_SECTIONS = CARTESIAN_CHART__DOC_SECTIONS;
+	int COMPOSED_CHART__DOCUMENTS = CARTESIAN_CHART__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -2014,6 +1933,24 @@ public interface ChartPackage extends EPackage {
 	int COMPOSED_CHART___GET_REFERRERS__EREFERENCE = CARTESIAN_CHART___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int COMPOSED_CHART___GET_DOCUMENTATION_TEXT = CARTESIAN_CHART___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int COMPOSED_CHART___SET_DOCUMENTATION__STRING = CARTESIAN_CHART___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Composed Chart</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2042,7 +1979,7 @@ public interface ChartPackage extends EPackage {
 	int PIE_CHART__ID = CHART__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -2051,40 +1988,13 @@ public interface ChartPackage extends EPackage {
 	int PIE_CHART__DOCUMENTATION = CHART__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int PIE_CHART__DOC_REF = CHART__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int PIE_CHART__DOC_FORMAT = CHART__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int PIE_CHART__DOC_CONTENTS = CHART__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int PIE_CHART__DOC_SECTIONS = CHART__DOC_SECTIONS;
+	int PIE_CHART__DOCUMENTS = CHART__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -2238,6 +2148,24 @@ public interface ChartPackage extends EPackage {
 	 * @ordered
 	 */
 	int PIE_CHART___GET_REFERRERS__EREFERENCE = CHART___GET_REFERRERS__EREFERENCE;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PIE_CHART___GET_DOCUMENTATION_TEXT = CHART___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PIE_CHART___SET_DOCUMENTATION__STRING = CHART___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Pie Chart</em>' class.
@@ -2816,7 +2744,7 @@ public interface ChartPackage extends EPackage {
 	int SERIES__ID = EnterprisePackage.REPRESENTATION_ELEMENT__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -2825,40 +2753,13 @@ public interface ChartPackage extends EPackage {
 	int SERIES__DOCUMENTATION = EnterprisePackage.REPRESENTATION_ELEMENT__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int SERIES__DOC_REF = EnterprisePackage.REPRESENTATION_ELEMENT__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SERIES__DOC_FORMAT = EnterprisePackage.REPRESENTATION_ELEMENT__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SERIES__DOC_CONTENTS = EnterprisePackage.REPRESENTATION_ELEMENT__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SERIES__DOC_SECTIONS = EnterprisePackage.REPRESENTATION_ELEMENT__DOC_SECTIONS;
+	int SERIES__DOCUMENTS = EnterprisePackage.REPRESENTATION_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -2942,6 +2843,24 @@ public interface ChartPackage extends EPackage {
 	int SERIES___GET_REFERRERS__EREFERENCE = EnterprisePackage.REPRESENTATION_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SERIES___GET_DOCUMENTATION_TEXT = EnterprisePackage.REPRESENTATION_ELEMENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SERIES___SET_DOCUMENTATION__STRING = EnterprisePackage.REPRESENTATION_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Series</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2970,7 +2889,7 @@ public interface ChartPackage extends EPackage {
 	int CARTESIAN_SERIES__ID = SERIES__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -2979,40 +2898,13 @@ public interface ChartPackage extends EPackage {
 	int CARTESIAN_SERIES__DOCUMENTATION = SERIES__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int CARTESIAN_SERIES__DOC_REF = SERIES__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CARTESIAN_SERIES__DOC_FORMAT = SERIES__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CARTESIAN_SERIES__DOC_CONTENTS = SERIES__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int CARTESIAN_SERIES__DOC_SECTIONS = SERIES__DOC_SECTIONS;
+	int CARTESIAN_SERIES__DOCUMENTS = SERIES__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -3105,6 +2997,24 @@ public interface ChartPackage extends EPackage {
 	int CARTESIAN_SERIES___GET_REFERRERS__EREFERENCE = SERIES___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CARTESIAN_SERIES___GET_DOCUMENTATION_TEXT = SERIES___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CARTESIAN_SERIES___SET_DOCUMENTATION__STRING = SERIES___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Cartesian Series</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3133,7 +3043,7 @@ public interface ChartPackage extends EPackage {
 	int LINE__ID = CARTESIAN_SERIES__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -3142,40 +3052,13 @@ public interface ChartPackage extends EPackage {
 	int LINE__DOCUMENTATION = CARTESIAN_SERIES__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int LINE__DOC_REF = CARTESIAN_SERIES__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int LINE__DOC_FORMAT = CARTESIAN_SERIES__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int LINE__DOC_CONTENTS = CARTESIAN_SERIES__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int LINE__DOC_SECTIONS = CARTESIAN_SERIES__DOC_SECTIONS;
+	int LINE__DOCUMENTS = CARTESIAN_SERIES__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -3304,6 +3187,24 @@ public interface ChartPackage extends EPackage {
 	int LINE___GET_REFERRERS__EREFERENCE = CARTESIAN_SERIES___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LINE___GET_DOCUMENTATION_TEXT = CARTESIAN_SERIES___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LINE___SET_DOCUMENTATION__STRING = CARTESIAN_SERIES___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Line</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3332,7 +3233,7 @@ public interface ChartPackage extends EPackage {
 	int AREA__ID = CARTESIAN_SERIES__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -3341,40 +3242,13 @@ public interface ChartPackage extends EPackage {
 	int AREA__DOCUMENTATION = CARTESIAN_SERIES__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int AREA__DOC_REF = CARTESIAN_SERIES__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int AREA__DOC_FORMAT = CARTESIAN_SERIES__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int AREA__DOC_CONTENTS = CARTESIAN_SERIES__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int AREA__DOC_SECTIONS = CARTESIAN_SERIES__DOC_SECTIONS;
+	int AREA__DOCUMENTS = CARTESIAN_SERIES__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -3521,6 +3395,24 @@ public interface ChartPackage extends EPackage {
 	int AREA___GET_REFERRERS__EREFERENCE = CARTESIAN_SERIES___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int AREA___GET_DOCUMENTATION_TEXT = CARTESIAN_SERIES___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int AREA___SET_DOCUMENTATION__STRING = CARTESIAN_SERIES___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Area</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3549,7 +3441,7 @@ public interface ChartPackage extends EPackage {
 	int BAR__ID = CARTESIAN_SERIES__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -3558,40 +3450,13 @@ public interface ChartPackage extends EPackage {
 	int BAR__DOCUMENTATION = CARTESIAN_SERIES__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int BAR__DOC_REF = CARTESIAN_SERIES__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int BAR__DOC_FORMAT = CARTESIAN_SERIES__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int BAR__DOC_CONTENTS = CARTESIAN_SERIES__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int BAR__DOC_SECTIONS = CARTESIAN_SERIES__DOC_SECTIONS;
+	int BAR__DOCUMENTS = CARTESIAN_SERIES__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -3711,6 +3576,24 @@ public interface ChartPackage extends EPackage {
 	int BAR___GET_REFERRERS__EREFERENCE = CARTESIAN_SERIES___GET_REFERRERS__EREFERENCE;
 
 	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int BAR___GET_DOCUMENTATION_TEXT = CARTESIAN_SERIES___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int BAR___SET_DOCUMENTATION__STRING = CARTESIAN_SERIES___SET_DOCUMENTATION__STRING;
+
+	/**
 	 * The number of operations of the '<em>Bar</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3739,7 +3622,7 @@ public interface ChartPackage extends EPackage {
 	int SCATTER__ID = CARTESIAN_SERIES__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -3748,40 +3631,13 @@ public interface ChartPackage extends EPackage {
 	int SCATTER__DOCUMENTATION = CARTESIAN_SERIES__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int SCATTER__DOC_REF = CARTESIAN_SERIES__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SCATTER__DOC_FORMAT = CARTESIAN_SERIES__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SCATTER__DOC_CONTENTS = CARTESIAN_SERIES__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int SCATTER__DOC_SECTIONS = CARTESIAN_SERIES__DOC_SECTIONS;
+	int SCATTER__DOCUMENTS = CARTESIAN_SERIES__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -3935,6 +3791,24 @@ public interface ChartPackage extends EPackage {
 	 * @ordered
 	 */
 	int SCATTER___GET_REFERRERS__EREFERENCE = CARTESIAN_SERIES___GET_REFERRERS__EREFERENCE;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SCATTER___GET_DOCUMENTATION_TEXT = CARTESIAN_SERIES___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SCATTER___SET_DOCUMENTATION__STRING = CARTESIAN_SERIES___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Scatter</em>' class.
@@ -4239,7 +4113,7 @@ public interface ChartPackage extends EPackage {
 	int PIE__ID = SERIES__ID;
 
 	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' attribute.
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
@@ -4248,40 +4122,13 @@ public interface ChartPackage extends EPackage {
 	int PIE__DOCUMENTATION = SERIES__DOCUMENTATION;
 
 	/**
-	 * The feature id for the '<em><b>Doc Ref</b></em>' attribute.
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int PIE__DOC_REF = SERIES__DOC_REF;
-
-	/**
-	 * The feature id for the '<em><b>Doc Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int PIE__DOC_FORMAT = SERIES__DOC_FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Doc Contents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int PIE__DOC_CONTENTS = SERIES__DOC_CONTENTS;
-
-	/**
-	 * The feature id for the '<em><b>Doc Sections</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int PIE__DOC_SECTIONS = SERIES__DOC_SECTIONS;
+	int PIE__DOCUMENTS = SERIES__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -4435,6 +4282,24 @@ public interface ChartPackage extends EPackage {
 	 * @ordered
 	 */
 	int PIE___GET_REFERRERS__EREFERENCE = SERIES___GET_REFERRERS__EREFERENCE;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PIE___GET_DOCUMENTATION_TEXT = SERIES___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PIE___SET_DOCUMENTATION__STRING = SERIES___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Pie</em>' class.

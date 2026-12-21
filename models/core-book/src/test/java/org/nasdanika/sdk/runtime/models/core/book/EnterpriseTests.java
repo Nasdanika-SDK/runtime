@@ -129,7 +129,7 @@ class EnterpriseTests {
 	// tag::document[]
 	static Document document(Policy policy) {
 		Text introduction = DocumentFactory.eINSTANCE.createText();
-		introduction.setText(policy.getDocumentation());
+		introduction.setText(policy.getDocumentationText());
 		introduction.setFormat("markdown"); // <1>
 
 		Table table = DocumentFactory.eINSTANCE.createTable();

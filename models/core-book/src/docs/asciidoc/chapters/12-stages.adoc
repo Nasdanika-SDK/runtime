@@ -57,14 +57,15 @@ A sojourn is a `SealedElement`, so an approval is a signature on the record of t
 
 === Where is it, and where can it go?
 
-.The current stages, and the transitions from them (`LifecycleTests.java`)
+.The transitions from the current stages (`LifecycleTests.java`)
 [source,java]
 ----
 include::{booktests}/LifecycleTests.java[tag=current,indent=0]
 ----
-<1> A transition with no stage to come from is available from every stage.
+<1> The stages of the sojourns that have no end. The model computes them, so they cannot be set and are not saved.
+<2> A transition with no stage to come from is available from every stage.
 
-The answer is a list because an element can be in several lifecycles.
+`getCurrent()` is a list because an element can be in several lifecycles.
 A policy can be in force in its editorial lifecycle and overdue in the one of its reviews.
 
 The models that this one builds on do the rest.
@@ -83,11 +84,6 @@ A policy whose stages are managed in a tracker can have them imported, with mark
 ifdef::editor-notes[]
 [IMPORTANT,caption="Editor's note"]
 ====
-`Staged.current`, the derived list of current stages, is not computed: `getCurrent()` returns null and not an empty list.
-Code that asks whether the feature is set, with `eIsSet`, fails with a `NullPointerException`.
-Saving an element is not affected, because it skips derived features.
-The method `current` in the listing has the few lines that the body of the feature needs, and `LifecycleTests` has a test that fails when the model gets them.
-
 A sojourn is an occupancy with a stage and a person, and there is a `Transition` in the occupancy model too.
 The roadmap plans to make this model from that one.
 ====

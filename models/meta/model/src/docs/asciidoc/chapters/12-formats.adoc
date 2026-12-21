@@ -53,7 +53,7 @@ The diagram is the backbone, and the other files are found from it, in one of tw
 
 Descriptions follow the same principle.
 An element's description is the text on the diagram, such as a tooltip; or a file at the element's path, found by trying extensions in order, `Retail/Customer.md`, then `.adoc`, then `.html`; or a file named in a property of the element.
-A description in a file becomes the element's `docRef` in the core model, a document resolved relative to the model and rendered in its format, so it is not copied into the model at all.
+A description in a file becomes the element's documentation as a `TextDocument` with a `contentRef`, resolved relative to the model and rendered in its format, so it is not copied into the model at all.
 
 For the bank, a hybrid package could look like this:
 

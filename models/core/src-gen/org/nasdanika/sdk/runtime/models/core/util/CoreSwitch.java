@@ -112,22 +112,53 @@ public class CoreSwitch<T> extends Switch<T> {
 				if (result == null) result = defaultCase(theEObject);
 				return result;
 			}
-			case CorePackage.CONTENT: {
-				Content content = (Content)theEObject;
-				T result = caseContent(content);
+			case CorePackage.NAMED: {
+				Named named = (Named)theEObject;
+				T result = caseNamed(named);
 				if (result == null) result = defaultCase(theEObject);
 				return result;
 			}
-			case CorePackage.SECTION_REFERENCE: {
-				SectionReference sectionReference = (SectionReference)theEObject;
-				T result = caseSectionReference(sectionReference);
+			case CorePackage.ABSTRACT_DOCUMENT: {
+				AbstractDocument abstractDocument = (AbstractDocument)theEObject;
+				T result = caseAbstractDocument(abstractDocument);
+				if (result == null) result = caseStringIdentity(abstractDocument);
+				if (result == null) result = caseNamed(abstractDocument);
+				if (result == null) result = caseMarked(abstractDocument);
+				if (result == null) result = caseReferrable(abstractDocument);
 				if (result == null) result = defaultCase(theEObject);
 				return result;
 			}
-			case CorePackage.SECTION: {
-				Section section = (Section)theEObject;
-				T result = caseSection(section);
-				if (result == null) result = caseSectionReference(section);
+			case CorePackage.TEXT_DOCUMENT: {
+				TextDocument textDocument = (TextDocument)theEObject;
+				T result = caseTextDocument(textDocument);
+				if (result == null) result = caseAbstractDocument(textDocument);
+				if (result == null) result = caseStringIdentity(textDocument);
+				if (result == null) result = caseNamed(textDocument);
+				if (result == null) result = caseMarked(textDocument);
+				if (result == null) result = caseReferrable(textDocument);
+				if (result == null) result = defaultCase(theEObject);
+				return result;
+			}
+			case CorePackage.DOCUMENT_REFERENCE: {
+				DocumentReference documentReference = (DocumentReference)theEObject;
+				T result = caseDocumentReference(documentReference);
+				if (result == null) result = caseAbstractDocument(documentReference);
+				if (result == null) result = caseStringIdentity(documentReference);
+				if (result == null) result = caseNamed(documentReference);
+				if (result == null) result = caseMarked(documentReference);
+				if (result == null) result = caseReferrable(documentReference);
+				if (result == null) result = defaultCase(theEObject);
+				return result;
+			}
+			case CorePackage.DOCUMENT_CATALOG: {
+				DocumentCatalog documentCatalog = (DocumentCatalog)theEObject;
+				T result = caseDocumentCatalog(documentCatalog);
+				if (result == null) result = caseAbstractDocument(documentCatalog);
+				if (result == null) result = caseDocumented(documentCatalog);
+				if (result == null) result = caseStringIdentity(documentCatalog);
+				if (result == null) result = caseNamed(documentCatalog);
+				if (result == null) result = caseMarked(documentCatalog);
+				if (result == null) result = caseReferrable(documentCatalog);
 				if (result == null) result = defaultCase(theEObject);
 				return result;
 			}
@@ -151,6 +182,7 @@ public class CoreSwitch<T> extends Switch<T> {
 				NamedElement namedElement = (NamedElement)theEObject;
 				T result = caseNamedElement(namedElement);
 				if (result == null) result = caseModelElement(namedElement);
+				if (result == null) result = caseNamed(namedElement);
 				if (result == null) result = caseStringIdentity(namedElement);
 				if (result == null) result = caseDocumented(namedElement);
 				if (result == null) result = caseMarked(namedElement);
@@ -334,47 +366,77 @@ public class CoreSwitch<T> extends Switch<T> {
 	}
 
 	/**
-	 * Returns the result of interpreting the object as an instance of '<em>Content</em>'.
+	 * Returns the result of interpreting the object as an instance of '<em>Named</em>'.
 	 * <!-- begin-user-doc -->
 	 * This implementation returns null;
 	 * returning a non-null result will terminate the switch.
 	 * <!-- end-user-doc -->
 	 * @param object the target of the switch.
-	 * @return the result of interpreting the object as an instance of '<em>Content</em>'.
+	 * @return the result of interpreting the object as an instance of '<em>Named</em>'.
 	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
 	 * @generated
 	 */
-	public T caseContent(Content object) {
+	public T caseNamed(Named object) {
 		return null;
 	}
 
 	/**
-	 * Returns the result of interpreting the object as an instance of '<em>Section Reference</em>'.
+	 * Returns the result of interpreting the object as an instance of '<em>Abstract Document</em>'.
 	 * <!-- begin-user-doc -->
 	 * This implementation returns null;
 	 * returning a non-null result will terminate the switch.
 	 * <!-- end-user-doc -->
 	 * @param object the target of the switch.
-	 * @return the result of interpreting the object as an instance of '<em>Section Reference</em>'.
+	 * @return the result of interpreting the object as an instance of '<em>Abstract Document</em>'.
 	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
 	 * @generated
 	 */
-	public T caseSectionReference(SectionReference object) {
+	public T caseAbstractDocument(AbstractDocument object) {
 		return null;
 	}
 
 	/**
-	 * Returns the result of interpreting the object as an instance of '<em>Section</em>'.
+	 * Returns the result of interpreting the object as an instance of '<em>Text Document</em>'.
 	 * <!-- begin-user-doc -->
 	 * This implementation returns null;
 	 * returning a non-null result will terminate the switch.
 	 * <!-- end-user-doc -->
 	 * @param object the target of the switch.
-	 * @return the result of interpreting the object as an instance of '<em>Section</em>'.
+	 * @return the result of interpreting the object as an instance of '<em>Text Document</em>'.
 	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
 	 * @generated
 	 */
-	public T caseSection(Section object) {
+	public T caseTextDocument(TextDocument object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Document Reference</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Document Reference</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseDocumentReference(DocumentReference object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Document Catalog</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Document Catalog</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseDocumentCatalog(DocumentCatalog object) {
 		return null;
 	}
 

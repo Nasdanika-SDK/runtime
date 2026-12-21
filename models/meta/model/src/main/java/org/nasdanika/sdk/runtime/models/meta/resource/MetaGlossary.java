@@ -142,7 +142,7 @@ public final class MetaGlossary {
 		for (EnumLiteral literal: enumeration.getLiterals()) {
 			out.append("- **").append(literal.getName()).append("**");
 			if (hasDefinition(literal)) {
-				out.append(": ").append(literal.getDocumentation().strip().replaceAll("\\s*\\R\\s*", " "));
+				out.append(": ").append(literal.getDocumentationText().strip().replaceAll("\\s*\\R\\s*", " "));
 			}
 			out.append("\n");
 		}
@@ -244,11 +244,11 @@ public final class MetaGlossary {
 	}
 
 	private static boolean hasDefinition(ModelElement element) {
-		return element.getDocumentation() != null && !element.getDocumentation().isBlank();
+		return element.getDocumentationText() != null && !element.getDocumentationText().isBlank();
 	}
 
 	private static String definition(ModelElement element) {
-		return hasDefinition(element) ? element.getDocumentation().strip() : NOT_DEFINED;
+		return hasDefinition(element) ? element.getDocumentationText().strip() : NOT_DEFINED;
 	}
 
 	/**

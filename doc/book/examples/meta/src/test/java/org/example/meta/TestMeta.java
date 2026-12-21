@@ -74,7 +74,7 @@ class TestMeta {
 					+ "its properties are not checked");
 		// end::text-load[]
 
-		assertThat(loan.getDocumentation()).isEqualTo("A book in a member's hands, until it comes back.");
+		assertThat(loan.getDocumentationText()).isEqualTo("A book in a member's hands, until it comes back.");
 		assertThat(loan.getMarkers().getFirst().getPosition()).isEqualTo("34:1");
 		assertThat(loan.getOperations().getFirst().getName()).isEqualTo("fineOn");
 		assertThat(feature(loan, "fine").getAnnotations().getFirst().getSource())

@@ -10,6 +10,7 @@ import org.eclipse.emf.ecore.util.Switch;
 import org.nasdanika.sdk.runtime.models.core.Attributed;
 import org.nasdanika.sdk.runtime.models.core.Documented;
 import org.nasdanika.sdk.runtime.models.core.Marked;
+import org.nasdanika.sdk.runtime.models.core.Named;
 import org.nasdanika.sdk.runtime.models.core.NamedElement;
 import org.nasdanika.sdk.runtime.models.core.Referrable;
 import org.nasdanika.sdk.runtime.models.core.StringIdentity;
@@ -89,6 +90,7 @@ public class DrawioSwitch<T> extends Switch<T> {
 				if (result == null) result = caseNamedElement(document);
 				if (result == null) result = caseAttributed(document);
 				if (result == null) result = caseCore_ModelElement(document);
+				if (result == null) result = caseNamed(document);
 				if (result == null) result = caseStringIdentity(document);
 				if (result == null) result = caseDocumented(document);
 				if (result == null) result = caseMarked(document);
@@ -112,6 +114,7 @@ public class DrawioSwitch<T> extends Switch<T> {
 				if (result == null) result = caseNamedElement(page);
 				if (result == null) result = caseAttributed(page);
 				if (result == null) result = caseCore_ModelElement(page);
+				if (result == null) result = caseNamed(page);
 				if (result == null) result = caseStringIdentity(page);
 				if (result == null) result = caseDocumented(page);
 				if (result == null) result = caseMarked(page);
@@ -136,6 +139,7 @@ public class DrawioSwitch<T> extends Switch<T> {
 				if (result == null) result = caseNamedElement(layer);
 				if (result == null) result = caseAttributed(layer);
 				if (result == null) result = caseCore_ModelElement(layer);
+				if (result == null) result = caseNamed(layer);
 				if (result == null) result = caseStringIdentity(layer);
 				if (result == null) result = caseDocumented(layer);
 				if (result == null) result = caseMarked(layer);
@@ -154,6 +158,7 @@ public class DrawioSwitch<T> extends Switch<T> {
 				if (result == null) result = caseNamedElement(node);
 				if (result == null) result = caseAttributed(node);
 				if (result == null) result = caseCore_ModelElement(node);
+				if (result == null) result = caseNamed(node);
 				if (result == null) result = caseStringIdentity(node);
 				if (result == null) result = caseDocumented(node);
 				if (result == null) result = caseMarked(node);
@@ -171,6 +176,7 @@ public class DrawioSwitch<T> extends Switch<T> {
 				if (result == null) result = caseNamedElement(connection);
 				if (result == null) result = caseAttributed(connection);
 				if (result == null) result = caseCore_ModelElement(connection);
+				if (result == null) result = caseNamed(connection);
 				if (result == null) result = caseStringIdentity(connection);
 				if (result == null) result = caseDocumented(connection);
 				if (result == null) result = caseMarked(connection);
@@ -1092,6 +1098,21 @@ public class DrawioSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseCore_ModelElement(org.nasdanika.sdk.runtime.models.core.ModelElement object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Named</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Named</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseNamed(Named object) {
 		return null;
 	}
 

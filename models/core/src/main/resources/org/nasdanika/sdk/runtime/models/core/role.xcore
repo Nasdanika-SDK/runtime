@@ -1,3 +1,19 @@
+/*
+ * Who is responsible for what, in what capacity, and since when.
+ *
+ * An undergoer is what somebody is responsible for: a policy, a system, a section of a document.
+ * A role is the capacity: owner, reviewer, author. An actor is who is in it. An assignment puts
+ * actors in a role, and since it is situated, for a time: a change of owner is an assignment that
+ * ends and another one that starts, and who was responsible last year remains known.
+ *
+ * Responsibility is not access. The roles of this model say who answers for an element, and those
+ * of the iam model are permissions under a name. An entry of iam can refer to a role of this model,
+ * so that an owner may edit.
+ *
+ * AbstractActor is what a list of actors holds: an actor defined in place, a domain of actors, or a
+ * reference to one that is defined somewhere else. An actor is contained in one place, usually a
+ * domain, and is referred to from all the others.
+ */
 @Ecore(nsURI="https://runtime.sdk.nasdanika.org/models/core/role", nsPrefix="org.nasdanika.sdk.runtime.models.core.role")
 @GenModel(
     modelDirectory="/org.nasdanika.sdk.runtime.models.core/src-gen",
@@ -12,6 +28,7 @@ package org.nasdanika.sdk.runtime.models.core.role
 
 import org.nasdanika.sdk.runtime.models.core.occupancy.Situated
 import org.nasdanika.sdk.runtime.models.core.StringIdentity
+import org.nasdanika.sdk.runtime.models.core.ModelElement
 import org.nasdanika.sdk.runtime.models.core.NamedElement
 
 annotation "http://www.eclipse.org/emf/2002/Ecore" as Ecore
@@ -19,55 +36,111 @@ annotation "http://www.eclipse.org/emf/2002/GenModel" as GenModel
 annotation "urn:org.nasdanika" as Nasdanika
 
 /**
- * 
+ * Something that somebody is responsible for: a policy, a system, a section of a document. An
+ * element without roles has nobody, which is worth asking about.
  */
 interface Undergoer {
     
+    /** The capacities in which somebody is responsible for this element. */
     contains Role[] roles
     
 }
 
+/**
+ * A capacity in which somebody is responsible for an element: its name is "Owner", "Reviewer" or
+ * "Author". A role is a part of its element, so two policies have two roles named "Owner". A role
+ * with no assignments, or with none that holds now, is vacant.
+ *
+ * The occupancies of a role are when and where the element has it, whoever is in it: a reviewer
+ * for a pilot only.
+ */
 class Role extends NamedElement, Situated {
     
+    /** Who is in the role, and who was. An assignment that is over stays, as the history of the role. */
     contains RoleAssignment[] assignments 
     
 }
 
+/**
+ * Actors in a role, for a time. The occupancies of an assignment are when and where it holds.
+ * Without any, it holds always and everywhere.
+ *
+ * Actors who are in the role together, from the same date, are in one assignment. Actors who come
+ * and go separately are in assignments of their own.
+ */
 class RoleAssignment extends Situated {
     
+    /** Why these actors, and why now. Markdown. */
     String comment
     
-    contains AbstractActor actors
+    /**
+     * Who is in the role. As a rule these are references, since an actor is defined once and has
+     * roles with many elements.
+     */
+    contains AbstractActor[] actors
     
 }
 
+/**
+ * Who can be in a role: an actor, a domain of actors, or a reference to either. A class of another
+ * model, such as an employee or a unit of an organization, can implement it, and is then assigned
+ * to roles through a reference.
+ */
 interface AbstractActor extends StringIdentity {
     
 }
 
+/**
+ * A person, a team, a service or an agent. The occupancies of an actor are when and where there is
+ * one: an employee since a date, in one country.
+ *
+ * How an actor proves who they are is not said here. The iam model has principals for that.
+ */
 class Actor extends NamedElement, Situated, AbstractActor {
     
 }
 
+/**
+ * Actors that belong together: a team, a unit, the people of a customer. A domain is an actor too,
+ * so a team can be in a role as one person can. Domains nest.
+ */
 class ActorDomain extends NamedElement, AbstractActor {
     
+    /**
+     * The actors of the domain, defined here, or referred to if they are defined somewhere else: a
+     * person in two teams is defined in one of them.
+     */
     contains AbstractActor[] actors
+    
+}
+
+/**
+ * A use of an actor or a domain that is defined somewhere else, in the same file or in another. The
+ * reference can have documentation of its own, about this use.
+ *
+ * The referrers of an actor answer what they are responsible for: from the reference to its
+ * assignment, its role and the element.
+ */
+class ActorReference extends ModelElement, AbstractActor {
+    
+    refers AbstractActor target
     
 }
 
 // Core specializations
 
 /**
- * Content with roles. For example: author, editor
+ * A text with roles of its own, such as an author or an editor. It goes wherever a text document of
+ * the core model goes.
  */
-class Content extends org.nasdanika.sdk.runtime.models.core.Content, Undergoer {
+class TextDocument extends org.nasdanika.sdk.runtime.models.core.TextDocument, Undergoer {
 	
 }
 
 /**
- * Section with roles. For example: author, editor
+ * A catalog of documents with roles of its own, such as an owner. It goes wherever a catalog of the
+ * core model goes.
  */
-class Section extends org.nasdanika.sdk.runtime.models.core.Section, Undergoer {
+class DocumentCatalog extends org.nasdanika.sdk.runtime.models.core.DocumentCatalog, Undergoer {
 	
 }
-

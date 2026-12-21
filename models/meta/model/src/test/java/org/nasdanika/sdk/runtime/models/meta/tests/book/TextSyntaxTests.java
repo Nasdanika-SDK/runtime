@@ -85,7 +85,7 @@ public class TextSyntaxTests {
 		assertThat(holders.getOpposite()).isSameAs(feature(customer, "accounts"));
 		assertThat(holders.getLowerBound()).isEqualTo(1);                           // <2>
 		assertThat(holders.getUpperBound()).isEqualTo(-1);
-		assertThat(account.getDocumentation())
+		assertThat(account.getDocumentationText())
 			.isEqualTo("An arrangement under a product, in one currency, through which money moves.");
 
 		assertThat(resource.getWarnings()).extracting(Resource.Diagnostic::getMessage)  // <3>

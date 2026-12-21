@@ -33,8 +33,11 @@ class "StringIdentity" as StringIdentity <<interface>> {
   id
 }
 class "Documented" as Documented <<interface>> {
-  documentation, docRef, docFormat
-  docContents, docSections
+  documentation
+  documents
+}
+class "Named" as Named <<interface>> {
+  name
 }
 class "Marked" as Marked <<interface>> {
   markers
@@ -43,9 +46,7 @@ class "ModelElement" as ModelElement <<abstract>> {
   icon
   uris
 }
-class "NamedElement" as NamedElement <<abstract>> {
-  name
-}
+class "NamedElement" as NamedElement <<abstract>>
 class "Book" as Book {
   year, isbn, genre
 }
@@ -54,6 +55,7 @@ StringIdentity <|-- ModelElement
 Documented <|-- ModelElement
 Marked <|-- ModelElement
 ModelElement <|-- NamedElement
+Named <|-- NamedElement
 NamedElement <|-- Book
 ----
 
@@ -84,25 +86,26 @@ The catalog volume of <<volumes>> uses it for the "Cited by" line of each book.
 
 === Documentation
 
-`Documented` gives every element documentation that can be as short or as long as it needs to be:
+`Documented` gives every element documentation that can be as short or as long as it needs to be: one document as its `documentation`, and any number of others in `documents`.
 
 .Documenting an element
 [source,java]
 ----
 include::{examplesdir}/library/src/test/java/org/example/library/TestCoreFeatures.java[tag=documentation,indent=0]
 ----
-<1> Inline documentation, in Markdown unless `docFormat` says otherwise.
+<1> Inline documentation, in Markdown. The setter makes a `TextDocument` of the string, and `getDocumentationText()` is the way back.
 <2> Long-form documentation in a resource, resolved relative to the element's resource, with its format derived from the extension.
 <3> An identity for URIs and references.
 <4> An icon: a URL if it contains a slash, a CSS class otherwise, such as a Font Awesome icon.
 
-Beyond the documentation and its reference, `docContents` adds a list of contents, inline or by reference, each with a content type, and `docSections` adds a tree of titled sections.
+There are three kinds of documents: a `TextDocument`, inline or by reference; a `DocumentCatalog`, which is a folder of documents with documentation of its own; and a `DocumentReference`, for a document that belongs in several places.
+A document of the document model, with sections, tables and figures, goes wherever these go.
 Documentation can be written where it belongs, a sentence inline, a chapter in a Markdown file next to the model, and still be assembled into one site.
 
 ==== Micro-wikis
 
 Documentation anchored to model elements grows into a way of sharing knowledge of its own: the micro-wiki.
-Every element of a model anchors its own documentation space, a Markdown page referenced by `docRef`, with sections and contents beside it.
+Every element of a model anchors its own documentation space, a Markdown page as its documentation, with other pages and folders of pages beside it.
 
 A wiki has depth and is easy to contribute to, and it has no structure: pages multiply, links rot, and nobody knows which page is the one about a given thing.
 A model has structure, and it is a poor place for long prose.

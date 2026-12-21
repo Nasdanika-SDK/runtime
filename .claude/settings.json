@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rm -r /c/Users/pavel/nasdanika/sdk/roadmap/models/core)"
+    ]
+  }
+}

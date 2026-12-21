@@ -13,6 +13,8 @@ import org.eclipse.emf.ecore.EObject;
  *
  * <!-- begin-model-doc -->
  * *
+ * Something that somebody is responsible for: a policy, a system, a section of a document. An
+ * element without roles has nobody, which is worth asking about.
  * <!-- end-model-doc -->
  *
  * <p>
@@ -32,6 +34,9 @@ public interface Undergoer extends EObject {
 	 * The list contents are of type {@link org.nasdanika.sdk.runtime.models.core.role.Role}.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
+	 * <!-- begin-model-doc -->
+	 * * The capacities in which somebody is responsible for this element.
+	 * <!-- end-model-doc -->
 	 * @return the value of the '<em>Roles</em>' containment reference list.
 	 * @see org.nasdanika.sdk.runtime.models.core.role.RolePackage#getUndergoer_Roles()
 	 * @model containment="true"
