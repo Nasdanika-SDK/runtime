@@ -1,0 +1,31 @@
+[#looking-ahead]
+== Looking ahead
+
+=== Vocabularies in Markdown
+
+[.planned]#PLANNED#.
+`library.nmeta.md` is loaded as a package of Meta, the runtime's language for vocabularies, the way `library.ecore.md` is loaded in <<models-from-pages>>.
+Meta is written in a text syntax of its own today.
+A page is the format closest to how people write definitions already.
+The notation is to be settled first: a heading for a class and a table for its features, as in this book, or a heading for each feature, with more room for prose.
+
+=== From a page to a document
+
+[.planned]#PLANNED#.
+The runtime is to have a model of documents that does not depend on the format a document is written in.
+Markdown is the first format to be read into it, and AsciiDoc, Markdown and HTML are to be written from it.
+Whoever writes Markdown then gets numbered chapters, checked references and a PDF from the same text.
+The two models stay separate: this one describes a text, with positions and fences, and that one describes a document.
+
+=== Names as addresses
+
+[.planned]#PLANNED#.
+An element of a page is addressed by its position: the second child of the first child.
+A reference to it breaks when a paragraph is added above.
+Resources loaded by handlers are to let the handler say what the address of an element is, and for a heading it could be its anchor.
+
+=== What the model may grow
+
+The model has what pages have needed so far.
+Elements for quotes, images, front matter, and tasks with their state are candidates, and none of them is decided.
+If your pages need one, open an issue at {runtime-repo}, with a page that shows it.

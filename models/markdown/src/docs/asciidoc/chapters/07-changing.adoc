@@ -1,0 +1,47 @@
+// Defaults for previewing this file on its own; index.adoc and the Maven build set these
+ifndef::booktests[:booktests: ../../../test/java/org/nasdanika/sdk/runtime/models/markdown/tests/book]
+
+[#changing]
+== Changing a page
+
+The text of a page is its source, and it is what a Markdown resource saves: the `content` of the document.
+Elements say where to change it.
+
+=== One change
+
+The table of authors gets one more row:
+
+.A row added to a table (`ChangingTests.java`)
+[source,java]
+----
+include::{booktests}/ChangingTests.java[tag=change,indent=0]
+----
+<1> The whole text of the page.
+<2> The position after the last row of the table in the section about authors.
+<3> The file is written with one more line. The rest of it is as it was, to the byte: spaces, wrapping, blank lines, and the way lines end.
+
+To replace something, cut it out by its `startOffset` and `endOffset`.
+To replace a section, use `contentEndOffset` in place of the end.
+
+=== After a change
+
+Elements describe the text that was loaded.
+Once the text is changed, the positions of everything after the change are off, so the page is loaded again before the next question:
+
+[source,java]
+----
+include::{booktests}/ChangingTests.java[tag=reload,indent=0]
+----
+
+Several changes can be made at once if they are made from the end of the page to its start, since a change moves only what is after it.
+
+=== What is not saved
+
+A change to an element, such as a new text of a heading or one more row in a table's body, is not written to the file.
+The model does not write Markdown, and it would have to guess at stars or dashes if it did.
+
+A document made by a program has no content, and saving it is an error rather than an empty file.
+Setting its `content` to a text is enough to save it.
+
+In every other format, such as XMI, the elements are saved, as those of any EMF model are.
+Copy the document into a resource of that format to keep what a page was, or to give it to a tool that knows EMF and not Markdown.

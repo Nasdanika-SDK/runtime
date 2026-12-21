@@ -1,0 +1,85 @@
+= Markdown Model: A Nasdanika Zephyr Book
+Pavel Vlasov
+:doctype: book
+:description: Markdown pages as an EMF model: sections that contain what is under them, tables, code blocks, links, attributes and fenced divs, each with its place in the text. Pages are checked, changed in one place and saved to the byte, and loaded as models of your own.
+:keywords: Markdown, EMF, Ecore, Xcore, Flexmark, attributes, fenced divs, documentation, assistants, Nasdanika
+:lang: en
+:sectnums:
+:sectnumlevels: 2
+:partnums:
+:chapter-signifier: Chapter
+:part-signifier: Part
+:appendix-caption: Appendix
+:toc:
+:toclevels: 2
+:title-page:
+:listing-caption: Listing
+:figure-caption: Figure
+:table-caption: Table
+:source-language: java
+:tabsize: 4
+:hide-uri-scheme:
+:runtime-repo: https://github.com/Nasdanika-SDK/runtime
+:runtime-site: https://runtime.sdk.nasdanika.org
+:medium: https://medium.com/nasdanika
+:nsuri: https://runtime.sdk.nasdanika.org/models/markdown
+// Defaults for previews in an editor; the Maven build sets these
+ifndef::testdir[:testdir: ../../test/java]
+ifndef::testresourcesdir[:testresourcesdir: ../../test/resources]
+ifndef::runtime-root[:runtime-root: ../../../../..]
+ifndef::runtime-version[:runtime-version: 2027.2.0]
+ifndef::group-id[:group-id: org.nasdanika.sdk.runtime.models]
+ifndef::artifact-id[:artifact-id: markdown]
+:booktests: {testdir}/org/nasdanika/sdk/runtime/models/markdown/tests/book
+:bookresources: {testresourcesdir}/org/nasdanika/sdk/runtime/models/markdown/tests/book
+
+include::front/colophon.adoc[]
+
+include::front/preface.adoc[]
+
+[#why]
+= The Why
+
+[partintro]
+Why a page that people read should also be data, and why that data should be a model. No code is needed to read this part.
+
+include::chapters/01-pages.adoc[]
+
+include::chapters/02-markdown-as-a-model.adoc[]
+
+[#how]
+= The How
+
+[partintro]
+The model in Java: adding it to a project, its classes, reading a page, attributes and fenced divs, changing a page in one place, and loading a page as a model of your own.
+
+include::chapters/03-getting-started.adoc[]
+
+include::chapters/04-the-model.adoc[]
+
+include::chapters/05-reading.adoc[]
+
+include::chapters/06-attributes-and-divs.adoc[]
+
+include::chapters/07-changing.adoc[]
+
+include::chapters/08-models-from-pages.adoc[]
+
+[#ahead]
+= Looking Ahead
+
+[partintro]
+What comes next for pages as models.
+
+include::chapters/09-looking-ahead.adoc[]
+
+include::appendices/a-reference.adoc[]
+
+include::appendices/b-building.adoc[]
+
+include::appendices/c-glossary.adoc[]
+
+ifdef::backend-pdf[]
+[index]
+== Index
+endif::[]

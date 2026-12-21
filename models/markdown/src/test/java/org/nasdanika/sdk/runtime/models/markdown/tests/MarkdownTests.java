@@ -139,6 +139,9 @@ public class MarkdownTests {
 		assertRoundTrip("no-trailing-line.md", "\n\n# M\u01EB\u017E \u201Cman\u201D\n\ntext");
 		assertRoundTrip("trailing-lines.md", "# Title\n\ntext  \n\n\n");
 		assertRoundTrip("empty.md", "");
+		assertRoundTrip("byte-order-mark.md", "\uFEFF# Title\r\n");
+		assertRoundTrip("front-matter.md", "\uFEFF---\r\ntitle: Library\r\n---\r\n\r\n# Title\r\n");
+		assertRoundTrip("front-matter-only.md", "---\ntitle: Library\n---");
 	}
 
 	private void assertRoundTrip(String name, String text) throws Exception {
@@ -168,6 +171,204 @@ public class MarkdownTests {
 				    FencedDiv
 				    Paragraph
 				""");
+	}
+
+	/**
+	 * Lines of colons need no blank lines around them, also after a list and a table.
+	 */
+	@Test
+	public void testFencesWithoutBlankLines() throws Exception {
+		Document document = load("fences.md", """
+				# Title
+				::: note {.b}
+				Text
+				:::
+				Between
+				::: tip
+				- one
+				- two
+				:::
+				::: table
+				| A |
+				|---|
+				| b |
+				:::
+				## After
+				""");
+		assertThat(outline(document)).isEqualTo("""
+				Document
+				  Heading H1
+				    FencedDiv
+				      Paragraph
+				    Paragraph
+				    FencedDiv
+				      BulletList
+				        BulletListItem
+				          Paragraph
+				        BulletListItem
+				          Paragraph
+				    FencedDiv
+				      TableBlock
+				        TableHead
+				          TableRow
+				            TableCell
+				        TableSeparator
+				          TableRow
+				            TableCell
+				        TableBody
+				          TableRow
+				            TableCell
+				    Heading H2
+				""");
+		FencedDiv note = all(document, FencedDiv.class).getFirst();
+		assertThat(note.getContent()).isEqualTo("::: note {.b}\nText\n");
+		assertThat(attributes(note)).containsExactly(".=b");
+		assertThat(note.getStartLineNumber()).isEqualTo(1);
+		assertThat(note.getClosingStartLineNumber()).isEqualTo(3);
+	}
+
+	/**
+	 * A div that is not closed does not take what is after it, neither from the page nor from an outer div.
+	 */
+	@Test
+	public void testUnclosedDiv() throws Exception {
+		Document document = load("unclosed.md", """
+				# Title
+
+				::: outer
+
+				:::: inner
+
+				Text
+
+				:::
+
+				::: unclosed
+
+				More
+
+				# Next
+				""");
+		assertThat(outline(document)).isEqualTo("""
+				Document
+				  Heading H1
+				    FencedDiv
+				      FencedDiv
+				      Paragraph
+				    FencedDiv
+				    Paragraph
+				  Heading H1
+				""");
+		assertThat(all(document, FencedDiv.class)).extracting(div -> div.getClosingEndOffset() > 0).containsExactly(true, false, false);
+	}
+
+	/**
+	 * Lines of colons in code are code.
+	 */
+	@Test
+	public void testFencesInCode() throws Exception {
+		assertThat(outline(load("code.md", "```\n::: note\n:::\n```\n\n    ::: note\n"))).isEqualTo("""
+				Document
+				  FencedCodeBlock
+				""");
+	}
+
+	/**
+	 * What is in an item of a list stays in it.
+	 */
+	@Test
+	public void testListItems() throws Exception {
+		assertThat(outline(load("list.md", """
+				- ## Heading in an item
+
+				  Text
+
+				  ::: note
+
+				  Note
+
+				  :::
+
+				- ::: unclosed
+
+				After
+				"""))).isEqualTo("""
+				Document
+				  BulletList
+				    BulletListItem
+				      Heading H2
+				        Paragraph
+				        FencedDiv
+				          Paragraph
+				    BulletListItem
+				      FencedDiv
+				  Paragraph
+				""");
+	}
+
+	/**
+	 * A div that is opened in a quote is closed in the same quote.
+	 */
+	@Test
+	public void testQuotes() throws Exception {
+		assertThat(outline(load("quotes.md", "> ::: note\n> In\n\n:::\n\n> ::: tip\n> In\n> :::\n\nAfter\n"))).isEqualTo("""
+				Document
+				  FencedDiv
+				  Paragraph
+				  FencedDiv
+				  FencedDiv
+				    Paragraph
+				  Paragraph
+				""");
+	}
+
+	/**
+	 * Front matter is not an element, and positions account for it and for a byte order mark.
+	 */
+	@Test
+	public void testFrontMatter() throws Exception {
+		for (String start : List.of("", "\uFEFF")) {
+			for (String end : List.of("---", "...")) {
+				String text = start + "---\ntitle: Library\n\ntags:\n- a\n" + end + "\n\n# Title\n\n[a](b.md)\n";
+				Document document = load("front-matter.md", text);
+				assertThat(outline(document)).isEqualTo("""
+						Document
+						  Heading H1
+						    Paragraph
+						      Link
+						""");
+				Link link = all(document, Link.class).getFirst();
+				assertThat(link.getStartLineNumber()).isEqualTo(9);
+				assertThat(text.substring(link.getStartOffset(), link.getEndOffset())).isEqualTo("[a](b.md)");
+				assertThat(document.getContent()).isEqualTo(text);
+			}
+		}
+	}
+
+	/**
+	 * Three dashes are a horizontal rule if a blank line follows them or nothing closes them.
+	 */
+	@Test
+	public void testRuleIsNotFrontMatter() throws Exception {
+		String expected = """
+				Document
+				  Paragraph
+				  Paragraph
+				""";
+		assertThat(outline(load("rules.md", "---\n\nText\n\n---\n\nMore\n"))).isEqualTo(expected);
+		assertThat(outline(load("rule.md", "---\nText\n\nMore\n"))).isEqualTo(expected);
+	}
+
+	/**
+	 * A byte order mark does not hide the first heading.
+	 */
+	@Test
+	public void testByteOrderMark() throws Exception {
+		Document document = load("byte-order-mark.md", "\uFEFF# Title\n\nText\n");
+		Heading heading = (Heading) document.getChildren().getFirst();
+		assertThat(heading.getText()).isEqualTo("Title");
+		assertThat(heading.getStartOffset()).isEqualTo(1);
+		assertThat(heading.getStartLineNumber()).isZero();
 	}
 
 	/**

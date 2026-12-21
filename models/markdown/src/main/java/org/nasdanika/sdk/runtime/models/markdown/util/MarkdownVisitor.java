@@ -1,13 +1,19 @@
 package org.nasdanika.sdk.runtime.models.markdown.util;
 
+import java.util.ArrayDeque;
+import java.util.Arrays;
+import java.util.Deque;
 import java.util.IdentityHashMap;
 import java.util.Map;
+import java.util.stream.IntStream;
 
 import org.nasdanika.sdk.runtime.models.markdown.Attributable;
 import org.nasdanika.sdk.runtime.models.markdown.Block;
 import org.nasdanika.sdk.runtime.models.markdown.FencedDiv;
+import org.nasdanika.sdk.runtime.models.markdown.ListItem;
 import org.nasdanika.sdk.runtime.models.markdown.MarkdownFactory;
 import org.nasdanika.sdk.runtime.models.markdown.TableCellAlignment;
+import org.nasdanika.sdk.runtime.models.markdown.util.FencedDivExtension.Fence;
 
 import com.vladsch.flexmark.ast.BulletList;
 import com.vladsch.flexmark.ast.BulletListItem;
@@ -40,25 +46,46 @@ import com.vladsch.flexmark.util.ast.Node;
 import com.vladsch.flexmark.util.ast.NodeVisitor;
 import com.vladsch.flexmark.util.ast.VisitHandler;
 
+/**
+ * Makes the model of a document from the tree of Flexmark. The tree is to be parsed with
+ * {@link FencedDivExtension} for the document to have fenced divs.
+ *
+ * <p>
+ * Positions are in the text that the parsed one is based on. If the start of a text is cut off with
+ * {@code subSequence()} before it is parsed, the text that was cut off is in the content of the document,
+ * and positions and line numbers account for it.
+ */
 public class MarkdownVisitor {
 	
     private final org.nasdanika.sdk.runtime.models.markdown.Document root;          // your Ecore root
     
     private Map<Node, org.nasdanika.sdk.runtime.models.markdown.Node> nodeMap = new IdentityHashMap<>();  // to keep track of created Ecore nodes for each visited AST node
     
-    private org.nasdanika.sdk.runtime.models.markdown.Block currentContainerBlock;  
+    /**
+     * Where the next block goes, by the AST node it is in: the document or an item of a list. In each of
+     * them it is the last heading or the innermost open fenced div, if there are any.
+     */
+    private final Map<Node, Block> containers = new IdentityHashMap<>();
     
-    private static final String FENCED_DIV_PREFIX = ":::";
+    /**
+     * Closing lines of fenced divs to the opening ones. An opening line that is not here is not closed.
+     */
+    private final Map<Fence, Fence> closingToOpening = new IdentityHashMap<>();
+    
+    /**
+     * Offsets at which lines start.
+     */
+    private int[] lineStarts;
 
     public MarkdownVisitor(org.nasdanika.sdk.runtime.models.markdown.Document root) {
         this.root = root;
-        this.currentContainerBlock = root;   // start with root as the current container
     }
 
     // ── visitor wiring ────────────────────────────────────────────────────────
     private final NodeVisitor visitor = new NodeVisitor(
         new VisitHandler<>(Heading.class, this::visitHeading),
         new VisitHandler<>(Paragraph.class, this::visitParagraph),
+        new VisitHandler<>(Fence.class, this::visitFence),
         
         // Lists
         new VisitHandler<>(OrderedList.class, this::visitOrderedList),
@@ -86,7 +113,14 @@ public class MarkdownVisitor {
     );
 
     public void visit(Document document) {
-    	populateContentNode(document, root);
+    	String text = document.getChars().getBaseSequence().toString();
+    	lineStarts = lineStarts(text);
+    	root.setEndOffset(text.length());
+    	root.setEndLineNumber(endLineNumber(text.length()));
+    	root.setChars(text);
+    	
+    	containers.put(document, root);
+    	matchFences(document);
         visitor.visit(document);
         root.setContentEndOffset(root.getEndOffset());
         root.setContent(root.getChars());
@@ -128,13 +162,35 @@ public class MarkdownVisitor {
     
     private void populateNode(Node node, org.nasdanika.sdk.runtime.models.markdown.Node ecoreNode) {
     	ecoreNode.setStartOffset(node.getStartOffset());
-    	ecoreNode.setStartLineNumber(node.getStartLineNumber());
+    	ecoreNode.setStartLineNumber(lineNumber(node.getStartOffset()));
     	
     	ecoreNode.setEndOffset(node.getEndOffset());
-    	ecoreNode.setEndLineNumber(node.getEndLineNumber());
+    	ecoreNode.setEndLineNumber(endLineNumber(node.getEndOffset()));
     	
     	ecoreNode.setChars(node.getChars().toString());
 	}
+    
+    private static int[] lineStarts(String text) {
+    	return IntStream.concat(
+    			IntStream.of(0),
+    			IntStream.rangeClosed(1, text.length()).filter(offset -> {
+    				char previous = text.charAt(offset - 1);
+    				boolean isCrLf = previous == '\r' && offset < text.length() && text.charAt(offset) == '\n';
+    				return previous == '\n' || previous == '\r' && !isCrLf;
+    			})).toArray();
+    }
+    
+    private int lineNumber(int offset) {
+    	int index = Arrays.binarySearch(lineStarts, offset);
+    	return index < 0 ? -index - 2 : index;
+    }
+    
+    /**
+     * The line of the last character before the end offset, which is not a part of the element.
+     */
+    private int endLineNumber(int endOffset) {
+    	return lineNumber(Math.max(0, endOffset - 1));
+    }
     
     private void populateContentNode(ContentNode node, org.nasdanika.sdk.runtime.models.markdown.ContentNode ecoreNode) {
     	populateNode(node, ecoreNode);
@@ -148,13 +204,15 @@ public class MarkdownVisitor {
         int nodeLevel = node.getLevel();
 		heading.setLevel(org.nasdanika.sdk.runtime.models.markdown.HeadingLevel.get(nodeLevel));
         heading.setText(node.getText().toString());
-        while (currentContainerBlock instanceof org.nasdanika.sdk.runtime.models.markdown.Heading currentHeading
+        Node scope = scope(node);
+        Block container = containers.get(scope);
+        while (container instanceof org.nasdanika.sdk.runtime.models.markdown.Heading currentHeading
 				&& currentHeading.getLevel().getValue() >= heading.getLevel().getValue()) {
-			currentContainerBlock = (org.nasdanika.sdk.runtime.models.markdown.Block) currentContainerBlock.eContainer();
+			container = (Block) container.eContainer();
 		}
-        currentContainerBlock.getChildren().add(heading);
+        container.getChildren().add(heading);
         nodeMap.put(node, heading);
-        currentContainerBlock = heading; 
+        containers.put(scope, heading); 
 
         visitor.visitChildren(node);   // recurse so AttributesNode is caught
     }
@@ -163,48 +221,30 @@ public class MarkdownVisitor {
 		return MarkdownFactory.eINSTANCE;
 	}
 	
-	private FencedDiv matchOpeningFencedDiv(int fencedDivLevel) {
-		for (Block containerBlock = currentContainerBlock; containerBlock != null && containerBlock != root; containerBlock = (org.nasdanika.sdk.runtime.models.markdown.Block) containerBlock.eContainer()) {
-			if (containerBlock instanceof FencedDiv currentFencedDiv && currentFencedDiv.getLevel() <= fencedDivLevel) {
-				return currentFencedDiv;
+	/**
+	 * Finds what closes each fenced div among the blocks of a node, and of the nodes in it. A closing line
+	 * closes the innermost open div with as many colons as the line has, or fewer. Divs inside of it that
+	 * are still open are not closed.
+	 */
+	private void matchFences(Node parent) {
+		Deque<Fence> open = new ArrayDeque<>();
+		for (Node child : parent.getChildren()) {
+			if (!(child instanceof Fence fence)) {
+				matchFences(child);
+			} else if (!fence.isClosing()) {
+				open.push(fence);
+			} else if (open.stream().anyMatch(opening -> opening.getColons() <= fence.getColons())) {
+				Fence opening = open.pop();
+				while (opening.getColons() > fence.getColons()) {
+					opening = open.pop();
+				}
+				closingToOpening.put(fence, opening);
 			}
 		}
-		return null;
 	}
-		
-	private static int getFencedDivLevel(String text) {
-		int level = 0;
-		while (text.startsWith(FENCED_DIV_PREFIX, level)) {
-			++level;
-		}
-		return level;		
-	}	
 
     private void visitParagraph(Paragraph node) {    	
-    	String text = node.getChars().toString();
-		int fencedDivLevel = getFencedDivLevel(text);
-    	org.nasdanika.sdk.runtime.models.markdown.Paragraph para = fencedDivLevel == 0 ? getFactory().createParagraph() : getFactory().createFencedDiv();    	    	
-		boolean setAsContainer = false;
-    	if (fencedDivLevel > 0) {
-    		FencedDiv fencedDiv = (FencedDiv) para;
-			fencedDiv.setLevel(fencedDivLevel);
-			fencedDiv.setText(node.getChars().toString().substring(fencedDivLevel + 2).trim());
-
-    		if (text.trim().length() == FENCED_DIV_PREFIX.length() + fencedDivLevel - 1) { // Closing fenced div marker should have only the colons and optional whitespace
-				FencedDiv openingFencedDiv = matchOpeningFencedDiv(fencedDivLevel);
-				if (openingFencedDiv != null) {
-					openingFencedDiv.setClosingStartLineNumber(node.getStartLineNumber());
-					openingFencedDiv.setClosingStartOffset(node.getStartOffset());
-					openingFencedDiv.setClosingEndLineNumber(node.getEndLineNumber());
-					openingFencedDiv.setClosingEndOffset(node.getEndOffset());
-	    			currentContainerBlock = (org.nasdanika.sdk.runtime.models.markdown.Block) openingFencedDiv.eContainer();	
-					return;
-				}
-			} else {
-				setAsContainer = true;					
-			}
-		} 
-    	
+    	org.nasdanika.sdk.runtime.models.markdown.Paragraph para = getFactory().createParagraph();
     	populateContentNode(node, para);
 //      getLineIndent(int)
 //      getLineIndents()
@@ -213,11 +253,34 @@ public class MarkdownVisitor {
 //      isTrailingBlankLine()
     	
     	addToParent(node, para);
-    	if (setAsContainer) {
-    		currentContainerBlock = para;
-    	}
-        
         visitor.visitChildren(node);
+    }
+    
+    /**
+     * A div that is closed contains what is up to the closing line. One that is not closed has nothing in
+     * it, as has a closing line with nothing to close, and what is after them is where it would be without them.
+     */
+    private void visitFence(Fence node) {
+    	Fence opening = closingToOpening.get(node);
+    	if (opening != null) {
+    		FencedDiv openingFencedDiv = (FencedDiv) nodeMap.get(opening);
+			openingFencedDiv.setClosingStartLineNumber(lineNumber(node.getStartOffset()));
+			openingFencedDiv.setClosingStartOffset(node.getStartOffset());
+			openingFencedDiv.setClosingEndLineNumber(endLineNumber(node.getEndOffset()));
+			openingFencedDiv.setClosingEndOffset(node.getEndOffset());
+			containers.put(scope(node), (Block) openingFencedDiv.eContainer());
+			return;
+    	}
+    	
+    	FencedDiv fencedDiv = getFactory().createFencedDiv();
+    	populateNode(node, fencedDiv);
+    	fencedDiv.setLevel(node.getColons() - 2);
+    	fencedDiv.setText(node.getText().toString());
+    	addToParent(node, fencedDiv);
+    	if (closingToOpening.containsValue(node)) {
+    		containers.put(scope(node), fencedDiv);
+    	}
+    	visitor.visitChildren(node);
     }
     
 //    private void visitNode(Node node) {    	
@@ -225,19 +288,28 @@ public class MarkdownVisitor {
 //    	visitor.visitChildren(node);    	
 //    }
     
+    /**
+     * @return The document or the item of a list that a node is in
+     */
+    private Node scope(Node node) {
+    	Node scope = node.getParent();
+    	while (!containers.containsKey(scope)) {
+    		scope = scope.getParent();
+    	}
+    	return scope;
+    }
+    
     private void addToParent(Node node, org.nasdanika.sdk.runtime.models.markdown.Node ecoreNode) {
-    	for (Node parent = node.getParent(); parent != null; parent = parent.getParent()) {
-			if (nodeMap.get(parent) instanceof org.nasdanika.sdk.runtime.models.markdown.Node parentNode) {
-				parentNode.getChildren().add(ecoreNode);
-				break;
-			}
-		}
-    	
-    	if (ecoreNode.eContainer() == null || ecoreNode.eContainer() == root) {
-            currentContainerBlock.getChildren().add(ecoreNode);
-		}
-    	
+    	Node parent = node.getParent();
+    	while (!containers.containsKey(parent) && !nodeMap.containsKey(parent)) {
+    		parent = parent.getParent();
+    	}
+    	org.nasdanika.sdk.runtime.models.markdown.Node ecoreParent = containers.containsKey(parent) ? containers.get(parent) : nodeMap.get(parent);
+    	ecoreParent.getChildren().add(ecoreNode);
 		nodeMap.put(node, ecoreNode);
+		if (ecoreNode instanceof ListItem listItem) {
+			containers.put(node, listItem);
+		}
 	}
     
     // Lists

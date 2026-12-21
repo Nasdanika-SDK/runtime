@@ -1,0 +1,58 @@
+[appendix]
+[#reference]
+== Reference
+
+=== Java classes
+
+[cols="1,1",options="header"]
+|===
+| Class | What it is for
+
+| `resource.MarkdownResourceContentsHandler`
+| `load(in, options)` reads Markdown in UTF-8 as a `Document`; `save(document, out, options)` writes the document's `content`. Both ignore the options, which can be `null`.
+
+| `services.MarkdownCapabilityFactory`
+| Offers the handler for the last qualifier, `md`: of a resource's contents, `EObject[]`, for resources, and of a `Document`, for handlers that build on Markdown.
+
+| `services.MarkdownResourceSetContributor`
+| Registers the resource factory for `md`, unless one is registered. Override `getCapabilityLoader()` to find handlers elsewhere than in services.
+
+| `util.MarkdownVisitor`
+| Makes the model from Flexmark's tree: `new MarkdownVisitor(document).visit(tree)` fills a document.
+
+| `util.FencedDivExtension`
+| The extension of Flexmark that parses lines of colons. A tree that is parsed without it has no fenced divs.
+
+| `util.MarkdownEPackageProvider`
+| Provides the package as a service.
+|===
+
+=== What is parsed
+
+Text is parsed by Flexmark with its extensions for attributes and tables, and with the model's own for the lines of fenced divs.
+Which line closes which is decided when the model is made from the tree.
+A byte order mark and front matter are skipped.
+
+=== Errors
+
+[cols="3,4",options="header"]
+|===
+| Message | Why
+
+| `The document has no content to save: Markdown is not generated from the elements of the model`
+| The document was made by a program. Set its `content`.
+
+| `A Markdown resource contains one Document`
+| A `.md` resource is saved with no contents, with several, or with something else.
+|===
+
+=== File names
+
+[cols="2,4",options="header"]
+|===
+| Name | Loaded as
+
+| `library.md` | A `Document`
+| `library.ecore.md` | What the handler of `ecore` makes, if there is one, and a `Document` otherwise
+| `my.library.md` | A `Document`, because nobody handles `library` or `my`
+|===

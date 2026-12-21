@@ -1,0 +1,47 @@
+[preface]
+== Preface
+
+This book is about Markdown as an EMF model: a page loaded as sections, tables, code blocks and links, each an object that knows its place in the text.
+Its point is a page with two readers.
+A person reads it as they read any page.
+A program reads the same file, finds what it needs, says on which line something is wrong, changes one table and leaves the rest as it was, or loads the page as a model of another kind.
+
+The first part of the book is the why: what a program can do with a page once it is data, and why that data should be a model.
+The second part is the how, for Java developers.
+It works on one small page from beginning to end, and ends with that page loaded as an Ecore package.
+The third says what comes next.
+
+=== Who this book is for
+
+*Developers* whose programs read Markdown that people or assistants write: checks of documentation, pages kept up to date by a build, and formats of their own that should look like a page.
+
+*Architects and writers* who keep definitions, decisions or requirements in Markdown and want to know what else can be done with them, without moving them anywhere.
+
+=== A book that stands on its own
+
+This book is one of the Nasdanika Zephyr Books: in-depth manuals, one per module of the Nasdanika SDK Runtime, in the manner of IBM Redbooks.
+Two of them are close to this one: _Matching and Wiring_, which has the capabilities and the file name pipelines that loading rests on, and _Meta Model_, which is about vocabularies.
+You do not need either to read this one: where the books touch, this one repeats what you need.
+
+The series is named after the Bootswatch theme it is styled with, Zephyr, and has nothing to do with the Zephyr real-time operating system or with SmartBear's Zephyr test management.
+
+=== What you need
+
+* *A JDK for Java 25* and *Maven 3.9.16 or later*.
+* The model's Java module is `org.nasdanika.sdk.runtime.models.markdown`, its Maven coordinates are `{group-id}:{artifact-id}:{runtime-version}`, and its namespace URI is `{nsuri}`.
+* Markdown, as you know it from readmes.
+* Some familiarity with EMF helps in part two: an EMF model is a set of Java interfaces generated from a metamodel, with containment, references, reflection and persistence for free.
+
+=== Conventions
+
+* *Every listing of Java is included from the module or its tests* and compiled and run when the book is built. Callouts, such as <1>, explain the lines they mark.
+* *Results are checked.* An outline or a message shown after a listing is what a test expects of it.
+* *Status labels* mark what this edition does not have yet: [.planned]#PLANNED# for designed but not built, [.sketch]#SKETCH# for partly built.
+* *Voice.* I write in the first person.
+
+ifdef::editor-notes[]
+[IMPORTANT,caption="Editor's note"]
+====
+Editor's notes record what was found in the model while writing. They are shown in builds for the author and left out of published editions. The findings are in <<the-model>> and <<attributes-and-divs>>.
+====
+endif::[]

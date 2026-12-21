@@ -1,0 +1,65 @@
+// Defaults for previewing this file on its own; index.adoc and the Maven build set these
+ifndef::runtime-root[:runtime-root: ../../../../../..]
+ifndef::booktests[:booktests: ../../../test/java/org/nasdanika/sdk/runtime/models/markdown/tests/book]
+
+[#getting-started]
+== Getting started
+
+The model is an EMF model, defined in Xcore and generated into Java when the runtime is built.
+
+=== Adding the model
+
+The runtime's models have a bill of materials, `org.nasdanika.sdk.runtime.models:bom`, which manages their versions.
+Import it in `dependencyManagement`, and depend on the model without a version:
+
+[source,xml,subs="attributes+"]
+----
+<dependency>
+    <groupId>{group-id}</groupId>
+    <artifactId>{artifact-id}</artifactId>
+</dependency>
+----
+
+The model is a named Java module:
+
+.The module declaration of the Markdown model
+[source,java]
+----
+include::{runtime-root}/models/markdown/src/main/java/module-info.java[tag=module,indent=0]
+----
+
+It requires the runtime's `common` module transitively, which brings EMF with it, and Flexmark, which parses the text.
+It provides three services: its `EPackage`, the handlers that load Markdown, and a resource set contributor that registers the resource factory for the `md` extension.
+
+=== Loading a page
+
+.A page loaded into a resource set (`ReadingTests.java`)
+[source,java]
+----
+include::{booktests}/ReadingTests.java[tag=load,indent=0]
+----
+<1> A resource set to which every module on the module path contributes what it has. The Markdown model contributes the factory for `.md`.
+<2> The file, by its URI.
+<3> The contents of a Markdown resource is one `Document`.
+
+The text is read as UTF-8.
+
+=== Loading text
+
+An answer of an assistant, or a comment on an issue, is Markdown with no file.
+The handler that the resource uses reads it directly:
+
+.A document from a string
+[source,java]
+----
+include::{booktests}/ReadingTests.java[tag=text,indent=0]
+----
+
+Load into a resource set when something refers to the page or builds on it, and use the handler for the rest.
+
+=== What the build does
+
+The Xcore definition is in `src/main/resources/org/nasdanika/sdk/runtime/models/markdown/markdown.xcore`.
+Maven generates the Java sources into `src-gen` with the Xtext Maven plugin.
+The interfaces are in `org.nasdanika.sdk.runtime.models.markdown` and their implementations in `impl`.
+Written by hand are the handler in `resource`, the services in `services`, and the visitor in `util`, which makes the model from Flexmark's tree.

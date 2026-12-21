@@ -2,7 +2,6 @@ package org.nasdanika.sdk.runtime.models.markdown.resource;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
@@ -13,16 +12,21 @@ import org.nasdanika.sdk.runtime.common.capability.emf.ResourceContentsHandler;
 import org.nasdanika.sdk.runtime.common.capability.emf.ResourceEObjectContentsHandler;
 import org.nasdanika.sdk.runtime.models.markdown.Document;
 import org.nasdanika.sdk.runtime.models.markdown.MarkdownFactory;
+import org.nasdanika.sdk.runtime.models.markdown.util.FencedDivExtension;
 import org.nasdanika.sdk.runtime.models.markdown.util.MarkdownVisitor;
 
 import com.vladsch.flexmark.ext.attributes.AttributesExtension;
 import com.vladsch.flexmark.ext.tables.TablesExtension;
 import com.vladsch.flexmark.parser.Parser;
 import com.vladsch.flexmark.util.data.MutableDataSet;
+import com.vladsch.flexmark.util.sequence.BasedSequence;
 
 /**
  * Loads Markdown, in UTF-8, as a {@link Document}: parsed by Flexmark with the attributes and tables
- * extensions, and turned into the model by {@link MarkdownVisitor}.
+ * extensions and with {@link FencedDivExtension}, and turned into the model by {@link MarkdownVisitor}.
+ *
+ * <p>
+ * A byte order mark and front matter are not Markdown, and are only in the content of the document.
  *
  * <p>
  * Saving writes the document's content, which is the text it was loaded from. The model says what is
@@ -38,12 +42,42 @@ public class MarkdownResourceContentsHandler implements ResourceEObjectContentsH
 	@Override
 	public Document load(InputStream inputStream, Map<?, ?> options) throws IOException {
 		MutableDataSet parserOptions = new MutableDataSet();
-		parserOptions.set(Parser.EXTENSIONS, List.of(AttributesExtension.create(), TablesExtension.create()));
+		parserOptions.set(Parser.EXTENSIONS, List.of(AttributesExtension.create(), TablesExtension.create(), FencedDivExtension.create()));
 		Parser parser = Parser.builder(parserOptions).build();
 
 		Document document = MarkdownFactory.eINSTANCE.createDocument();
-		new MarkdownVisitor(document).visit(parser.parseReader(new InputStreamReader(inputStream, StandardCharsets.UTF_8)));
+		String text = new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
+		new MarkdownVisitor(document).visit(parser.parse(BasedSequence.of(text).subSequence(bodyStart(text))));
 		return document;
+	}
+
+	/**
+	 * Where Markdown starts in a text: after a byte order mark and front matter, if there are any.
+	 *
+	 * <p>
+	 * Front matter is between a first line of three dashes, with no blank line after it, and the next line of
+	 * three dashes or dots. Otherwise the first line is a horizontal rule.
+	 */
+	private static int bodyStart(String text) {
+		int start = text.startsWith("\uFEFF") ? 1 : 0;
+		int line = nextLine(text, start);
+		if (!"---".equals(text.substring(start, line).stripTrailing()) || text.substring(line, nextLine(text, line)).isBlank()) {
+			return start;
+		}
+		while (line < text.length()) {
+			int next = nextLine(text, line);
+			String marker = text.substring(line, next).stripTrailing();
+			if ("---".equals(marker) || "...".equals(marker)) {
+				return next;
+			}
+			line = next;
+		}
+		return start;
+	}
+
+	private static int nextLine(String text, int offset) {
+		int end = text.indexOf('\n', offset);
+		return end == -1 ? text.length() : end + 1;
 	}
 
 	@Override

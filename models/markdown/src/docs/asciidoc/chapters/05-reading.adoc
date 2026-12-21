@@ -1,0 +1,113 @@
+// Defaults for previewing this file on its own; index.adoc and the Maven build set these
+ifndef::booktests[:booktests: ../../../test/java/org/nasdanika/sdk/runtime/models/markdown/tests/book]
+ifndef::bookresources[:bookresources: ../../../test/resources/org/nasdanika/sdk/runtime/models/markdown/tests/book]
+
+[#reading]
+== Reading a page
+
+Reading a page is asking for elements of a type under an element: the links of a page, the tables of a section.
+One small method does it, and the listings of this book use it all the time:
+
+.All elements of a type (`Pages.java`)
+[source,java]
+----
+include::{booktests}/Pages.java[tag=all,indent=0]
+----
+<1> EMF's walk over everything that an element contains, at any depth, in the order of the text.
+
+=== Sections
+
+A heading is a section, so the sections of a page are its headings, and the text of a section is the heading's content.
+What a section is about is said by its title and the titles above it:
+
+.The sections of a page (`ReadingTests.java`)
+[source,java]
+----
+include::{booktests}/ReadingTests.java[tag=sections,indent=0]
+----
+<1> `getContent()` is the section, with its heading and everything under it.
+
+.The path of a section
+[source,java]
+----
+include::{booktests}/ReadingTests.java[tag=path,indent=0]
+----
+<1> A heading is contained by the heading above it. One that is in a fenced div is contained by the div.
+
+For the page of this book:
+
+[source,text]
+----
+include::{bookresources}/library-sections.txt[]
+----
+
+A path and a content are what an index of pages needs for each entry, and what makes sense to an assistant that is given a part of a page.
+"Book" contains "An example", so a program that wants every line once takes either the sections or their parts, and not both.
+
+The text of a heading includes its attributes.
+This is its title without them:
+
+.The title of a heading (`Pages.java`)
+[source,java]
+----
+include::{booktests}/Pages.java[tag=title,indent=0]
+----
+<1> The length of the attributes in the text, and zero if there are none.
+
+=== Tables
+
+.The rows of the tables in a section (`Pages.java`)
+[source,java]
+----
+include::{booktests}/Pages.java[tag=rows,indent=0]
+----
+
+.The names in the first column (`ReadingTests.java`)
+[source,java]
+----
+include::{booktests}/ReadingTests.java[tag=tables,indent=0]
+----
+<1> The children of a row are its cells.
+<2> The text between the pipes, without the spaces around it.
+
+For the page of this book, the names are `title`, `pages` and `author` of a book, and `name` and `born` of an author.
+
+=== Code blocks
+
+A code block says what language it is in, which makes it a place for data in a page: an example that a test runs, or a configuration that a person can read about before they change it.
+
+.The code in a code block (`Pages.java`)
+[source,java]
+----
+include::{booktests}/Pages.java[tag=code,indent=0]
+----
+
+.An example taken from the page (`ReadingTests.java`)
+[source,java]
+----
+include::{booktests}/ReadingTests.java[tag=code,indent=0]
+----
+<1> What is after the opening fence.
+<2> The block's `chars` are the code with its fences, which the method removes.
+
+=== Links
+
+Here is a check that every link to a page leads to one:
+
+.Links that lead nowhere (`ReadingTests.java`)
+[source,java]
+----
+include::{booktests}/ReadingTests.java[tag=links,indent=0]
+----
+<1> A link's address without its anchor, which is in `anchorRef`. It is empty for a link within the page.
+<2> A link to a web site is not relative, and is not checked here.
+<3> The model counts lines from zero.
+
+The page of this book has a problem:
+
+[source,java]
+----
+include::{booktests}/ReadingTests.java[tag=link-problem,indent=0]
+----
+
+A message in this form, with the file, the line and what is wrong, is one that an editor or a terminal can turn into a link to the line.

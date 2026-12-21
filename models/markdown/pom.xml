@@ -14,8 +14,14 @@
 	<description>
 		Markdown as an EMF model: headings, paragraphs, fenced divs, lists, tables, code blocks and links
 		with their attributes and offsets in the text. Parsed with Flexmark, .md resources are loaded as
-		documents of the model.
+		documents of the model. Its Nasdanika Zephyr Book, "Markdown Model", is built from
+		src/docs/asciidoc with listings from the tests, among them a page loaded as an Ecore package.
 	</description>
+
+	<properties>
+		<!-- The Zephyr Book's file name: the artifactId, markdown, is not the name of the book -->
+		<zephyr.book.name>markdown-model-${project.version}-book</zephyr.book.name>
+	</properties>
 
 	<build>
 		<plugins>

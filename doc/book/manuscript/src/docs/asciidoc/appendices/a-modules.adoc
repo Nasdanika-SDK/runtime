@@ -191,7 +191,7 @@ A subset of SVG as a model, with SVG's own namespace URI, `http://www.w3.org/200
 `models/markdown`::
 Maven `org.nasdanika.sdk.runtime.models:markdown` +
 Module `org.nasdanika.sdk.runtime.models.markdown` +
-Package `models/markdown`. Markdown documents as a model: headings with what is under them, paragraphs, lists, tables, code blocks, fenced divs and links, with their attributes and their positions in the text. They are loaded from `.md` files, parsed with Flexmark, through a resource factory contributed to every resource set, and saved as the text that was loaded. A handler for another qualifier, such as `glossary` in `library.glossary.md`, can build on the document (<<capabilities>>).
+Package `models/markdown`. Markdown documents as a model: headings with what is under them, paragraphs, lists, tables, code blocks, fenced divs and links, with their attributes and their positions in the text. They are loaded from `.md` files, parsed with Flexmark, through a resource factory contributed to every resource set, and saved as the text that was loaded. A handler for another qualifier, such as `glossary` in `library.glossary.md`, can build on the document (<<capabilities>>). Its Zephyr Book is _Markdown Model_.
 
 === Book examples
 

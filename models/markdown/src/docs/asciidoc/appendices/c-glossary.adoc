@@ -1,0 +1,33 @@
+[appendix]
+[#glossary]
+== Glossary
+
+Attribute::
+A name and a value in braces that say something about an element of a page, such as `+{lang=en}+`. An addition to Markdown, known from Pandoc.
+
+Capability::
+Something of a type that a program requires and a factory offers. Here, a contents handler for a resource.
+
+Contents handler::
+An object that turns the bytes of a resource into its contents and back. Handlers are chosen by the qualifiers of the resource's name, and one can build on another.
+
+Fenced div::
+A part of a page between two lines of colons, with a name or attributes in the first of them.
+
+Flexmark::
+The Markdown parser that the model is made with, in Java, with extensions for what is not in basic Markdown.
+
+Front matter::
+Lines at the start of a page, between two lines of dashes, with data about the page. Not Markdown, and in this model only a part of the document's text.
+
+Offset::
+A position in the text of a page, in characters from its start.
+
+Qualifier::
+A part of a file name between dots. In `library.ecore.md`, the qualifiers are `md`, `ecore` and `library`, read right to left.
+
+Section::
+A heading with everything under it, up to the next heading of the same or a higher level. In this model, the heading itself is the section.
+
+Vocabulary::
+The words of a domain with their definitions and the relationships between them, written down once.

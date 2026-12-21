@@ -1,0 +1,109 @@
+// Defaults for previewing this file on its own; index.adoc and the Maven build set these
+ifndef::booktests[:booktests: ../../../test/java/org/nasdanika/sdk/runtime/models/markdown/tests/book]
+
+[#models-from-pages]
+== A page as another model
+
+The page of this book defines two words.
+Each has a name, a definition and a table of properties with their types, which is what a class of a domain model is.
+In this chapter the same page, with the name `library.ecore.md`, is loaded as an Ecore package.
+
+Ecore is here because everyone who uses EMF knows it.
+What matters is the way: a page can be a list of requirements, a product catalog or a set of decisions, and be loaded as a model of those.
+
+=== The name is the pipeline
+
+A resource reads the parts of its file name from right to left.
+In `library.ecore.md` they are `md`, `ecore` and `library`, and each is a chance for someone to know more about the file.
+The resource asks for a handler for the leftmost first, and then for the one to its right.
+Nobody handles `library`, so the handler of `ecore` loads the file.
+That handler does not read Markdown.
+It asks for a handler of `md` that gives a `Document`, and starts from there.
+
+Without a handler for `ecore`, the file is loaded as a Markdown page.
+A page is useful before the program that understands it is written, and to everyone who does not have that program.
+
+=== Offering a handler
+
+Handlers are found with the runtime's capability framework: someone requires a thing of a type, and factories offer what they have.
+This factory offers a handler of pages with the `ecore` qualifier:
+
+.The factory (`EcoreCapabilityFactory.java`)
+[source,java]
+----
+include::{booktests}/EcoreCapabilityFactory.java[tag=factory,indent=0]
+----
+<1> What is required: a handler for a resource, the contents it should give, and the position in the file name that is asked about.
+<2> Not a resource's contents, nothing to the right to build on, or not `ecore`. Returning `null` declines.
+<3> A handler that gives a `Document`, not the contents of a resource.
+<4> The next position to the right, `md`.
+<5> A handler of packages for every handler of documents.
+
+The method's return type says what it offers, a handler of `EObject[]`, and the framework calls it only for requirements that such a handler satisfies.
+
+=== Making the model
+
+.The handler (`EcoreContentsHandler.java`)
+[source,java]
+----
+include::{booktests}/EcoreContentsHandler.java[tag=handler,indent=0]
+----
+<1> A handler that builds on another is more specific than it, and is preferred to it.
+<2> The page, read by the handler of Markdown.
+<3> The convention of this page: a heading of the second level is a class. The first paragraph under it is its documentation.
+<4> A second pass, because a property of a book is an author, and authors are defined later on the page.
+
+.A row as a feature
+[source,java]
+----
+include::{booktests}/EcoreContentsHandler.java[tag=feature,indent=0]
+----
+<1> A type is a word that everyone knows, or a link to the section that defines it. A reader follows the same link.
+<2> A mistake is reported with its line.
+
+What the handler does not look for, the question to the librarian and the example, stays on the page for people.
+
+=== Loading it
+
+.The page as a package (`EcoreTests.java`)
+[source,java]
+----
+include::{booktests}/EcoreTests.java[tag=setup,indent=0]
+----
+<1> The factory, given to a loader by hand, because this one is in a test.
+<2> The factories that modules provide, among them the one that reads Markdown.
+<3> Contents of `.md` files are handled by what this loader finds.
+<4> The page, as a package. Other models refer to its classes by name, as in `+library.ecore.md#//Book+`.
+
+In a module of its own, the factory is a service, `provides CapabilityFactory with EcoreCapabilityFactory`, and there is nothing to set up: with the module on the module path, any resource set loads such pages as packages.
+
+The package works as any other does:
+
+[source,java]
+----
+include::{booktests}/EcoreTests.java[tag=use,indent=0]
+----
+<1> An instance of a class that is defined on a page.
+
+A page with `numbr` for the type of `pages` is not loaded, and the message says why:
+
+[source,java]
+----
+include::{booktests}/EcoreTests.java[tag=mistake,indent=0]
+----
+
+=== Designing such a page
+
+* *Start from a page that somebody has already written*, and see what its headings and tables say. A notation that looks like what people do is not a notation to them.
+* *Say it in Markdown first.* A heading, a table and a link are understood by every reader. Attributes are for what is left.
+* *Report every mistake with its line.* The writer of the page is not going to read a stack trace.
+* *Leave room for prose.* A handler that complains about what it does not know turns a page into a form.
+* *Decide who writes the file.* This handler only loads, and refuses to save. If a program should write the model back, change the page's text as in <<changing>>, or choose a format that is made to be written.
+
+=== Where a handler belongs
+
+The handler of `ecore` follows the model that it makes, and not the Markdown that it reads.
+A format of a model belongs with that model, and the Markdown model does not know who builds on it.
+
+The handler of this chapter is in the tests, as a demonstration, and the runtime does not come with it.
+The runtime's own language for vocabularies is Meta, and pages are planned as a format of it (<<looking-ahead>>).

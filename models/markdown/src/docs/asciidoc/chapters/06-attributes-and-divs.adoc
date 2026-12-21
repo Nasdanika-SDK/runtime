@@ -1,0 +1,109 @@
+// Defaults for previewing this file on its own; index.adoc and the Maven build set these
+ifndef::booktests[:booktests: ../../../test/java/org/nasdanika/sdk/runtime/models/markdown/tests/book]
+
+[#attributes-and-divs]
+== Attributes and fenced divs
+
+Headings, tables and links say most of what a program needs to know.
+Two additions to Markdown, both known from Pandoc, are for the rest: attributes say something about an element, and fenced divs say something about a part of a page.
+A page needs neither to be read as a model.
+
+=== Attributes
+
+Attributes are in braces: `+# Library {uri="https://example.org/library"}+`.
+
+[cols="2,2,2",options="header"]
+|===
+| Written | Key | Value
+
+| `+{lang=en}+` or `+{lang="en"}+` | `lang` | `en`
+| `+{#top}+` | `+#+` | `top`
+| `+{.main}+` | `+.+` | `main`
+| `+{id=top}+` | `id` | `top`
+|===
+
+The last three rows have a trap in them.
+An identifier written with a number sign has the number sign for a key, and one written as `+{id=top}+` has the key `id`.
+It is the same with classes, a dot and `class`.
+Decide which of the two your pages use, or look for both.
+An element can have several attributes with one key, which is how it has several classes.
+
+.The first attribute with a key (`Pages.java`)
+[source,java]
+----
+include::{booktests}/Pages.java[tag=attribute,indent=0]
+----
+
+Attributes belong to the block that they are written in:
+
+[cols="2,4",options="header"]
+|===
+| Written in | Attributes of
+
+| A heading | The heading
+| A paragraph | The paragraph, wherever in it they are. Attributes right after a link, `+[text](page.md){.external}+`, are the paragraph's too.
+| An item of a list | The item's paragraph, not the item
+| The opening line of a fenced div | The fenced div
+| The first line of a code block | Nothing. They are in the block's `info`.
+| A table cell | Nothing. They are in the cell's `text`.
+| A line of their own | The paragraph that this line is, also when the line is under a table
+|===
+
+=== Fenced divs
+
+A fenced div is a part of a page between two lines of colons.
+The opening line has more than colons in it, a name or attributes, and the closing one does not.
+
+.Open questions and who they are for (`ReadingTests.java`)
+[source,java]
+----
+include::{booktests}/ReadingTests.java[tag=questions,indent=0]
+----
+<1> A class, by its key, a dot.
+<2> Another attribute, with a value for the divs that do not have it.
+<3> The text of the question.
+
+For the page of this book it is one question, for the librarian.
+The question stays next to the definition it is about, where the next reader sees it, and a program can still list the open questions of a hundred pages.
+
+*Lines of colons need no blank lines around them*, though they read better with them.
+A line that starts with three or more colons is a line of a fenced div after a paragraph, a list or a table too.
+In a code block it is code.
+
+*Close a div with as many colons as it was opened with.*
+A closing line closes the innermost div that has as many colons as the line, or fewer.
+Divs inside divs may have more colons than the outer one, fewer, or the same number, and different numbers are easier to read.
+
+*A div in an item of a list is closed in the same item*, and one in a quote in the same quote.
+
+*A div that is not closed has nothing in it.*
+What is after its opening line is where it would be without that line, so one forgotten line of colons does not change the rest of the page.
+A closing line that has nothing to close is a `FencedDiv` with nothing in it too.
+Both are mistakes that a check of pages should report:
+
+.Divs that are not closed (`ReadingTests.java`)
+[source,java]
+----
+include::{booktests}/ReadingTests.java[tag=unclosed,indent=0]
+----
+<1> The position of the closing line, which is zero if there is none.
+
+=== What others see
+
+Attributes and fenced divs are not part of Markdown as most tools know it.
+GitHub shows both as text: the braces are in the title, and the colons are lines of the page.
+GitHub also makes the anchor of a heading from its text, attributes included, so a link to `+#author+` does not find a heading written as `+## Author {#author}+`.
+
+It is a reason to use them where they pay.
+The page of this book has one attribute in a heading, for something that is said nowhere else, and links to its headings by their titles, which works on GitHub.
+A page of a site of your own can have as many as you like, if what renders the site knows them.
+
+ifdef::editor-notes[]
+[IMPORTANT,caption="Editor's note"]
+====
+Found in the model while writing this chapter.
+
+* *The two spellings of identifiers and classes* have different keys. Flexmark knows which attributes are identifiers and classes, so the visitor could give both spellings one key. It changes what existing pages load as.
+* *Attributes under a table* do not reach the table, and those in the first line of a code block are not read. Flexmark has an option for the second, `FENCED_CODE_INFO_ATTRIBUTES`.
+====
+endif::[]

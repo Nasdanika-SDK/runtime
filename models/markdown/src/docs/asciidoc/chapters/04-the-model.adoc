@@ -1,0 +1,112 @@
+// Defaults for previewing this file on its own; index.adoc and the Maven build set these
+ifndef::booktests[:booktests: ../../../test/java/org/nasdanika/sdk/runtime/models/markdown/tests/book]
+ifndef::bookresources[:bookresources: ../../../test/resources/org/nasdanika/sdk/runtime/models/markdown/tests/book]
+
+[#the-model]
+== The model
+
+=== The outline of a page
+
+The quickest way to know the model is to print a page as it sees it:
+
+.The outline of a page (`ReadingTests.java`)
+[source,java]
+----
+include::{booktests}/ReadingTests.java[tag=outline,indent=0]
+----
+<1> The name of the element's class.
+<2> The line the element starts on. The model counts lines from zero, and people count them from one.
+<3> What is in a table is described below.
+
+For the page of <<pages>>:
+
+[source,text]
+----
+include::{bookresources}/library-outline.txt[]
+----
+
+"Book" is in "Library", and "An example" is in "Book", because their headings are of lower levels.
+"Author" ends "Book", because its heading is of the same level.
+The question is inside its fenced div.
+
+=== Classes
+
+[cols="2,3,4",options="header"]
+|===
+| Class | In the text | Its features
+
+| `Document` | The page |
+| `Heading` | `+# Title+`, or a title underlined with equals signs or dashes | `level`, `H1` to `H6`; `text`
+| `Paragraph` | Lines of text |
+| `FencedDiv` | A line that starts with three or more colons, and what is up to the closing one | `level`, the number of colons minus two; `text`, what is after the colons; the position of the closing line
+| `BulletList`, `BulletListItem` | `+- item+` or `+* item+` | `tight`, no blank lines between items; `openingMarker`
+| `OrderedList`, `OrderedListItem` | `+1. item+` or `+1) item+` | `tight`, `startNumber`, `delimiter`
+| `FencedCodeBlock` | Code between lines of backticks or tildes | `info`, what is after the opening fence; the fences and the indent
+| `TableBlock` | A table | See below
+| `Link` | `+[text](page.md#section "Title")+` | `text`, `url`, `pageRef`, `anchorRef`, `title`, and the markers around them
+|===
+
+An item of a list contains paragraphs and other lists, so the text of an item is in its first paragraph.
+A link is in the paragraph, heading or table cell in which it is written.
+
+=== Position and text
+
+Every element is a `Node`, with where it is and what it covers:
+
+[cols="2,5",options="header"]
+|===
+| Feature | What it is
+
+| `startOffset`, `endOffset` | Positions in the text of the page, in Java characters. The end is the position after the last character.
+| `startLineNumber`, `endLineNumber` | Lines, counted from zero.
+| `chars` | The text of the element itself, from `startOffset` to `endOffset`. For a heading and a fenced div it is the first line, without what is under it.
+| `content`, `contentEndOffset` | The text from the start of the element to the start of the next one, or to the end of the element that contains it. For a heading it is the section, lower sections included. For a fenced div it is up to the closing line. For the document it is the whole page.
+| `children` | The elements inside this one.
+|===
+
+What the model leaves out is in the `content` of the element before it.
+A horizontal rule after a paragraph, for example, is in the paragraph's `content` and not in its `chars`.
+
+=== Tables
+
+A `TableBlock` contains a `TableHead`, a `TableSeparator`, a `TableBody` and, if there is a line in brackets under the table, a `TableCaption`.
+The head, the separator and the body contain rows, `TableRow`, and rows contain cells, `TableCell`.
+The separator, the line of dashes, has a row with cells too, so a program that wants the data takes the rows of the body.
+
+A cell has `text`, trimmed and otherwise as written, and `alignment`: `CENTER`, `RIGHT`, or `LEFT`, which is also what it is when the page does not say.
+
+[#left-out]
+=== What a page has and the model does not
+
+[cols="2,4",options="header"]
+|===
+| In the text | In the model
+
+| Bold, italic, code in a line, images | In the text of the element they are in
+| `+<https://example.org>+`, and links to a definition elsewhere, `+[text][label]+` | The same. Only links with their address in parentheses are elements.
+| A quote | Its paragraphs and lists, where the quote is, with nothing that says that they are quoted
+| A task, `+- [x] Done+` | An item of a bullet list, with a paragraph that starts with `+[x]+`
+| A definition list | A paragraph
+| Horizontal rules, HTML, code by indentation | Not there, except in `content`
+| Front matter, the lines between two lines of three dashes at the start of a page | Not there, except in the `content` of the document
+|===
+
+Front matter is data about a page, usually in YAML, and pages of sites made with Jekyll or Hugo have it.
+It ends with three dashes or three dots.
+If a blank line follows the first dashes, or nothing ends them, they are a horizontal rule.
+Positions and line numbers are those of the whole text, front matter included.
+
+A byte order mark, which some editors write at the start of a file, is also only in the `content` of the document, and is saved with it.
+
+ifdef::editor-notes[]
+[IMPORTANT,caption="Editor's note"]
+====
+Found in the model while writing this chapter.
+
+* *The content of `FencedCodeBlock`* is set by the visitor to the code without the fences, and is then replaced, by the rule for all elements, with the text up to the next element. The code has to be cut out of `chars` (<<reading>>). A feature for it, such as `code`, would do.
+* *Quotes* have no class, so quoted text cannot be told from the text of the page.
+* *Definition lists and tasks* have classes that are never made, `DefinitionList`, `DefinitionTerm`, `DefinitionItem` and `TaskListItem`, because the handler does not turn these Flexmark extensions on. `TaskListItem` has nothing that says whether the task is done.
+* *The `sourceUri` of a document* is never set.
+* *Comments in the Xcore.* `FencedCodeBlock` is described as a "fenced or indented code block", and only fenced ones are there. `Attribute` mentions `MAttributable`, which is `Attributable`, and says that the value may be empty for bare class and id short-hands, which is not so (<<attributes-and-divs>>).
+====
+endif::[]

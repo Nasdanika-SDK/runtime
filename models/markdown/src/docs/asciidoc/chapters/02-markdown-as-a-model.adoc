@@ -1,0 +1,51 @@
+[#markdown-as-a-model]
+== Markdown as a model
+
+=== Why not regular expressions
+
+A line that starts with a number sign is a heading, and one that starts with a pipe is a row of a table, so a script with two regular expressions reads the page of the previous chapter.
+It works until a page has a comment in a code block, which may start with a number sign too, or a table cell with an escaped pipe, or a heading underlined with dashes.
+Pages about software have all of these.
+Reading Markdown is the job of a parser, and there are good ones.
+
+=== Why not the parser's own tree
+
+Parsing is done by https://github.com/vsch/flexmark-java[Flexmark], a Markdown parser in Java with many extensions, and the model is made from its tree.
+For some programs that tree is enough.
+The model adds three things to it.
+
+*Sections.*
+In Markdown, a heading is a line, and the paragraphs after it are its neighbors.
+Which of them belong to it is left to the reader.
+In the model a heading contains what is under it, lower headings included, up to the next heading of its level or higher.
+"The table in the section about authors" is then an element found inside another, and not an exercise in counting levels.
+
+*One way to work with models.*
+A page is loaded into a resource set as any other model is, by its URI.
+What works for models in general works for it: walking the contents, reflection, copying, saving as XMI.
+A program that uses diagrams, vocabularies and pages does not learn an interface for each.
+
+*A place in a pipeline.*
+The name of a file says how to read it, from right to left: `library.ecore.md` is Markdown, and what the Markdown says is an Ecore package.
+A step that knows about packages builds on the one that knows about Markdown, and neither is changed for the other.
+
+=== The text is kept
+
+Most models replace the file they were loaded from: the model is changed, and the file is written again from it.
+Markdown does not take that well.
+The same list can be written with stars or dashes, a paragraph can be wrapped at any width, and a table can be aligned or not.
+A program that writes a page again from a tree changes lines that nobody asked it to change.
+
+So the text stays the source, and the model says what is where in it.
+Every element has its position, the text it covers, and the line it starts on.
+A page is changed by changing its text at a position that the model gives, and what is saved is that text (<<changing>>).
+
+=== What the model leaves out
+
+The model has the structure of a page: headings, paragraphs, lists, tables, code blocks, fenced divs, and links wherever they are.
+It does not have what is inside a line other than links: the text of a paragraph is Markdown as it was written, with its stars and backticks.
+It also leaves out images, quotes, HTML and horizontal rules.
+<<left-out>> has the list, with what each of them looks like when a page is loaded.
+
+Nothing is lost by it, because the text is there.
+It is a model for programs that ask what a page says, and not for ones that draw it.

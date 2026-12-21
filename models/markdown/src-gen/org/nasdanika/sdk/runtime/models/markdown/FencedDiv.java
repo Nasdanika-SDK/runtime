@@ -10,7 +10,8 @@ package org.nasdanika.sdk.runtime.models.markdown;
  *
  * <!-- begin-model-doc -->
  * *
- * A paragraph starting with 3 or more colons.
+ * A line starting with 3 or more colons, and what is between it and the closing line, which has colons only.
+ * A div without a closing line has nothing in it, and the position of its closing line is 0.
  * <!-- end-model-doc -->
  *
  * <p>

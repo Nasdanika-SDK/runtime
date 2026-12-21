@@ -1,0 +1,61 @@
+// Defaults for previewing this file on its own; index.adoc and the Maven build set these
+ifndef::bookresources[:bookresources: ../../../test/resources/org/nasdanika/sdk/runtime/models/markdown/tests/book]
+
+[#pages]
+== A page with two readers
+
+Markdown is what people write when nobody asks them for a format: readmes, notes, decisions, glossaries, instructions.
+It is what AI assistants answer in, and what they are given to read.
+Every Git host shows it, a review compares it line by line, and any editor will do.
+
+A good page has a structure that its writer put there on purpose.
+A heading says what the text under it is about.
+A table has a row for each thing and a column for each thing said about it.
+A link leads somewhere, and a code block says what language it is in.
+People use all of it.
+To most programs, the same page is a string, or HTML to be shown.
+
+=== The page of this book
+
+This book works on one page, `library.md`, in which a small library writes down what it means by its words:
+
+[source,markdown]
+----
+include::{bookresources}/library.md[]
+----
+
+Nothing in it is unusual, except for the text in braces and the lines of colons around the question, which are the subject of <<attributes-and-divs>>.
+
+A person reads that a book has a title, a number of pages and an author.
+A program can be asked questions about the same page:
+
+* Which words are defined here, and what does each of them have?
+* Which questions are open, and who owes an answer?
+* Does every link lead to a page that exists?
+* What is in the table of authors, and can one more row be added without touching anything else?
+
+Each of them is answered in part two with a few lines of code.
+
+=== What it is good for
+
+*Checking.*
+A page can have rules, as code has: links lead somewhere, a decision has a status and a date, a table has the columns it should have.
+A check is useful when it says where, so every element of the model knows its line.
+
+*Keeping a part of a page.*
+A table of modules or versions is best written by a build, and the page around it by a person.
+A program can replace what is its own and save the rest as it was, to the byte, so that a review shows the change and nothing else.
+
+*Handing over a part.*
+A section, with the path of headings that says what it is about, is a better unit to search in, or to give to an assistant, than a whole page or a fixed number of characters.
+
+*Loading a page as something else.*
+The people who know what the words of a business mean write prose, and will not learn a notation to do it.
+A page such as the one above holds a small domain model already, and a program can load it as one (<<models-from-pages>>).
+The prose stays with the definitions, where a reader needs it.
+
+=== When something else is better
+
+* *To show a page*, use a Markdown renderer. This model does not make HTML, and Flexmark, the parser it is built on, does.
+* *To write pages from a model*, write text. The runtime's `widget` module does it, with views that are rendered as Markdown and as text on a terminal.
+* *For data that only programs read*, use YAML, JSON or the model's own format. Markdown earns its place when the prose matters.
