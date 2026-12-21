@@ -126,6 +126,15 @@
 			<groupId>org.nasdanika.sdk.runtime.models.svg</groupId>
 			<artifactId>model</artifactId>				
 		</dependency>
+
+		<dependency>
+			<groupId>org.nasdanika.sdk.runtime.models.markdown</groupId>
+			<artifactId>model</artifactId>				
+		</dependency>
+		<dependency>
+			<groupId>org.nasdanika.sdk.runtime.models.markdown</groupId>
+			<artifactId>handlers</artifactId>				
+		</dependency>
 	</dependencies>
 	
 </project>

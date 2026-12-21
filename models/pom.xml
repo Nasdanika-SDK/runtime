@@ -40,6 +40,7 @@
 		<module>presentation</module>
 		<module>drawio</module>
 		<module>svg</module>
+		<module>markdown</module>
 		<module>all</module>
 	</modules>
 </project>

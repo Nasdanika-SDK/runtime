@@ -3,6 +3,7 @@ package org.nasdanika.sdk.runtime.common.capability.emf;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.lang.reflect.Type;
 import java.util.Arrays;
 import java.util.Map;
 import java.util.Objects;
@@ -27,7 +28,7 @@ public interface ResourceContentsHandler<T> {
 		
 		Resource getResource();
 		
-		Class<?> getContentsType();
+		Type getContentsType();
 		
 		String[] getQualifiers();
 		
@@ -35,7 +36,7 @@ public interface ResourceContentsHandler<T> {
 		
 	}
 	
-	static Requirement createRequirement(Resource resource, Class<?> contentsType, String[] qualifiers, int qualifierIndex) {
+	static Requirement createRequirement(Resource resource, Type contentsType, String[] qualifiers, int qualifierIndex) {
 		
 		return new Requirement() {
 			
@@ -45,7 +46,7 @@ public interface ResourceContentsHandler<T> {
 			}
 			
 			@Override
-			public Class<?> getContentsType() {
+			public Type getContentsType() {
 				return contentsType;
 			}
 			

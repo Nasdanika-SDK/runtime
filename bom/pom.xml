@@ -265,6 +265,53 @@
 			    <version>0.7.0</version>
 			</dependency>
 
+			<!-- Flexmark -->
+			<dependency>
+				<groupId>com.vladsch.flexmark</groupId>
+				<artifactId>flexmark</artifactId>
+				<version>0.64.8</version>
+			</dependency>
+			<dependency>
+				<groupId>com.vladsch.flexmark</groupId>
+				<artifactId>flexmark-util-ast</artifactId>
+				<version>0.64.8</version>
+			</dependency>
+			<dependency>
+				<groupId>com.vladsch.flexmark</groupId>
+				<artifactId>flexmark-ext-attributes</artifactId>
+				<version>0.64.8</version>
+			</dependency>
+			<dependency>
+				<groupId>com.vladsch.flexmark</groupId>
+				<artifactId>flexmark-ext-tables</artifactId>
+				<version>0.64.8</version>
+			</dependency>
+			<dependency>
+				<groupId>com.vladsch.flexmark</groupId>
+				<artifactId>flexmark-ext-definition</artifactId>
+				<version>0.64.8</version>
+			</dependency>
+			<dependency>
+				<groupId>com.vladsch.flexmark</groupId>
+				<artifactId>flexmark-ext-gfm-tasklist</artifactId>
+				<version>0.64.8</version>
+			</dependency>		
+			<dependency>
+				<groupId>com.vladsch.flexmark</groupId>
+				<artifactId>flexmark-util-visitor</artifactId>
+				<version>0.64.8</version>
+			</dependency>
+			<dependency>
+				<groupId>com.vladsch.flexmark</groupId>
+				<artifactId>flexmark-util-sequence</artifactId>
+				<version>0.64.8</version>
+			</dependency>
+			<dependency>
+				<groupId>com.vladsch.flexmark</groupId>
+				<artifactId>flexmark-util-collection</artifactId>
+				<version>0.64.8</version>
+			</dependency>
+
 			<!-- SDK modules -->
 			<dependency>
 				<groupId>org.nasdanika.sdk.runtime.models</groupId>
