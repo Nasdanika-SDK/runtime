@@ -1,0 +1,96 @@
+// Defaults for previewing this file on its own; index.adoc and the Maven build set these
+ifndef::booktests[:booktests: ../../../test/java/org/nasdanika/sdk/runtime/models/core/book]
+ifndef::imagesdir[:imagesdir: ../../../../target/figures]
+
+[#stages]
+== Stages: how far along is it?
+
+A status is a word in a field.
+It says that a policy is in review, and not since when, who put it there, where it may go next, or how often it has been there before.
+The lifecycle model has all of that, for anything that has a status.
+
+It has two sides.
+A *lifecycle* is the definition: stages, and the transitions that are allowed between them.
+It is made once and referred to by many elements.
+A *sojourn* is the record: a stay of one element in one stage, from a date until another, with who moved it there.
+
+.The lifecycle model
+image::lifecycle.svg["Lifecycle contains stages and transitions, and refers to its initial stages. A transition leads from stages to a stage and has a guard. Staged refers to lifecycles and contains sojourns. A sojourn refers to a stage and has a start, an end, a subject and a comment. Stages contain stages.",pdfwidth=90%]
+
+=== A lifecycle
+
+.Draft, review, in force (`LifecycleTests.java`)
+[source,java]
+----
+include::{booktests}/LifecycleTests.java[tag=definition,indent=0]
+----
+<1> Where an element starts.
+<2> The policy comes into force from review only. A transition without any stage to come from is allowed from all of them, for example to withdraw a policy.
+<3> A guard is a condition: here, that the stay in the new stage is signed (<<seals>>).
+
+Stages are objects of the model, not a list in the code and not a feature of a tool.
+They can be shipped as a catalog, and an organization that wants a legal review adds a stage to a file.
+
+Stages nest.
+"In progress" can be a stage with "drafting" and "in review" under it, so that a report counts the outer one while the records name the inner one.
+
+=== A history
+
+.Written in November, ready in December (`LifecycleTests.java`)
+[source,java]
+----
+include::{booktests}/LifecycleTests.java[tag=history,indent=0]
+----
+
+.Moving to another stage (`LifecycleTests.java`)
+[source,java]
+----
+include::{booktests}/LifecycleTests.java[tag=enter,indent=0]
+----
+<1> The stay in the old stage ends when the one in the new stage starts, and stays in the list.
+
+Sojourns are not edited afterwards.
+If a date was wrong, a new sojourn says so, and both can be read.
+
+A sojourn is a `SealedElement`, so an approval is a signature on the record of the move that needed it.
+"Who let this policy into force, and what did they see?" has an answer that can be checked: the signature names the signer, the features and the reason.
+
+=== Where is it, and where can it go?
+
+.The current stages, and the transitions from them (`LifecycleTests.java`)
+[source,java]
+----
+include::{booktests}/LifecycleTests.java[tag=current,indent=0]
+----
+<1> A transition with no stage to come from is available from every stage.
+
+The answer is a list because an element can be in several lifecycles.
+A policy can be in force in its editorial lifecycle and overdue in the one of its reviews.
+
+The models that this one builds on do the rest.
+Whether Tom may make a transition is a question of access, whether a stage has an owner is one of roles, and a guard can ask for a signature.
+
+=== Next to a tool that has workflows
+
+An issue tracker has workflows, and a process engine has more than that.
+In both, the workflow is a property of the tool, and the history is in the database of the tool.
+Here, both are in the model and go where it goes: to a branch, to an archive, to another organization.
+
+What is missing in return is everything that a tool does.
+Nobody gets a message, no guard is evaluated, and nothing stops a program that adds a sojourn it should not [.planned]#PLANNED#.
+A policy whose stages are managed in a tracker can have them imported, with markers that say so.
+
+ifdef::editor-notes[]
+[IMPORTANT,caption="Editor's note"]
+====
+`Staged.current`, the derived list of current stages, is not computed: `getCurrent()` returns null and not an empty list.
+Code that asks whether the feature is set, with `eIsSet`, fails with a `NullPointerException`.
+Saving an element is not affected, because it skips derived features.
+The method `current` in the listing has the few lines that the body of the feature needs, and `LifecycleTests` has a test that fails when the model gets them.
+
+A sojourn is an occupancy with a stage and a person, and there is a `Transition` in the occupancy model too.
+The roadmap plans to make this model from that one.
+====
+endif::[]
+
+The reference of the package is <<lifecycle-reference>>.

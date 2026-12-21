@@ -1,0 +1,69 @@
+// Defaults for previewing this file on its own; index.adoc and the Maven build set these
+ifndef::booktests[:booktests: ../../../test/java/org/nasdanika/sdk/runtime/models/core/book]
+ifndef::imagesdir[:imagesdir: ../../../../target/figures]
+
+[#occupancy]
+== Occupancy: where and when does it hold?
+
+Most models have time as two columns, `from` and `to`, and then get into trouble.
+A policy applies from January in one country and from July in the others.
+Its earlier version is still what counts for a dispute about last year.
+And "from July" was a plan, which has moved since.
+
+The occupancy model treats time as one *dimension* among others: a jurisdiction, a version, a floor of a building, a level of confidentiality.
+A *region* is a box in such dimensions, with an extent in some of them.
+An *occupancy* is the recorded fact that something is in a region.
+
+.Dimensions
+image::dimensions.svg["Dimension has a unit and a comparator, and contains positions. A DimensionCatalog contains dimensions, and a DimensionReference refers to one.",pdfwidth=70%]
+
+.Regions and occupancies
+image::occupancies.svg["Situated contains occupancies. Occupancy extends Region, which contains extents. An extent has a start and an end, which are coordinates. An occupancy refers to its predecessors. Transition extends Relationship and Changing.",pdfwidth=95%]
+
+=== In Canada first
+
+The policy is tried in Canada for half a year and then applies everywhere:
+
+.A pilot and a rollout (`OccupancyTests.java`)
+[source,java]
+----
+include::{booktests}/OccupancyTests.java[tag=occupancy,indent=0]
+----
+<1> A box in two dimensions: half a year, and one country.
+<2> A box in one. It has no end, and it says nothing of a jurisdiction, so it is all of them.
+<3> The move from one to the other is an object: a relationship that can also carry changes to what moves.
+
+A plan, the present and history are one model, read at different coordinates.
+Nobody edits the pilot when it is over.
+What is in force in March is found by looking in March.
+
+=== Extents and coordinates
+
+.A period, and a place (`OccupancyTests.java`)
+[source,java]
+----
+include::{booktests}/OccupancyTests.java[tag=extents,indent=0]
+----
+<1> A period up to July does not include the first of July, and the model says so.
+<2> A coordinate is text that its dimension knows how to compare: the calendar dimension has `iso8601` as its comparator.
+<3> Or it is a named position of the dimension, for one that is not measured, such as countries or public, internal and restricted.
+
+A coordinate can also be not quite known: before a date, after it, now, or unknown.
+
+=== Four rules
+
+Most mistakes with time are mistakes about what is not written down, so the model has rules for it.
+
+* *A dimension that a region does not mention is unconstrained.* It is not unknown.
+* *Whether an end is included is stored.* It is never assumed.
+* *A shape is several boxes.* Two countries, each from a date of its own, are two occupancies.
+* *An occupancy is a record.* A correction is a new occupancy that names the one it takes the place of as its predecessor. What nothing supersedes is current.
+
+=== Who is situated
+
+`Situated` is the aspect, and the models above this one use it freely.
+A role can be held until a date, an actor can be an employee since one, and access can be granted for a week, all in the same words.
+
+Comparing coordinates, finding out whether one box contains or meets another, and reading a model at a point are [.planned]#PLANNED#.
+
+The reference of the package is <<occupancy-reference>>.

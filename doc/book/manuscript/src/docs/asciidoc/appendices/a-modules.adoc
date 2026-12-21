@@ -102,7 +102,7 @@ The models follow the identity rule of <<principles>>: the nsURI is `https://run
 `models/core`::
 Maven `org.nasdanika.sdk.runtime.models:core` +
 Module `org.nasdanika.sdk.runtime.models.core` +
-Packages `models/core` and `models/core/kind`. Identity, documentation, provenance, attributes and evaluators (<<core-model>>).
+Package `models/core`: identity, documentation, provenance, attributes and evaluators. Twelve nano-models on it, each a package below it: `related`, `change`, `occupancy`, `kind`, `role`, `iam`, `seal`, `lifecycle`, `enterprise`, `document`, `chart` and `example` (<<core-model>>). Its Zephyr Book is _Core Model_, built by the module `models/core-book`.
 
 `models/telemetry/model`::
 Maven `org.nasdanika.sdk.runtime.models.telemetry:model` +
@@ -192,6 +192,11 @@ A subset of SVG as a model, with SVG's own namespace URI, `http://www.w3.org/200
 Maven `org.nasdanika.sdk.runtime.models:markdown` +
 Module `org.nasdanika.sdk.runtime.models.markdown` +
 Package `models/markdown`. Markdown documents as a model: headings with what is under them, paragraphs, lists, tables, code blocks, fenced divs and links, with their attributes and their positions in the text. They are loaded from `.md` files, parsed with Flexmark, through a resource factory contributed to every resource set, and saved as the text that was loaded. A handler for another qualifier, such as `glossary` in `library.glossary.md`, can build on the document (<<capabilities>>). Its Zephyr Book is _Markdown Model_.
+
+`models/document`::
+Maven `org.nasdanika.sdk.runtime.models:document` +
+Module `org.nasdanika.sdk.runtime.models.document` +
+`EcoreReference`, which makes a document of the core module's document model from an Ecore package, with a section for each class, and `AsciiDocWriter`, which writes documents as AsciiDoc and converts text in Markdown on the way (<<core-model>>). It is documented in the _Core Model_ Zephyr Book, whose reference it generates.
 
 === Book examples
 

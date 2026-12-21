@@ -1,0 +1,73 @@
+// Defaults for previewing this file on its own; index.adoc and the Maven build set these
+ifndef::booktests[:booktests: ../../../test/java/org/nasdanika/sdk/runtime/models/core/book]
+ifndef::imagesdir[:imagesdir: ../../../../target/figures]
+
+[#changes]
+== Changes: what is going to be different?
+
+"Every rule that keeps something for a year is going to keep it for two" is a change.
+It names no rule, it can be written before the rules are, and somebody should agree to it before it happens.
+The change model makes it an object.
+
+.The change model
+image::change.svg["AbstractChange is extended by ChangeSet, ChangeReference and Change. Change has a selector and a mode, and is extended by DeleteChange and FeatureChange. FeatureChange names a feature, and is extended by SetChange, UnsetChange, AddChange and RemoveChange.",pdfwidth=100%]
+
+EMF has a model of changes already, which records what happened: these objects, these values.
+This one is for what is to happen, and differs in two things.
+A change finds the objects it applies to with a *selector*, an evaluator that runs in the context of a host, where EMF's has a reference to each.
+And a new value can be *computed*, where EMF's holds the value.
+
+.Two years, and not one (`ChangeTests.java`)
+[source,java]
+----
+include::{booktests}/ChangeTests.java[tag=change,indent=0]
+----
+<1> Which objects: here, rules of the host. Without a selector, the host itself.
+<2> Which feature, by name, since the objects may be of different classes. The new value is a literal, or an evaluator in `value`.
+
+`SetChange` and `UnsetChange` are for a feature with one value, `AddChange` and `RemoveChange` for a list, and `DeleteChange` removes the objects.
+A `ChangeSet` holds several changes, which apply in order, each to the result of those before it.
+A change in a catalog is used through a `ChangeReference`.
+
+=== A plan
+
+A change that has not been applied can be read, discussed, tested on a copy and approved.
+That makes it a good thing for an assistant to answer with: it proposes a change, and a person looks at a change and not at a model that is already different.
+
+Who else needs changes are two of the models that follow.
+A kind carries changes for what it classifies (<<kinds>>), and a transition for what it moves (<<occupancy>>).
+
+=== Applying one
+
+Nothing in the runtime applies changes yet [.planned]#PLANNED#.
+For the simplest of them it takes a few lines, which also show what the words above mean:
+
+.Applying a change that sets a literal (`ChangeTests.java`)
+[source,java]
+----
+include::{booktests}/ChangeTests.java[tag=apply,indent=0]
+----
+<1> The selector gets the host as `host`. The name is a choice of this example.
+<2> The literal is text, converted to the type of the feature.
+
+.Applied, and recorded (`ChangeTests.java`)
+[source,java]
+----
+include::{booktests}/ChangeTests.java[tag=apply-change,indent=0]
+----
+<1> EMF's recorder watches while the change is applied, and returns the change back.
+
+After that, both rules keep what they are about for two years or longer, and `undo.apply()` puts the year back.
+
+=== Two rules for changes
+
+*A change sets values in the structure that its host has, and never adds to that structure.*
+A feature that the class of the host does not have is a mistake in the change.
+
+*Selectors and values only look.*
+They are evaluated to find out what a change would do, more than once perhaps, and must not do anything themselves.
+
+A change also has a `mode`.
+A `DEFAULT` gives way to a value that the host sets itself, and a `CONSTRAINT` does not: a host that says otherwise is in error.
+
+The reference of the package is <<change-reference>>.

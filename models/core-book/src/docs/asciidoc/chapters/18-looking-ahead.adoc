@@ -1,0 +1,57 @@
+[#looking-ahead]
+== Looking ahead
+
+The structure is here.
+What comes next is mostly what acts on it, and the order depends on what somebody needs first.
+Designs are in the public roadmap, at {roadmap-site}.
+
+=== Applying changes
+
+[.planned]#PLANNED#.
+An engine that evaluates selectors and values, applies changes in order, and reports a change that does not fit its host.
+Kinds that configure and transitions that change what they move both wait for it.
+
+=== Time as something to ask about
+
+[.planned]#PLANNED#.
+Whether one region contains or meets another, which occupancies are current at a point, and a model as it is at a place and a time: the policy that applies in Canada in March.
+
+=== An answer from the access rules
+
+[.planned]#PLANNED#.
+An evaluation of entries and permissions with their conditions, for one subject, one action and one element.
+An expression language that cannot do anything but evaluate is the candidate for conditions, since a script in a policy can do more than decide.
+
+=== Aspects for a while
+
+[.planned]#PLANNED#.
+A facet: an aspect that an element has for a time, where today its class has to extend it for good.
+A system is an asset while somebody is assessing its threats, and does not have to be one in every model that mentions it.
+
+=== Markers that fill themselves
+
+[.planned]#PLANNED#.
+Finding the repository of a file when it is loaded, and marking each element with its commit, path and line.
+
+=== Fewer ways to say the same
+
+[.planned]#PLANNED#.
+Role, access, seal and lifecycle are older than occupancy and kinds, and came to this module as they were, on new foundations.
+An assignment of a role and a stay in a stage are both a subject in a region, with one more reference.
+Written that way, the models get smaller, which is the test that what is below them is right.
+
+=== Writers and readers
+
+[.planned]#PLANNED#.
+Markdown read into documents, documents written as Markdown and HTML, and charts drawn as SVG, in Draw.io and on a terminal.
+
+=== Catalogs
+
+[.planned]#PLANNED#.
+Formats, channels, a few lifecycles and the dimension of calendar time, published as models that others refer to, so that the first thing you do is not to define what a PDF is.
+
+=== What you can do
+
+If you extend one of these models, tell me which one, and what you had to add that you think it should have had.
+Names are the hard part of small models, and the part that cannot be changed after a release.
+Issues are at {runtime-repo}.

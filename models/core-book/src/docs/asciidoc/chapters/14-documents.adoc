@@ -1,0 +1,104 @@
+// Defaults for previewing this file on its own; index.adoc and the Maven build set these
+ifndef::booktests[:booktests: ../../../test/java/org/nasdanika/sdk/runtime/models/core/book]
+ifndef::bookresources[:bookresources: ../../../test/resources/org/nasdanika/sdk/runtime/models/core/book]
+ifndef::imagesdir[:imagesdir: ../../../../target/figures]
+
+[#documents]
+== Documents: what is in it?
+
+A document is a view (<<views>>), and its sections are representations.
+So a document says which viewpoint it was made from, and each part of it can say which elements it shows.
+
+The model owns the structure, and leaves the text to formats made for text.
+There are classes for sections, tables, lists and figures.
+There is none for bold, for a link inside a sentence, or for a footnote: a `Text` has a string and the name of its format.
+
+.Documents, sections and blocks
+image::blocks.svg["Document extends View and contains frames. Section extends Representation and has a title. Block is extended by Text, Include, Link, Listing and Figure.",pdfwidth=78%]
+
+=== A pivot
+
+The idea is that of Pandoc.
+With a model in the middle, a format needs one reader and one writer, and not a converter for each other format.
+Markdown can be read into the model and AsciiDoc written from it, and whoever knows Markdown gets numbered chapters and a PDF without having seen AsciiDoc.
+
+.The policy as a document (`EnterpriseTests.java`)
+[source,java]
+----
+include::{booktests}/EnterpriseTests.java[tag=document,indent=0]
+----
+<1> The documentation of the policy is Markdown, and the document says so.
+<2> A table made from data, which is the next section.
+<3> This section is about the policy. On a page, that can be a link.
+
+=== Written as AsciiDoc
+
+The runtime's `document` module, `org.nasdanika.sdk.runtime.models:document`, writes documents as AsciiDoc:
+
+.From a document to text (`EnterpriseTests.java`)
+[source,java]
+----
+include::{booktests}/EnterpriseTests.java[tag=write,indent=0]
+----
+
+.What it writes (`schedule.adoc`)
+[source,asciidoc]
+----
+include::{bookresources}/schedule.adoc[]
+----
+
+Text in Markdown is converted, and what is markup in AsciiDoc and plain in Markdown is escaped on the way.
+The headings of a text go below the section that the text is in.
+Text that is AsciiDoc already is written as it is.
+An attribute of a block or a section that starts with `asciidoc.`, such as `asciidoc.cols`, becomes an attribute in AsciiDoc.
+What the writer does not know, such as a chart, is an error and is not left out quietly.
+
+The reference in this book is made in this way, from documents that were made from the models: <<references>>.
+
+=== Data
+
+Data is a *frame*: named columns of equal length, as a data frame in pandas.
+A value is text that is read by the type of its column, and an empty value is one that is missing.
+
+.Lists, tables and frames
+image::data.svg["Table contains rows, and contains an AbstractFrame as its data. AbstractFrame is extended by Frame, which contains columns, and by FrameReference, which refers to a frame. ItemList contains items, and Row contains cells.",pdfwidth=100%]
+
+.The rules of a policy as a frame (`EnterpriseTests.java`)
+[source,java]
+----
+include::{booktests}/EnterpriseTests.java[tag=frame,indent=0]
+----
+<1> A frame is a model element, so it can say where its numbers came from. For a table that people make decisions with, it should.
+
+A table with data and no rows gets a header from the labels of the columns, and a row for each index of their values.
+A table can also have its cells written out, when they are more than values.
+
+=== In a file of its own
+
+A frame is contained in the block that shows it, or in the document when more than one block does.
+Either way it can be saved in a file of its own, where a program that runs every night can replace it.
+The document in this listing is the one of <<charts>>:
+
+.The data in one file, the report in another (`EnterpriseTests.java`)
+[source,java]
+----
+include::{booktests}/EnterpriseTests.java[tag=frame-file,indent=0]
+----
+<1> The frame is still in the report, and is now also the content of another file.
+<2> Loading the report loads the frame when somebody asks for it.
+
+=== What is there and what is not
+
+AsciiDoc is the one format that is written [.available]#AVAILABLE#.
+Reading Markdown and writing Markdown and HTML are [.planned]#PLANNED#.
+
+ifdef::editor-notes[]
+[IMPORTANT,caption="Editor's note"]
+====
+The header of the model starts with "SKETCH" and says that it replaces `Section` and `Content` of the core model.
+It has not done so: elements are documented with the sections of the core model, and the role and iam models extend those and not these.
+There are four classes named `Section` in the module, and a reader of an import has to look twice.
+====
+endif::[]
+
+The reference of the package is <<document-reference>>.

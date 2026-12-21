@@ -1,0 +1,84 @@
+// Defaults for previewing this file on its own; index.adoc and the Maven build set these
+ifndef::booktests[:booktests: ../../../test/java/org/nasdanika/sdk/runtime/models/core/book]
+ifndef::imagesdir[:imagesdir: ../../../../target/figures]
+
+[#views]
+== Views: who cares, and what are they shown?
+
+Every effort has stakeholders with concerns, and few write them down.
+An employee wants to know how long to keep a paper.
+An auditor wants to know who approved the exception.
+Give both the whole policy and neither has an answer.
+
+The enterprise model is the first one that an effort should have: who the stakeholders are, what concerns them, and what each is shown, in what format and over what channel.
+The words are those of the standard ISO/IEC/IEEE 42010 on descriptions of architectures, with formats and channels added.
+
+.Stakeholders, viewpoints, formats and channels
+image::stakeholders.svg["A stakeholder contains concerns and refers to formats and channels. A viewpoint frames concerns and names kinds of elements. A channel accepts formats. An EnterpriseCatalog contains all of them.",pdfwidth=83%]
+
+=== A viewpoint for a concern
+
+.An employee, an assistant, and a schedule (`EnterpriseTests.java`)
+[source,java]
+----
+include::{booktests}/EnterpriseTests.java[tag=enterprise,indent=0]
+----
+<1> A channel is a way to deliver, and takes some formats.
+<2> A stakeholder prefers some formats to others. An assistant is a stakeholder too, and prefers text to pictures of text.
+<3> A *viewpoint* is a way of looking that answers a concern. Its documentation is how to read what is made from it.
+<4> What the viewpoint is made of is named with classes of a model of representations, here the table of the document model.
+
+What can be sent to whom is then not a matter of opinion:
+
+.Formats for a stakeholder and a channel (`EnterpriseTests.java`)
+[source,java]
+----
+include::{booktests}/EnterpriseTests.java[tag=deliverable,indent=0]
+----
+
+The assistant gets Markdown over MCP, and there is nothing on the intranet that it can take.
+Better to learn that here than from the assistant.
+
+=== Views and messages
+
+A *view* is what was made from a viewpoint for some elements: the retention schedule of this policy, today.
+It is a model as well, made of representations, each of which can say which elements it shows.
+So a view can be saved, compared with the one of last month, and traced back to what is in it.
+
+.Views, and the messages that carry them
+image::messages.svg["Message contains parts and deliveries, and refers to a channel and to an original message. A part contains an AbstractView, which is a View or a ViewReference, and refers to a format. A view contains representations, and a representation contains representation elements.",pdfwidth=90%]
+
+A *message* carries views over a channel.
+It has parts, as an e-mail has: the same view in HTML as the body and in PDF as an attachment.
+A message is delivered to stakeholders at a time, and can be delivered again.
+
+.On the intranet, and by e-mail (`EnterpriseTests.java`)
+[source,java]
+----
+include::{booktests}/EnterpriseTests.java[tag=messages,indent=0]
+----
+<1> A page is a message with two parts. The first one contains the view, which was made for the page.
+<2> The second part is the same view in another format, so it refers to it.
+<3> The e-mail is another message, with the same view again.
+<4> It goes out in January. If it goes out again in July, that is a second delivery of one message.
+
+Who has been told, when, and in what form is then a part of the model.
+For a policy, that is worth knowing.
+
+=== Two uses
+
+One is to document.
+Concerns are rarely written down and viewpoints are rarely explained, and a page that says "this schedule is for people who want to know how long, read it like this" helps most where something is new.
+
+The other is to ask.
+A request can name a viewpoint, a format and a channel, and a program makes the view.
+Nothing in the runtime takes such requests yet [.planned]#PLANNED#.
+
+ifdef::editor-notes[]
+[IMPORTANT,caption="Editor's note"]
+====
+The header of the model lists two things as open: whether a viewpoint refers to channels, and better names for `Representation` and `RepresentationElement`.
+====
+endif::[]
+
+The reference of the package is <<enterprise-reference>>.

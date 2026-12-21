@@ -1,0 +1,41 @@
+// Defaults for previewing this file on its own; index.adoc and the Maven build set these
+ifndef::booktests[:booktests: ../../../test/java/org/nasdanika/sdk/runtime/models/core/book]
+ifndef::imagesdir[:imagesdir: ../../../../target/figures]
+
+[#relationships]
+== Relationships: what does it have to do with that?
+
+A reference in a model says that two elements are related.
+It cannot say why, since when, or according to whom, because a reference is not an object.
+A relationship is one.
+
+.The related model
+image::related.svg["Related contains relationships. Relationship has a target, which is any object, and a name.",pdfwidth=29%]
+
+`Relationship` is a model element, so it has an id, documentation and markers.
+It is contained in its source and leads to any object, in the same file or in another:
+
+.One policy replaces another (`CoreTests.java`)
+[source,java]
+----
+include::{booktests}/CoreTests.java[tag=replaces,indent=0]
+----
+
+From the other end, `getReferrers` finds the relationships that lead to an element (<<elements>>).
+
+=== When to use which
+
+Use a reference when the relationship is a part of what the class means.
+A rule belongs to a policy, every rule does, and nobody will ask where that came from.
+
+Use a relationship for the rest: "replaces", "depends on", "is an exception to".
+These differ from one organization to the next, and people do ask about them.
+
+A relationship has a `name`, which is enough to begin with.
+A class of your own can say more by extending `Relationship` and, for example, `Kinded` (<<kinds>>), so that "replaces" comes from a catalog and not from whoever was typing.
+The occupancy model does the first half of that: a move from one place in time to another is a relationship that carries changes (<<occupancy>>).
+
+Elements, containment, and relationships that are objects are most of what a model of an architecture consists of.
+With this model in core, such a model has little left to define.
+
+The reference of the package is <<related-reference>>.

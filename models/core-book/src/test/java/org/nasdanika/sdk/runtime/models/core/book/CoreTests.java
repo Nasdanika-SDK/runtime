@@ -1,0 +1,133 @@
+package org.nasdanika.sdk.runtime.models.core.book;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+import java.io.IOException;
+import java.nio.file.Path;
+import java.util.List;
+import java.util.Map;
+
+import org.eclipse.emf.common.util.URI;
+import org.eclipse.emf.ecore.EObject;
+import org.eclipse.emf.ecore.resource.Resource;
+import org.example.policy.Policy;
+import org.example.policy.PolicyPackage;
+import org.example.policy.Rule;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import org.nasdanika.sdk.runtime.models.core.Content;
+import org.nasdanika.sdk.runtime.models.core.CoreFactory;
+import org.nasdanika.sdk.runtime.models.core.GitMarker;
+import org.nasdanika.sdk.runtime.models.core.Marker;
+import org.nasdanika.sdk.runtime.models.core.NamedElement;
+import org.nasdanika.sdk.runtime.models.core.ScriptEvaluator;
+import org.nasdanika.sdk.runtime.models.core.Section;
+import org.nasdanika.sdk.runtime.models.core.related.RelatedFactory;
+import org.nasdanika.sdk.runtime.models.core.related.RelatedPackage;
+import org.nasdanika.sdk.runtime.models.core.related.Relationship;
+
+class CoreTests {
+
+	@Test
+	void aPolicyIsSavedAndLoaded(@TempDir Path directory) throws IOException {
+		// tag::save[]
+		Policy policy = Retention.policy();
+		Resource resource = Retention.resourceSet()
+				.createResource(Retention.uri(directory, "retention.xmi"));
+		resource.getContents().add(policy);
+		resource.save(null);
+
+		Resource loaded = Retention.resourceSet().getResource(resource.getURI(), true);
+		NamedElement element = (NamedElement) loaded.getContents().get(0); // <1>
+		// end::save[]
+		assertThat(element).isInstanceOf(Policy.class);
+		assertThat(element.getName()).isEqualTo("Records retention");
+		assertThat(((Policy) element).getRules()).extracting(Rule::getRetention).containsExactly("P7Y", "P1Y");
+	}
+
+	@Test
+	void whoeverRefersToAnElementIsFound() {
+		// tag::replaces[]
+		Policy filing = Retention.policy();
+		filing.setName("Paper records");
+		Policy retention = Retention.policy();
+		Relationship replaces = RelatedFactory.eINSTANCE.createRelationship();
+		replaces.setName("replaces");
+		replaces.setTarget(filing);
+		retention.getRelationships().add(replaces);
+		// end::replaces[]
+		Retention.resourceSet().createResource(URI.createURI("policies.xmi")).getContents().addAll(List.of(filing, retention));
+
+		// tag::referrers[]
+		List<EObject> referrers = filing.getReferrers(RelatedPackage.Literals.RELATIONSHIP__TARGET); // <1>
+		// end::referrers[]
+		assertThat(referrers).containsExactly(replaces);
+	}
+
+	@Test
+	void documentationIsStructure() {
+		// tag::documentation[]
+		Policy policy = Retention.policy();
+		policy.setDocumentation("How long we keep what we write down."); // <1>
+		policy.setDocRef("retention/policy.md"); // <2>
+
+		Content background = CoreFactory.eINSTANCE.createContent(); // <3>
+		background.setContentRef("retention/background.adoc");
+		background.setContentType("asciidoc");
+		policy.getDocContents().add(background);
+
+		Section exceptions = CoreFactory.eINSTANCE.createSection(); // <4>
+		exceptions.setId("exceptions");
+		exceptions.setTitle("Exceptions");
+		Content hold = CoreFactory.eINSTANCE.createContent();
+		hold.setContent("What a **legal hold** covers is kept until the hold ends.");
+		exceptions.getContents().add(hold);
+		policy.getDocSections().add(exceptions);
+		// end::documentation[]
+		assertThat(policy.getDocSections().get(0).getContents()).hasSize(1);
+	}
+
+	@Test
+	void markersSayWhereAnElementCameFrom() {
+		// tag::markers[]
+		Policy policy = Retention.policy();
+		GitMarker source = CoreFactory.eINSTANCE.createGitMarker();
+		source.setPath("policies/retention.md"); // <1>
+		source.setPosition("12:1");
+		source.setHead("8c1f2ab");
+		source.setBranch("main");
+		source.getRemotes().put("origin", "https://git.example.org/policies.git");
+		policy.getMarkers().add(source);
+
+		Marker review = CoreFactory.eINSTANCE.createMarker();
+		review.setFeature(PolicyPackage.Literals.POLICY__REVIEW_MONTHS.getName()); // <2>
+		review.setLocation("minutes/2026-11-03.md");
+		review.setComment("Agreed in the November meeting");
+		policy.getMarkers().add(review);
+		// end::markers[]
+		assertThat(policy.getMarkers()).extracting(Marker::getFeature).containsExactly(null, "reviewMonths");
+	}
+
+	@Test
+	void anEvaluatorIsARuleInTheModel() {
+		// tag::evaluator[]
+		ScriptEvaluator shortLived = CoreFactory.eINSTANCE.createScriptEvaluator();
+		shortLived.setLanguage("groovy"); // <1>
+		shortLived.setScript(
+				"policy.rules.findAll { java.time.Period.parse(it.retention).years < 2 }.name");
+		shortLived.setDocumentation("Rules that somebody has to act on within two years");
+
+		Object names = shortLived.evaluate(Map.of("policy", Retention.policy())); // <2>
+		// end::evaluator[]
+		assertThat(names).isEqualTo(List.of("Delete job applications after a year"));
+	}
+
+	@Test
+	void threeEvaluatorsAreDeclaredAndDoNotEvaluate() {
+		for (var evaluator: List.of(CoreFactory.eINSTANCE.createGroovyEvaluator(), CoreFactory.eINSTANCE.createSpelEvaluator(), CoreFactory.eINSTANCE.createXPathEvaluator())) {
+			assertThatThrownBy(() -> evaluator.evaluate()).isInstanceOf(UnsupportedOperationException.class);
+		}
+	}
+
+}

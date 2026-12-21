@@ -1,0 +1,63 @@
+[#needs]
+== What every model needs
+
+A model of a domain is a small language: its classes are the nouns, and its references say how they go together.
+A model of policies has policies and rules.
+A model of systems has systems and interfaces.
+That part is worth the effort, because nobody else can write it.
+
+Then there is the rest.
+A policy has a name and a description, and so does a system.
+Somebody owns each of them.
+Both have a history, both are shown to some people and not to others, and both came from somewhere: a document, a spreadsheet, a meeting.
+None of that is about policies or systems, and all of it has to be somewhere.
+
+=== Written once, or written every time
+
+Written once, these things are a foundation.
+Written in every model, they are a source of small, incompatible differences.
+One model calls it `description` and the next one `doc`.
+One has an `owner` that is a string and the next one a list of people with dates.
+No tool works on both, and nobody can ask one question of the two.
+
+The value of writing them once grows with the number of models that share them.
+
+* *One generator for many models.* A generator of documentation that knows what a name, a description and a source are documents any model built on them, including models written after it.
+* *One user interface for many models.* The same is true of a view that shows an owner, a stage or a list of rules of access.
+* *One question over many models.* "What does this team own?" can be asked of policies, systems and contracts together, if ownership is one thing in all of them.
+* *Smaller models.* A model that extends the ones below it stops defining what they already say. Each further model is less work than the last.
+
+=== Aspects, and not a base class for everything
+
+The easy way to share is a base class with everything in it: a name, an owner, a status, two dates and a list of tags.
+It is wrong in both directions.
+A line of an invoice gets a status it does not have, and a contract with two owners gets room for one.
+
+Here, each concern is a model of its own, and a class takes the ones it needs.
+In Xcore, the language that EMF models are written in, a policy with an owner, readers, stages and a place in time is one line:
+
+[source,text]
+----
+class Policy extends NamedElement, Related, Situated, Kinded, Undergoer, Staged
+----
+
+This is the policy that the book works on.
+Its model has two classes, `Policy` and `Rule`, and all that they define themselves is a period between reviews, a retention, and the fact that a policy has rules.
+Everything else in the book comes from what they extend.
+
+=== What it is good for
+
+Taken together, small models that share these concerns describe an organization from the policy down to the system that has to follow it, and one graph answers questions that would otherwise take several tools and an export.
+Which policies does this team own that are up for review?
+Who approved this exception, and why?
+What applied in March, before the policy changed?
+
+They can be entered in the middle.
+If you need responsibility and no more, take the models up to roles and stop: nothing above them has to exist for them to work.
+And the ones below can be ignored too, as one ignores the water heater in the basement until it breaks.
+
+=== When something else is better
+
+* *One application with one database.* If nothing else will ever read the data, a table with an `owner` column is simpler, and simple is good.
+* *Enforcement.* These models are records. They say who may read a policy, and something else has to stop everybody who may not. <<access>> and <<seals>> come back to this.
+* *Hundreds of people entering data.* A model is a file or a resource, in Git as a rule. It is not a form with a workflow behind it, though one can be built on it.

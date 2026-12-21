@@ -1,0 +1,103 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.nasdanika.sdk.runtime.models</groupId>
+		<version>2027.2.0-SNAPSHOT</version>
+		<artifactId>parent</artifactId>
+		<relativePath>..</relativePath>
+	</parent>
+	<artifactId>core-book</artifactId>
+	<packaging>jar</packaging>
+	<name>Nasdanika SDK Runtime Core Model Book</name>
+	<description>
+		The Nasdanika Zephyr Book of the core module's models, "Core Model", and the example model
+		that it works on. The book is a module of its own because its reference is generated from the
+		models by the document module, which depends on core: core cannot build it.
+	</description>
+
+	<properties>
+		<zephyr.book.name>core-model-${project.version}-book</zephyr.book.name>
+	</properties>
+
+	<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>org.nasdanika.sdk.runtime</groupId>
+				<artifactId>bom</artifactId>
+				<version>${project.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+
+	<dependencies>
+		<!-- What the example model extends -->
+		<dependency>
+			<groupId>org.nasdanika.sdk.runtime.models</groupId>
+			<artifactId>core</artifactId>
+		</dependency>
+
+		<!-- The reference of the models -->
+		<dependency>
+			<groupId>org.nasdanika.sdk.runtime.models</groupId>
+			<artifactId>document</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<!-- Their class diagrams, laid out with ELK and drawn as SVG -->
+		<dependency>
+			<groupId>org.nasdanika.sdk.runtime.models.diagram</groupId>
+			<artifactId>elk</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.nasdanika.sdk.runtime.models.svg</groupId>
+			<artifactId>model</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<!-- Listings: recording changes, saving, and an evaluator with a script -->
+		<dependency>
+			<groupId>org.eclipse.emf</groupId>
+			<artifactId>org.eclipse.emf.ecore.change</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.eclipse.emf</groupId>
+			<artifactId>org.eclipse.emf.ecore.xmi</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.groovy</groupId>
+			<artifactId>groovy-jsr223</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<profiles>
+		<profile>
+			<!-- The tests write the reference and the diagrams, so there is no book without them -->
+			<id>no-book-without-tests</id>
+			<activation>
+				<property>
+					<name>skipTests</name>
+				</property>
+			</activation>
+			<properties>
+				<asciidoctor.skip>true</asciidoctor.skip>
+			</properties>
+		</profile>
+		<profile>
+			<id>no-book-without-compiled-tests</id>
+			<activation>
+				<property>
+					<name>maven.test.skip</name>
+				</property>
+			</activation>
+			<properties>
+				<asciidoctor.skip>true</asciidoctor.skip>
+			</properties>
+		</profile>
+	</profiles>
+</project>

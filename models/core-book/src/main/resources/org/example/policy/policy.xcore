@@ -1,0 +1,53 @@
+/*
+ * Policies of an organization: an example of a model on the core module's models.
+ *
+ * The two classes say what is particular to a policy. Who owns it, who may read it, which stage it
+ * is in, what it replaces and where it is in force come from the models they extend.
+ */
+@Ecore(nsURI="https://example.org/policy", nsPrefix="org.example.policy")
+@GenModel(
+    modelDirectory="/core-book/src-gen",
+    featureDelegation="Dynamic",
+    complianceLevel="25",
+    suppressGenModelAnnotations="false",
+    copyrightFields="false",
+    operationReflection="true",
+    importOrganizing="true"
+)
+package org.example.policy
+
+import org.nasdanika.sdk.runtime.models.core.NamedElement
+import org.nasdanika.sdk.runtime.models.core.example.Exemplified
+import org.nasdanika.sdk.runtime.models.core.iam.AccessControlled
+import org.nasdanika.sdk.runtime.models.core.kind.Kinded
+import org.nasdanika.sdk.runtime.models.core.lifecycle.Staged
+import org.nasdanika.sdk.runtime.models.core.occupancy.Situated
+import org.nasdanika.sdk.runtime.models.core.related.Related
+import org.nasdanika.sdk.runtime.models.core.role.Undergoer
+
+// tag::model[]
+/**
+ * What the organization has decided that its people do, and do not do.
+ */
+class Policy extends NamedElement, Related, Situated, Kinded, Undergoer, Staged {
+
+	/** Months between two reviews. Zero if nobody has decided. */
+	int reviewMonths
+
+	/** What the policy asks for, one thing at a time. */
+	contains Rule[] rules opposite policy
+
+}
+
+/**
+ * One thing that a policy asks for. It can be shown to fewer people than the rest.
+ */
+class Rule extends NamedElement, AccessControlled, Exemplified {
+
+	container Policy policy opposite rules
+
+	/** How long the thing that the rule is about is kept, as an ISO 8601 period: `P7Y`. */
+	String retention
+
+}
+// end::model[]

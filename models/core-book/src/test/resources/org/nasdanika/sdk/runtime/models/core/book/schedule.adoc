@@ -1,0 +1,18 @@
+= Records retention
+
+[#schedule]
+== Schedule
+
+How long we keep what we write down, and when we **delete** it.
+
+[%header,cols="1,1"]
+|===
+|Rule
+|Kept for
+
+|Keep invoices for seven years
+|P7Y
+
+|Delete job applications after a year
+|P1Y
+|===

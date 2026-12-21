@@ -1,0 +1,55 @@
+// Defaults for previewing this file on its own; index.adoc and the Maven build set these
+ifndef::booktests[:booktests: ../../../test/java/org/nasdanika/sdk/runtime/models/core/book]
+ifndef::reference[:reference: ../../../../target/reference]
+
+[#references]
+== A reference for your model
+
+The fourth part of this book is not written by hand.
+It is made from the models, by a class that can do the same for yours.
+
+=== Documentation where the class is
+
+The documentation of a class in Xcore is the comment in front of it, and it is Markdown.
+The build puts it into the generated package, so it can be read from there, and nothing has to parse Xcore.
+
+A few things about those comments are easy to get wrong:
+
+* `suppressGenModelAnnotations` has to be `"false"` in the `@GenModel` annotation. Otherwise the comments are not in the package.
+* The first block comment in front of a declaration is the one that counts. A divider between groups of classes, such as `+/* ---- Keys ---- */+`, becomes the documentation of the class after it. Make dividers line comments, with `//`.
+* The documentation of a package goes before its first annotation, `@Ecore`, and not between the annotations and `package`.
+* The lines of the file have to end with a carriage return and a line feed, also on Linux. Without the carriage return, Xcore loses the empty lines between paragraphs. A line in `.gitattributes`, `+*.xcore text eol=crlf+`, takes care of it.
+
+=== From a package to a file
+
+.One file for each package (`ReferenceTests.java`)
+[source,java]
+----
+include::{booktests}/ReferenceTests.java[tag=reference,indent=0]
+----
+<1> A reference is a document of <<documents>> for each package, with a section for each class.
+<2> It is a model, so it can still be changed: here, its title.
+<3> And written, as AsciiDoc.
+
+.For the models of this book, and for the example (`ReferenceTests.java`)
+[source,java]
+----
+include::{booktests}/ReferenceTests.java[tag=use,indent=0]
+----
+<1> Types are links if their packages are in the same reference. This one has all the packages and writes one, so that its links lead to the rest.
+
+`EcoreReference` and `AsciiDocWriter` are in the module `org.nasdanika.sdk.runtime.models:document`.
+
+=== In a book of your own
+
+* Generate the files in a test, and let the book include them after the tests, with a line such as `+include::{reference}/iam.adoc[leveloffset=+1]+`.
+* Write the overview by hand. A reference says what a class has, and an overview says why there is one.
+* Link from the overview to a class with the name of its package and its own: `+<<iam-Principal,Principal>>+`. Give the text of the link, since the number of a section says little.
+* The generator can be a test dependency of the module that has your model. This book has a module of its own only because the generator itself depends on the models described here.
+
+=== What it looks like
+
+This is the reference of the example model, as it was generated.
+The links lead to the fourth part.
+
+include::{reference}/policy.adoc[leveloffset=+3]

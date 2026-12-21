@@ -1,0 +1,106 @@
+// Defaults for previewing this file on its own; index.adoc and the Maven build set these
+ifndef::booktests[:booktests: ../../../test/java/org/nasdanika/sdk/runtime/models/core/book]
+ifndef::imagesdir[:imagesdir: ../../../../target/figures]
+
+[#seals]
+== Seals: who vouches for it?
+
+Access rules hold as long as everybody reads the model through something that follows them.
+A model is a file, though, and a file gets copied.
+The seal model has records for what still holds in a copy: signatures, which show who stands behind a value and that it has not been changed, and encryption, which leaves a value in the file for those with a key and for nobody else.
+
+`SealedElement` is the aspect.
+It extends `AccessControlled`, because encryption enforces what the access rules say.
+
+=== Signatures
+
+A signature is over an element, or over some of its features, and says more than that the bits are the same.
+It has a comment, the reason, as a commit has a message.
+And it tells apart two people whom a signature on paper does not: its *authors* made the decision, and the *signer*, the subject of the key, recorded it and vouches for the record.
+Git separates authors from committers in the same way.
+
+A `Key` is a public key, or the address of one, and belongs to a subject of the access model.
+Private keys are never in a model.
+
+.Signatures and keys
+image::signatures.svg["SealedElement contains signatures. A signature refers to a key, contains authors, and has features, a value, a timestamp and a comment. A keyring contains keys, and a key refers to a subject of the iam package.",pdfwidth=54%]
+
+.An approval, signed with the JDK (`SealTests.java`)
+[source,java]
+----
+include::{booktests}/SealTests.java[tag=sign,indent=0]
+----
+<1> Nadia's public key. The method that makes it is in the test.
+<2> What is signed: the name of the policy and its text, and not the number of months between reviews.
+<3> Tom decided, and Nadia signs.
+<4> From here on, it is the JDK's cryptography. The record gets the result.
+
+What is signed is not the object, but bytes made from it, and whoever checks the signature has to make the same bytes.
+That is what `canonicalization` names.
+Here it is a simple scheme for features that are text or numbers:
+
+.The bytes that are signed (`SealTests.java`)
+[source,java]
+----
+include::{booktests}/SealTests.java[tag=canonical,indent=0]
+----
+
+.Checking a signature (`SealTests.java`)
+[source,java]
+----
+include::{booktests}/SealTests.java[tag=verify,indent=0]
+----
+
+The test changes the review period, and the approval holds.
+It changes one word of the documentation, and the approval does not hold any more.
+So an approval can be checked years later, on a copy, without asking the system in which somebody once clicked a button.
+
+=== Encryption
+
+An encrypted value has two layers.
+The value is encrypted with a key made for it, the content key.
+The content key is then encrypted once for each recipient, with the public key of that recipient.
+So a value for one more reader needs one more `WrappedKey`, and the encrypted value itself does not change.
+
+.Encrypted values and variants
+image::encryption.svg["EncryptedFeature names a feature and contains an EncryptedValue, which has a ciphertext and contains WrappedKeys, one for each recipient. VariantFeature contains variants, each with subjects, a value and an encrypted value.",pdfwidth=57%]
+
+.A value for one reader (`SealTests.java`)
+[source,java]
+----
+include::{booktests}/SealTests.java[tag=encrypt,indent=0]
+----
+<1> A key for this value and no other.
+<2> The value, encrypted with it. The nonce, which decryption needs and which is not a secret, is put in front.
+<3> The content key, encrypted for Nadia.
+
+An `EncryptedFeature` says which feature the value belongs to.
+The feature itself is empty, and the record says why, and who can fill it.
+
+A key can belong to a group.
+Membership in a group is then what decides who can read, and the groups of the access model are the plan by which keys are handed out.
+
+=== One slot, several values
+
+A `VariantFeature` turns the question around.
+It is not about whether a reader gets the value but about which value the reader gets: a rate that differs by jurisdiction, a text for the public and one for the staff.
+Each variant names the subjects it is for, may be encrypted for them, and can be signed.
+
+=== Before you rely on it
+
+The model has the records, and nothing in the runtime fills them or checks them [.planned]#PLANNED#.
+The listings in this chapter use the JDK in the plainest way, to show what goes where.
+They are not a protocol, and a specialist in cryptography has not looked at them.
+Among other things, they do not ask whether a key has expired or been revoked, which the model has features for.
+
+ifdef::editor-notes[]
+[IMPORTANT,caption="Editor's note"]
+====
+The documentation of `EncryptedValue` says that nonces, additional data and padding parameters "travel in properties".
+The class has no properties: it is a `ModelElement`, and that has none.
+Extending `Attributed` would give it a place for them.
+The listing puts the nonce in front of the ciphertext.
+====
+endif::[]
+
+The reference of the package is <<seal-reference>>.

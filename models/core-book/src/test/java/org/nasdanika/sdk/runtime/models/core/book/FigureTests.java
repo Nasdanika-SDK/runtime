@@ -1,0 +1,99 @@
+package org.nasdanika.sdk.runtime.models.core.book;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
+
+import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.EPackage;
+import org.junit.jupiter.api.Test;
+import org.nasdanika.sdk.runtime.models.core.chart.ChartPackage;
+import org.nasdanika.sdk.runtime.models.svg.Svg;
+import org.nasdanika.sdk.runtime.models.svg.resource.SvgFormat;
+
+/**
+ * Draws the figures of the book from the models, so that a figure cannot differ from its model.
+ */
+class FigureTests {
+
+	/** Read by the book, which is built after the tests. */
+	static final Path DIRECTORY = Path.of("target", "figures");
+
+	/** Models with too many classes for one figure on a page, and the classes on each of their figures. */
+	private static final Map<String, Map<String, Set<String>>> PARTS = Map.of(
+			"core", Map.of(
+					"elements", Set.of("Referrable", "StringIdentity", "Documented", "Marked", "ModelElement", "NamedElement"),
+					"parts", Set.of("Marker", "GitMarker", "Content", "SectionReference", "Section", "Attributed", "StringToStringMapEntry"),
+					"evaluators", Set.of("Evaluator", "SourceEvaluator", "ExpressionEvaluator", "ScriptEvaluator", "GroovyEvaluator",
+							"SpelEvaluator", "XPathEvaluator")),
+			"occupancy", Map.of(
+					"dimensions", Set.of("AbstractDimension", "Dimension", "DimensionReference", "DimensionCatalog", "Position"),
+					"occupancies", Set.of("Situated", "Occupancy", "Region", "Extent", "Coordinate", "Transition")),
+			"iam", Map.of(
+					"subjects", Set.of("Realm", "Action", "Subject", "Principal", "Group", "Role", "SubjectSelector", "EngagedSubject"),
+					"statements", Set.of("AccessControlled", "AccessControlEntry", "Permission", "Content", "Section")),
+			"seal", Map.of(
+					"signatures", Set.of("SealedElement", "Signature", "Author", "Key", "Keyring"),
+					"encryption", Set.of("EncryptedFeature", "EncryptedValue", "WrappedKey", "VariantFeature", "Variant")),
+			"enterprise", Map.of(
+					"stakeholders", Set.of("Stakeholder", "Concern", "Viewpoint", "Format", "Channel", "EnterpriseCatalog"),
+					"messages", Set.of("RepresentationElement", "Representation", "AbstractView", "View", "ViewReference", "Message", "Part", "Delivery")),
+			"document", Map.of(
+					"blocks", Set.of("Document", "Section", "Block", "Text", "Include", "Link", "Listing", "Figure"),
+					"data", Set.of("ItemList", "Table", "Row", "AbstractFrame", "Frame", "FrameReference", "Column")));
+
+	@Test
+	void everyClassIsOnAFigure() throws IOException {
+		for (EPackage ePackage: Models.ALL) {
+			if (ePackage == ChartPackage.eINSTANCE) {
+				continue; // Below
+			}
+			List<EClass> all = classes(ePackage, type -> true);
+			Map<String, Set<String>> parts = PARTS.getOrDefault(ePackage.getName(), Map.of(ePackage.getName(), names(all)));
+			for (Map.Entry<String, Set<String>> part: parts.entrySet()) {
+				save(part.getKey(), ClassDiagram.classes(classes(ePackage, type -> part.getValue().contains(type.getName()))));
+			}
+			assertThat(parts.values().stream().flatMap(Set::stream)).containsExactlyInAnyOrderElementsOf(names(all));
+		}
+	}
+
+	@Test
+	void chartsAndSeriesAreOnFigures() throws IOException {
+		// Axes, legends and other parts are in the reference only
+		ChartPackage chart = ChartPackage.eINSTANCE;
+		save("charts", ClassDiagram.classes(classes(chart, chart.getChart()::isSuperTypeOf)));
+		save("series", ClassDiagram.classes(classes(chart, chart.getSeries()::isSuperTypeOf)));
+	}
+
+	private static Set<String> names(List<EClass> classes) {
+		return classes.stream().map(EClass::getName).collect(Collectors.toSet());
+	}
+
+	@Test
+	void theModelsAndWhatEachBuildsOn() throws IOException {
+		assertThat(ClassDiagram.uses(ChartPackage.eINSTANCE, Models.CORE)).isNotEmpty();
+		save("models", ClassDiagram.packages(Models.CORE));
+	}
+
+	private static List<EClass> classes(EPackage ePackage, Predicate<EClass> which) {
+		return ePackage.getEClassifiers().stream()
+				.filter(EClass.class::isInstance)
+				.map(EClass.class::cast)
+				.filter(which)
+				.toList();
+	}
+
+	private static void save(String name, Svg svg) throws IOException {
+		assertThat(ClassDiagram.scale(svg)).as("Size of the text of " + name + " on a page").isGreaterThan(0.7);
+		Files.createDirectories(DIRECTORY);
+		Files.writeString(DIRECTORY.resolve(name + ".svg"), SvgFormat.toString(svg));
+	}
+
+}

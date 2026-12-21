@@ -1,0 +1,72 @@
+[appendix]
+[#glossary]
+== Glossary
+
+Action::
+Something that can be done to an element, such as edit or view. Actions nest, and a grant of one is a grant of those under it (<<access>>).
+
+Actor::
+A person, a team or a service that is in a role (<<roles>>).
+
+Aspect::
+One concern that a class can take on by extending a class or an interface of a small model, such as having an owner or a stage.
+
+Catalog::
+Definitions published together, in a file that others refer to.
+
+Change::
+Something that is to be different in the objects that a selector finds: a plan until it is applied (<<changes>>).
+
+Dimension::
+An axis that a region is measured along: calendar time, a jurisdiction, a version (<<occupancy>>).
+
+Evaluator::
+An expression or a script that is a part of a model.
+
+Frame::
+Named columns of equal length, from which tables and charts are made (<<documents>>).
+
+Host::
+The element that a change or a kind is applied to.
+
+Kind::
+What an element is classified as, for as long as it is. A class is what it is for good (<<kinds>>).
+
+Lifecycle::
+Stages and the transitions that are allowed between them (<<stages>>).
+
+Marker::
+A record of where an element, or one feature of it, came from.
+
+Nano-model::
+A small model of one concern, in a file and a package of its own, in a module with others.
+
+Occupancy::
+The recorded fact that something is in a region (<<occupancy>>).
+
+Principal::
+One identity, of a person, a service or an agent, that access can be given to (<<access>>).
+
+Realm::
+A container of subjects and of the actions that they can be allowed.
+
+Region::
+A box in one or more dimensions. A dimension that it does not mention is not constrained.
+
+Role::
+In the role model, the capacity in which somebody is responsible for an element. In the access model, permissions under a name.
+
+Sojourn::
+A stay of an element in a stage, from a date until another (<<stages>>).
+
+Undergoer::
+An element that somebody is responsible for (<<roles>>).
+
+Variant::
+One of several values of a feature. Which one a reader gets depends on the reader (<<seals>>).
+
+View::
+What was made from a viewpoint for some elements, such as a document (<<views>>).
+
+Viewpoint::
+A way of looking that answers concerns of stakeholders.

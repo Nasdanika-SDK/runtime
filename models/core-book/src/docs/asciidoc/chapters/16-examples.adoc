@@ -1,0 +1,33 @@
+// Defaults for previewing this file on its own; index.adoc and the Maven build set these
+ifndef::booktests[:booktests: ../../../test/java/org/nasdanika/sdk/runtime/models/core/book]
+ifndef::imagesdir[:imagesdir: ../../../../target/figures]
+
+[#examples]
+== Examples: what does it look like when it is right?
+
+A definition is understood when somebody has seen what it includes, and what it does not.
+Examples belong to rules, operations, prompts, mappings and viewpoints, so they are a model of their own and not a part of each.
+
+.The example model
+image::example.svg["Exemplified contains examples. AbstractExample is extended by Example, which has an input, an output, a rationale and may be negative, and by ExampleReference. ExampleCatalog contains examples and catalogs.",pdfwidth=77%]
+
+.Two examples for a rule (`ExampleTests.java`)
+[source,java]
+----
+include::{booktests}/ExampleTests.java[tag=example,indent=0]
+----
+<1> An input, and the output that is expected for it. Each is text in a format, here or in a file.
+<2> The rationale is what the example teaches. Without it, a reader has to guess which part matters.
+<3> An example of how not to do it.
+
+=== Three uses of the same examples
+
+* *To teach.* Examples are a section of the documentation for a person, and a part of the prompt for an assistant.
+* *To test.* An input with the output expected for it is a test case. A set of examples published with a rule tells every implementation of the rule whether it is one.
+* *To stand in.* Something that answers with the outputs of examples can replace the real thing while the rest is tried out.
+
+Because the three uses share one source, an example that is wrong is found by whichever of them runs first.
+
+Nothing in the runtime uses examples in these ways yet [.planned]#PLANNED#.
+
+The reference of the package is <<example-reference>>.

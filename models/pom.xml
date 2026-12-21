@@ -42,6 +42,7 @@
 		<module>svg</module>
 		<module>markdown</module>
 		<module>document</module>
+		<module>core-book</module>
 		<module>all</module>
 	</modules>
 </project>

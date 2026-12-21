@@ -1,0 +1,51 @@
+[preface]
+== Preface
+
+Ask a few questions about anything an organization writes down.
+What is it called, and where did it come from?
+Who is responsible for it, and who may read it?
+Since when does it apply, what did it replace, and what stage is it in?
+The questions are the same for a policy, a system, a contract and a course, and every model that somebody writes ends up answering them again, a little differently each time.
+
+This book is about thirteen small models that answer them once.
+A model of your own extends the ones it needs, and then says only what is particular to it.
+
+The first part of the book is the why.
+The second takes the models one at a time, each with an overview, a class diagram and a policy that gains one more thing.
+The third is about models of your own: how to get a reference such as the one in this book, and what comes next.
+The fourth is the reference: every class, generated from the models.
+
+=== Who this book is for
+
+*Architects and modelers* who are about to define a model and do not want to begin with names, owners and dates. The overviews are written to be read without the listings.
+
+*Java developers* who use one of the runtime's models, all of which extend these, or who write a model in Xcore.
+
+=== A book that stands on its own
+
+This book is one of the Nasdanika Zephyr Books: in-depth manuals of the Nasdanika SDK Runtime, in the manner of IBM Redbooks.
+You do not need another one to read it: where the books touch, this one repeats what you need.
+
+The series is named after the Bootswatch theme it is styled with, Zephyr, and has nothing to do with the Zephyr real-time operating system or with SmartBear's Zephyr test management.
+
+=== What you need
+
+* To read the overviews, nothing.
+* To run the listings, *a JDK for Java 25* and *Maven 3.9.16 or later*.
+* Some familiarity with EMF helps: an EMF model is a set of Java interfaces generated from a metamodel, with containment, references, reflection and persistence for free.
+
+=== Conventions
+
+* *Every listing of Java is included from the book's tests* and compiled and run when the book is built. Callouts, such as <1>, explain the lines they mark.
+* *Class diagrams are drawn from the models.* A box with an _italic_ name on white is an abstract class or an interface. A hollow triangle points to what a class extends, and an open arrow to what it refers to. A diamond at the start of an arrow means that the object contains what the arrow leads to. An asterisk means any number of them. What a class has from classes that are not on the figure is written in its box, except for the superclasses from the core package, which nearly every class has.
+* *Status labels* mark what this edition does not have yet: [.planned]#PLANNED# for designed but not built, [.sketch]#SKETCH# for partly built.
+* *Voice.* I write in the first person.
+
+ifdef::editor-notes[]
+[IMPORTANT,caption="Editor's note"]
+====
+Editor's notes record what was found in the models while writing. They are shown in builds for the author and left out of published editions. The findings are in <<roles>>, <<access>>, <<seals>>, <<stages>>, <<views>> and <<documents>>.
+
+This book replaces the readme of the core module, `models/core/doc/readme.md`, which is deleted.
+====
+endif::[]

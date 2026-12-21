@@ -1,0 +1,27 @@
+[appendix]
+[#building-this-book]
+== Building this book
+
+This book is AsciiDoc in `models/core-book/src/docs/asciidoc`, in a module that is built after the models and after the generator of their reference:
+
+[source,text]
+----
+mvn -pl models/core-book -am verify                           # the models, the tests and this book
+mvn -pl models/core-book verify -Dzephyr.editor-notes=false   # without editor's notes
+mvn -pl models/core-book verify -Dasciidoctor.skip=true       # without the book
+----
+
+The PDF and the single-page HTML are written to `target/book` and attached to the artifact `org.nasdanika.sdk.runtime.models:core-book` with the classifier `book`; the test sources are attached with the classifier `test-sources`.
+The look comes from the runtime's `doc/zephyr` directory, shared by all the Nasdanika Zephyr Books.
+
+The tests do three things for the book:
+
+* They run its listings, which are tagged regions of the tests in `src/test/java`. A listing line holds at most 96 characters.
+* They write the reference to `target/reference`, from the packages of the models.
+* They draw the figures to `target/figures`, as diagrams laid out with ELK and drawn as SVG.
+
+So there is no book without its tests: with `-DskipTests`, the module is built and the book is not.
+
+A test compares the reference part with the module descriptor of the models, and fails when a model has been added and the book does not have it.
+Another one checks that every link in the book leads to a section, since Asciidoctor does not fail for one that does not.
+What an overview says is missing from a model is covered by a test too, where it can be, and fails when the model gets it.

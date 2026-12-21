@@ -1,0 +1,64 @@
+// Defaults for previewing this file on its own; index.adoc and the Maven build set these
+ifndef::booktests[:booktests: ../../../test/java/org/nasdanika/sdk/runtime/models/core/book]
+ifndef::imagesdir[:imagesdir: ../../../../target/figures]
+
+[#kinds]
+== Kinds: what sort of thing is it?
+
+A class says what an element is, for good.
+A kind says what it is classified as.
+It can be one of several, come from a catalog that somebody else publishes, and stop applying one day.
+A policy is a `Policy` as long as it exists, and "regulatory" as long as a regulation asks for it.
+
+.The kind model
+image::kind.svg["Kinded contains kinds. AbstractKind is extended by Kind, which carries changes and specializes other kinds, and by KindReference, which refers to one. KindCatalog contains kinds and catalogs. Classification is an occupancy with a kind.",pdfwidth=100%]
+
+=== A kind that configures
+
+A kind is more than a label.
+It can carry changes (<<changes>>) for whatever it classifies.
+Regulatory policies, for example, are reviewed every year:
+
+.A kind in a catalog (`ChangeTests.java`)
+[source,java]
+----
+include::{booktests}/ChangeTests.java[tag=kind,indent=0]
+----
+<1> A change with no selector, so it is about the policy itself, and a constraint, so a policy that says otherwise is in error.
+
+Compare a price list.
+The size of a machine in a vendor's catalog is a kind.
+Choosing it sets the memory, the disk and the price of every machine of that size, and when the vendor changes the catalog, nobody edits the machines.
+
+=== A policy of that kind
+
+.A reference to a kind in another file (`ChangeTests.java`)
+[source,java]
+----
+include::{booktests}/ChangeTests.java[tag=classify,indent=0]
+----
+<1> The policy has a reference in its list of kinds. It could also have a kind that is defined right there.
+<2> Loading the policy finds the kind in the file of the catalog.
+
+The policy says 24 months and its kind says 12.
+Something that applies the changes of kinds would report that, and it is [.planned]#PLANNED#.
+
+=== Kind or class?
+
+A kind sets values in the structure that an element has, and never adds to it.
+A kind that needs a feature which the class does not have wants to be a class.
+
+That is a useful question to ask of a class hierarchy, too.
+If two subclasses have the same features and differ in values, they are kinds.
+Vocabularies such as the element types of ArchiMate can be a catalog of kinds, and then a change of the vocabulary is a change of a file and not of a program.
+
+=== For a while
+
+`Classification` is a kind for a time and a place: an occupancy (<<occupancy>>) that has a kind.
+It is one of the occupancies of its subject, next to the others.
+
+The design has rules for kinds that specialize more than one other: their changes apply in the order in which Python looks up methods, which is known as C3.
+And the changes of a kind are layers over an element, not edits of it, so ending a classification takes a layer away and nothing has to be undone.
+Neither is built yet [.planned]#PLANNED#.
+
+The reference of the package is <<kind-reference>>.

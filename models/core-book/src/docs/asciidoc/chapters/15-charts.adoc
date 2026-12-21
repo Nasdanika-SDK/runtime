@@ -1,0 +1,52 @@
+// Defaults for previewing this file on its own; index.adoc and the Maven build set these
+ifndef::booktests[:booktests: ../../../test/java/org/nasdanika/sdk/runtime/models/core/book]
+ifndef::imagesdir[:imagesdir: ../../../../target/figures]
+
+[#charts]
+== Charts: and what does that look like?
+
+Some things read better as a picture than as a table.
+A chart of this model is a block of a document, so it goes wherever text and tables go, and it is made from a frame, so the numbers are there for whoever cannot use a picture.
+
+.Charts
+image::charts.svg["Chart has a title, an alternative text, data and series. It is extended by PieChart and by CartesianChart, which has axes, a grid and reference lines and is extended by LineChart, AreaChart, BarChart, ScatterChart and ComposedChart.",pdfwidth=100%]
+
+.Series
+image::series.svg["Series names a column. It is extended by Pie and by CartesianSeries, which is extended by Line, Area, Bar and Scatter.",pdfwidth=91%]
+
+=== A chart and a table of the same numbers
+
+The archive counts how many boxes are due for destruction in each of the next years:
+
+.Boxes by year (`EnterpriseTests.java`)
+[source,java]
+----
+include::{booktests}/EnterpriseTests.java[tag=chart,indent=0]
+----
+<1> The document has the data, since two blocks show it.
+<2> A series names the column that it draws. The categories are the first column, because no axis says otherwise.
+<3> What the chart says, in words. A screen reader, an assistant and a format without pictures get this.
+<4> The table refers to the same frame. Changing a number changes both.
+
+=== The words are those of Recharts
+
+The classes, their features and the defaults are those of Recharts, a library of charts for React, wherever it has one.
+People and assistants who know it can read a chart here.
+What Recharts has for the browser only is left out, because a chart is also for paper, a terminal or Draw.io.
+
+Some things differ.
+A cell names the category that it colors, where Recharts goes by position, so sorting the rows does not move the color.
+A scatter can take the size, the shade and the border of each point from columns, so that one chart can show a cost, a benefit, a risk and a doubt.
+The beginning of <<chart-reference>> lists the rest.
+
+A chart can have two y axes, since Recharts can.
+Two small charts of one frame, one above the other, are usually better.
+Where two lines cross on one chart with two scales depends on where each scale happens to start.
+
+=== Drawing it
+
+The model has no dependencies beyond the document model.
+Whatever draws a chart has some, and is a module of its own.
+There is none in the runtime yet [.planned]#PLANNED#, and the writer of AsciiDoc refuses a document with a chart.
+
+The reference of the package is <<chart-reference>>.

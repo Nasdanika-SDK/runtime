@@ -1,0 +1,76 @@
+// Defaults for previewing this file on its own; index.adoc and the Maven build set these
+ifndef::booktests[:booktests: ../../../test/java/org/nasdanika/sdk/runtime/models/core/book]
+ifndef::example[:example: ../../../main/resources/org/example/policy]
+
+[#getting-started]
+== Getting started
+
+The models are EMF models, defined in Xcore and generated into Java when the runtime is built.
+
+=== Adding the models
+
+The runtime's models have a bill of materials, `org.nasdanika.sdk.runtime.models:bom`, which manages their versions.
+Import it in `dependencyManagement`, and depend on the module without a version:
+
+[source,xml]
+----
+<dependency>
+    <groupId>org.nasdanika.sdk.runtime.models</groupId>
+    <artifactId>core</artifactId>
+</dependency>
+----
+
+In a named Java module, add `requires org.nasdanika.sdk.runtime.models.core`.
+The module needs EMF, `java.scripting` and nothing else.
+
+It provides its thirteen packages as services, so a resource set of the runtime, made with `NasdanikaResourceSet.createAndConfigure()` of the `common` module, knows them without any registration.
+A plain EMF resource set knows a package as soon as something has used it, for example `KindPackage.eINSTANCE`.
+
+=== Extending them
+
+Here is the whole example model, `policy.xcore`, without its header:
+
+.Two classes on eight models (`policy.xcore`)
+[source,text]
+----
+include::{example}/policy.xcore[tag=model]
+----
+
+.The example model
+image::policy.svg["Policy extends Related, Situated, Kinded, Undergoer and Staged, has reviewMonths, and contains rules. Rule extends AccessControlled and Exemplified and has a retention.",pdfwidth=34%]
+
+A superclass from another package is named in an `import`, and the package it comes from has to be on the class path when Java is generated.
+The runtime's build does that with the Xtext Maven plugin, and so can yours: the POM of this example, `models/core-book/pom.xml`, is short.
+
+=== A policy
+
+.The policy of this book (`Retention.java`)
+[source,java]
+----
+include::{booktests}/Retention.java[tag=policy,indent=0]
+----
+<1> An id and a name. The id is for references and stays, and the name is for people and may change.
+<2> Documentation, in Markdown unless something else is said.
+<3> What is particular to a policy.
+
+Every chapter that follows starts from this method and adds one thing to what it returns.
+
+=== Saving and loading
+
+.A policy, saved and loaded (`CoreTests.java`)
+[source,java]
+----
+include::{booktests}/CoreTests.java[tag=save,indent=0]
+----
+<1> Whoever loads the file does not have to know what a policy is to show its name.
+
+The resource set is a plain one, with EMF's XMI format:
+
+.A resource set for `.xmi` files (`Retention.java`)
+[source,java]
+----
+include::{booktests}/Retention.java[tag=resource-set,indent=0]
+----
+
+A model can be written in other formats too.
+The runtime has a DSL in Groovy that works for any model, these included.

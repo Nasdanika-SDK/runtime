@@ -1,0 +1,141 @@
+// Defaults for previewing this file on its own; index.adoc and the Maven build set these
+ifndef::booktests[:booktests: ../../../test/java/org/nasdanika/sdk/runtime/models/core/book]
+ifndef::imagesdir[:imagesdir: ../../../../target/figures]
+
+[#access]
+== Access: who may do what?
+
+The package `iam`, for identity and access management, says who may see an element and do things with it, for people, programs and agents alike.
+
+Its rules are next to what they protect, in the model, where they can be read, reviewed and compared as anything else in it.
+What it leaves out is as deliberate.
+How a principal proves who they are, passwords, tokens and federation belong to whatever enforces the rules.
+
+=== Who
+
+A *subject* is anyone or anything that access can be given to.
+
+.Realms, subjects and actions
+image::subjects.svg["Realm contains subjects, actions and realms. Subject is extended by Principal, Group, Role, SubjectSelector and EngagedSubject. A subject refers to roles, and a group to its members.",pdfwidth=100%]
+
+[cols="1,4",options="header"]
+|===
+| Subject | Who that is
+
+| <<iam-Principal,Principal>>
+| One identity: a person, a service account, an agent. Its aliases are the names it is known by elsewhere: a login, an address, the subject of a token
+
+| <<iam-Group,Group>>
+| Several subjects by name: a team, a unit, the subscribers of a tier. Groups can have groups in them
+
+| <<iam-Role,Role>>
+| Permissions that go together under a name, given to subjects. This is a role in the sense of access control, and not the role of <<roles>>
+
+| <<iam-SubjectSelector,SubjectSelector>>
+| Whoever an expression is true for, such as everybody in a department
+
+| <<iam-EngagedSubject,EngagedSubject>>
+| Whoever has a role with the element itself, in the sense of <<roles>>: its owner, its reviewers
+|===
+
+An *action* is something that can be done: view, edit, publish, run.
+Actions are objects of the model and not a list in the code, and they nest: whoever may edit may view, if that is how the organization has it.
+
+A *realm* holds subjects and the actions that they are allowed, as an organization, or a team within it.
+
+.A small company (`IamTests.java`)
+[source,java]
+----
+include::{booktests}/IamTests.java[tag=realm,indent=0]
+----
+<1> Nadia and an assistant, which is a program, are both principals in the records group.
+<2> The staff is the records group and Tom.
+<3> To edit includes to view.
+
+=== May do what
+
+There are two ways to write a rule, and the model has both.
+
+.Entries and permissions
+image::statements.svg["AccessControlled contains entries. An entry has an effect, subjects, exceptions, actions, features, operations and a condition. A permission has an effect, actions, resources, features, operations and a condition. Section and Content extend AccessControlled.",pdfwidth=86%]
+
+* An *entry* is on the element: who may do what with this. It is the way of XACML, and of the permissions of a file.
+* A *permission* is on the subject, usually a role: what whoever has it may do, and with which elements. It is the way of Apache Shiro.
+
+.Who may read, and who may edit (`IamTests.java`)
+[source,java]
+----
+include::{booktests}/IamTests.java[tag=entries,indent=0]
+----
+<1> The assistant is in the records group, which may edit. This takes editing away from it, and leaves reading.
+<2> A rule of the policy with an entry of its own: the staff reads the policy without the rule about applications.
+
+An entry can be about some features of an element only, or about elements below it, and have a condition:
+
+.Owners may edit drafts (`IamTests.java`)
+[source,java]
+----
+include::{booktests}/IamTests.java[tag=engaged,indent=0]
+----
+<1> Whoever is the owner according to the role model. When the owner changes there, access changes with it.
+<2> The condition is an evaluator over the subject, the element and the environment. This one is in a language whose evaluator is [.planned]#PLANNED#.
+
+Entries, permissions, subjects and actions are `Situated`, so access for a contractor until the end of March is an entry with an occupancy.
+
+=== What the rules add up to
+
+The model says how rules are combined: an explicit denial wins over any grant, and where nothing matches, the answer is no.
+Nothing in the runtime computes that answer yet [.planned]#PLANNED#.
+Here it is for the entries of one element, to show what they mean:
+
+.May this subject do that to this element? (`Access.java`)
+[source,java]
+----
+include::{booktests}/Access.java[tag=access,indent=0]
+----
+<1> An entry is for a subject if it names the subject, one of its groups or one of their roles.
+<2> One denial is enough.
+<3> And without a grant there is nothing.
+
+.Everything a subject is (`Access.java`)
+[source,java]
+----
+include::{booktests}/Access.java[tag=identities,indent=0]
+----
+<1> A group refers to its members, and `getReferrers` of the core model finds the groups of a member.
+
+With the entries above, Nadia may edit the policy, the assistant and Tom may read it, and Tom does not see the rule about applications.
+The example refuses entries that have a condition or a selector, because it cannot evaluate them, and a grant with a condition that nobody looked at is not a grant.
+
+=== One source, several audiences
+
+`Section` and `Content` of this model extend those of the role model, so a part of the documentation of an element can be for some readers:
+
+.A section for the records group (`IamTests.java`)
+[source,java]
+----
+include::{booktests}/IamTests.java[tag=section,indent=0]
+----
+
+A generator that is told for whom it generates can leave out the rest: an edition for the staff and one for the records group, from one source.
+Publishers do that with books, and here the unit is an element.
+
+=== Before you rely on it
+
+I am an architect, and not a specialist in security, and nobody who is one has reviewed this model.
+Use it to write down who should have access, and to generate or check the configuration of whatever enforces it.
+Do not let the example in this chapter guard anything.
+
+ifdef::editor-notes[]
+[IMPORTANT,caption="Editor's note"]
+====
+Found while writing the example:
+
+* *What does a denial include?* `Action` says that a grant implies the actions under it, and says nothing of a denial. If a denial did the same, denying the assistant to edit would deny it to view. The example takes a denial to be of that action alone.
+* *"Nearest first" has no effect.* `AccessControlled` collects entries "nearest first", and then an explicit denial wins wherever it is. The order would matter only if a nearer grant could win over a farther denial.
+* *Two expressions are strings:* `SubjectSelector.expression` and, in the seal model, `Variant.condition`. The other conditions are evaluators.
+* *An engaged subject has the role by name*, as its comment says, because the reference to the role model was to come later. The role model is now below this one, so it could.
+====
+endif::[]
+
+The reference of the package is <<iam-reference>>.

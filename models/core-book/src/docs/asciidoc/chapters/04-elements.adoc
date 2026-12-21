@@ -1,0 +1,138 @@
+// Defaults for previewing this file on its own; index.adoc and the Maven build set these
+ifndef::booktests[:booktests: ../../../test/java/org/nasdanika/sdk/runtime/models/core/book]
+ifndef::imagesdir[:imagesdir: ../../../../target/figures]
+
+[#elements]
+== Elements: what is this?
+
+The package `core` is the base of the others.
+In one sentence: elements that are identified, named and documented, that can be found by what refers to them, and that know where they came from.
+
+.What an element is made of
+image::elements.svg["NamedElement extends ModelElement, which extends Marked, Documented and StringIdentity. StringIdentity extends Referrable.",pdfwidth=77%]
+
+`ModelElement` puts the pieces together, and `NamedElement` adds a name.
+A class of a model extends one of the two, as a rule.
+The pieces can be taken separately as well: an element of a web page has markers and no id, so in the runtime's HTML model it is `Marked` and nothing else.
+
+=== Identity
+
+An `id` is a stable string that a person can read, for URIs and references.
+A name is for people and may change; an id is for references and should not.
+
+The `uris` of an element are aliases, absolute or opaque, such as `actors://nadia`.
+They are anchors for merging.
+Two teams may each maintain an element with the URI `example://capabilities/records`, and when their models are put together, those elements are one element with two descriptions.
+Merging itself is up to whoever puts the models together.
+
+=== Who refers to this?
+
+An opposite reference answers that question when both directions are a part of what the model means.
+It has a cost, since both ends have to be in memory and agree.
+`getReferrers` answers it for any reference, for the price of a walk through what is loaded:
+
+.What replaces this policy? (`CoreTests.java`)
+[source,java]
+----
+include::{booktests}/CoreTests.java[tag=referrers,indent=0]
+----
+<1> The objects that refer to this one through the given reference, in its resource set, its resource, or its tree if it is in neither.
+
+Here, `filing` is an old policy, and the answer is the relationship by which a newer one replaces it (<<relationships>>).
+A method that is not called costs nothing.
+
+=== Documentation
+
+Most formats have documentation as one string.
+A string cannot be divided into sections, and it cannot point to a file next to the model.
+Here, documentation is as short or as long as it has to be:
+
+.One sentence, a file, and a section (`CoreTests.java`)
+[source,java]
+----
+include::{booktests}/CoreTests.java[tag=documentation,indent=0]
+----
+<1> A string, in Markdown unless `docFormat` says otherwise.
+<2> A file, relative to the file of the element. Its format follows from its extension unless `docFormat` says otherwise.
+<3> Contents after that: each of them text or the address of a text, with a type.
+<4> And sections, each with contents and sections of its own.
+
+A sentence stays with the element, a chapter goes to a file that people edit as any other, and both are found from the element that they are about.
+
+A section is an object, and that has a use that comes up later in the book.
+A section can have an author (<<roles>>), and it can be shown to some readers only (<<access>>).
+
+=== Where it came from
+
+A marker records where an element, or one feature of it, came from.
+
+.What markers, sections and attributes are made of
+image::parts.svg["GitMarker extends Marker, which contains child markers. Section extends SectionReference and contains sections and contents. Attributed contains entries of string keys and values.",pdfwidth=91%]
+
+.A line in a file, and the minutes of a meeting (`CoreTests.java`)
+[source,java]
+----
+include::{booktests}/CoreTests.java[tag=markers,indent=0]
+----
+<1> A line and a column of a file in a repository, at a commit. With the address of the repository, that is enough for a link to the line as it was.
+<2> A marker of one feature: where the number of months came from is another story.
+
+A marker can have a digest of its source, to find out later whether the source has changed.
+It can also have markers under it, for a value that was computed from others that have markers of their own.
+
+Markers are filled by whatever creates the element: a loader, an import, an assistant that read the minutes.
+What is generated from a model can then point back.
+A paragraph on a page names the line it came from, and an answer of an assistant can be checked at its source.
+
+=== Attributes
+
+`Attributed` is for what a source has and a model does not name, such as the properties of a shape in Draw.io, and for conventions of one's own.
+Its attributes are strings by key.
+They are called attributes and not properties so that a model with properties of its own can extend it.
+
+=== Evaluators
+
+An evaluator is an expression or a script that is a part of a model: a filter, a rule, a value to be computed.
+It is evaluated against bindings, which are names with values, and has documentation and markers as an element does.
+
+.Kinds of evaluators
+image::evaluators.svg["ScriptEvaluator and GroovyEvaluator extend SourceEvaluator, SpelEvaluator and XPathEvaluator extend ExpressionEvaluator, and both of those extend Evaluator.",pdfwidth=81%]
+
+.A question about a policy, kept in a model (`CoreTests.java`)
+[source,java]
+----
+include::{booktests}/CoreTests.java[tag=evaluator,indent=0]
+----
+<1> The name of a scripting engine, found through the JDK's `javax.script`. Groovy's engine has to be on the class path.
+<2> The variables of the script. The evaluator itself is bound as `self`.
+
+It answers with a list of one name: "Delete job applications after a year".
+
+[cols="2,3,1",options="header"]
+|===
+| Evaluator | Source | Status
+
+| <<core-ScriptEvaluator,ScriptEvaluator>>
+| A script in a language with a `javax.script` engine, in the model or in a file. A script in a file needs no language: its extension says it
+| [.available]#AVAILABLE#
+
+| <<core-GroovyEvaluator,GroovyEvaluator>>
+| A script in Groovy, in the model or in a file
+| [.planned]#PLANNED#
+
+| <<core-SpelEvaluator,SpelEvaluator>>
+| An expression in the Spring Expression Language
+| [.planned]#PLANNED#
+
+| <<core-XPathEvaluator,XPathEvaluator>>
+| An XPath expression over a model
+| [.planned]#PLANNED#
+|===
+
+The planned ones are in the model, so a model can contain them today, and evaluating one throws an `UnsupportedOperationException`.
+They are to be found as services, so that this module does not depend on their engines.
+
+A script can do anything that the program can.
+Evaluate one only if you trust whoever wrote the model.
+
+The reference of the package is <<core-reference>>.

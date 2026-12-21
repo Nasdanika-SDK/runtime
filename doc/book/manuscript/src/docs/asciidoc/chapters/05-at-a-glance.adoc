@@ -80,7 +80,7 @@ The runtime is one Maven reactor in one Git repository, released as one unit wit
 | none (only `java.base`)
 
 | `models/core`
-| Identity, documentation as structure, provenance markers, evaluators
+| Identity, documentation as structure, provenance markers, evaluators; and nano-models for relationships, changes, time, kinds, roles, access, signatures, lifecycles, stakeholders and views, documents, charts and examples
 | none
 
 | `models/meta`
@@ -130,6 +130,10 @@ The runtime is one Maven reactor in one Git repository, released as one unit wit
 | `models/markdown`
 | Markdown documents as a model, with the position of every element in the text, loaded from `.md` files
 | `common`, Flexmark
+
+| `models/document`
+| References of Ecore models as documents of the core module's document model, and documents written as AsciiDoc
+| `models/core`, Flexmark
 
 | `bom`, `all`
 | A bill of materials for consumers, and an aggregate of everything
@@ -197,6 +201,7 @@ package "Models" {
   [drawio] as drawiomodel
   [svg]
   [markdown]
+  [document]
 }
 
 [volume] --> [common]
@@ -240,6 +245,7 @@ package "Models" {
 [drawiomodel] --> [drawioapi]
 [svg] --> [common]
 [markdown] --> [common]
+[document] --> [core]
 ----
 
 Two things stand out.
@@ -395,8 +401,8 @@ Viewpoints and stakeholders can be kept in catalogs, like any other model: a San
 It is also the first model an effort needs.
 A project charter names the stakeholders, a communications plan says what each of them receives and how, and a quality management system, such as the one Article 17 of the EU AI Act requires, covers communication with authorities, customers and other interested parties.
 
-The runtime's design follows this vocabulary, but the enterprise model is not part of the runtime yet.
-It is [.planned]#PLANNED# as a nano-model of the core module (<<core-model>>), so that stakeholders, concerns, formats and channels become types, and a view can be asked for by them.
+The runtime's design follows this vocabulary, and the enterprise model is a nano-model of the core module (<<core-model>>), so stakeholders, concerns, formats and channels are types.
+Asking for a view by them is [.planned]#PLANNED#.
 It is introduced here because it explains much of what follows.
 
 === How the pieces find each other

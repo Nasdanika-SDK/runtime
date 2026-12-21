@@ -171,6 +171,37 @@ It prints "The Art of Computer Programming", "On the Origin of Species" and "War
 The planned evaluators are declared in the model, so that models can contain them today, and throw `UnsupportedOperationException` when evaluated.
 Their implementations are to be loaded as services, which keeps the core model free of the engines' dependencies.
 
+[#core-nano-models]
+=== Twelve more nano-models
+
+What a policy, a system and a contract have in common does not end with a name and a history.
+Somebody is responsible for each, each applies from a date, and each is shown to some people and not to others.
+The core module has a nano-model for each of these, in a package of its own (<<principles>>), and a class takes the ones it needs by extending them.
+
+[cols="1,4",options="header"]
+|===
+| Package | What it answers
+| `related` | What does this have to do with that, and who says so?
+| `change` | What is going to be different, and in which elements?
+| `occupancy` | Where and when does it hold? Time is one dimension among others
+| `kind` | What kind of thing is it, according to whom, and what follows from that?
+| `role` | Who is responsible for it?
+| `iam` | Who may do what with it?
+| `seal` | Who vouches for it, and who can read what is secret in it?
+| `lifecycle` | What stage is it in, how did it get there, and where can it go?
+| `enterprise` | Who cares about it, and what are they shown?
+| `document` | What is in the document they are shown?
+| `chart` | And in its charts?
+| `example` | What does it look like when it is right, and when it is wrong?
+|===
+
+They are structure: elements that can be created, saved, loaded and documented.
+Little in the runtime acts on them yet.
+Applying changes, deciding about access, signing and drawing charts are [.planned]#PLANNED#.
+What works is documents: the module `models/document` turns an Ecore package into a document of the document model, a section for each class, and writes documents as AsciiDoc [.available]#AVAILABLE#.
+
+The Zephyr Book _Core Model_ (<<zephyr-books>>) has a chapter for each, with a policy that gains an owner, a period, readers, signatures and stages one model at a time, and a reference of every class that is generated in this way.
+
 === Why a shared core matters
 
 The benefits of the core model compound with the number of models that extend it.

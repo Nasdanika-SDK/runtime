@@ -1,0 +1,130 @@
+= Core Model: A Nasdanika Zephyr Book
+Pavel Vlasov
+:doctype: book
+:description: Thirteen small EMF models that others extend: identity, documentation and provenance, relationships, changes, time, kinds, responsibility, access, signatures, stages, stakeholders, documents, charts and examples. Each with an overview, a class diagram and a reference generated from the model.
+:keywords: EMF, Ecore, Xcore, core model, nano-models, access control, roles, lifecycle, signatures, provenance, documentation, Nasdanika
+:lang: en
+:sectnums:
+:sectnumlevels: 2
+:partnums:
+:chapter-signifier: Chapter
+:part-signifier: Part
+:appendix-caption: Appendix
+:toc:
+:toclevels: 2
+:title-page:
+:listing-caption: Listing
+:figure-caption: Figure
+:table-caption: Table
+:source-language: java
+:tabsize: 4
+:hide-uri-scheme:
+:runtime-repo: https://github.com/Nasdanika-SDK/runtime
+:runtime-site: https://runtime.sdk.nasdanika.org
+:roadmap-site: https://roadmap.sdk.nasdanika.org
+:nsuri: https://runtime.sdk.nasdanika.org/models/core
+// Defaults for previews in an editor; the Maven build sets these
+ifndef::testdir[:testdir: ../../test/java]
+ifndef::testresourcesdir[:testresourcesdir: ../../test/resources]
+ifndef::runtime-root[:runtime-root: ../../../../..]
+ifndef::runtime-version[:runtime-version: 2027.2.0]
+:booktests: {testdir}/org/nasdanika/sdk/runtime/models/core/book
+:bookresources: {testresourcesdir}/org/nasdanika/sdk/runtime/models/core/book
+:example: {runtime-root}/models/core-book/src/main/resources/org/example/policy
+// Written by the tests from the models
+:reference: {runtime-root}/models/core-book/target/reference
+:imagesdir: {runtime-root}/models/core-book/target/figures
+
+include::front/colophon.adoc[]
+
+include::front/preface.adoc[]
+
+[#why]
+= The Why
+
+[partintro]
+What every model needs, and why it should be written once, in small models that are used one at a time. No code is needed to read this part.
+
+include::chapters/01-what-every-model-needs.adoc[]
+
+include::chapters/02-thirteen-small-models.adoc[]
+
+[#models]
+= The Models
+
+[partintro]
+A policy of an organization, written down once and then given an owner, a period, readers, signatures and stages, one small model at a time.
+
+include::chapters/03-getting-started.adoc[]
+
+include::chapters/04-elements.adoc[]
+
+include::chapters/05-relationships.adoc[]
+
+include::chapters/06-changes.adoc[]
+
+include::chapters/07-occupancy.adoc[]
+
+include::chapters/08-kinds.adoc[]
+
+include::chapters/09-roles.adoc[]
+
+include::chapters/10-access.adoc[]
+
+include::chapters/11-seals.adoc[]
+
+include::chapters/12-stages.adoc[]
+
+include::chapters/13-views.adoc[]
+
+include::chapters/14-documents.adoc[]
+
+include::chapters/15-charts.adoc[]
+
+include::chapters/16-examples.adoc[]
+
+[#beyond]
+= Your Models
+
+[partintro]
+A reference such as the one in this book, for a model of your own, and what comes next for these.
+
+include::chapters/17-references.adoc[]
+
+include::chapters/18-looking-ahead.adoc[]
+
+[#reference,toclevels=1]
+= Reference
+
+[partintro]
+Every class of the thirteen models, with its features and operations. This part is generated from the models when the book is built.
+
+include::{reference}/core.adoc[leveloffset=+1]
+
+include::{reference}/related.adoc[leveloffset=+1]
+
+include::{reference}/change.adoc[leveloffset=+1]
+
+include::{reference}/occupancy.adoc[leveloffset=+1]
+
+include::{reference}/kind.adoc[leveloffset=+1]
+
+include::{reference}/role.adoc[leveloffset=+1]
+
+include::{reference}/iam.adoc[leveloffset=+1]
+
+include::{reference}/seal.adoc[leveloffset=+1]
+
+include::{reference}/lifecycle.adoc[leveloffset=+1]
+
+include::{reference}/enterprise.adoc[leveloffset=+1]
+
+include::{reference}/document.adoc[leveloffset=+1]
+
+include::{reference}/chart.adoc[leveloffset=+1]
+
+include::{reference}/example.adoc[leveloffset=+1]
+
+include::appendices/a-building.adoc[]
+
+include::appendices/b-glossary.adoc[]

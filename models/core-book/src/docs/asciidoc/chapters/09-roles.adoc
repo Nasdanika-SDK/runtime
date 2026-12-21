@@ -1,0 +1,71 @@
+// Defaults for previewing this file on its own; index.adoc and the Maven build set these
+ifndef::booktests[:booktests: ../../../test/java/org/nasdanika/sdk/runtime/models/core/book]
+ifndef::imagesdir[:imagesdir: ../../../../target/figures]
+
+[#roles]
+== Roles: who is responsible?
+
+"Who owns this?" is the question that costs an organization the most to ask, because the answer is so often a person who used to.
+The role model answers who is responsible for what, in what capacity, and since when.
+
+It has three words.
+An *undergoer* is what somebody is responsible for: a policy, a system, a section of a document.
+A *role* is the capacity: owner, reviewer, author.
+An *actor* is who is in it.
+
+The word undergoer comes from linguistics, where it is what an action is done to.
+It is not a pretty word, and it has one advantage: the pretty ones, such as object, resource and subject, each mean something else already.
+
+.The role model
+image::role.svg["Undergoer contains roles, a role contains assignments, and an assignment contains an actor. AbstractActor is extended by Actor and by ActorDomain, which contains actors. Section and Content extend Undergoer.",pdfwidth=68%]
+
+=== An owner and an author
+
+.Who has the policy, and who wrote a part of it (`RoleTests.java`)
+[source,java]
+----
+include::{booktests}/RoleTests.java[tag=roles,indent=0]
+----
+<1> A role is a part of the element that it is about. Its name says what kind of responsibility it is.
+<2> An assignment has a time, from the occupancy model. When Nadia leaves, it gets an end and the next one a start, and who owned the policy last year remains known.
+<3> A section of the role model is a section of the core model with roles, so it goes wherever a section goes.
+
+The method in the listing makes a role with one actor in it:
+
+.A role, an assignment and an actor (`RoleTests.java`)
+[source,java]
+----
+include::{booktests}/RoleTests.java[tag=assigned,indent=0]
+----
+<1> The assignment is between the role and the actor, and has a comment of its own: why this person, why now.
+
+=== Documents have owners, in parts
+
+A page with one owner and twelve authors has, in practice, no owner.
+Because `Section` and `Content` of this model extend those of the core model, responsibility goes to where it is taken.
+Each section of the documentation of an element can answer "whose is this?", and a reader of a published page can see whom to ask.
+
+=== Actors
+
+An `Actor` is a person, a team or a service.
+An `ActorDomain` is a group of actors, and an actor too, so "the records team" can be in a role as one person can.
+How an actor logs in is not a question of this model.
+The next one has principals for that, and refers to roles by name (<<access>>).
+
+A model of an organization has people and units of its own.
+Its classes can extend `Actor` or implement `AbstractActor`, and are then what a role is assigned to.
+
+ifdef::editor-notes[]
+[IMPORTANT,caption="Editor's note"]
+====
+`RoleAssignment.actors` has a plural name, holds one actor, and contains it.
+So an actor is in one assignment and nowhere else: giving an actor of a domain a role takes the actor out of the domain, and a person with two roles is two actors.
+`RoleTests.anActorIsInOnePlace` shows it.
+The pattern of the other models (<<nano-models>>) suggests an `ActorReference` that extends `AbstractActor`, with many in an assignment.
+Until then, the listings give each assignment an actor of its own.
+
+The classes of this model have almost no documentation in Xcore, so its reference is mostly names and types.
+====
+endif::[]
+
+The reference of the package is <<role-reference>>.

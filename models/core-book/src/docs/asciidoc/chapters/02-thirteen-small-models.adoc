@@ -1,0 +1,166 @@
+[#nano-models]
+== Thirteen small models
+
+The core module has thirteen models, each in a file of its own and in a package of its own.
+I call them nano-models: one concern, small enough to read at once, needed by nearly every other model, and needing nothing that the module does not have.
+A model with other dependencies or fewer users is a module of its own.
+
+.The models of the core module, and what each builds on
+image::models.svg["Thirteen packages. core is at the bottom. related, change, example and enterprise are on core. occupancy is on related and change. role and kind are on occupancy, iam on role, seal on iam and lifecycle on seal. document is on enterprise and chart on document.",pdfwidth=66%]
+
+They depend on each other in one direction, so there is an order to read them in and no cycle to untangle.
+It is also the order of the chapters.
+
+[cols="1,4,1",options="header"]
+|===
+| Model | What it answers | Chapter
+
+| `core`
+| What is this, what is there to read about it, and where did it come from?
+| <<elements>>
+
+| `related`
+| What does it have to do with that, and who says so?
+| <<relationships>>
+
+| `change`
+| What is going to be different, and in which elements?
+| <<changes>>
+
+| `occupancy`
+| Where and when does it hold?
+| <<occupancy>>
+
+| `kind`
+| What kind of thing is it, according to whom, and what follows from that?
+| <<kinds>>
+
+| `role`
+| Who is responsible for it?
+| <<roles>>
+
+| `iam`
+| Who may do what with it?
+| <<access>>
+
+| `seal`
+| Who vouches for it, and who can read what is secret in it?
+| <<seals>>
+
+| `lifecycle`
+| What stage is it in, how did it get there, and where can it go?
+| <<stages>>
+
+| `enterprise`
+| Who cares about it, and what are they shown?
+| <<views>>
+
+| `document`
+| What is in the document they are shown?
+| <<documents>>
+
+| `chart`
+| And in its charts?
+| <<charts>>
+
+| `example`
+| What does it look like when it is right, and when it is wrong?
+| <<examples>>
+|===
+
+=== How a class takes a model
+
+Each model has a class or an interface that others extend, the aspect, and the classes of what it adds.
+`Undergoer` is the aspect of the role model, and it adds roles.
+
+[cols="1,2",options="header"]
+|===
+| Extend | To have
+
+| <<core-NamedElement,NamedElement>>
+| An id, a name, documentation, markers, an icon and URIs
+
+| <<core-Attributed,Attributed>>
+| Attributes: string keys and values
+
+| <<related-Related,Related>>
+| Relationships
+
+| <<occupancy-Situated,Situated>>
+| Occupancies
+
+| <<kind-Kinded,Kinded>>
+| Kinds
+
+| <<role-Undergoer,Undergoer>>
+| Roles
+
+| <<iam-AccessControlled,AccessControlled>>
+| Entries that say who may do what
+
+| <<seal-SealedElement,SealedElement>>
+| Signatures, encrypted features and variants, with access control
+
+| <<lifecycle-Staged,Staged>>
+| Lifecycles and stays in their stages, with everything a sealed element has
+
+| <<example-Exemplified,Exemplified>>
+| Examples
+|===
+
+An aspect costs nothing until it is used.
+A policy that extends `Staged` and has never been in a stage is a policy with an empty list.
+
+=== The pattern in most of them
+
+Several of the models have the same four parts, shown here by the kind model:
+
+`AbstractKind`:: What a list holds: either of the two below.
+`Kind`:: The definition.
+`KindCatalog`:: Definitions published together, in a file that others refer to.
+`KindReference`:: A use of a definition from a catalog, in a place where a definition could also be written.
+
+So something can be defined where it is used, moved to a catalog when a second user turns up, and referred to from then on.
+Catalogs nest, and a catalog can be published as a Maven artifact with a version, like everything else that others depend on.
+
+Splitting a model over files does not need a reference class: in EMF, a contained object can be kept in a file of its own.
+A reference is for using one definition in many places.
+
+=== What works today
+
+A nano-model is structure.
+It says what there is to know, in classes that can be created, saved, loaded, compared and documented, and all thirteen do that.
+What acts on the structure is another matter, and it is uneven.
+
+[cols="1,3",options="header"]
+|===
+| Model | What acts on it in this edition
+
+| `core`
+| Finding who refers to an element, and evaluators in scripting languages. Three more kinds of evaluators are [.planned]#PLANNED#.
+
+| `related`, `occupancy`, `kind`, `role`, `enterprise`, `example`
+| Nothing beyond what EMF gives every model.
+
+| `change`
+| Nothing applies a change yet [.planned]#PLANNED#. <<changes>> applies one kind of change in a few lines.
+
+| `iam`
+| Nothing decides about access or enforces it [.planned]#PLANNED#.
+
+| `seal`
+| Nothing signs or encrypts [.planned]#PLANNED#. <<seals>> does both with what is in the JDK, as a demonstration.
+
+| `lifecycle`
+| Nothing moves an element or checks a guard [.planned]#PLANNED#.
+
+| `document`
+| The `document` module writes documents as AsciiDoc, and makes references of models as documents. Other formats are [.planned]#PLANNED#.
+
+| `chart`
+| Nothing in the runtime draws a chart yet [.planned]#PLANNED#.
+|===
+
+That is less of a gap than it looks, for a reason that has to do with how such models are used.
+Most of the value of writing down who owns a policy is in the writing down, and in being able to ask.
+The rest can come one model at a time, from the runtime or from you.
