@@ -2,7 +2,7 @@
  */
 package org.nasdanika.sdk.runtime.models.core.enterprise;
 
-import org.nasdanika.sdk.runtime.models.core.NamedElement;
+import org.nasdanika.sdk.runtime.models.core.base.NamedElement;
 
 /**
  * <!-- begin-user-doc -->
@@ -12,7 +12,7 @@ import org.nasdanika.sdk.runtime.models.core.NamedElement;
  * <!-- begin-model-doc -->
  * *
  * A way of writing a representation down: markdown, asciidoc, html, svg, drawio. The id is the
- * string that docFormat and contentType of the core model already use.
+ * string that the format of a text document in the base model uses.
  * <!-- end-model-doc -->
  *
  *

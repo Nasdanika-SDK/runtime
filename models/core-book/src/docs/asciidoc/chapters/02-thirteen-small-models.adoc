@@ -1,12 +1,12 @@
 [#nano-models]
 == Thirteen small models
 
-The core module has thirteen models, each in a file of its own and in a package of its own.
+The core module has thirteen models, each in a file of its own and in a package of its own, and one that puts them together.
 I call them nano-models: one concern, small enough to read at once, needed by nearly every other model, and needing nothing that the module does not have.
 A model with other dependencies or fewer users is a module of its own.
 
 .The models of the core module, and what each builds on
-image::models.svg["Thirteen packages. core is at the bottom. related, change, example and enterprise are on core. occupancy is on related and change. role and kind are on occupancy, iam on role, seal on iam and lifecycle on seal. document is on enterprise and chart on document.",pdfwidth=66%]
+image::models.svg["Fourteen packages. base is at the bottom. related, change, example and enterprise are on base. occupancy is on related and change. role and kind are on occupancy, iam on role, seal on iam and lifecycle on seal. document is on enterprise and chart on document. core is on iam and document.",pdfwidth=66%]
 
 They depend on each other in one direction, so there is an order to read them in and no cycle to untangle.
 It is also the order of the chapters.
@@ -15,7 +15,7 @@ It is also the order of the chapters.
 |===
 | Model | What it answers | Chapter
 
-| `core`
+| `base`
 | What is this, what is there to read about it, and where did it come from?
 | <<elements>>
 
@@ -66,6 +66,10 @@ It is also the order of the chapters.
 | `example`
 | What does it look like when it is right, and when it is wrong?
 | <<examples>>
+
+| `core`
+| Which text, which section and which stakeholder do I create?
+| <<together>>
 |===
 
 === How a class takes a model
@@ -77,10 +81,10 @@ Each model has a class or an interface that others extend, the aspect, and the c
 |===
 | Extend | To have
 
-| <<core-NamedElement,NamedElement>>
+| <<base-NamedElement,NamedElement>>
 | An id, a name, documentation, markers, an icon and URIs
 
-| <<core-Attributed,Attributed>>
+| <<base-Attributed,Attributed>>
 | Attributes: string keys and values
 
 | <<related-Related,Related>>
@@ -129,17 +133,17 @@ A reference is for using one definition in many places.
 === What works today
 
 A nano-model is structure.
-It says what there is to know, in classes that can be created, saved, loaded, compared and documented, and all thirteen do that.
+It says what there is to know, in classes that can be created, saved, loaded, compared and documented, and all of them do that.
 What acts on the structure is another matter, and it is uneven.
 
 [cols="1,3",options="header"]
 |===
 | Model | What acts on it in this edition
 
-| `core`
+| `base`
 | Finding who refers to an element, and evaluators in scripting languages. Three more kinds of evaluators are [.planned]#PLANNED#.
 
-| `related`, `occupancy`, `kind`, `role`, `enterprise`, `example`
+| `related`, `occupancy`, `kind`, `role`, `enterprise`, `example`, `core`
 | Nothing beyond what EMF gives every model.
 
 | `change`
@@ -167,9 +171,10 @@ The rest can come one model at a time, from the runtime or from you.
 
 === How settled they are
 
-The work goes into `document` now, and into `core`, `enterprise` and `chart` as far as documents need them.
+The work goes into `document` now, and into `base`, `core`, `enterprise` and `chart` as far as documents need them.
 The others are here to be used and to be argued with, and they are not settled.
 They will be reworked one at a time, when something needs them: `related`, `occupancy` and `kind` first, and `role`, `iam`, `seal` and `lifecycle` after them.
 
 A rework can change classes and features.
+The classes of `core` have what they take from the others, so they change with them, and what creates them does not have to.
 If you build on one of them, keep its version in mind, and tell me what you use it for, since that decides which one is next.

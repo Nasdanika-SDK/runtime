@@ -15,7 +15,7 @@ import org.example.policy.PolicyFactory;
 import org.example.policy.PolicyPackage;
 import org.example.policy.Rule;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 import org.nasdanika.sdk.runtime.models.core.change.ChangePackage;
 
@@ -103,7 +103,7 @@ public class PolicyPackageImpl extends EPackageImpl implements PolicyPackage {
 		isInited = true;
 
 		// Initialize simple dependencies
-		CorePackage.eINSTANCE.eClass();
+		BasePackage.eINSTANCE.eClass();
 		RelatedPackage.eINSTANCE.eClass();
 		OccupancyPackage.eINSTANCE.eClass();
 		KindPackage.eINSTANCE.eClass();
@@ -244,7 +244,7 @@ public class PolicyPackageImpl extends EPackageImpl implements PolicyPackage {
 		setNsURI(eNS_URI);
 
 		// Obtain other dependent packages
-		CorePackage theCorePackage = (CorePackage)EPackage.Registry.INSTANCE.getEPackage(CorePackage.eNS_URI);
+		BasePackage theBasePackage = (BasePackage)EPackage.Registry.INSTANCE.getEPackage(BasePackage.eNS_URI);
 		RelatedPackage theRelatedPackage = (RelatedPackage)EPackage.Registry.INSTANCE.getEPackage(RelatedPackage.eNS_URI);
 		OccupancyPackage theOccupancyPackage = (OccupancyPackage)EPackage.Registry.INSTANCE.getEPackage(OccupancyPackage.eNS_URI);
 		KindPackage theKindPackage = (KindPackage)EPackage.Registry.INSTANCE.getEPackage(KindPackage.eNS_URI);
@@ -259,13 +259,13 @@ public class PolicyPackageImpl extends EPackageImpl implements PolicyPackage {
 		// Set bounds for type parameters
 
 		// Add supertypes to classes
-		policyEClass.getESuperTypes().add(theCorePackage.getNamedElement());
+		policyEClass.getESuperTypes().add(theBasePackage.getNamedElement());
 		policyEClass.getESuperTypes().add(theRelatedPackage.getRelated());
 		policyEClass.getESuperTypes().add(theOccupancyPackage.getSituated());
 		policyEClass.getESuperTypes().add(theKindPackage.getKinded());
 		policyEClass.getESuperTypes().add(theRolePackage.getUndergoer());
 		policyEClass.getESuperTypes().add(theLifecyclePackage.getStaged());
-		ruleEClass.getESuperTypes().add(theCorePackage.getNamedElement());
+		ruleEClass.getESuperTypes().add(theBasePackage.getNamedElement());
 		ruleEClass.getESuperTypes().add(theIamPackage.getAccessControlled());
 		ruleEClass.getESuperTypes().add(theExamplePackage.getExemplified());
 

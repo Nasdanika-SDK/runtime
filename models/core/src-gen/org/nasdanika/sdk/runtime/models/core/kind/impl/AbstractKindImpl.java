@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.core.kind.impl;
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.nasdanika.sdk.runtime.models.core.impl.ModelElementImpl;
+import org.nasdanika.sdk.runtime.models.core.base.impl.ModelElementImpl;
 
 import org.nasdanika.sdk.runtime.models.core.kind.AbstractKind;
 import org.nasdanika.sdk.runtime.models.core.kind.KindPackage;

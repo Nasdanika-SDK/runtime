@@ -11,7 +11,7 @@ import org.eclipse.emf.ecore.EcorePackage;
 
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 import org.nasdanika.sdk.runtime.models.diagram.DiagramPackage;
 
@@ -411,7 +411,7 @@ public class DrawioPackageImpl extends EPackageImpl implements DrawioPackage {
 
 		// Initialize simple dependencies
 		PresentationPackage.eINSTANCE.eClass();
-		CorePackage.eINSTANCE.eClass();
+		BasePackage.eINSTANCE.eClass();
 		DiagramPackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();
 
@@ -1565,7 +1565,7 @@ public class DrawioPackageImpl extends EPackageImpl implements DrawioPackage {
 		// Obtain other dependent packages
 		PresentationPackage thePresentationPackage = (PresentationPackage)EPackage.Registry.INSTANCE.getEPackage(PresentationPackage.eNS_URI);
 		EcorePackage theEcorePackage = (EcorePackage)EPackage.Registry.INSTANCE.getEPackage(EcorePackage.eNS_URI);
-		CorePackage theCorePackage = (CorePackage)EPackage.Registry.INSTANCE.getEPackage(CorePackage.eNS_URI);
+		BasePackage theBasePackage = (BasePackage)EPackage.Registry.INSTANCE.getEPackage(BasePackage.eNS_URI);
 		DiagramPackage theDiagramPackage = (DiagramPackage)EPackage.Registry.INSTANCE.getEPackage(DiagramPackage.eNS_URI);
 
 		// Create type parameters
@@ -1583,7 +1583,7 @@ public class DrawioPackageImpl extends EPackageImpl implements DrawioPackage {
 		nodeEClass.getESuperTypes().add(this.getModelElement());
 		connectionEClass.getESuperTypes().add(theDiagramPackage.getConnection());
 		connectionEClass.getESuperTypes().add(this.getModelElement());
-		tagEClass.getESuperTypes().add(theCorePackage.getStringIdentity());
+		tagEClass.getESuperTypes().add(theBasePackage.getStringIdentity());
 		simpleLinkEClass.getESuperTypes().add(this.getAbstractLink());
 		customLinkEClass.getESuperTypes().add(this.getAbstractLink());
 		spelLinkEClass.getESuperTypes().add(this.getAbstractLink());
@@ -1635,7 +1635,7 @@ public class DrawioPackageImpl extends EPackageImpl implements DrawioPackage {
 
 		initEClass(modelElementEClass, ModelElement.class, "ModelElement", IS_ABSTRACT, IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEAttribute(getModelElement_Label(), theEcorePackage.getEString(), "label", null, 0, 1, ModelElement.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEReference(getModelElement_Style(), theCorePackage.getStringToStringMapEntry(), null, "style", null, 0, -1, ModelElement.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getModelElement_Style(), theBasePackage.getStringToStringMapEntry(), null, "style", null, 0, -1, ModelElement.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEAttribute(getModelElement_StyleString(), theEcorePackage.getEString(), "styleString", null, 0, 1, ModelElement.class, IS_TRANSIENT, IS_VOLATILE, !IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, IS_DERIVED, IS_ORDERED);
 		initEReference(getModelElement_Link(), this.getAbstractLink(), null, "link", null, 0, 1, ModelElement.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEReference(getModelElement_Tags(), this.getTag(), this.getTag_Elements(), "tags", null, 0, -1, ModelElement.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
@@ -1791,7 +1791,7 @@ public class DrawioPackageImpl extends EPackageImpl implements DrawioPackage {
 		  (this,
 		   source,
 		   new String[] {
-			   "documentation", "A Draw.io document as a model, on the presentation and diagram models: a document is a\npresentation, a page is a slide, layers, nodes and connections are their diagram namesakes.\nThe model holds what makes Draw.io Draw.io, and inherits the rest.\n\nLoaded and saved through the runtime\'s Draw.io API by the resource contents handler in\norg.nasdanika.sdk.runtime.models.drawio.resource, for .drawio files and for PNG and SVG images\nwith the document embedded (.drawio.png, .drawio.svg).\n\nWhat maps where:\n  - label        -> ModelElement.label as written (HTML if the style says html=1), and its text\n                    in DiagramElement.name\n  - tooltip      -> documentation, from core\'s Documented\n  - properties   -> attributes, from core\'s Attributed (the <object> wrapper\'s attributes)\n  - style        -> ModelElement.style, an ordered map\n  - tags         -> Page.tags and ModelElement.tags\n  - link         -> ModelElement.link\n  - geometry     -> Node.bounds, relative to the parent node, and Connection.waypoints",
+			   "documentation", "A Draw.io document as a model, on the presentation and diagram models: a document is a\npresentation, a page is a slide, layers, nodes and connections are their diagram namesakes.\nThe model holds what makes Draw.io Draw.io, and inherits the rest.\n\nLoaded and saved through the runtime\'s Draw.io API by the resource contents handler in\norg.nasdanika.sdk.runtime.models.drawio.resource, for .drawio files and for PNG and SVG images\nwith the document embedded (.drawio.png, .drawio.svg).\n\nWhat maps where:\n  - label        -> ModelElement.label as written (HTML if the style says html=1), and its text\n                    in DiagramElement.name\n  - tooltip      -> documentation, from the base model\'s Documented\n  - properties   -> attributes, from the base model\'s Attributed (the <object> wrapper\'s attributes)\n  - style        -> ModelElement.style, an ordered map\n  - tags         -> Page.tags and ModelElement.tags\n  - link         -> ModelElement.link\n  - geometry     -> Node.bounds, relative to the parent node, and Connection.waypoints",
 			   "modelDirectory", "/model/src-gen",
 			   "featureDelegation", "Dynamic",
 			   "complianceLevel", "25",

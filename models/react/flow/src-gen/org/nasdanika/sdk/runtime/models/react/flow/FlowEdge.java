@@ -675,7 +675,7 @@ public interface FlowEdge extends EObject {
 	 * <!-- end-user-doc -->
 	 * @return the value of the '<em>Style</em>' map.
 	 * @see org.nasdanika.sdk.runtime.models.react.flow.FlowPackage#getFlowEdge_Style()
-	 * @model mapType="org.nasdanika.sdk.runtime.models.core.StringToStringMapEntry&lt;org.eclipse.emf.ecore.EString, org.eclipse.emf.ecore.EString&gt;"
+	 * @model mapType="org.nasdanika.sdk.runtime.models.core.base.StringToStringMapEntry&lt;org.eclipse.emf.ecore.EString, org.eclipse.emf.ecore.EString&gt;"
 	 *        annotation="urn:org.nasdanika:react style='true'"
 	 * @generated
 	 */

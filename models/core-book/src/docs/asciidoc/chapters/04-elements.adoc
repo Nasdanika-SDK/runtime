@@ -5,7 +5,7 @@ ifndef::imagesdir[:imagesdir: ../../../../target/figures]
 [#elements]
 == Elements: what is this?
 
-The package `core` is the base of the others.
+The package `base` is what the others are built on.
 In one sentence: elements that are identified, named and documented, that can be found by what refers to them, and that know where they came from.
 
 .What an element is made of
@@ -60,6 +60,9 @@ include::{booktests}/CoreTests.java[tag=documentation,indent=0]
 <2> A file, relative to the file of the element.
 <3> A catalog is a folder. It has documents, which can be catalogs, and documentation of its own, which is what `README.md` is to a directory.
 <4> The document about legal holds is in one place, and is the documentation of another policy too.
+
+The text and the catalog of this package are abstract.
+The ones to create are made by `CoreFactory`, and can have owners and readers too (<<together>>).
 
 A sentence stays with the element, a chapter goes to a file that people edit as any other, and both are found from the element that they are about.
 A directory of Markdown files has the same shape, so moving one into a model takes no decisions: the directory is a catalog, `README.md` is its documentation, and the other files are its documents.
@@ -133,19 +136,19 @@ It answers with a list of one name: "Delete job applications after a year".
 |===
 | Evaluator | Source | Status
 
-| <<core-ScriptEvaluator,ScriptEvaluator>>
+| <<base-ScriptEvaluator,ScriptEvaluator>>
 | A script in a language with a `javax.script` engine, in the model or in a file. A script in a file needs no language: its extension says it
 | [.available]#AVAILABLE#
 
-| <<core-GroovyEvaluator,GroovyEvaluator>>
+| <<base-GroovyEvaluator,GroovyEvaluator>>
 | A script in Groovy, in the model or in a file
 | [.planned]#PLANNED#
 
-| <<core-SpelEvaluator,SpelEvaluator>>
+| <<base-SpelEvaluator,SpelEvaluator>>
 | An expression in the Spring Expression Language
 | [.planned]#PLANNED#
 
-| <<core-XPathEvaluator,XPathEvaluator>>
+| <<base-XPathEvaluator,XPathEvaluator>>
 | An XPath expression over a model
 | [.planned]#PLANNED#
 |===
@@ -156,4 +159,4 @@ They are to be found as services, so that this module does not depend on their e
 A script can do anything that the program can.
 Evaluate one only if you trust whoever wrote the model.
 
-The reference of the package is <<core-reference>>.
+The reference of the package is <<base-reference>>.

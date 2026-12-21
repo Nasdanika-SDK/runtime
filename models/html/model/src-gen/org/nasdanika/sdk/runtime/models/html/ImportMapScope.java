@@ -58,7 +58,7 @@ public interface ImportMapScope extends EObject {
 	 * <!-- end-user-doc -->
 	 * @return the value of the '<em>Imports</em>' map.
 	 * @see org.nasdanika.sdk.runtime.models.html.HtmlPackage#getImportMapScope_Imports()
-	 * @model mapType="org.nasdanika.sdk.runtime.models.core.StringToStringMapEntry&lt;org.eclipse.emf.ecore.EString, org.eclipse.emf.ecore.EString&gt;"
+	 * @model mapType="org.nasdanika.sdk.runtime.models.core.base.StringToStringMapEntry&lt;org.eclipse.emf.ecore.EString, org.eclipse.emf.ecore.EString&gt;"
 	 * @generated
 	 */
 	EMap<String, String> getImports();

@@ -8,7 +8,7 @@ import org.eclipse.emf.ecore.EEnum;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 /**
  * <!-- begin-user-doc -->
@@ -78,7 +78,7 @@ public interface JvmPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int JVM_ELEMENT__ID = CorePackage.NAMED_ELEMENT__ID;
+	int JVM_ELEMENT__ID = BasePackage.NAMED_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -87,7 +87,7 @@ public interface JvmPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int JVM_ELEMENT__DOCUMENTATION = CorePackage.NAMED_ELEMENT__DOCUMENTATION;
+	int JVM_ELEMENT__DOCUMENTATION = BasePackage.NAMED_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -96,7 +96,7 @@ public interface JvmPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int JVM_ELEMENT__DOCUMENTS = CorePackage.NAMED_ELEMENT__DOCUMENTS;
+	int JVM_ELEMENT__DOCUMENTS = BasePackage.NAMED_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -105,7 +105,7 @@ public interface JvmPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int JVM_ELEMENT__MARKERS = CorePackage.NAMED_ELEMENT__MARKERS;
+	int JVM_ELEMENT__MARKERS = BasePackage.NAMED_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -114,7 +114,7 @@ public interface JvmPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int JVM_ELEMENT__ICON = CorePackage.NAMED_ELEMENT__ICON;
+	int JVM_ELEMENT__ICON = BasePackage.NAMED_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -123,7 +123,7 @@ public interface JvmPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int JVM_ELEMENT__URIS = CorePackage.NAMED_ELEMENT__URIS;
+	int JVM_ELEMENT__URIS = BasePackage.NAMED_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -132,7 +132,7 @@ public interface JvmPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int JVM_ELEMENT__NAME = CorePackage.NAMED_ELEMENT__NAME;
+	int JVM_ELEMENT__NAME = BasePackage.NAMED_ELEMENT__NAME;
 
 	/**
 	 * The number of structural features of the '<em>Element</em>' class.
@@ -141,7 +141,7 @@ public interface JvmPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int JVM_ELEMENT_FEATURE_COUNT = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
+	int JVM_ELEMENT_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -150,7 +150,7 @@ public interface JvmPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int JVM_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int JVM_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -159,7 +159,7 @@ public interface JvmPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int JVM_ELEMENT___GET_REFERRERS__EREFERENCE = CorePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int JVM_ELEMENT___GET_REFERRERS__EREFERENCE = BasePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -168,7 +168,7 @@ public interface JvmPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int JVM_ELEMENT___GET_DOCUMENTATION_TEXT = CorePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int JVM_ELEMENT___GET_DOCUMENTATION_TEXT = BasePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -177,7 +177,7 @@ public interface JvmPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int JVM_ELEMENT___SET_DOCUMENTATION__STRING = CorePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
+	int JVM_ELEMENT___SET_DOCUMENTATION__STRING = BasePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Element</em>' class.
@@ -186,7 +186,7 @@ public interface JvmPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int JVM_ELEMENT_OPERATION_COUNT = CorePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
+	int JVM_ELEMENT_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.jvm.impl.JavaVirtualMachineImpl <em>Java Virtual Machine</em>}' class.
@@ -205,7 +205,7 @@ public interface JvmPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int JAVA_VIRTUAL_MACHINE__ID = CorePackage.MODEL_ELEMENT__ID;
+	int JAVA_VIRTUAL_MACHINE__ID = BasePackage.MODEL_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -214,7 +214,7 @@ public interface JvmPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int JAVA_VIRTUAL_MACHINE__DOCUMENTATION = CorePackage.MODEL_ELEMENT__DOCUMENTATION;
+	int JAVA_VIRTUAL_MACHINE__DOCUMENTATION = BasePackage.MODEL_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -223,7 +223,7 @@ public interface JvmPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int JAVA_VIRTUAL_MACHINE__DOCUMENTS = CorePackage.MODEL_ELEMENT__DOCUMENTS;
+	int JAVA_VIRTUAL_MACHINE__DOCUMENTS = BasePackage.MODEL_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -232,7 +232,7 @@ public interface JvmPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int JAVA_VIRTUAL_MACHINE__MARKERS = CorePackage.MODEL_ELEMENT__MARKERS;
+	int JAVA_VIRTUAL_MACHINE__MARKERS = BasePackage.MODEL_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -241,7 +241,7 @@ public interface JvmPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int JAVA_VIRTUAL_MACHINE__ICON = CorePackage.MODEL_ELEMENT__ICON;
+	int JAVA_VIRTUAL_MACHINE__ICON = BasePackage.MODEL_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -250,7 +250,7 @@ public interface JvmPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int JAVA_VIRTUAL_MACHINE__URIS = CorePackage.MODEL_ELEMENT__URIS;
+	int JAVA_VIRTUAL_MACHINE__URIS = BasePackage.MODEL_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Live</b></em>' attribute.
@@ -259,7 +259,7 @@ public interface JvmPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int JAVA_VIRTUAL_MACHINE__LIVE = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
+	int JAVA_VIRTUAL_MACHINE__LIVE = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The feature id for the '<em><b>Vm Name</b></em>' attribute.
@@ -268,7 +268,7 @@ public interface JvmPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int JAVA_VIRTUAL_MACHINE__VM_NAME = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
+	int JAVA_VIRTUAL_MACHINE__VM_NAME = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The feature id for the '<em><b>Vm Version</b></em>' attribute.
@@ -277,7 +277,7 @@ public interface JvmPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int JAVA_VIRTUAL_MACHINE__VM_VERSION = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 2;
+	int JAVA_VIRTUAL_MACHINE__VM_VERSION = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 2;
 
 	/**
 	 * The feature id for the '<em><b>Vm Vendor</b></em>' attribute.
@@ -286,7 +286,7 @@ public interface JvmPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int JAVA_VIRTUAL_MACHINE__VM_VENDOR = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 3;
+	int JAVA_VIRTUAL_MACHINE__VM_VENDOR = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 3;
 
 	/**
 	 * The feature id for the '<em><b>Specification Version</b></em>' attribute.
@@ -295,7 +295,7 @@ public interface JvmPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int JAVA_VIRTUAL_MACHINE__SPECIFICATION_VERSION = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 4;
+	int JAVA_VIRTUAL_MACHINE__SPECIFICATION_VERSION = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 4;
 
 	/**
 	 * The feature id for the '<em><b>Modules</b></em>' containment reference list.
@@ -304,7 +304,7 @@ public interface JvmPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int JAVA_VIRTUAL_MACHINE__MODULES = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 5;
+	int JAVA_VIRTUAL_MACHINE__MODULES = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 5;
 
 	/**
 	 * The feature id for the '<em><b>Layers</b></em>' containment reference list.
@@ -313,7 +313,7 @@ public interface JvmPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int JAVA_VIRTUAL_MACHINE__LAYERS = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 6;
+	int JAVA_VIRTUAL_MACHINE__LAYERS = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 6;
 
 	/**
 	 * The feature id for the '<em><b>Class Loaders</b></em>' containment reference list.
@@ -322,7 +322,7 @@ public interface JvmPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int JAVA_VIRTUAL_MACHINE__CLASS_LOADERS = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 7;
+	int JAVA_VIRTUAL_MACHINE__CLASS_LOADERS = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 7;
 
 	/**
 	 * The number of structural features of the '<em>Java Virtual Machine</em>' class.
@@ -331,7 +331,7 @@ public interface JvmPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int JAVA_VIRTUAL_MACHINE_FEATURE_COUNT = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 8;
+	int JAVA_VIRTUAL_MACHINE_FEATURE_COUNT = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 8;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -340,7 +340,7 @@ public interface JvmPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int JAVA_VIRTUAL_MACHINE___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int JAVA_VIRTUAL_MACHINE___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -349,7 +349,7 @@ public interface JvmPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int JAVA_VIRTUAL_MACHINE___GET_REFERRERS__EREFERENCE = CorePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int JAVA_VIRTUAL_MACHINE___GET_REFERRERS__EREFERENCE = BasePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -358,7 +358,7 @@ public interface JvmPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int JAVA_VIRTUAL_MACHINE___GET_DOCUMENTATION_TEXT = CorePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int JAVA_VIRTUAL_MACHINE___GET_DOCUMENTATION_TEXT = BasePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -367,7 +367,7 @@ public interface JvmPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int JAVA_VIRTUAL_MACHINE___SET_DOCUMENTATION__STRING = CorePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+	int JAVA_VIRTUAL_MACHINE___SET_DOCUMENTATION__STRING = BasePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Java Virtual Machine</em>' class.
@@ -376,7 +376,7 @@ public interface JvmPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int JAVA_VIRTUAL_MACHINE_OPERATION_COUNT = CorePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
+	int JAVA_VIRTUAL_MACHINE_OPERATION_COUNT = BasePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.jvm.impl.LayerImpl <em>Layer</em>}' class.

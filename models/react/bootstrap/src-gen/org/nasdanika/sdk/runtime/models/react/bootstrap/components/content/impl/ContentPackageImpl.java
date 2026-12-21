@@ -11,7 +11,7 @@ import org.eclipse.emf.ecore.EcorePackage;
 
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 import org.nasdanika.sdk.runtime.models.html.HtmlPackage;
 
@@ -391,7 +391,7 @@ public class ContentPackageImpl extends EPackageImpl implements ContentPackage {
 
 		// Initialize simple dependencies
 		BootstrapPackage.eINSTANCE.eClass();
-		CorePackage.eINSTANCE.eClass();
+		BasePackage.eINSTANCE.eClass();
 		ReactPackage.eINSTANCE.eClass();
 		TypescriptPackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();

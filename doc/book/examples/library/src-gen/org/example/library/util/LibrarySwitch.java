@@ -9,13 +9,13 @@ import org.eclipse.emf.ecore.util.Switch;
 
 import org.example.library.*;
 
-import org.nasdanika.sdk.runtime.models.core.Documented;
-import org.nasdanika.sdk.runtime.models.core.Marked;
-import org.nasdanika.sdk.runtime.models.core.ModelElement;
-import org.nasdanika.sdk.runtime.models.core.Named;
-import org.nasdanika.sdk.runtime.models.core.NamedElement;
-import org.nasdanika.sdk.runtime.models.core.Referrable;
-import org.nasdanika.sdk.runtime.models.core.StringIdentity;
+import org.nasdanika.sdk.runtime.models.core.base.Documented;
+import org.nasdanika.sdk.runtime.models.core.base.Marked;
+import org.nasdanika.sdk.runtime.models.core.base.ModelElement;
+import org.nasdanika.sdk.runtime.models.core.base.Named;
+import org.nasdanika.sdk.runtime.models.core.base.NamedElement;
+import org.nasdanika.sdk.runtime.models.core.base.Referrable;
+import org.nasdanika.sdk.runtime.models.core.base.StringIdentity;
 
 /**
  * <!-- begin-user-doc -->

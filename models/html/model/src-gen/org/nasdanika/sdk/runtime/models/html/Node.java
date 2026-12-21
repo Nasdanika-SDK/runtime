@@ -2,7 +2,7 @@
  */
 package org.nasdanika.sdk.runtime.models.html;
 
-import org.nasdanika.sdk.runtime.models.core.Marked;
+import org.nasdanika.sdk.runtime.models.core.base.Marked;
 
 /**
  * <!-- begin-user-doc -->

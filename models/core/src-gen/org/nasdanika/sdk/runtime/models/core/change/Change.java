@@ -2,7 +2,7 @@
  */
 package org.nasdanika.sdk.runtime.models.core.change;
 
-import org.nasdanika.sdk.runtime.models.core.Evaluator;
+import org.nasdanika.sdk.runtime.models.core.base.Evaluator;
 
 /**
  * <!-- begin-user-doc -->

@@ -12,7 +12,7 @@ import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.EStructuralFeature;
 import org.eclipse.emf.ecore.change.FeatureChange;
 import org.nasdanika.sdk.runtime.common.NasdanikaResourceSet;
-import org.nasdanika.sdk.runtime.models.core.NamedElement;
+import org.nasdanika.sdk.runtime.models.core.base.NamedElement;
 import org.nasdanika.sdk.runtime.models.telemetry.KeyValue;
 import org.nasdanika.sdk.runtime.models.telemetry.traces.ChangeDescription;
 import org.nasdanika.sdk.runtime.models.telemetry.traces.Span;

@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.core.occupancy;
 
 import org.eclipse.emf.common.util.EList;
 
-import org.nasdanika.sdk.runtime.models.core.Evaluator;
+import org.nasdanika.sdk.runtime.models.core.base.Evaluator;
 
 /**
  * <!-- begin-user-doc -->

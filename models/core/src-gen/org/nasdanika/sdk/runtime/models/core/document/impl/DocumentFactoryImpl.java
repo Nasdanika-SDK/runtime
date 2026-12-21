@@ -57,8 +57,6 @@ public class DocumentFactoryImpl extends EFactoryImpl implements DocumentFactory
 	@Override
 	public EObject create(EClass eClass) {
 		switch (eClass.getClassifierID()) {
-			case DocumentPackage.DOCUMENT: return createDocument();
-			case DocumentPackage.SECTION: return createSection();
 			case DocumentPackage.TEXT: return createText();
 			case DocumentPackage.INCLUDE: return createInclude();
 			case DocumentPackage.LINK: return createLink();
@@ -103,26 +101,6 @@ public class DocumentFactoryImpl extends EFactoryImpl implements DocumentFactory
 			default:
 				throw new IllegalArgumentException("The datatype '" + eDataType.getName() + "' is not a valid classifier");
 		}
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public Document createDocument() {
-		DocumentImpl document = new DocumentImpl();
-		return document;
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public Section createSection() {
-		SectionImpl section = new SectionImpl();
-		return section;
 	}
 
 	/**

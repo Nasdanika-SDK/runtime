@@ -2,8 +2,6 @@
  */
 package org.nasdanika.sdk.runtime.models.core.util;
 
-import java.util.Map;
-
 import org.eclipse.emf.common.notify.Adapter;
 import org.eclipse.emf.common.notify.Notifier;
 
@@ -12,6 +10,27 @@ import org.eclipse.emf.common.notify.impl.AdapterFactoryImpl;
 import org.eclipse.emf.ecore.EObject;
 
 import org.nasdanika.sdk.runtime.models.core.*;
+
+import org.nasdanika.sdk.runtime.models.core.base.AbstractDocument;
+import org.nasdanika.sdk.runtime.models.core.base.Attributed;
+import org.nasdanika.sdk.runtime.models.core.base.Documented;
+import org.nasdanika.sdk.runtime.models.core.base.Marked;
+import org.nasdanika.sdk.runtime.models.core.base.ModelElement;
+import org.nasdanika.sdk.runtime.models.core.base.Named;
+import org.nasdanika.sdk.runtime.models.core.base.NamedElement;
+import org.nasdanika.sdk.runtime.models.core.base.Referrable;
+import org.nasdanika.sdk.runtime.models.core.base.StringIdentity;
+
+import org.nasdanika.sdk.runtime.models.core.enterprise.AbstractView;
+import org.nasdanika.sdk.runtime.models.core.enterprise.Representation;
+import org.nasdanika.sdk.runtime.models.core.enterprise.RepresentationElement;
+import org.nasdanika.sdk.runtime.models.core.enterprise.View;
+
+import org.nasdanika.sdk.runtime.models.core.iam.AccessControlled;
+
+import org.nasdanika.sdk.runtime.models.core.occupancy.Situated;
+
+import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
 
 /**
  * <!-- begin-user-doc -->
@@ -70,6 +89,26 @@ public class CoreAdapterFactory extends AdapterFactoryImpl {
 	protected CoreSwitch<Adapter> modelSwitch =
 		new CoreSwitch<Adapter>() {
 			@Override
+			public Adapter caseTextDocument(TextDocument object) {
+				return createTextDocumentAdapter();
+			}
+			@Override
+			public Adapter caseDocumentCatalog(DocumentCatalog object) {
+				return createDocumentCatalogAdapter();
+			}
+			@Override
+			public Adapter caseDocument(Document object) {
+				return createDocumentAdapter();
+			}
+			@Override
+			public Adapter caseSection(Section object) {
+				return createSectionAdapter();
+			}
+			@Override
+			public Adapter caseStakeholder(Stakeholder object) {
+				return createStakeholderAdapter();
+			}
+			@Override
 			public Adapter caseReferrable(Referrable object) {
 				return createReferrableAdapter();
 			}
@@ -78,48 +117,40 @@ public class CoreAdapterFactory extends AdapterFactoryImpl {
 				return createStringIdentityAdapter();
 			}
 			@Override
-			public Adapter caseStringToStringMapEntry(Map.Entry<String, String> object) {
-				return createStringToStringMapEntryAdapter();
-			}
-			@Override
-			public Adapter caseAttributed(Attributed object) {
-				return createAttributedAdapter();
-			}
-			@Override
-			public Adapter caseMarker(Marker object) {
-				return createMarkerAdapter();
-			}
-			@Override
-			public Adapter caseGitMarker(GitMarker object) {
-				return createGitMarkerAdapter();
+			public Adapter caseNamed(Named object) {
+				return createNamedAdapter();
 			}
 			@Override
 			public Adapter caseMarked(Marked object) {
 				return createMarkedAdapter();
 			}
 			@Override
-			public Adapter caseNamed(Named object) {
-				return createNamedAdapter();
-			}
-			@Override
 			public Adapter caseAbstractDocument(AbstractDocument object) {
 				return createAbstractDocumentAdapter();
 			}
 			@Override
-			public Adapter caseTextDocument(TextDocument object) {
-				return createTextDocumentAdapter();
+			public Adapter caseBase_TextDocument(org.nasdanika.sdk.runtime.models.core.base.TextDocument object) {
+				return createBase_TextDocumentAdapter();
 			}
 			@Override
-			public Adapter caseDocumentReference(DocumentReference object) {
-				return createDocumentReferenceAdapter();
+			public Adapter caseUndergoer(Undergoer object) {
+				return createUndergoerAdapter();
 			}
 			@Override
-			public Adapter caseDocumentCatalog(DocumentCatalog object) {
-				return createDocumentCatalogAdapter();
+			public Adapter caseSituated(Situated object) {
+				return createSituatedAdapter();
+			}
+			@Override
+			public Adapter caseAccessControlled(AccessControlled object) {
+				return createAccessControlledAdapter();
 			}
 			@Override
 			public Adapter caseDocumented(Documented object) {
 				return createDocumentedAdapter();
+			}
+			@Override
+			public Adapter caseBase_DocumentCatalog(org.nasdanika.sdk.runtime.models.core.base.DocumentCatalog object) {
+				return createBase_DocumentCatalogAdapter();
 			}
 			@Override
 			public Adapter caseModelElement(ModelElement object) {
@@ -130,32 +161,36 @@ public class CoreAdapterFactory extends AdapterFactoryImpl {
 				return createNamedElementAdapter();
 			}
 			@Override
-			public Adapter caseEvaluator(Evaluator object) {
-				return createEvaluatorAdapter();
+			public Adapter caseAbstractView(AbstractView object) {
+				return createAbstractViewAdapter();
 			}
 			@Override
-			public Adapter caseSourceEvaluator(SourceEvaluator object) {
-				return createSourceEvaluatorAdapter();
+			public Adapter caseView(View object) {
+				return createViewAdapter();
 			}
 			@Override
-			public Adapter caseExpressionEvaluator(ExpressionEvaluator object) {
-				return createExpressionEvaluatorAdapter();
+			public Adapter caseDocument_Document(org.nasdanika.sdk.runtime.models.core.document.Document object) {
+				return createDocument_DocumentAdapter();
 			}
 			@Override
-			public Adapter caseSpelEvaluator(SpelEvaluator object) {
-				return createSpelEvaluatorAdapter();
+			public Adapter caseRepresentationElement(RepresentationElement object) {
+				return createRepresentationElementAdapter();
 			}
 			@Override
-			public Adapter caseXPathEvaluator(XPathEvaluator object) {
-				return createXPathEvaluatorAdapter();
+			public Adapter caseRepresentation(Representation object) {
+				return createRepresentationAdapter();
 			}
 			@Override
-			public Adapter caseScriptEvaluator(ScriptEvaluator object) {
-				return createScriptEvaluatorAdapter();
+			public Adapter caseAttributed(Attributed object) {
+				return createAttributedAdapter();
 			}
 			@Override
-			public Adapter caseGroovyEvaluator(GroovyEvaluator object) {
-				return createGroovyEvaluatorAdapter();
+			public Adapter caseDocument_Section(org.nasdanika.sdk.runtime.models.core.document.Section object) {
+				return createDocument_SectionAdapter();
+			}
+			@Override
+			public Adapter caseEnterprise_Stakeholder(org.nasdanika.sdk.runtime.models.core.enterprise.Stakeholder object) {
+				return createEnterprise_StakeholderAdapter();
 			}
 			@Override
 			public Adapter defaultCase(EObject object) {
@@ -178,132 +213,6 @@ public class CoreAdapterFactory extends AdapterFactoryImpl {
 
 
 	/**
-	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.Referrable <em>Referrable</em>}'.
-	 * <!-- begin-user-doc -->
-	 * This default implementation returns null so that we can easily ignore cases;
-	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
-	 * <!-- end-user-doc -->
-	 * @return the new adapter.
-	 * @see org.nasdanika.sdk.runtime.models.core.Referrable
-	 * @generated
-	 */
-	public Adapter createReferrableAdapter() {
-		return null;
-	}
-
-	/**
-	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.StringIdentity <em>String Identity</em>}'.
-	 * <!-- begin-user-doc -->
-	 * This default implementation returns null so that we can easily ignore cases;
-	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
-	 * <!-- end-user-doc -->
-	 * @return the new adapter.
-	 * @see org.nasdanika.sdk.runtime.models.core.StringIdentity
-	 * @generated
-	 */
-	public Adapter createStringIdentityAdapter() {
-		return null;
-	}
-
-	/**
-	 * Creates a new adapter for an object of class '{@link java.util.Map.Entry <em>String To String Map Entry</em>}'.
-	 * <!-- begin-user-doc -->
-	 * This default implementation returns null so that we can easily ignore cases;
-	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
-	 * <!-- end-user-doc -->
-	 * @return the new adapter.
-	 * @see java.util.Map.Entry
-	 * @generated
-	 */
-	public Adapter createStringToStringMapEntryAdapter() {
-		return null;
-	}
-
-	/**
-	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.Attributed <em>Attributed</em>}'.
-	 * <!-- begin-user-doc -->
-	 * This default implementation returns null so that we can easily ignore cases;
-	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
-	 * <!-- end-user-doc -->
-	 * @return the new adapter.
-	 * @see org.nasdanika.sdk.runtime.models.core.Attributed
-	 * @generated
-	 */
-	public Adapter createAttributedAdapter() {
-		return null;
-	}
-
-	/**
-	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.Marker <em>Marker</em>}'.
-	 * <!-- begin-user-doc -->
-	 * This default implementation returns null so that we can easily ignore cases;
-	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
-	 * <!-- end-user-doc -->
-	 * @return the new adapter.
-	 * @see org.nasdanika.sdk.runtime.models.core.Marker
-	 * @generated
-	 */
-	public Adapter createMarkerAdapter() {
-		return null;
-	}
-
-	/**
-	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.GitMarker <em>Git Marker</em>}'.
-	 * <!-- begin-user-doc -->
-	 * This default implementation returns null so that we can easily ignore cases;
-	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
-	 * <!-- end-user-doc -->
-	 * @return the new adapter.
-	 * @see org.nasdanika.sdk.runtime.models.core.GitMarker
-	 * @generated
-	 */
-	public Adapter createGitMarkerAdapter() {
-		return null;
-	}
-
-	/**
-	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.Marked <em>Marked</em>}'.
-	 * <!-- begin-user-doc -->
-	 * This default implementation returns null so that we can easily ignore cases;
-	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
-	 * <!-- end-user-doc -->
-	 * @return the new adapter.
-	 * @see org.nasdanika.sdk.runtime.models.core.Marked
-	 * @generated
-	 */
-	public Adapter createMarkedAdapter() {
-		return null;
-	}
-
-	/**
-	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.Named <em>Named</em>}'.
-	 * <!-- begin-user-doc -->
-	 * This default implementation returns null so that we can easily ignore cases;
-	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
-	 * <!-- end-user-doc -->
-	 * @return the new adapter.
-	 * @see org.nasdanika.sdk.runtime.models.core.Named
-	 * @generated
-	 */
-	public Adapter createNamedAdapter() {
-		return null;
-	}
-
-	/**
-	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.AbstractDocument <em>Abstract Document</em>}'.
-	 * <!-- begin-user-doc -->
-	 * This default implementation returns null so that we can easily ignore cases;
-	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
-	 * <!-- end-user-doc -->
-	 * @return the new adapter.
-	 * @see org.nasdanika.sdk.runtime.models.core.AbstractDocument
-	 * @generated
-	 */
-	public Adapter createAbstractDocumentAdapter() {
-		return null;
-	}
-
-	/**
 	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.TextDocument <em>Text Document</em>}'.
 	 * <!-- begin-user-doc -->
 	 * This default implementation returns null so that we can easily ignore cases;
@@ -314,20 +223,6 @@ public class CoreAdapterFactory extends AdapterFactoryImpl {
 	 * @generated
 	 */
 	public Adapter createTextDocumentAdapter() {
-		return null;
-	}
-
-	/**
-	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.DocumentReference <em>Document Reference</em>}'.
-	 * <!-- begin-user-doc -->
-	 * This default implementation returns null so that we can easily ignore cases;
-	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
-	 * <!-- end-user-doc -->
-	 * @return the new adapter.
-	 * @see org.nasdanika.sdk.runtime.models.core.DocumentReference
-	 * @generated
-	 */
-	public Adapter createDocumentReferenceAdapter() {
 		return null;
 	}
 
@@ -346,13 +241,181 @@ public class CoreAdapterFactory extends AdapterFactoryImpl {
 	}
 
 	/**
-	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.Documented <em>Documented</em>}'.
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.Document <em>Document</em>}'.
 	 * <!-- begin-user-doc -->
 	 * This default implementation returns null so that we can easily ignore cases;
 	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
 	 * <!-- end-user-doc -->
 	 * @return the new adapter.
-	 * @see org.nasdanika.sdk.runtime.models.core.Documented
+	 * @see org.nasdanika.sdk.runtime.models.core.Document
+	 * @generated
+	 */
+	public Adapter createDocumentAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.Section <em>Section</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.Section
+	 * @generated
+	 */
+	public Adapter createSectionAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.Stakeholder <em>Stakeholder</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.Stakeholder
+	 * @generated
+	 */
+	public Adapter createStakeholderAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.base.Referrable <em>Referrable</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.base.Referrable
+	 * @generated
+	 */
+	public Adapter createReferrableAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.base.StringIdentity <em>String Identity</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.base.StringIdentity
+	 * @generated
+	 */
+	public Adapter createStringIdentityAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.base.Named <em>Named</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.base.Named
+	 * @generated
+	 */
+	public Adapter createNamedAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.base.Marked <em>Marked</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.base.Marked
+	 * @generated
+	 */
+	public Adapter createMarkedAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.base.AbstractDocument <em>Abstract Document</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.base.AbstractDocument
+	 * @generated
+	 */
+	public Adapter createAbstractDocumentAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.base.TextDocument <em>Text Document</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.base.TextDocument
+	 * @generated
+	 */
+	public Adapter createBase_TextDocumentAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.role.Undergoer <em>Undergoer</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.role.Undergoer
+	 * @generated
+	 */
+	public Adapter createUndergoerAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.occupancy.Situated <em>Situated</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.occupancy.Situated
+	 * @generated
+	 */
+	public Adapter createSituatedAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.iam.AccessControlled <em>Access Controlled</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.iam.AccessControlled
+	 * @generated
+	 */
+	public Adapter createAccessControlledAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.base.Documented <em>Documented</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.base.Documented
 	 * @generated
 	 */
 	public Adapter createDocumentedAdapter() {
@@ -360,13 +423,27 @@ public class CoreAdapterFactory extends AdapterFactoryImpl {
 	}
 
 	/**
-	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.ModelElement <em>Model Element</em>}'.
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.base.DocumentCatalog <em>Document Catalog</em>}'.
 	 * <!-- begin-user-doc -->
 	 * This default implementation returns null so that we can easily ignore cases;
 	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
 	 * <!-- end-user-doc -->
 	 * @return the new adapter.
-	 * @see org.nasdanika.sdk.runtime.models.core.ModelElement
+	 * @see org.nasdanika.sdk.runtime.models.core.base.DocumentCatalog
+	 * @generated
+	 */
+	public Adapter createBase_DocumentCatalogAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.base.ModelElement <em>Model Element</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.base.ModelElement
 	 * @generated
 	 */
 	public Adapter createModelElementAdapter() {
@@ -374,13 +451,13 @@ public class CoreAdapterFactory extends AdapterFactoryImpl {
 	}
 
 	/**
-	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.NamedElement <em>Named Element</em>}'.
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.base.NamedElement <em>Named Element</em>}'.
 	 * <!-- begin-user-doc -->
 	 * This default implementation returns null so that we can easily ignore cases;
 	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
 	 * <!-- end-user-doc -->
 	 * @return the new adapter.
-	 * @see org.nasdanika.sdk.runtime.models.core.NamedElement
+	 * @see org.nasdanika.sdk.runtime.models.core.base.NamedElement
 	 * @generated
 	 */
 	public Adapter createNamedElementAdapter() {
@@ -388,100 +465,114 @@ public class CoreAdapterFactory extends AdapterFactoryImpl {
 	}
 
 	/**
-	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.Evaluator <em>Evaluator</em>}'.
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.enterprise.AbstractView <em>Abstract View</em>}'.
 	 * <!-- begin-user-doc -->
 	 * This default implementation returns null so that we can easily ignore cases;
 	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
 	 * <!-- end-user-doc -->
 	 * @return the new adapter.
-	 * @see org.nasdanika.sdk.runtime.models.core.Evaluator
+	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.AbstractView
 	 * @generated
 	 */
-	public Adapter createEvaluatorAdapter() {
+	public Adapter createAbstractViewAdapter() {
 		return null;
 	}
 
 	/**
-	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.SourceEvaluator <em>Source Evaluator</em>}'.
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.enterprise.View <em>View</em>}'.
 	 * <!-- begin-user-doc -->
 	 * This default implementation returns null so that we can easily ignore cases;
 	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
 	 * <!-- end-user-doc -->
 	 * @return the new adapter.
-	 * @see org.nasdanika.sdk.runtime.models.core.SourceEvaluator
+	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.View
 	 * @generated
 	 */
-	public Adapter createSourceEvaluatorAdapter() {
+	public Adapter createViewAdapter() {
 		return null;
 	}
 
 	/**
-	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.ExpressionEvaluator <em>Expression Evaluator</em>}'.
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.document.Document <em>Document</em>}'.
 	 * <!-- begin-user-doc -->
 	 * This default implementation returns null so that we can easily ignore cases;
 	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
 	 * <!-- end-user-doc -->
 	 * @return the new adapter.
-	 * @see org.nasdanika.sdk.runtime.models.core.ExpressionEvaluator
+	 * @see org.nasdanika.sdk.runtime.models.core.document.Document
 	 * @generated
 	 */
-	public Adapter createExpressionEvaluatorAdapter() {
+	public Adapter createDocument_DocumentAdapter() {
 		return null;
 	}
 
 	/**
-	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.SpelEvaluator <em>Spel Evaluator</em>}'.
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.enterprise.RepresentationElement <em>Representation Element</em>}'.
 	 * <!-- begin-user-doc -->
 	 * This default implementation returns null so that we can easily ignore cases;
 	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
 	 * <!-- end-user-doc -->
 	 * @return the new adapter.
-	 * @see org.nasdanika.sdk.runtime.models.core.SpelEvaluator
+	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.RepresentationElement
 	 * @generated
 	 */
-	public Adapter createSpelEvaluatorAdapter() {
+	public Adapter createRepresentationElementAdapter() {
 		return null;
 	}
 
 	/**
-	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.XPathEvaluator <em>XPath Evaluator</em>}'.
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.enterprise.Representation <em>Representation</em>}'.
 	 * <!-- begin-user-doc -->
 	 * This default implementation returns null so that we can easily ignore cases;
 	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
 	 * <!-- end-user-doc -->
 	 * @return the new adapter.
-	 * @see org.nasdanika.sdk.runtime.models.core.XPathEvaluator
+	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.Representation
 	 * @generated
 	 */
-	public Adapter createXPathEvaluatorAdapter() {
+	public Adapter createRepresentationAdapter() {
 		return null;
 	}
 
 	/**
-	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.ScriptEvaluator <em>Script Evaluator</em>}'.
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.base.Attributed <em>Attributed</em>}'.
 	 * <!-- begin-user-doc -->
 	 * This default implementation returns null so that we can easily ignore cases;
 	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
 	 * <!-- end-user-doc -->
 	 * @return the new adapter.
-	 * @see org.nasdanika.sdk.runtime.models.core.ScriptEvaluator
+	 * @see org.nasdanika.sdk.runtime.models.core.base.Attributed
 	 * @generated
 	 */
-	public Adapter createScriptEvaluatorAdapter() {
+	public Adapter createAttributedAdapter() {
 		return null;
 	}
 
 	/**
-	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.GroovyEvaluator <em>Groovy Evaluator</em>}'.
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.document.Section <em>Section</em>}'.
 	 * <!-- begin-user-doc -->
 	 * This default implementation returns null so that we can easily ignore cases;
 	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
 	 * <!-- end-user-doc -->
 	 * @return the new adapter.
-	 * @see org.nasdanika.sdk.runtime.models.core.GroovyEvaluator
+	 * @see org.nasdanika.sdk.runtime.models.core.document.Section
 	 * @generated
 	 */
-	public Adapter createGroovyEvaluatorAdapter() {
+	public Adapter createDocument_SectionAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.enterprise.Stakeholder <em>Stakeholder</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.Stakeholder
+	 * @generated
+	 */
+	public Adapter createEnterprise_StakeholderAdapter() {
 		return null;
 	}
 

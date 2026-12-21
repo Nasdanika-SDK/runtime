@@ -8,7 +8,7 @@ import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.InternalEObject;
 
-import org.nasdanika.sdk.runtime.models.core.impl.ModelElementImpl;
+import org.nasdanika.sdk.runtime.models.core.base.impl.ModelElementImpl;
 
 import org.nasdanika.sdk.runtime.models.core.related.Related;
 import org.nasdanika.sdk.runtime.models.core.related.RelatedPackage;

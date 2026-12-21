@@ -16,7 +16,7 @@ import org.eclipse.emf.ecore.EcorePackage;
 import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.junit.jupiter.api.Test;
 import org.nasdanika.sdk.runtime.drawio.Document;
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 import org.nasdanika.sdk.runtime.models.diagram.Connection;
 import org.nasdanika.sdk.runtime.models.diagram.Diagram;
 import org.nasdanika.sdk.runtime.models.diagram.DiagramElement;
@@ -69,7 +69,7 @@ public class SemanticTests {
 	static void map(Diagram diagram) {
 		Map<String, EPackage> packages = Map.of(
 			"diagram", DiagramPackage.eINSTANCE,
-			"core", CorePackage.eINSTANCE,
+			"base", BasePackage.eINSTANCE,
 			"ecore", EcorePackage.eINSTANCE);
 
 		for (Node node: all(diagram, Node.class)) {

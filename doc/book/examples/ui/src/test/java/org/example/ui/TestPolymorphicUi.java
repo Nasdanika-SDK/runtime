@@ -25,9 +25,9 @@ import org.example.library.services.Samples;
 import org.junit.jupiter.api.Test;
 import org.nasdanika.sdk.runtime.common.capability.CapabilityLoader;
 import org.nasdanika.sdk.runtime.common.Util;
-import org.nasdanika.sdk.runtime.models.core.CoreFactory;
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
-import org.nasdanika.sdk.runtime.models.core.Marker;
+import org.nasdanika.sdk.runtime.models.core.base.BaseFactory;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
+import org.nasdanika.sdk.runtime.models.core.base.Marker;
 import org.nasdanika.sdk.runtime.models.html.bootstrap.generator.BootstrapStructure;
 
 class TestPolymorphicUi {
@@ -44,13 +44,13 @@ class TestPolymorphicUi {
 		// tag::lineage[]
 		assertThat(Util.lineage(LibraryPackage.Literals.BOOK)).containsExactly(
 				LibraryPackage.Literals.BOOK,
-				CorePackage.Literals.NAMED_ELEMENT,
-				CorePackage.Literals.MODEL_ELEMENT,
-				CorePackage.Literals.STRING_IDENTITY,
-				CorePackage.Literals.REFERRABLE, 
-				CorePackage.Literals.DOCUMENTED,
-				CorePackage.Literals.MARKED,
-				CorePackage.Literals.NAMED);
+				BasePackage.Literals.NAMED_ELEMENT,
+				BasePackage.Literals.MODEL_ELEMENT,
+				BasePackage.Literals.STRING_IDENTITY,
+				BasePackage.Literals.REFERRABLE, 
+				BasePackage.Literals.DOCUMENTED,
+				BasePackage.Literals.MARKED,
+				BasePackage.Literals.NAMED);
 		// end::lineage[]
 	}
 
@@ -62,7 +62,7 @@ class TestPolymorphicUi {
 			.endsWith(Object.class);
 
 		assertThat(Util.lineage(LibraryPackage.Literals.BOOK))                      // <2>
-			.startsWith(LibraryPackage.Literals.BOOK, CorePackage.Literals.NAMED_ELEMENT);
+			.startsWith(LibraryPackage.Literals.BOOK, BasePackage.Literals.NAMED_ELEMENT);
 
 		Map<String, List<String>> broader = Map.of(                                 // <3>
 				"Linux VM", List.of("VM"),
@@ -106,7 +106,7 @@ class TestPolymorphicUi {
 	void dispatchOnType() {
 		// tag::dispatch[]
 		Library library = Samples.library();
-		Marker marker = CoreFactory.eINSTANCE.createMarker();
+		Marker marker = BaseFactory.eINSTANCE.createMarker();
 		marker.setLocation("acquisitions.csv");
 		marker.setPosition("42");
 		book(library, "Domain-Driven Design").getMarkers().add(marker);
@@ -131,7 +131,7 @@ class TestPolymorphicUi {
 	void bookWithMarker() throws IOException {
 		Library library = Samples.library();
 		Book ddd = book(library, "Domain-Driven Design");
-		Marker marker = CoreFactory.eINSTANCE.createMarker();
+		Marker marker = BaseFactory.eINSTANCE.createMarker();
 		marker.setLocation("acquisitions.csv");
 		marker.setPosition("42");
 		ddd.getMarkers().add(marker);

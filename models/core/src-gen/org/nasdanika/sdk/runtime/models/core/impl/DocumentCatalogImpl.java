@@ -2,36 +2,31 @@
  */
 package org.nasdanika.sdk.runtime.models.core.impl;
 
-import java.lang.reflect.InvocationTargetException;
-
 import java.util.Collection;
 
 import org.eclipse.emf.common.notify.NotificationChain;
-import org.eclipse.emf.common.notify.Notifier;
 
-import org.eclipse.emf.common.util.BasicEList;
 import org.eclipse.emf.common.util.EList;
-import org.eclipse.emf.common.util.TreeIterator;
 
 import org.eclipse.emf.ecore.EClass;
-import org.eclipse.emf.ecore.EObject;
-import org.eclipse.emf.ecore.EReference;
 import org.eclipse.emf.ecore.InternalEObject;
-
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
-
-import org.eclipse.emf.ecore.resource.Resource;
-import org.eclipse.emf.ecore.resource.ResourceSet;
 
 import org.eclipse.emf.ecore.util.InternalEList;
 
-import org.nasdanika.sdk.runtime.models.core.AbstractDocument;
 import org.nasdanika.sdk.runtime.models.core.CorePackage;
 import org.nasdanika.sdk.runtime.models.core.DocumentCatalog;
-import org.nasdanika.sdk.runtime.models.core.Documented;
-import org.nasdanika.sdk.runtime.models.core.Marked;
-import org.nasdanika.sdk.runtime.models.core.Marker;
-import org.nasdanika.sdk.runtime.models.core.Named;
+
+import org.nasdanika.sdk.runtime.models.core.iam.AccessControlEntry;
+import org.nasdanika.sdk.runtime.models.core.iam.AccessControlled;
+import org.nasdanika.sdk.runtime.models.core.iam.IamPackage;
+
+import org.nasdanika.sdk.runtime.models.core.occupancy.Occupancy;
+import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyPackage;
+import org.nasdanika.sdk.runtime.models.core.occupancy.Situated;
+
+import org.nasdanika.sdk.runtime.models.core.role.Role;
+import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
+import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
 
 /**
  * <!-- begin-user-doc -->
@@ -41,47 +36,14 @@ import org.nasdanika.sdk.runtime.models.core.Named;
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.DocumentCatalogImpl#getId <em>Id</em>}</li>
- *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.DocumentCatalogImpl#getName <em>Name</em>}</li>
- *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.DocumentCatalogImpl#getMarkers <em>Markers</em>}</li>
- *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.DocumentCatalogImpl#getSummary <em>Summary</em>}</li>
- *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.DocumentCatalogImpl#getDocumentation <em>Documentation</em>}</li>
- *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.DocumentCatalogImpl#getDocuments <em>Documents</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.DocumentCatalogImpl#getRoles <em>Roles</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.DocumentCatalogImpl#getOccupancies <em>Occupancies</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.DocumentCatalogImpl#getAccessControl <em>Access Control</em>}</li>
  * </ul>
  *
  * @generated
  */
-public class DocumentCatalogImpl extends MinimalEObjectImpl.Container implements DocumentCatalog {
-	/**
-	 * The default value of the '{@link #getId() <em>Id</em>}' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @see #getId()
-	 * @generated
-	 * @ordered
-	 */
-	protected static final String ID_EDEFAULT = null;
-
-	/**
-	 * The default value of the '{@link #getName() <em>Name</em>}' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @see #getName()
-	 * @generated
-	 * @ordered
-	 */
-	protected static final String NAME_EDEFAULT = null;
-
-	/**
-	 * The default value of the '{@link #getSummary() <em>Summary</em>}' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @see #getSummary()
-	 * @generated
-	 * @ordered
-	 */
-	protected static final String SUMMARY_EDEFAULT = null;
-
+public class DocumentCatalogImpl extends org.nasdanika.sdk.runtime.models.core.base.impl.DocumentCatalogImpl implements DocumentCatalog {
 	/**
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -106,201 +68,44 @@ public class DocumentCatalogImpl extends MinimalEObjectImpl.Container implements
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
+	@SuppressWarnings("unchecked")
+	public EList<Role> getRoles() {
+		return (EList<Role>)eDynamicGet(CorePackage.DOCUMENT_CATALOG__ROLES, RolePackage.Literals.UNDERGOER__ROLES, true, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@SuppressWarnings("unchecked")
+	public EList<Occupancy> getOccupancies() {
+		return (EList<Occupancy>)eDynamicGet(CorePackage.DOCUMENT_CATALOG__OCCUPANCIES, OccupancyPackage.Literals.SITUATED__OCCUPANCIES, true, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@SuppressWarnings("unchecked")
+	public EList<AccessControlEntry> getAccessControl() {
+		return (EList<AccessControlEntry>)eDynamicGet(CorePackage.DOCUMENT_CATALOG__ACCESS_CONTROL, IamPackage.Literals.ACCESS_CONTROLLED__ACCESS_CONTROL, true, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@SuppressWarnings("unchecked")
 	@Override
-	protected int eStaticFeatureCount() {
-		return 0;
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public String getId() {
-		return (String)eDynamicGet(CorePackage.DOCUMENT_CATALOG__ID, CorePackage.Literals.STRING_IDENTITY__ID, true, true);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public void setId(String newId) {
-		eDynamicSet(CorePackage.DOCUMENT_CATALOG__ID, CorePackage.Literals.STRING_IDENTITY__ID, newId);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public String getName() {
-		return (String)eDynamicGet(CorePackage.DOCUMENT_CATALOG__NAME, CorePackage.Literals.NAMED__NAME, true, true);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public void setName(String newName) {
-		eDynamicSet(CorePackage.DOCUMENT_CATALOG__NAME, CorePackage.Literals.NAMED__NAME, newName);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	@SuppressWarnings("unchecked")
-	public EList<Marker> getMarkers() {
-		return (EList<Marker>)eDynamicGet(CorePackage.DOCUMENT_CATALOG__MARKERS, CorePackage.Literals.MARKED__MARKERS, true, true);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public String getSummary() {
-		return (String)eDynamicGet(CorePackage.DOCUMENT_CATALOG__SUMMARY, CorePackage.Literals.ABSTRACT_DOCUMENT__SUMMARY, true, true);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public void setSummary(String newSummary) {
-		eDynamicSet(CorePackage.DOCUMENT_CATALOG__SUMMARY, CorePackage.Literals.ABSTRACT_DOCUMENT__SUMMARY, newSummary);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public AbstractDocument getDocumentation() {
-		return (AbstractDocument)eDynamicGet(CorePackage.DOCUMENT_CATALOG__DOCUMENTATION, CorePackage.Literals.DOCUMENTED__DOCUMENTATION, true, true);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public AbstractDocument basicGetDocumentation() {
-		return (AbstractDocument)eDynamicGet(CorePackage.DOCUMENT_CATALOG__DOCUMENTATION, CorePackage.Literals.DOCUMENTED__DOCUMENTATION, false, true);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public NotificationChain basicSetDocumentation(AbstractDocument newDocumentation, NotificationChain msgs) {
-		msgs = eDynamicInverseAdd((InternalEObject)newDocumentation, CorePackage.DOCUMENT_CATALOG__DOCUMENTATION, msgs);
-		return msgs;
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public void setDocumentation(AbstractDocument newDocumentation) {
-		eDynamicSet(CorePackage.DOCUMENT_CATALOG__DOCUMENTATION, CorePackage.Literals.DOCUMENTED__DOCUMENTATION, newDocumentation);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	@SuppressWarnings("unchecked")
-	public EList<AbstractDocument> getDocuments() {
-		return (EList<AbstractDocument>)eDynamicGet(CorePackage.DOCUMENT_CATALOG__DOCUMENTS, CorePackage.Literals.DOCUMENTED__DOCUMENTS, true, true);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public String getDocumentationText() {
-		return org.nasdanika.sdk.runtime.models.core.util.DocumentSupport.getDocumentationText(this);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public void setDocumentation(final String text) {
-		org.nasdanika.sdk.runtime.models.core.util.DocumentSupport.setDocumentation(this, text);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public void collect(final Object source, final EReference eReference, final EList<EObject> accumulator) {
-		boolean _isInstance = eReference.getEContainingClass().isInstance(source);
-		if (_isInstance) {
-			final Object value = ((EObject) source).eGet(eReference);
-			boolean _isMany = eReference.isMany();
-			if (_isMany) {
-				boolean _contains = ((Collection<?>) value).contains(this);
-				if (_contains) {
-					accumulator.add(((EObject) source));
-				}
-			}
-			else {
-				if ((value == this)) {
-					accumulator.add(((EObject) source));
-				}
-			}
+	public NotificationChain eInverseAdd(InternalEObject otherEnd, int featureID, NotificationChain msgs) {
+		switch (featureID) {
+			case CorePackage.DOCUMENT_CATALOG__OCCUPANCIES:
+				return ((InternalEList<InternalEObject>)(InternalEList<?>)getOccupancies()).basicAdd(otherEnd, msgs);
 		}
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public EList<EObject> getReferrers(final EReference eReference) {
-		final BasicEList<EObject> ret = new BasicEList<EObject>();
-		final Resource res = this.eResource();
-		TreeIterator<?> cit = null;
-		if ((res == null)) {
-			EObject root = this;
-			EObject rc = null;
-			while (((rc = root.eContainer()) != null)) {
-				root = rc;
-			}
-			if ((root != null)) {
-				this.collect(root, eReference, ret);
-				cit = root.eAllContents();
-			}
-		}
-		else {
-			final ResourceSet rSet = res.getResourceSet();
-			TreeIterator<? extends Notifier> _xifexpression = null;
-			if ((rSet == null)) {
-				_xifexpression = res.getAllContents();
-			}
-			else {
-				_xifexpression = rSet.getAllContents();
-			}
-			cit = _xifexpression;
-		}
-		if ((cit != null)) {
-			while (cit.hasNext()) {
-				this.collect(cit.next(), eReference, ret);
-			}
-		}
-		return ret;
+		return super.eInverseAdd(otherEnd, featureID, msgs);
 	}
 
 	/**
@@ -311,12 +116,12 @@ public class DocumentCatalogImpl extends MinimalEObjectImpl.Container implements
 	@Override
 	public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs) {
 		switch (featureID) {
-			case CorePackage.DOCUMENT_CATALOG__MARKERS:
-				return ((InternalEList<?>)getMarkers()).basicRemove(otherEnd, msgs);
-			case CorePackage.DOCUMENT_CATALOG__DOCUMENTATION:
-				return basicSetDocumentation(null, msgs);
-			case CorePackage.DOCUMENT_CATALOG__DOCUMENTS:
-				return ((InternalEList<?>)getDocuments()).basicRemove(otherEnd, msgs);
+			case CorePackage.DOCUMENT_CATALOG__ROLES:
+				return ((InternalEList<?>)getRoles()).basicRemove(otherEnd, msgs);
+			case CorePackage.DOCUMENT_CATALOG__OCCUPANCIES:
+				return ((InternalEList<?>)getOccupancies()).basicRemove(otherEnd, msgs);
+			case CorePackage.DOCUMENT_CATALOG__ACCESS_CONTROL:
+				return ((InternalEList<?>)getAccessControl()).basicRemove(otherEnd, msgs);
 		}
 		return super.eInverseRemove(otherEnd, featureID, msgs);
 	}
@@ -329,19 +134,12 @@ public class DocumentCatalogImpl extends MinimalEObjectImpl.Container implements
 	@Override
 	public Object eGet(int featureID, boolean resolve, boolean coreType) {
 		switch (featureID) {
-			case CorePackage.DOCUMENT_CATALOG__ID:
-				return getId();
-			case CorePackage.DOCUMENT_CATALOG__NAME:
-				return getName();
-			case CorePackage.DOCUMENT_CATALOG__MARKERS:
-				return getMarkers();
-			case CorePackage.DOCUMENT_CATALOG__SUMMARY:
-				return getSummary();
-			case CorePackage.DOCUMENT_CATALOG__DOCUMENTATION:
-				if (resolve) return getDocumentation();
-				return basicGetDocumentation();
-			case CorePackage.DOCUMENT_CATALOG__DOCUMENTS:
-				return getDocuments();
+			case CorePackage.DOCUMENT_CATALOG__ROLES:
+				return getRoles();
+			case CorePackage.DOCUMENT_CATALOG__OCCUPANCIES:
+				return getOccupancies();
+			case CorePackage.DOCUMENT_CATALOG__ACCESS_CONTROL:
+				return getAccessControl();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -355,25 +153,17 @@ public class DocumentCatalogImpl extends MinimalEObjectImpl.Container implements
 	@Override
 	public void eSet(int featureID, Object newValue) {
 		switch (featureID) {
-			case CorePackage.DOCUMENT_CATALOG__ID:
-				setId((String)newValue);
+			case CorePackage.DOCUMENT_CATALOG__ROLES:
+				getRoles().clear();
+				getRoles().addAll((Collection<? extends Role>)newValue);
 				return;
-			case CorePackage.DOCUMENT_CATALOG__NAME:
-				setName((String)newValue);
+			case CorePackage.DOCUMENT_CATALOG__OCCUPANCIES:
+				getOccupancies().clear();
+				getOccupancies().addAll((Collection<? extends Occupancy>)newValue);
 				return;
-			case CorePackage.DOCUMENT_CATALOG__MARKERS:
-				getMarkers().clear();
-				getMarkers().addAll((Collection<? extends Marker>)newValue);
-				return;
-			case CorePackage.DOCUMENT_CATALOG__SUMMARY:
-				setSummary((String)newValue);
-				return;
-			case CorePackage.DOCUMENT_CATALOG__DOCUMENTATION:
-				setDocumentation((AbstractDocument)newValue);
-				return;
-			case CorePackage.DOCUMENT_CATALOG__DOCUMENTS:
-				getDocuments().clear();
-				getDocuments().addAll((Collection<? extends AbstractDocument>)newValue);
+			case CorePackage.DOCUMENT_CATALOG__ACCESS_CONTROL:
+				getAccessControl().clear();
+				getAccessControl().addAll((Collection<? extends AccessControlEntry>)newValue);
 				return;
 		}
 		super.eSet(featureID, newValue);
@@ -387,23 +177,14 @@ public class DocumentCatalogImpl extends MinimalEObjectImpl.Container implements
 	@Override
 	public void eUnset(int featureID) {
 		switch (featureID) {
-			case CorePackage.DOCUMENT_CATALOG__ID:
-				setId(ID_EDEFAULT);
+			case CorePackage.DOCUMENT_CATALOG__ROLES:
+				getRoles().clear();
 				return;
-			case CorePackage.DOCUMENT_CATALOG__NAME:
-				setName(NAME_EDEFAULT);
+			case CorePackage.DOCUMENT_CATALOG__OCCUPANCIES:
+				getOccupancies().clear();
 				return;
-			case CorePackage.DOCUMENT_CATALOG__MARKERS:
-				getMarkers().clear();
-				return;
-			case CorePackage.DOCUMENT_CATALOG__SUMMARY:
-				setSummary(SUMMARY_EDEFAULT);
-				return;
-			case CorePackage.DOCUMENT_CATALOG__DOCUMENTATION:
-				setDocumentation((AbstractDocument)null);
-				return;
-			case CorePackage.DOCUMENT_CATALOG__DOCUMENTS:
-				getDocuments().clear();
+			case CorePackage.DOCUMENT_CATALOG__ACCESS_CONTROL:
+				getAccessControl().clear();
 				return;
 		}
 		super.eUnset(featureID);
@@ -417,18 +198,12 @@ public class DocumentCatalogImpl extends MinimalEObjectImpl.Container implements
 	@Override
 	public boolean eIsSet(int featureID) {
 		switch (featureID) {
-			case CorePackage.DOCUMENT_CATALOG__ID:
-				return ID_EDEFAULT == null ? getId() != null : !ID_EDEFAULT.equals(getId());
-			case CorePackage.DOCUMENT_CATALOG__NAME:
-				return NAME_EDEFAULT == null ? getName() != null : !NAME_EDEFAULT.equals(getName());
-			case CorePackage.DOCUMENT_CATALOG__MARKERS:
-				return !getMarkers().isEmpty();
-			case CorePackage.DOCUMENT_CATALOG__SUMMARY:
-				return SUMMARY_EDEFAULT == null ? getSummary() != null : !SUMMARY_EDEFAULT.equals(getSummary());
-			case CorePackage.DOCUMENT_CATALOG__DOCUMENTATION:
-				return basicGetDocumentation() != null;
-			case CorePackage.DOCUMENT_CATALOG__DOCUMENTS:
-				return !getDocuments().isEmpty();
+			case CorePackage.DOCUMENT_CATALOG__ROLES:
+				return !getRoles().isEmpty();
+			case CorePackage.DOCUMENT_CATALOG__OCCUPANCIES:
+				return !getOccupancies().isEmpty();
+			case CorePackage.DOCUMENT_CATALOG__ACCESS_CONTROL:
+				return !getAccessControl().isEmpty();
 		}
 		return super.eIsSet(featureID);
 	}
@@ -440,22 +215,21 @@ public class DocumentCatalogImpl extends MinimalEObjectImpl.Container implements
 	 */
 	@Override
 	public int eBaseStructuralFeatureID(int derivedFeatureID, Class<?> baseClass) {
-		if (baseClass == Named.class) {
+		if (baseClass == Undergoer.class) {
 			switch (derivedFeatureID) {
-				case CorePackage.DOCUMENT_CATALOG__NAME: return CorePackage.NAMED__NAME;
+				case CorePackage.DOCUMENT_CATALOG__ROLES: return RolePackage.UNDERGOER__ROLES;
 				default: return -1;
 			}
 		}
-		if (baseClass == Marked.class) {
+		if (baseClass == Situated.class) {
 			switch (derivedFeatureID) {
-				case CorePackage.DOCUMENT_CATALOG__MARKERS: return CorePackage.MARKED__MARKERS;
+				case CorePackage.DOCUMENT_CATALOG__OCCUPANCIES: return OccupancyPackage.SITUATED__OCCUPANCIES;
 				default: return -1;
 			}
 		}
-		if (baseClass == Documented.class) {
+		if (baseClass == AccessControlled.class) {
 			switch (derivedFeatureID) {
-				case CorePackage.DOCUMENT_CATALOG__DOCUMENTATION: return CorePackage.DOCUMENTED__DOCUMENTATION;
-				case CorePackage.DOCUMENT_CATALOG__DOCUMENTS: return CorePackage.DOCUMENTED__DOCUMENTS;
+				case CorePackage.DOCUMENT_CATALOG__ACCESS_CONTROL: return IamPackage.ACCESS_CONTROLLED__ACCESS_CONTROL;
 				default: return -1;
 			}
 		}
@@ -469,76 +243,25 @@ public class DocumentCatalogImpl extends MinimalEObjectImpl.Container implements
 	 */
 	@Override
 	public int eDerivedStructuralFeatureID(int baseFeatureID, Class<?> baseClass) {
-		if (baseClass == Named.class) {
+		if (baseClass == Undergoer.class) {
 			switch (baseFeatureID) {
-				case CorePackage.NAMED__NAME: return CorePackage.DOCUMENT_CATALOG__NAME;
+				case RolePackage.UNDERGOER__ROLES: return CorePackage.DOCUMENT_CATALOG__ROLES;
 				default: return -1;
 			}
 		}
-		if (baseClass == Marked.class) {
+		if (baseClass == Situated.class) {
 			switch (baseFeatureID) {
-				case CorePackage.MARKED__MARKERS: return CorePackage.DOCUMENT_CATALOG__MARKERS;
+				case OccupancyPackage.SITUATED__OCCUPANCIES: return CorePackage.DOCUMENT_CATALOG__OCCUPANCIES;
 				default: return -1;
 			}
 		}
-		if (baseClass == Documented.class) {
+		if (baseClass == AccessControlled.class) {
 			switch (baseFeatureID) {
-				case CorePackage.DOCUMENTED__DOCUMENTATION: return CorePackage.DOCUMENT_CATALOG__DOCUMENTATION;
-				case CorePackage.DOCUMENTED__DOCUMENTS: return CorePackage.DOCUMENT_CATALOG__DOCUMENTS;
+				case IamPackage.ACCESS_CONTROLLED__ACCESS_CONTROL: return CorePackage.DOCUMENT_CATALOG__ACCESS_CONTROL;
 				default: return -1;
 			}
 		}
 		return super.eDerivedStructuralFeatureID(baseFeatureID, baseClass);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	@Override
-	public int eDerivedOperationID(int baseOperationID, Class<?> baseClass) {
-		if (baseClass == Named.class) {
-			switch (baseOperationID) {
-				default: return -1;
-			}
-		}
-		if (baseClass == Marked.class) {
-			switch (baseOperationID) {
-				default: return -1;
-			}
-		}
-		if (baseClass == Documented.class) {
-			switch (baseOperationID) {
-				case CorePackage.DOCUMENTED___GET_DOCUMENTATION_TEXT: return CorePackage.DOCUMENT_CATALOG___GET_DOCUMENTATION_TEXT;
-				case CorePackage.DOCUMENTED___SET_DOCUMENTATION__STRING: return CorePackage.DOCUMENT_CATALOG___SET_DOCUMENTATION__STRING;
-				default: return -1;
-			}
-		}
-		return super.eDerivedOperationID(baseOperationID, baseClass);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	@Override
-	@SuppressWarnings("unchecked")
-	public Object eInvoke(int operationID, EList<?> arguments) throws InvocationTargetException {
-		switch (operationID) {
-			case CorePackage.DOCUMENT_CATALOG___GET_DOCUMENTATION_TEXT:
-				return getDocumentationText();
-			case CorePackage.DOCUMENT_CATALOG___SET_DOCUMENTATION__STRING:
-				setDocumentation((String)arguments.get(0));
-				return null;
-			case CorePackage.DOCUMENT_CATALOG___COLLECT__OBJECT_EREFERENCE_ELIST:
-				collect(arguments.get(0), (EReference)arguments.get(1), (EList<EObject>)arguments.get(2));
-				return null;
-			case CorePackage.DOCUMENT_CATALOG___GET_REFERRERS__EREFERENCE:
-				return getReferrers((EReference)arguments.get(0));
-		}
-		return super.eInvoke(operationID, arguments);
 	}
 
 } //DocumentCatalogImpl

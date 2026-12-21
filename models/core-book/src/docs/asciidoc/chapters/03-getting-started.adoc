@@ -23,7 +23,7 @@ Import it in `dependencyManagement`, and depend on the module without a version:
 In a named Java module, add `requires org.nasdanika.sdk.runtime.models.core`.
 The module needs EMF, `java.scripting` and nothing else.
 
-It provides its thirteen packages as services, so a resource set of the runtime, made with `NasdanikaResourceSet.createAndConfigure()` of the `common` module, knows them without any registration.
+It provides its fourteen packages as services, so a resource set of the runtime, made with `NasdanikaResourceSet.createAndConfigure()` of the `common` module, knows them without any registration.
 A plain EMF resource set knows a package as soon as something has used it, for example `KindPackage.eINSTANCE`.
 
 === Extending them

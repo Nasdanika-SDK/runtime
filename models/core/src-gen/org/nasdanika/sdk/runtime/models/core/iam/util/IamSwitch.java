@@ -7,20 +7,17 @@ import org.eclipse.emf.ecore.EPackage;
 
 import org.eclipse.emf.ecore.util.Switch;
 
-import org.nasdanika.sdk.runtime.models.core.AbstractDocument;
-import org.nasdanika.sdk.runtime.models.core.Documented;
-import org.nasdanika.sdk.runtime.models.core.Marked;
-import org.nasdanika.sdk.runtime.models.core.ModelElement;
-import org.nasdanika.sdk.runtime.models.core.Named;
-import org.nasdanika.sdk.runtime.models.core.NamedElement;
-import org.nasdanika.sdk.runtime.models.core.Referrable;
-import org.nasdanika.sdk.runtime.models.core.StringIdentity;
+import org.nasdanika.sdk.runtime.models.core.base.Documented;
+import org.nasdanika.sdk.runtime.models.core.base.Marked;
+import org.nasdanika.sdk.runtime.models.core.base.ModelElement;
+import org.nasdanika.sdk.runtime.models.core.base.Named;
+import org.nasdanika.sdk.runtime.models.core.base.NamedElement;
+import org.nasdanika.sdk.runtime.models.core.base.Referrable;
+import org.nasdanika.sdk.runtime.models.core.base.StringIdentity;
 
 import org.nasdanika.sdk.runtime.models.core.iam.*;
 
 import org.nasdanika.sdk.runtime.models.core.occupancy.Situated;
-
-import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
 
 /**
  * <!-- begin-user-doc -->
@@ -213,37 +210,6 @@ public class IamSwitch<T> extends Switch<T> {
 				if (result == null) result = defaultCase(theEObject);
 				return result;
 			}
-			case IamPackage.TEXT_DOCUMENT: {
-				TextDocument textDocument = (TextDocument)theEObject;
-				T result = caseTextDocument(textDocument);
-				if (result == null) result = caseRole_TextDocument(textDocument);
-				if (result == null) result = caseAccessControlled(textDocument);
-				if (result == null) result = caseCore_TextDocument(textDocument);
-				if (result == null) result = caseUndergoer(textDocument);
-				if (result == null) result = caseAbstractDocument(textDocument);
-				if (result == null) result = caseStringIdentity(textDocument);
-				if (result == null) result = caseNamed(textDocument);
-				if (result == null) result = caseMarked(textDocument);
-				if (result == null) result = caseReferrable(textDocument);
-				if (result == null) result = defaultCase(theEObject);
-				return result;
-			}
-			case IamPackage.DOCUMENT_CATALOG: {
-				DocumentCatalog documentCatalog = (DocumentCatalog)theEObject;
-				T result = caseDocumentCatalog(documentCatalog);
-				if (result == null) result = caseRole_DocumentCatalog(documentCatalog);
-				if (result == null) result = caseAccessControlled(documentCatalog);
-				if (result == null) result = caseCore_DocumentCatalog(documentCatalog);
-				if (result == null) result = caseUndergoer(documentCatalog);
-				if (result == null) result = caseAbstractDocument(documentCatalog);
-				if (result == null) result = caseDocumented(documentCatalog);
-				if (result == null) result = caseStringIdentity(documentCatalog);
-				if (result == null) result = caseNamed(documentCatalog);
-				if (result == null) result = caseMarked(documentCatalog);
-				if (result == null) result = caseReferrable(documentCatalog);
-				if (result == null) result = defaultCase(theEObject);
-				return result;
-			}
 			default: return defaultCase(theEObject);
 		}
 	}
@@ -414,36 +380,6 @@ public class IamSwitch<T> extends Switch<T> {
 	}
 
 	/**
-	 * Returns the result of interpreting the object as an instance of '<em>Text Document</em>'.
-	 * <!-- begin-user-doc -->
-	 * This implementation returns null;
-	 * returning a non-null result will terminate the switch.
-	 * <!-- end-user-doc -->
-	 * @param object the target of the switch.
-	 * @return the result of interpreting the object as an instance of '<em>Text Document</em>'.
-	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-	 * @generated
-	 */
-	public T caseTextDocument(TextDocument object) {
-		return null;
-	}
-
-	/**
-	 * Returns the result of interpreting the object as an instance of '<em>Document Catalog</em>'.
-	 * <!-- begin-user-doc -->
-	 * This implementation returns null;
-	 * returning a non-null result will terminate the switch.
-	 * <!-- end-user-doc -->
-	 * @param object the target of the switch.
-	 * @return the result of interpreting the object as an instance of '<em>Document Catalog</em>'.
-	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-	 * @generated
-	 */
-	public T caseDocumentCatalog(DocumentCatalog object) {
-		return null;
-	}
-
-	/**
 	 * Returns the result of interpreting the object as an instance of '<em>Referrable</em>'.
 	 * <!-- begin-user-doc -->
 	 * This implementation returns null;
@@ -560,96 +496,6 @@ public class IamSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseNamedElement(NamedElement object) {
-		return null;
-	}
-
-	/**
-	 * Returns the result of interpreting the object as an instance of '<em>Abstract Document</em>'.
-	 * <!-- begin-user-doc -->
-	 * This implementation returns null;
-	 * returning a non-null result will terminate the switch.
-	 * <!-- end-user-doc -->
-	 * @param object the target of the switch.
-	 * @return the result of interpreting the object as an instance of '<em>Abstract Document</em>'.
-	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-	 * @generated
-	 */
-	public T caseAbstractDocument(AbstractDocument object) {
-		return null;
-	}
-
-	/**
-	 * Returns the result of interpreting the object as an instance of '<em>Text Document</em>'.
-	 * <!-- begin-user-doc -->
-	 * This implementation returns null;
-	 * returning a non-null result will terminate the switch.
-	 * <!-- end-user-doc -->
-	 * @param object the target of the switch.
-	 * @return the result of interpreting the object as an instance of '<em>Text Document</em>'.
-	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-	 * @generated
-	 */
-	public T caseCore_TextDocument(org.nasdanika.sdk.runtime.models.core.TextDocument object) {
-		return null;
-	}
-
-	/**
-	 * Returns the result of interpreting the object as an instance of '<em>Undergoer</em>'.
-	 * <!-- begin-user-doc -->
-	 * This implementation returns null;
-	 * returning a non-null result will terminate the switch.
-	 * <!-- end-user-doc -->
-	 * @param object the target of the switch.
-	 * @return the result of interpreting the object as an instance of '<em>Undergoer</em>'.
-	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-	 * @generated
-	 */
-	public T caseUndergoer(Undergoer object) {
-		return null;
-	}
-
-	/**
-	 * Returns the result of interpreting the object as an instance of '<em>Text Document</em>'.
-	 * <!-- begin-user-doc -->
-	 * This implementation returns null;
-	 * returning a non-null result will terminate the switch.
-	 * <!-- end-user-doc -->
-	 * @param object the target of the switch.
-	 * @return the result of interpreting the object as an instance of '<em>Text Document</em>'.
-	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-	 * @generated
-	 */
-	public T caseRole_TextDocument(org.nasdanika.sdk.runtime.models.core.role.TextDocument object) {
-		return null;
-	}
-
-	/**
-	 * Returns the result of interpreting the object as an instance of '<em>Document Catalog</em>'.
-	 * <!-- begin-user-doc -->
-	 * This implementation returns null;
-	 * returning a non-null result will terminate the switch.
-	 * <!-- end-user-doc -->
-	 * @param object the target of the switch.
-	 * @return the result of interpreting the object as an instance of '<em>Document Catalog</em>'.
-	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-	 * @generated
-	 */
-	public T caseCore_DocumentCatalog(org.nasdanika.sdk.runtime.models.core.DocumentCatalog object) {
-		return null;
-	}
-
-	/**
-	 * Returns the result of interpreting the object as an instance of '<em>Document Catalog</em>'.
-	 * <!-- begin-user-doc -->
-	 * This implementation returns null;
-	 * returning a non-null result will terminate the switch.
-	 * <!-- end-user-doc -->
-	 * @param object the target of the switch.
-	 * @return the result of interpreting the object as an instance of '<em>Document Catalog</em>'.
-	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-	 * @generated
-	 */
-	public T caseRole_DocumentCatalog(org.nasdanika.sdk.runtime.models.core.role.DocumentCatalog object) {
 		return null;
 	}
 

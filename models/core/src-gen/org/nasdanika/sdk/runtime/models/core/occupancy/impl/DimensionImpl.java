@@ -13,7 +13,7 @@ import org.eclipse.emf.ecore.InternalEObject;
 
 import org.eclipse.emf.ecore.util.InternalEList;
 
-import org.nasdanika.sdk.runtime.models.core.Evaluator;
+import org.nasdanika.sdk.runtime.models.core.base.Evaluator;
 
 import org.nasdanika.sdk.runtime.models.core.occupancy.Dimension;
 import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyPackage;

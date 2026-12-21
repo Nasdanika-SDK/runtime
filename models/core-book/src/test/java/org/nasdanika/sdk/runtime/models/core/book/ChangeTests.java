@@ -19,8 +19,8 @@ import org.example.policy.Policy;
 import org.example.policy.Rule;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-import org.nasdanika.sdk.runtime.models.core.CoreFactory;
-import org.nasdanika.sdk.runtime.models.core.ScriptEvaluator;
+import org.nasdanika.sdk.runtime.models.core.base.BaseFactory;
+import org.nasdanika.sdk.runtime.models.core.base.ScriptEvaluator;
 import org.nasdanika.sdk.runtime.models.core.change.ChangeFactory;
 import org.nasdanika.sdk.runtime.models.core.change.ChangeMode;
 import org.nasdanika.sdk.runtime.models.core.change.SetChange;
@@ -52,7 +52,7 @@ class ChangeTests {
 	@Test
 	void aChangeIsAPlanUntilItIsApplied() {
 		// tag::change[]
-		ScriptEvaluator shortest = CoreFactory.eINSTANCE.createScriptEvaluator();
+		ScriptEvaluator shortest = BaseFactory.eINSTANCE.createScriptEvaluator();
 		shortest.setLanguage("groovy");
 		shortest.setScript("host.rules.findAll { it.retention == 'P1Y' }");
 

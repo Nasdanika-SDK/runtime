@@ -7,7 +7,7 @@ import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 import org.nasdanika.sdk.runtime.models.core.iam.IamPackage;
 
@@ -79,7 +79,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int KEY__ID = CorePackage.MODEL_ELEMENT__ID;
+	int KEY__ID = BasePackage.MODEL_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -88,7 +88,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int KEY__DOCUMENTATION = CorePackage.MODEL_ELEMENT__DOCUMENTATION;
+	int KEY__DOCUMENTATION = BasePackage.MODEL_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -97,7 +97,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int KEY__DOCUMENTS = CorePackage.MODEL_ELEMENT__DOCUMENTS;
+	int KEY__DOCUMENTS = BasePackage.MODEL_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -106,7 +106,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int KEY__MARKERS = CorePackage.MODEL_ELEMENT__MARKERS;
+	int KEY__MARKERS = BasePackage.MODEL_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -115,7 +115,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int KEY__ICON = CorePackage.MODEL_ELEMENT__ICON;
+	int KEY__ICON = BasePackage.MODEL_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -124,7 +124,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int KEY__URIS = CorePackage.MODEL_ELEMENT__URIS;
+	int KEY__URIS = BasePackage.MODEL_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Algorithm</b></em>' attribute.
@@ -133,7 +133,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int KEY__ALGORITHM = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
+	int KEY__ALGORITHM = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The feature id for the '<em><b>Fingerprint</b></em>' attribute.
@@ -142,7 +142,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int KEY__FINGERPRINT = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
+	int KEY__FINGERPRINT = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The feature id for the '<em><b>Material</b></em>' attribute.
@@ -151,7 +151,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int KEY__MATERIAL = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 2;
+	int KEY__MATERIAL = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 2;
 
 	/**
 	 * The feature id for the '<em><b>Location</b></em>' attribute.
@@ -160,7 +160,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int KEY__LOCATION = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 3;
+	int KEY__LOCATION = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 3;
 
 	/**
 	 * The feature id for the '<em><b>Subject</b></em>' reference.
@@ -169,7 +169,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int KEY__SUBJECT = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 4;
+	int KEY__SUBJECT = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 4;
 
 	/**
 	 * The feature id for the '<em><b>Expires</b></em>' attribute.
@@ -178,7 +178,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int KEY__EXPIRES = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 5;
+	int KEY__EXPIRES = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 5;
 
 	/**
 	 * The feature id for the '<em><b>Revoked</b></em>' attribute.
@@ -187,7 +187,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int KEY__REVOKED = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 6;
+	int KEY__REVOKED = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 6;
 
 	/**
 	 * The number of structural features of the '<em>Key</em>' class.
@@ -196,7 +196,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int KEY_FEATURE_COUNT = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 7;
+	int KEY_FEATURE_COUNT = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 7;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -205,7 +205,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int KEY___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int KEY___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -214,7 +214,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int KEY___GET_REFERRERS__EREFERENCE = CorePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int KEY___GET_REFERRERS__EREFERENCE = BasePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -223,7 +223,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int KEY___GET_DOCUMENTATION_TEXT = CorePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int KEY___GET_DOCUMENTATION_TEXT = BasePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -232,7 +232,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int KEY___SET_DOCUMENTATION__STRING = CorePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+	int KEY___SET_DOCUMENTATION__STRING = BasePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Key</em>' class.
@@ -241,7 +241,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int KEY_OPERATION_COUNT = CorePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
+	int KEY_OPERATION_COUNT = BasePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.seal.impl.KeyringImpl <em>Keyring</em>}' class.
@@ -260,7 +260,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int KEYRING__ID = CorePackage.MODEL_ELEMENT__ID;
+	int KEYRING__ID = BasePackage.MODEL_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -269,7 +269,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int KEYRING__DOCUMENTATION = CorePackage.MODEL_ELEMENT__DOCUMENTATION;
+	int KEYRING__DOCUMENTATION = BasePackage.MODEL_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -278,7 +278,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int KEYRING__DOCUMENTS = CorePackage.MODEL_ELEMENT__DOCUMENTS;
+	int KEYRING__DOCUMENTS = BasePackage.MODEL_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -287,7 +287,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int KEYRING__MARKERS = CorePackage.MODEL_ELEMENT__MARKERS;
+	int KEYRING__MARKERS = BasePackage.MODEL_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -296,7 +296,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int KEYRING__ICON = CorePackage.MODEL_ELEMENT__ICON;
+	int KEYRING__ICON = BasePackage.MODEL_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -305,7 +305,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int KEYRING__URIS = CorePackage.MODEL_ELEMENT__URIS;
+	int KEYRING__URIS = BasePackage.MODEL_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Keys</b></em>' containment reference list.
@@ -314,7 +314,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int KEYRING__KEYS = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
+	int KEYRING__KEYS = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The number of structural features of the '<em>Keyring</em>' class.
@@ -323,7 +323,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int KEYRING_FEATURE_COUNT = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
+	int KEYRING_FEATURE_COUNT = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -332,7 +332,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int KEYRING___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int KEYRING___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -341,7 +341,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int KEYRING___GET_REFERRERS__EREFERENCE = CorePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int KEYRING___GET_REFERRERS__EREFERENCE = BasePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -350,7 +350,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int KEYRING___GET_DOCUMENTATION_TEXT = CorePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int KEYRING___GET_DOCUMENTATION_TEXT = BasePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -359,7 +359,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int KEYRING___SET_DOCUMENTATION__STRING = CorePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+	int KEYRING___SET_DOCUMENTATION__STRING = BasePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Keyring</em>' class.
@@ -368,7 +368,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int KEYRING_OPERATION_COUNT = CorePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
+	int KEYRING_OPERATION_COUNT = BasePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.seal.impl.WrappedKeyImpl <em>Wrapped Key</em>}' class.
@@ -433,7 +433,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENCRYPTED_VALUE__ID = CorePackage.MODEL_ELEMENT__ID;
+	int ENCRYPTED_VALUE__ID = BasePackage.MODEL_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -442,7 +442,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENCRYPTED_VALUE__DOCUMENTATION = CorePackage.MODEL_ELEMENT__DOCUMENTATION;
+	int ENCRYPTED_VALUE__DOCUMENTATION = BasePackage.MODEL_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -451,7 +451,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENCRYPTED_VALUE__DOCUMENTS = CorePackage.MODEL_ELEMENT__DOCUMENTS;
+	int ENCRYPTED_VALUE__DOCUMENTS = BasePackage.MODEL_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -460,7 +460,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENCRYPTED_VALUE__MARKERS = CorePackage.MODEL_ELEMENT__MARKERS;
+	int ENCRYPTED_VALUE__MARKERS = BasePackage.MODEL_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -469,7 +469,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENCRYPTED_VALUE__ICON = CorePackage.MODEL_ELEMENT__ICON;
+	int ENCRYPTED_VALUE__ICON = BasePackage.MODEL_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -478,7 +478,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENCRYPTED_VALUE__URIS = CorePackage.MODEL_ELEMENT__URIS;
+	int ENCRYPTED_VALUE__URIS = BasePackage.MODEL_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Algorithm</b></em>' attribute.
@@ -487,7 +487,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENCRYPTED_VALUE__ALGORITHM = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
+	int ENCRYPTED_VALUE__ALGORITHM = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The feature id for the '<em><b>Ciphertext</b></em>' attribute.
@@ -496,7 +496,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENCRYPTED_VALUE__CIPHERTEXT = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
+	int ENCRYPTED_VALUE__CIPHERTEXT = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The feature id for the '<em><b>Recipients</b></em>' containment reference list.
@@ -505,7 +505,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENCRYPTED_VALUE__RECIPIENTS = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 2;
+	int ENCRYPTED_VALUE__RECIPIENTS = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 2;
 
 	/**
 	 * The number of structural features of the '<em>Encrypted Value</em>' class.
@@ -514,7 +514,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENCRYPTED_VALUE_FEATURE_COUNT = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 3;
+	int ENCRYPTED_VALUE_FEATURE_COUNT = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 3;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -523,7 +523,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENCRYPTED_VALUE___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int ENCRYPTED_VALUE___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -532,7 +532,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENCRYPTED_VALUE___GET_REFERRERS__EREFERENCE = CorePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int ENCRYPTED_VALUE___GET_REFERRERS__EREFERENCE = BasePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -541,7 +541,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENCRYPTED_VALUE___GET_DOCUMENTATION_TEXT = CorePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int ENCRYPTED_VALUE___GET_DOCUMENTATION_TEXT = BasePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -550,7 +550,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENCRYPTED_VALUE___SET_DOCUMENTATION__STRING = CorePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+	int ENCRYPTED_VALUE___SET_DOCUMENTATION__STRING = BasePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Encrypted Value</em>' class.
@@ -559,7 +559,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENCRYPTED_VALUE_OPERATION_COUNT = CorePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
+	int ENCRYPTED_VALUE_OPERATION_COUNT = BasePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.seal.impl.EncryptedFeatureImpl <em>Encrypted Feature</em>}' class.
@@ -578,7 +578,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENCRYPTED_FEATURE__ID = CorePackage.MODEL_ELEMENT__ID;
+	int ENCRYPTED_FEATURE__ID = BasePackage.MODEL_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -587,7 +587,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENCRYPTED_FEATURE__DOCUMENTATION = CorePackage.MODEL_ELEMENT__DOCUMENTATION;
+	int ENCRYPTED_FEATURE__DOCUMENTATION = BasePackage.MODEL_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -596,7 +596,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENCRYPTED_FEATURE__DOCUMENTS = CorePackage.MODEL_ELEMENT__DOCUMENTS;
+	int ENCRYPTED_FEATURE__DOCUMENTS = BasePackage.MODEL_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -605,7 +605,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENCRYPTED_FEATURE__MARKERS = CorePackage.MODEL_ELEMENT__MARKERS;
+	int ENCRYPTED_FEATURE__MARKERS = BasePackage.MODEL_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -614,7 +614,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENCRYPTED_FEATURE__ICON = CorePackage.MODEL_ELEMENT__ICON;
+	int ENCRYPTED_FEATURE__ICON = BasePackage.MODEL_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -623,7 +623,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENCRYPTED_FEATURE__URIS = CorePackage.MODEL_ELEMENT__URIS;
+	int ENCRYPTED_FEATURE__URIS = BasePackage.MODEL_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Feature</b></em>' attribute.
@@ -632,7 +632,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENCRYPTED_FEATURE__FEATURE = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
+	int ENCRYPTED_FEATURE__FEATURE = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The feature id for the '<em><b>Value</b></em>' containment reference.
@@ -641,7 +641,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENCRYPTED_FEATURE__VALUE = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
+	int ENCRYPTED_FEATURE__VALUE = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The feature id for the '<em><b>Bundled</b></em>' attribute.
@@ -650,7 +650,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENCRYPTED_FEATURE__BUNDLED = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 2;
+	int ENCRYPTED_FEATURE__BUNDLED = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 2;
 
 	/**
 	 * The number of structural features of the '<em>Encrypted Feature</em>' class.
@@ -659,7 +659,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENCRYPTED_FEATURE_FEATURE_COUNT = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 3;
+	int ENCRYPTED_FEATURE_FEATURE_COUNT = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 3;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -668,7 +668,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENCRYPTED_FEATURE___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int ENCRYPTED_FEATURE___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -677,7 +677,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENCRYPTED_FEATURE___GET_REFERRERS__EREFERENCE = CorePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int ENCRYPTED_FEATURE___GET_REFERRERS__EREFERENCE = BasePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -686,7 +686,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENCRYPTED_FEATURE___GET_DOCUMENTATION_TEXT = CorePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int ENCRYPTED_FEATURE___GET_DOCUMENTATION_TEXT = BasePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -695,7 +695,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENCRYPTED_FEATURE___SET_DOCUMENTATION__STRING = CorePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+	int ENCRYPTED_FEATURE___SET_DOCUMENTATION__STRING = BasePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Encrypted Feature</em>' class.
@@ -704,7 +704,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENCRYPTED_FEATURE_OPERATION_COUNT = CorePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
+	int ENCRYPTED_FEATURE_OPERATION_COUNT = BasePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.seal.impl.VariantFeatureImpl <em>Variant Feature</em>}' class.
@@ -723,7 +723,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VARIANT_FEATURE__ID = CorePackage.MODEL_ELEMENT__ID;
+	int VARIANT_FEATURE__ID = BasePackage.MODEL_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -732,7 +732,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VARIANT_FEATURE__DOCUMENTATION = CorePackage.MODEL_ELEMENT__DOCUMENTATION;
+	int VARIANT_FEATURE__DOCUMENTATION = BasePackage.MODEL_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -741,7 +741,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VARIANT_FEATURE__DOCUMENTS = CorePackage.MODEL_ELEMENT__DOCUMENTS;
+	int VARIANT_FEATURE__DOCUMENTS = BasePackage.MODEL_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -750,7 +750,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VARIANT_FEATURE__MARKERS = CorePackage.MODEL_ELEMENT__MARKERS;
+	int VARIANT_FEATURE__MARKERS = BasePackage.MODEL_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -759,7 +759,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VARIANT_FEATURE__ICON = CorePackage.MODEL_ELEMENT__ICON;
+	int VARIANT_FEATURE__ICON = BasePackage.MODEL_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -768,7 +768,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VARIANT_FEATURE__URIS = CorePackage.MODEL_ELEMENT__URIS;
+	int VARIANT_FEATURE__URIS = BasePackage.MODEL_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Feature</b></em>' attribute.
@@ -777,7 +777,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VARIANT_FEATURE__FEATURE = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
+	int VARIANT_FEATURE__FEATURE = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The feature id for the '<em><b>Variants</b></em>' containment reference list.
@@ -786,7 +786,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VARIANT_FEATURE__VARIANTS = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
+	int VARIANT_FEATURE__VARIANTS = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The number of structural features of the '<em>Variant Feature</em>' class.
@@ -795,7 +795,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VARIANT_FEATURE_FEATURE_COUNT = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 2;
+	int VARIANT_FEATURE_FEATURE_COUNT = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 2;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -804,7 +804,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VARIANT_FEATURE___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int VARIANT_FEATURE___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -813,7 +813,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VARIANT_FEATURE___GET_REFERRERS__EREFERENCE = CorePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int VARIANT_FEATURE___GET_REFERRERS__EREFERENCE = BasePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -822,7 +822,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VARIANT_FEATURE___GET_DOCUMENTATION_TEXT = CorePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int VARIANT_FEATURE___GET_DOCUMENTATION_TEXT = BasePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -831,7 +831,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VARIANT_FEATURE___SET_DOCUMENTATION__STRING = CorePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+	int VARIANT_FEATURE___SET_DOCUMENTATION__STRING = BasePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Variant Feature</em>' class.
@@ -840,7 +840,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VARIANT_FEATURE_OPERATION_COUNT = CorePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
+	int VARIANT_FEATURE_OPERATION_COUNT = BasePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.seal.impl.VariantImpl <em>Variant</em>}' class.
@@ -859,7 +859,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VARIANT__ID = CorePackage.MODEL_ELEMENT__ID;
+	int VARIANT__ID = BasePackage.MODEL_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -868,7 +868,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VARIANT__DOCUMENTATION = CorePackage.MODEL_ELEMENT__DOCUMENTATION;
+	int VARIANT__DOCUMENTATION = BasePackage.MODEL_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -877,7 +877,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VARIANT__DOCUMENTS = CorePackage.MODEL_ELEMENT__DOCUMENTS;
+	int VARIANT__DOCUMENTS = BasePackage.MODEL_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -886,7 +886,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VARIANT__MARKERS = CorePackage.MODEL_ELEMENT__MARKERS;
+	int VARIANT__MARKERS = BasePackage.MODEL_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -895,7 +895,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VARIANT__ICON = CorePackage.MODEL_ELEMENT__ICON;
+	int VARIANT__ICON = BasePackage.MODEL_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -904,7 +904,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VARIANT__URIS = CorePackage.MODEL_ELEMENT__URIS;
+	int VARIANT__URIS = BasePackage.MODEL_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Subjects</b></em>' reference list.
@@ -913,7 +913,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VARIANT__SUBJECTS = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
+	int VARIANT__SUBJECTS = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The feature id for the '<em><b>Condition</b></em>' attribute.
@@ -922,7 +922,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VARIANT__CONDITION = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
+	int VARIANT__CONDITION = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The feature id for the '<em><b>Value</b></em>' attribute.
@@ -931,7 +931,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VARIANT__VALUE = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 2;
+	int VARIANT__VALUE = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 2;
 
 	/**
 	 * The feature id for the '<em><b>Encrypted</b></em>' containment reference.
@@ -940,7 +940,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VARIANT__ENCRYPTED = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 3;
+	int VARIANT__ENCRYPTED = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 3;
 
 	/**
 	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
@@ -949,7 +949,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VARIANT__SIGNATURES = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 4;
+	int VARIANT__SIGNATURES = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 4;
 
 	/**
 	 * The number of structural features of the '<em>Variant</em>' class.
@@ -958,7 +958,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VARIANT_FEATURE_COUNT = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 5;
+	int VARIANT_FEATURE_COUNT = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 5;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -967,7 +967,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VARIANT___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int VARIANT___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -976,7 +976,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VARIANT___GET_REFERRERS__EREFERENCE = CorePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int VARIANT___GET_REFERRERS__EREFERENCE = BasePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -985,7 +985,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VARIANT___GET_DOCUMENTATION_TEXT = CorePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int VARIANT___GET_DOCUMENTATION_TEXT = BasePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -994,7 +994,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VARIANT___SET_DOCUMENTATION__STRING = CorePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+	int VARIANT___SET_DOCUMENTATION__STRING = BasePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Variant</em>' class.
@@ -1003,7 +1003,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VARIANT_OPERATION_COUNT = CorePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
+	int VARIANT_OPERATION_COUNT = BasePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.seal.impl.AuthorImpl <em>Author</em>}' class.
@@ -1077,7 +1077,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SIGNATURE__ID = CorePackage.MODEL_ELEMENT__ID;
+	int SIGNATURE__ID = BasePackage.MODEL_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -1086,7 +1086,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SIGNATURE__DOCUMENTATION = CorePackage.MODEL_ELEMENT__DOCUMENTATION;
+	int SIGNATURE__DOCUMENTATION = BasePackage.MODEL_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -1095,7 +1095,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SIGNATURE__DOCUMENTS = CorePackage.MODEL_ELEMENT__DOCUMENTS;
+	int SIGNATURE__DOCUMENTS = BasePackage.MODEL_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1104,7 +1104,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SIGNATURE__MARKERS = CorePackage.MODEL_ELEMENT__MARKERS;
+	int SIGNATURE__MARKERS = BasePackage.MODEL_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -1113,7 +1113,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SIGNATURE__ICON = CorePackage.MODEL_ELEMENT__ICON;
+	int SIGNATURE__ICON = BasePackage.MODEL_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -1122,7 +1122,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SIGNATURE__URIS = CorePackage.MODEL_ELEMENT__URIS;
+	int SIGNATURE__URIS = BasePackage.MODEL_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Algorithm</b></em>' attribute.
@@ -1131,7 +1131,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SIGNATURE__ALGORITHM = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
+	int SIGNATURE__ALGORITHM = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The feature id for the '<em><b>Canonicalization</b></em>' attribute.
@@ -1140,7 +1140,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SIGNATURE__CANONICALIZATION = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
+	int SIGNATURE__CANONICALIZATION = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The feature id for the '<em><b>Value</b></em>' attribute.
@@ -1149,7 +1149,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SIGNATURE__VALUE = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 2;
+	int SIGNATURE__VALUE = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 2;
 
 	/**
 	 * The feature id for the '<em><b>Timestamp</b></em>' attribute.
@@ -1158,7 +1158,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SIGNATURE__TIMESTAMP = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 3;
+	int SIGNATURE__TIMESTAMP = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 3;
 
 	/**
 	 * The feature id for the '<em><b>Key</b></em>' reference.
@@ -1167,7 +1167,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SIGNATURE__KEY = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 4;
+	int SIGNATURE__KEY = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 4;
 
 	/**
 	 * The feature id for the '<em><b>Features</b></em>' attribute list.
@@ -1176,7 +1176,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SIGNATURE__FEATURES = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 5;
+	int SIGNATURE__FEATURES = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 5;
 
 	/**
 	 * The feature id for the '<em><b>Comment</b></em>' attribute.
@@ -1185,7 +1185,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SIGNATURE__COMMENT = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 6;
+	int SIGNATURE__COMMENT = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 6;
 
 	/**
 	 * The feature id for the '<em><b>Authors</b></em>' containment reference list.
@@ -1194,7 +1194,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SIGNATURE__AUTHORS = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 7;
+	int SIGNATURE__AUTHORS = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 7;
 
 	/**
 	 * The number of structural features of the '<em>Signature</em>' class.
@@ -1203,7 +1203,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SIGNATURE_FEATURE_COUNT = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 8;
+	int SIGNATURE_FEATURE_COUNT = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 8;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -1212,7 +1212,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SIGNATURE___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int SIGNATURE___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -1221,7 +1221,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SIGNATURE___GET_REFERRERS__EREFERENCE = CorePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int SIGNATURE___GET_REFERRERS__EREFERENCE = BasePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -1230,7 +1230,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SIGNATURE___GET_DOCUMENTATION_TEXT = CorePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int SIGNATURE___GET_DOCUMENTATION_TEXT = BasePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -1239,7 +1239,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SIGNATURE___SET_DOCUMENTATION__STRING = CorePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+	int SIGNATURE___SET_DOCUMENTATION__STRING = BasePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Signature</em>' class.
@@ -1248,7 +1248,7 @@ public interface SealPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SIGNATURE_OPERATION_COUNT = CorePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
+	int SIGNATURE_OPERATION_COUNT = BasePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.seal.impl.SealedElementImpl <em>Sealed Element</em>}' class.

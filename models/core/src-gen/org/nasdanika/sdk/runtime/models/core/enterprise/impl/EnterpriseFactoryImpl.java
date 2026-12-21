@@ -56,7 +56,6 @@ public class EnterpriseFactoryImpl extends EFactoryImpl implements EnterpriseFac
 	@Override
 	public EObject create(EClass eClass) {
 		switch (eClass.getClassifierID()) {
-			case EnterprisePackage.STAKEHOLDER: return createStakeholder();
 			case EnterprisePackage.CONCERN: return createConcern();
 			case EnterprisePackage.VIEWPOINT: return createViewpoint();
 			case EnterprisePackage.FORMAT: return createFormat();
@@ -71,16 +70,6 @@ public class EnterpriseFactoryImpl extends EFactoryImpl implements EnterpriseFac
 			default:
 				throw new IllegalArgumentException("The class '" + eClass.getName() + "' is not a valid classifier");
 		}
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public Stakeholder createStakeholder() {
-		StakeholderImpl stakeholder = new StakeholderImpl();
-		return stakeholder;
 	}
 
 	/**

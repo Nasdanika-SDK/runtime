@@ -11,7 +11,7 @@ import org.eclipse.emf.ecore.EcorePackage;
 
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 import org.nasdanika.sdk.runtime.models.html.HtmlPackage;
 
@@ -240,7 +240,7 @@ public class BootstrapPackageImpl extends EPackageImpl implements BootstrapPacka
 
 		// Initialize simple dependencies
 		HtmlPackage.eINSTANCE.eClass();
-		CorePackage.eINSTANCE.eClass();
+		BasePackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();
 
 		// Create package meta-data objects

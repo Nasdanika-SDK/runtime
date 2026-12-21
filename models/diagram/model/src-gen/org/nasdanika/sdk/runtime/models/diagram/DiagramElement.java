@@ -6,9 +6,9 @@ import org.eclipse.emf.common.util.EList;
 
 import org.eclipse.emf.ecore.EObject;
 
-import org.nasdanika.sdk.runtime.models.core.Attributed;
-import org.nasdanika.sdk.runtime.models.core.NamedElement;
-import org.nasdanika.sdk.runtime.models.core.StringIdentity;
+import org.nasdanika.sdk.runtime.models.core.base.Attributed;
+import org.nasdanika.sdk.runtime.models.core.base.NamedElement;
+import org.nasdanika.sdk.runtime.models.core.base.StringIdentity;
 
 /**
  * <!-- begin-user-doc -->
@@ -16,7 +16,7 @@ import org.nasdanika.sdk.runtime.models.core.StringIdentity;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- * Attributes, from core's Attributed mixin, are generic string key/value pairs: the carrier for
+ * Attributes, from the base model's Attributed mixin, are generic string key/value pairs: the carrier for
  * annotations, layout options and semantic mappings, and for what a source notation carries and
  * the model does not (same composability technique as the document model).
  * <!-- end-model-doc -->

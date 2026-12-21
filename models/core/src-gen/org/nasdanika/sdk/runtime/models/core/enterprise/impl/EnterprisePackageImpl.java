@@ -10,7 +10,7 @@ import org.eclipse.emf.ecore.EcorePackage;
 
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 import org.nasdanika.sdk.runtime.models.core.enterprise.AbstractView;
 import org.nasdanika.sdk.runtime.models.core.enterprise.Channel;
@@ -181,7 +181,7 @@ public class EnterprisePackageImpl extends EPackageImpl implements EnterprisePac
 		isInited = true;
 
 		// Initialize simple dependencies
-		CorePackage.eINSTANCE.eClass();
+		BasePackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();
 
 		// Create package meta-data objects
@@ -675,7 +675,7 @@ public class EnterprisePackageImpl extends EPackageImpl implements EnterprisePac
 		setNsURI(eNS_URI);
 
 		// Obtain other dependent packages
-		CorePackage theCorePackage = (CorePackage)EPackage.Registry.INSTANCE.getEPackage(CorePackage.eNS_URI);
+		BasePackage theBasePackage = (BasePackage)EPackage.Registry.INSTANCE.getEPackage(BasePackage.eNS_URI);
 		EcorePackage theEcorePackage = (EcorePackage)EPackage.Registry.INSTANCE.getEPackage(EcorePackage.eNS_URI);
 
 		// Create type parameters
@@ -683,24 +683,24 @@ public class EnterprisePackageImpl extends EPackageImpl implements EnterprisePac
 		// Set bounds for type parameters
 
 		// Add supertypes to classes
-		stakeholderEClass.getESuperTypes().add(theCorePackage.getNamedElement());
-		concernEClass.getESuperTypes().add(theCorePackage.getNamedElement());
-		viewpointEClass.getESuperTypes().add(theCorePackage.getNamedElement());
-		formatEClass.getESuperTypes().add(theCorePackage.getNamedElement());
-		channelEClass.getESuperTypes().add(theCorePackage.getNamedElement());
-		representationElementEClass.getESuperTypes().add(theCorePackage.getModelElement());
+		stakeholderEClass.getESuperTypes().add(theBasePackage.getNamedElement());
+		concernEClass.getESuperTypes().add(theBasePackage.getNamedElement());
+		viewpointEClass.getESuperTypes().add(theBasePackage.getNamedElement());
+		formatEClass.getESuperTypes().add(theBasePackage.getNamedElement());
+		channelEClass.getESuperTypes().add(theBasePackage.getNamedElement());
+		representationElementEClass.getESuperTypes().add(theBasePackage.getModelElement());
 		representationEClass.getESuperTypes().add(this.getRepresentationElement());
-		abstractViewEClass.getESuperTypes().add(theCorePackage.getModelElement());
-		viewEClass.getESuperTypes().add(theCorePackage.getNamedElement());
+		abstractViewEClass.getESuperTypes().add(theBasePackage.getModelElement());
+		viewEClass.getESuperTypes().add(theBasePackage.getNamedElement());
 		viewEClass.getESuperTypes().add(this.getAbstractView());
 		viewReferenceEClass.getESuperTypes().add(this.getAbstractView());
-		messageEClass.getESuperTypes().add(theCorePackage.getNamedElement());
-		partEClass.getESuperTypes().add(theCorePackage.getModelElement());
-		deliveryEClass.getESuperTypes().add(theCorePackage.getModelElement());
-		enterpriseCatalogEClass.getESuperTypes().add(theCorePackage.getNamedElement());
+		messageEClass.getESuperTypes().add(theBasePackage.getNamedElement());
+		partEClass.getESuperTypes().add(theBasePackage.getModelElement());
+		deliveryEClass.getESuperTypes().add(theBasePackage.getModelElement());
+		enterpriseCatalogEClass.getESuperTypes().add(theBasePackage.getNamedElement());
 
 		// Initialize classes, features, and operations; add parameters
-		initEClass(stakeholderEClass, Stakeholder.class, "Stakeholder", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+		initEClass(stakeholderEClass, Stakeholder.class, "Stakeholder", IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getStakeholder_Concerns(), this.getConcern(), this.getConcern_Stakeholder(), "concerns", null, 0, -1, Stakeholder.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEReference(getStakeholder_Formats(), this.getFormat(), null, "formats", null, 0, -1, Stakeholder.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEReference(getStakeholder_Channels(), this.getChannel(), null, "channels", null, 0, -1, Stakeholder.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
@@ -789,7 +789,7 @@ public class EnterprisePackageImpl extends EPackageImpl implements EnterprisePac
 		  (stakeholderEClass,
 		   source,
 		   new String[] {
-			   "documentation", "*\nSomeone, or something, with an interest: a customer, an auditor, an operator, an AI agent."
+			   "documentation", "*\nSomeone, or something, with an interest: a customer, an auditor, an operator, an AI agent.\nThe one to create is in the core model, with those who speak for it."
 		   });
 		addAnnotation
 		  (getStakeholder_Formats(),
@@ -825,7 +825,7 @@ public class EnterprisePackageImpl extends EPackageImpl implements EnterprisePac
 		  (formatEClass,
 		   source,
 		   new String[] {
-			   "documentation", "*\nA way of writing a representation down: markdown, asciidoc, html, svg, drawio. The id is the\nstring that docFormat and contentType of the core model already use."
+			   "documentation", "*\nA way of writing a representation down: markdown, asciidoc, html, svg, drawio. The id is the\nstring that the format of a text document in the base model uses."
 		   });
 		addAnnotation
 		  (channelEClass,

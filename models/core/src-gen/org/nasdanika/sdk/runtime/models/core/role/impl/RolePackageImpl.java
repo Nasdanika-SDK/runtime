@@ -10,7 +10,7 @@ import org.eclipse.emf.ecore.EcorePackage;
 
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 import org.nasdanika.sdk.runtime.models.core.change.ChangePackage;
 
@@ -22,12 +22,10 @@ import org.nasdanika.sdk.runtime.models.core.role.AbstractActor;
 import org.nasdanika.sdk.runtime.models.core.role.Actor;
 import org.nasdanika.sdk.runtime.models.core.role.ActorDomain;
 import org.nasdanika.sdk.runtime.models.core.role.ActorReference;
-import org.nasdanika.sdk.runtime.models.core.role.DocumentCatalog;
 import org.nasdanika.sdk.runtime.models.core.role.Role;
 import org.nasdanika.sdk.runtime.models.core.role.RoleAssignment;
 import org.nasdanika.sdk.runtime.models.core.role.RoleFactory;
 import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
-import org.nasdanika.sdk.runtime.models.core.role.TextDocument;
 import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
 
 /**
@@ -87,20 +85,6 @@ public class RolePackageImpl extends EPackageImpl implements RolePackage {
 	private EClass actorReferenceEClass = null;
 
 	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	private EClass textDocumentEClass = null;
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	private EClass documentCatalogEClass = null;
-
-	/**
 	 * Creates an instance of the model <b>Package</b>, registered with
 	 * {@link org.eclipse.emf.ecore.EPackage.Registry EPackage.Registry} by the package
 	 * package URI value.
@@ -147,7 +131,7 @@ public class RolePackageImpl extends EPackageImpl implements RolePackage {
 		isInited = true;
 
 		// Initialize simple dependencies
-		CorePackage.eINSTANCE.eClass();
+		BasePackage.eINSTANCE.eClass();
 		OccupancyPackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();
 		RelatedPackage.eINSTANCE.eClass();
@@ -289,24 +273,6 @@ public class RolePackageImpl extends EPackageImpl implements RolePackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public EClass getTextDocument() {
-		return textDocumentEClass;
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public EClass getDocumentCatalog() {
-		return documentCatalogEClass;
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
 	public RoleFactory getRoleFactory() {
 		return (RoleFactory)getEFactoryInstance();
 	}
@@ -349,10 +315,6 @@ public class RolePackageImpl extends EPackageImpl implements RolePackage {
 
 		actorReferenceEClass = createEClass(ACTOR_REFERENCE);
 		createEReference(actorReferenceEClass, ACTOR_REFERENCE__TARGET);
-
-		textDocumentEClass = createEClass(TEXT_DOCUMENT);
-
-		documentCatalogEClass = createEClass(DOCUMENT_CATALOG);
 	}
 
 	/**
@@ -379,7 +341,7 @@ public class RolePackageImpl extends EPackageImpl implements RolePackage {
 		setNsURI(eNS_URI);
 
 		// Obtain other dependent packages
-		CorePackage theCorePackage = (CorePackage)EPackage.Registry.INSTANCE.getEPackage(CorePackage.eNS_URI);
+		BasePackage theBasePackage = (BasePackage)EPackage.Registry.INSTANCE.getEPackage(BasePackage.eNS_URI);
 		OccupancyPackage theOccupancyPackage = (OccupancyPackage)EPackage.Registry.INSTANCE.getEPackage(OccupancyPackage.eNS_URI);
 		EcorePackage theEcorePackage = (EcorePackage)EPackage.Registry.INSTANCE.getEPackage(EcorePackage.eNS_URI);
 
@@ -388,21 +350,17 @@ public class RolePackageImpl extends EPackageImpl implements RolePackage {
 		// Set bounds for type parameters
 
 		// Add supertypes to classes
-		roleEClass.getESuperTypes().add(theCorePackage.getNamedElement());
+		roleEClass.getESuperTypes().add(theBasePackage.getNamedElement());
 		roleEClass.getESuperTypes().add(theOccupancyPackage.getSituated());
 		roleAssignmentEClass.getESuperTypes().add(theOccupancyPackage.getSituated());
-		abstractActorEClass.getESuperTypes().add(theCorePackage.getStringIdentity());
-		actorEClass.getESuperTypes().add(theCorePackage.getNamedElement());
+		abstractActorEClass.getESuperTypes().add(theBasePackage.getStringIdentity());
+		actorEClass.getESuperTypes().add(theBasePackage.getNamedElement());
 		actorEClass.getESuperTypes().add(theOccupancyPackage.getSituated());
 		actorEClass.getESuperTypes().add(this.getAbstractActor());
-		actorDomainEClass.getESuperTypes().add(theCorePackage.getNamedElement());
+		actorDomainEClass.getESuperTypes().add(theBasePackage.getNamedElement());
 		actorDomainEClass.getESuperTypes().add(this.getAbstractActor());
-		actorReferenceEClass.getESuperTypes().add(theCorePackage.getModelElement());
+		actorReferenceEClass.getESuperTypes().add(theBasePackage.getModelElement());
 		actorReferenceEClass.getESuperTypes().add(this.getAbstractActor());
-		textDocumentEClass.getESuperTypes().add(theCorePackage.getTextDocument());
-		textDocumentEClass.getESuperTypes().add(this.getUndergoer());
-		documentCatalogEClass.getESuperTypes().add(theCorePackage.getDocumentCatalog());
-		documentCatalogEClass.getESuperTypes().add(this.getUndergoer());
 
 		// Initialize classes, features, and operations; add parameters
 		initEClass(undergoerEClass, Undergoer.class, "Undergoer", IS_ABSTRACT, IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
@@ -424,10 +382,6 @@ public class RolePackageImpl extends EPackageImpl implements RolePackage {
 
 		initEClass(actorReferenceEClass, ActorReference.class, "ActorReference", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getActorReference_Target(), this.getAbstractActor(), null, "target", null, 0, 1, ActorReference.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-
-		initEClass(textDocumentEClass, TextDocument.class, "TextDocument", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-
-		initEClass(documentCatalogEClass, DocumentCatalog.class, "DocumentCatalog", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 
 		// Create resource
 		createResource(eNS_URI);
@@ -532,18 +486,6 @@ public class RolePackageImpl extends EPackageImpl implements RolePackage {
 		   source,
 		   new String[] {
 			   "documentation", "*\nA use of an actor or a domain that is defined somewhere else, in the same file or in another. The\nreference can have documentation of its own, about this use.\n\nThe referrers of an actor answer what they are responsible for: from the reference to its\nassignment, its role and the element."
-		   });
-		addAnnotation
-		  (textDocumentEClass,
-		   source,
-		   new String[] {
-			   "documentation", "*\nA text with roles of its own, such as an author or an editor. It goes wherever a text document of\nthe core model goes."
-		   });
-		addAnnotation
-		  (documentCatalogEClass,
-		   source,
-		   new String[] {
-			   "documentation", "*\nA catalog of documents with roles of its own, such as an owner. It goes wherever a catalog of the\ncore model goes."
 		   });
 	}
 

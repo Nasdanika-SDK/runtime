@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import org.eclipse.emf.common.util.EMap;
-import org.nasdanika.sdk.runtime.models.core.Attributed;
+import org.nasdanika.sdk.runtime.models.core.base.Attributed;
 import org.nasdanika.sdk.runtime.models.core.document.AbstractFrame;
 import org.nasdanika.sdk.runtime.models.core.document.Column;
 import org.nasdanika.sdk.runtime.models.core.document.Document;

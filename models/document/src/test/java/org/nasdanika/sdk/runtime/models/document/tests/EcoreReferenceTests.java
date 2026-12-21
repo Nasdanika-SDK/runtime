@@ -27,11 +27,12 @@ import org.eclipse.emf.ecore.EcorePackage;
 import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.junit.jupiter.api.Test;
 import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.Document;
+import org.nasdanika.sdk.runtime.models.core.Section;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 import org.nasdanika.sdk.runtime.models.core.change.ChangePackage;
 import org.nasdanika.sdk.runtime.models.core.chart.ChartPackage;
-import org.nasdanika.sdk.runtime.models.core.document.Document;
 import org.nasdanika.sdk.runtime.models.core.document.DocumentPackage;
-import org.nasdanika.sdk.runtime.models.core.document.Section;
 import org.nasdanika.sdk.runtime.models.core.enterprise.EnterprisePackage;
 import org.nasdanika.sdk.runtime.models.core.example.ExamplePackage;
 import org.nasdanika.sdk.runtime.models.core.iam.IamPackage;
@@ -291,7 +292,7 @@ class EcoreReferenceTests {
 		String asciiDoc = new AsciiDocWriter().write(document);
 		assertThat(asciiDoc)
 				.contains("Something that can be done to a protected element") // And not the divider that was before it
-				.contains("Class, extends core.ModelElement, occupancy.Situated.")
+				.contains("Class, extends base.ModelElement, occupancy.Situated.")
 				.contains("|``children``\n|contains <<iam-Action,Action>>&#91;&#42;&#93;");
 		render(asciiDoc);
 	}
@@ -302,17 +303,17 @@ class EcoreReferenceTests {
 	 */
 	@Test
 	void core() throws IOException {
-		Map<String, Document> documents = new EcoreReference(CorePackage.eINSTANCE, RelatedPackage.eINSTANCE, ChangePackage.eINSTANCE, OccupancyPackage.eINSTANCE,
+		Map<String, Document> documents = new EcoreReference(BasePackage.eINSTANCE, RelatedPackage.eINSTANCE, ChangePackage.eINSTANCE, OccupancyPackage.eINSTANCE,
 				KindPackage.eINSTANCE, EnterprisePackage.eINSTANCE, DocumentPackage.eINSTANCE, ChartPackage.eINSTANCE, ExamplePackage.eINSTANCE,
-				RolePackage.eINSTANCE, IamPackage.eINSTANCE, SealPackage.eINSTANCE, LifecyclePackage.eINSTANCE).documents();
-		assertThat(documents).hasSize(13);
+				RolePackage.eINSTANCE, IamPackage.eINSTANCE, SealPackage.eINSTANCE, LifecyclePackage.eINSTANCE, CorePackage.eINSTANCE).documents();
+		assertThat(documents).hasSize(14);
 		AsciiDocWriter writer = new AsciiDocWriter();
 		for (Map.Entry<String, Document> document: documents.entrySet()) {
 			writer.write(document.getValue(), Path.of("target", "reference", document.getKey() + ".adoc"));
 		}
 		String book = documents.values().stream().map(writer::write).collect(Collectors.joining("\n"));
 		String html = render("= Core\n:doctype: book\n\n:leveloffset: +1\n\n" + book);
-		assertThat(html).contains("id=\"iam-Principal\"", "href=\"#iam-Principal\"", "href=\"#core-ModelElement\"");
+		assertThat(html).contains("id=\"iam-Principal\"", "href=\"#iam-Principal\"", "href=\"#base-ModelElement\"");
 	}
 
 	private static Map<String, String> write(EcoreReference reference) {

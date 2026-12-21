@@ -7,12 +7,12 @@ import org.eclipse.emf.ecore.EPackage;
 
 import org.eclipse.emf.ecore.util.Switch;
 
-import org.nasdanika.sdk.runtime.models.core.Attributed;
-import org.nasdanika.sdk.runtime.models.core.Documented;
-import org.nasdanika.sdk.runtime.models.core.Marked;
-import org.nasdanika.sdk.runtime.models.core.ModelElement;
-import org.nasdanika.sdk.runtime.models.core.Referrable;
-import org.nasdanika.sdk.runtime.models.core.StringIdentity;
+import org.nasdanika.sdk.runtime.models.core.base.Attributed;
+import org.nasdanika.sdk.runtime.models.core.base.Documented;
+import org.nasdanika.sdk.runtime.models.core.base.Marked;
+import org.nasdanika.sdk.runtime.models.core.base.ModelElement;
+import org.nasdanika.sdk.runtime.models.core.base.Referrable;
+import org.nasdanika.sdk.runtime.models.core.base.StringIdentity;
 
 import org.nasdanika.sdk.runtime.models.core.chart.*;
 

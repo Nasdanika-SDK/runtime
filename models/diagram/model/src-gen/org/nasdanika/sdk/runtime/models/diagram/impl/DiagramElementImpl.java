@@ -16,10 +16,10 @@ import org.eclipse.emf.ecore.InternalEObject;
 
 import org.eclipse.emf.ecore.util.InternalEList;
 
-import org.nasdanika.sdk.runtime.models.core.Attributed;
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.Attributed;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
-import org.nasdanika.sdk.runtime.models.core.impl.NamedElementImpl;
+import org.nasdanika.sdk.runtime.models.core.base.impl.NamedElementImpl;
 
 import org.nasdanika.sdk.runtime.models.diagram.DiagramElement;
 import org.nasdanika.sdk.runtime.models.diagram.DiagramPackage;
@@ -66,7 +66,7 @@ public abstract class DiagramElementImpl extends NamedElementImpl implements Dia
 	 */
 	@SuppressWarnings("unchecked")
 	public EMap<String, String> getAttributes() {
-		return (EMap<String, String>)eDynamicGet(DiagramPackage.DIAGRAM_ELEMENT__ATTRIBUTES, CorePackage.Literals.ATTRIBUTED__ATTRIBUTES, true, true);
+		return (EMap<String, String>)eDynamicGet(DiagramPackage.DIAGRAM_ELEMENT__ATTRIBUTES, BasePackage.Literals.ATTRIBUTED__ATTRIBUTES, true, true);
 	}
 
 	/**
@@ -196,7 +196,7 @@ public abstract class DiagramElementImpl extends NamedElementImpl implements Dia
 	public int eBaseStructuralFeatureID(int derivedFeatureID, Class<?> baseClass) {
 		if (baseClass == Attributed.class) {
 			switch (derivedFeatureID) {
-				case DiagramPackage.DIAGRAM_ELEMENT__ATTRIBUTES: return CorePackage.ATTRIBUTED__ATTRIBUTES;
+				case DiagramPackage.DIAGRAM_ELEMENT__ATTRIBUTES: return BasePackage.ATTRIBUTED__ATTRIBUTES;
 				default: return -1;
 			}
 		}
@@ -212,7 +212,7 @@ public abstract class DiagramElementImpl extends NamedElementImpl implements Dia
 	public int eDerivedStructuralFeatureID(int baseFeatureID, Class<?> baseClass) {
 		if (baseClass == Attributed.class) {
 			switch (baseFeatureID) {
-				case CorePackage.ATTRIBUTED__ATTRIBUTES: return DiagramPackage.DIAGRAM_ELEMENT__ATTRIBUTES;
+				case BasePackage.ATTRIBUTED__ATTRIBUTES: return DiagramPackage.DIAGRAM_ELEMENT__ATTRIBUTES;
 				default: return -1;
 			}
 		}

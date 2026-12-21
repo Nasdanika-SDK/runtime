@@ -2,7 +2,7 @@
  */
 package org.nasdanika.sdk.runtime.models.core.document;
 
-import org.nasdanika.sdk.runtime.models.core.Attributed;
+import org.nasdanika.sdk.runtime.models.core.base.Attributed;
 
 import org.nasdanika.sdk.runtime.models.core.enterprise.RepresentationElement;
 

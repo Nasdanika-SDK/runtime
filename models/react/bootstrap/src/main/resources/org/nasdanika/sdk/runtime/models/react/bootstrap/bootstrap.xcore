@@ -23,7 +23,7 @@
 )
 package org.nasdanika.sdk.runtime.models.react.bootstrap
 
-import org.nasdanika.sdk.runtime.models.core.StringToStringMapEntry
+import org.nasdanika.sdk.runtime.models.core.base.StringToStringMapEntry
 import org.nasdanika.sdk.runtime.models.react.LibraryComponent
 import org.nasdanika.sdk.runtime.models.typescript.NamedTypeReference
 

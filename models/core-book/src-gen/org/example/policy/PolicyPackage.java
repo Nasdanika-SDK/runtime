@@ -7,7 +7,7 @@ import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 /**
  * <!-- begin-user-doc -->
@@ -82,7 +82,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POLICY__ID = CorePackage.NAMED_ELEMENT__ID;
+	int POLICY__ID = BasePackage.NAMED_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -91,7 +91,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POLICY__DOCUMENTATION = CorePackage.NAMED_ELEMENT__DOCUMENTATION;
+	int POLICY__DOCUMENTATION = BasePackage.NAMED_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -100,7 +100,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POLICY__DOCUMENTS = CorePackage.NAMED_ELEMENT__DOCUMENTS;
+	int POLICY__DOCUMENTS = BasePackage.NAMED_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -109,7 +109,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POLICY__MARKERS = CorePackage.NAMED_ELEMENT__MARKERS;
+	int POLICY__MARKERS = BasePackage.NAMED_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -118,7 +118,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POLICY__ICON = CorePackage.NAMED_ELEMENT__ICON;
+	int POLICY__ICON = BasePackage.NAMED_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -127,7 +127,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POLICY__URIS = CorePackage.NAMED_ELEMENT__URIS;
+	int POLICY__URIS = BasePackage.NAMED_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -136,7 +136,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POLICY__NAME = CorePackage.NAMED_ELEMENT__NAME;
+	int POLICY__NAME = BasePackage.NAMED_ELEMENT__NAME;
 
 	/**
 	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
@@ -145,7 +145,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POLICY__RELATIONSHIPS = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
+	int POLICY__RELATIONSHIPS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
@@ -154,7 +154,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POLICY__OCCUPANCIES = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
+	int POLICY__OCCUPANCIES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
@@ -163,7 +163,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POLICY__KINDS = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 2;
+	int POLICY__KINDS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 2;
 
 	/**
 	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
@@ -172,7 +172,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POLICY__ROLES = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 3;
+	int POLICY__ROLES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 3;
 
 	/**
 	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
@@ -181,7 +181,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POLICY__ACCESS_CONTROL = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 4;
+	int POLICY__ACCESS_CONTROL = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 4;
 
 	/**
 	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
@@ -190,7 +190,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POLICY__ENCRYPTED_FEATURES = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 5;
+	int POLICY__ENCRYPTED_FEATURES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 5;
 
 	/**
 	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
@@ -199,7 +199,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POLICY__VARIANT_FEATURES = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 6;
+	int POLICY__VARIANT_FEATURES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 6;
 
 	/**
 	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
@@ -208,7 +208,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POLICY__SIGNATURES = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 7;
+	int POLICY__SIGNATURES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 7;
 
 	/**
 	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
@@ -217,7 +217,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POLICY__LIFECYCLES = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 8;
+	int POLICY__LIFECYCLES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 8;
 
 	/**
 	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
@@ -226,7 +226,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POLICY__SOJOURNS = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 9;
+	int POLICY__SOJOURNS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 9;
 
 	/**
 	 * The feature id for the '<em><b>Current</b></em>' reference list.
@@ -235,7 +235,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POLICY__CURRENT = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 10;
+	int POLICY__CURRENT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 10;
 
 	/**
 	 * The feature id for the '<em><b>Review Months</b></em>' attribute.
@@ -244,7 +244,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POLICY__REVIEW_MONTHS = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 11;
+	int POLICY__REVIEW_MONTHS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 11;
 
 	/**
 	 * The feature id for the '<em><b>Rules</b></em>' containment reference list.
@@ -253,7 +253,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POLICY__RULES = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 12;
+	int POLICY__RULES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 12;
 
 	/**
 	 * The number of structural features of the '<em>Policy</em>' class.
@@ -262,7 +262,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POLICY_FEATURE_COUNT = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 13;
+	int POLICY_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 13;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -271,7 +271,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POLICY___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int POLICY___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -280,7 +280,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POLICY___GET_REFERRERS__EREFERENCE = CorePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int POLICY___GET_REFERRERS__EREFERENCE = BasePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -289,7 +289,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POLICY___GET_DOCUMENTATION_TEXT = CorePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int POLICY___GET_DOCUMENTATION_TEXT = BasePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -298,7 +298,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POLICY___SET_DOCUMENTATION__STRING = CorePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
+	int POLICY___SET_DOCUMENTATION__STRING = BasePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Policy</em>' class.
@@ -307,7 +307,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POLICY_OPERATION_COUNT = CorePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
+	int POLICY_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.example.policy.impl.RuleImpl <em>Rule</em>}' class.
@@ -326,7 +326,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int RULE__ID = CorePackage.NAMED_ELEMENT__ID;
+	int RULE__ID = BasePackage.NAMED_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -335,7 +335,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int RULE__DOCUMENTATION = CorePackage.NAMED_ELEMENT__DOCUMENTATION;
+	int RULE__DOCUMENTATION = BasePackage.NAMED_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -344,7 +344,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int RULE__DOCUMENTS = CorePackage.NAMED_ELEMENT__DOCUMENTS;
+	int RULE__DOCUMENTS = BasePackage.NAMED_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -353,7 +353,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int RULE__MARKERS = CorePackage.NAMED_ELEMENT__MARKERS;
+	int RULE__MARKERS = BasePackage.NAMED_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -362,7 +362,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int RULE__ICON = CorePackage.NAMED_ELEMENT__ICON;
+	int RULE__ICON = BasePackage.NAMED_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -371,7 +371,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int RULE__URIS = CorePackage.NAMED_ELEMENT__URIS;
+	int RULE__URIS = BasePackage.NAMED_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -380,7 +380,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int RULE__NAME = CorePackage.NAMED_ELEMENT__NAME;
+	int RULE__NAME = BasePackage.NAMED_ELEMENT__NAME;
 
 	/**
 	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
@@ -389,7 +389,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int RULE__ACCESS_CONTROL = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
+	int RULE__ACCESS_CONTROL = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The feature id for the '<em><b>Examples</b></em>' containment reference list.
@@ -398,7 +398,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int RULE__EXAMPLES = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
+	int RULE__EXAMPLES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The feature id for the '<em><b>Policy</b></em>' container reference.
@@ -407,7 +407,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int RULE__POLICY = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 2;
+	int RULE__POLICY = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 2;
 
 	/**
 	 * The feature id for the '<em><b>Retention</b></em>' attribute.
@@ -416,7 +416,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int RULE__RETENTION = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 3;
+	int RULE__RETENTION = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 3;
 
 	/**
 	 * The number of structural features of the '<em>Rule</em>' class.
@@ -425,7 +425,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int RULE_FEATURE_COUNT = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 4;
+	int RULE_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 4;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -434,7 +434,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int RULE___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int RULE___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -443,7 +443,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int RULE___GET_REFERRERS__EREFERENCE = CorePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int RULE___GET_REFERRERS__EREFERENCE = BasePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -452,7 +452,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int RULE___GET_DOCUMENTATION_TEXT = CorePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int RULE___GET_DOCUMENTATION_TEXT = BasePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -461,7 +461,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int RULE___SET_DOCUMENTATION__STRING = CorePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
+	int RULE___SET_DOCUMENTATION__STRING = BasePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Rule</em>' class.
@@ -470,7 +470,7 @@ public interface PolicyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int RULE_OPERATION_COUNT = CorePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
+	int RULE_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
 
 
 	/**

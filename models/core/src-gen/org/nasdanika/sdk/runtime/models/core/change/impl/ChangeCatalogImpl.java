@@ -13,11 +13,11 @@ import org.eclipse.emf.ecore.InternalEObject;
 
 import org.eclipse.emf.ecore.util.InternalEList;
 
+import org.nasdanika.sdk.runtime.models.core.base.impl.NamedElementImpl;
+
 import org.nasdanika.sdk.runtime.models.core.change.AbstractChange;
 import org.nasdanika.sdk.runtime.models.core.change.ChangeCatalog;
 import org.nasdanika.sdk.runtime.models.core.change.ChangePackage;
-
-import org.nasdanika.sdk.runtime.models.core.impl.NamedElementImpl;
 
 /**
  * <!-- begin-user-doc -->

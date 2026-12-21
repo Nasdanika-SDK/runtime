@@ -5,7 +5,7 @@ import java.util.stream.Collectors;
 import org.example.library.Author;
 import org.example.library.Book;
 import org.example.library.LibraryPackage;
-import org.nasdanika.sdk.runtime.models.core.Marker;
+import org.nasdanika.sdk.runtime.models.core.base.Marker;
 import org.nasdanika.sdk.runtime.models.html.Node;
 import org.nasdanika.sdk.runtime.models.html.bootstrap.components.content.Card;
 import org.nasdanika.sdk.runtime.models.html.bootstrap.components.content.CardBody;

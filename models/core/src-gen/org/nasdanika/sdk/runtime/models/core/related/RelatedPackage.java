@@ -7,7 +7,7 @@ import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 /**
  * <!-- begin-user-doc -->
@@ -124,7 +124,7 @@ public interface RelatedPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int RELATIONSHIP__ID = CorePackage.MODEL_ELEMENT__ID;
+	int RELATIONSHIP__ID = BasePackage.MODEL_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -133,7 +133,7 @@ public interface RelatedPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int RELATIONSHIP__DOCUMENTATION = CorePackage.MODEL_ELEMENT__DOCUMENTATION;
+	int RELATIONSHIP__DOCUMENTATION = BasePackage.MODEL_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -142,7 +142,7 @@ public interface RelatedPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int RELATIONSHIP__DOCUMENTS = CorePackage.MODEL_ELEMENT__DOCUMENTS;
+	int RELATIONSHIP__DOCUMENTS = BasePackage.MODEL_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -151,7 +151,7 @@ public interface RelatedPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int RELATIONSHIP__MARKERS = CorePackage.MODEL_ELEMENT__MARKERS;
+	int RELATIONSHIP__MARKERS = BasePackage.MODEL_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -160,7 +160,7 @@ public interface RelatedPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int RELATIONSHIP__ICON = CorePackage.MODEL_ELEMENT__ICON;
+	int RELATIONSHIP__ICON = BasePackage.MODEL_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -169,7 +169,7 @@ public interface RelatedPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int RELATIONSHIP__URIS = CorePackage.MODEL_ELEMENT__URIS;
+	int RELATIONSHIP__URIS = BasePackage.MODEL_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Source</b></em>' container reference.
@@ -178,7 +178,7 @@ public interface RelatedPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int RELATIONSHIP__SOURCE = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
+	int RELATIONSHIP__SOURCE = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The feature id for the '<em><b>Target</b></em>' reference.
@@ -187,7 +187,7 @@ public interface RelatedPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int RELATIONSHIP__TARGET = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
+	int RELATIONSHIP__TARGET = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -196,7 +196,7 @@ public interface RelatedPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int RELATIONSHIP__NAME = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 2;
+	int RELATIONSHIP__NAME = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 2;
 
 	/**
 	 * The number of structural features of the '<em>Relationship</em>' class.
@@ -205,7 +205,7 @@ public interface RelatedPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int RELATIONSHIP_FEATURE_COUNT = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 3;
+	int RELATIONSHIP_FEATURE_COUNT = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 3;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -214,7 +214,7 @@ public interface RelatedPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int RELATIONSHIP___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int RELATIONSHIP___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -223,7 +223,7 @@ public interface RelatedPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int RELATIONSHIP___GET_REFERRERS__EREFERENCE = CorePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int RELATIONSHIP___GET_REFERRERS__EREFERENCE = BasePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -232,7 +232,7 @@ public interface RelatedPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int RELATIONSHIP___GET_DOCUMENTATION_TEXT = CorePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int RELATIONSHIP___GET_DOCUMENTATION_TEXT = BasePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -241,7 +241,7 @@ public interface RelatedPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int RELATIONSHIP___SET_DOCUMENTATION__STRING = CorePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+	int RELATIONSHIP___SET_DOCUMENTATION__STRING = BasePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Relationship</em>' class.
@@ -250,7 +250,7 @@ public interface RelatedPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int RELATIONSHIP_OPERATION_COUNT = CorePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
+	int RELATIONSHIP_OPERATION_COUNT = BasePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
 
 
 	/**

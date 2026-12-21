@@ -30,9 +30,9 @@ package org.nasdanika.sdk.runtime.models.core.occupancy
 import org.nasdanika.sdk.runtime.models.core.change.Changing
 import org.nasdanika.sdk.runtime.models.core.related.Related
 import org.nasdanika.sdk.runtime.models.core.related.Relationship
-import org.nasdanika.sdk.runtime.models.core.Evaluator
-import org.nasdanika.sdk.runtime.models.core.ModelElement
-import org.nasdanika.sdk.runtime.models.core.NamedElement
+import org.nasdanika.sdk.runtime.models.core.base.Evaluator
+import org.nasdanika.sdk.runtime.models.core.base.ModelElement
+import org.nasdanika.sdk.runtime.models.core.base.NamedElement
 
 /**
  * What a region is measured along: a dimension, or a reference to one in a catalog.

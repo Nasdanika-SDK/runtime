@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.jvm.impl;
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.nasdanika.sdk.runtime.models.core.impl.NamedElementImpl;
+import org.nasdanika.sdk.runtime.models.core.base.impl.NamedElementImpl;
 
 import org.nasdanika.sdk.runtime.models.jvm.JvmElement;
 import org.nasdanika.sdk.runtime.models.jvm.JvmPackage;

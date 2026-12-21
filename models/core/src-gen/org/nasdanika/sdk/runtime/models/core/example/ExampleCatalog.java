@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.core.example;
 
 import org.eclipse.emf.common.util.EList;
 
-import org.nasdanika.sdk.runtime.models.core.NamedElement;
+import org.nasdanika.sdk.runtime.models.core.base.NamedElement;
 
 /**
  * <!-- begin-user-doc -->

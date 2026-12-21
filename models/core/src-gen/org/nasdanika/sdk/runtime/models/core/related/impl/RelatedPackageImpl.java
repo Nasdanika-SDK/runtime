@@ -10,7 +10,7 @@ import org.eclipse.emf.ecore.EcorePackage;
 
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 import org.nasdanika.sdk.runtime.models.core.related.Related;
 import org.nasdanika.sdk.runtime.models.core.related.RelatedFactory;
@@ -85,7 +85,7 @@ public class RelatedPackageImpl extends EPackageImpl implements RelatedPackage {
 		isInited = true;
 
 		// Initialize simple dependencies
-		CorePackage.eINSTANCE.eClass();
+		BasePackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();
 
 		// Create package meta-data objects
@@ -217,7 +217,7 @@ public class RelatedPackageImpl extends EPackageImpl implements RelatedPackage {
 		setNsURI(eNS_URI);
 
 		// Obtain other dependent packages
-		CorePackage theCorePackage = (CorePackage)EPackage.Registry.INSTANCE.getEPackage(CorePackage.eNS_URI);
+		BasePackage theBasePackage = (BasePackage)EPackage.Registry.INSTANCE.getEPackage(BasePackage.eNS_URI);
 		EcorePackage theEcorePackage = (EcorePackage)EPackage.Registry.INSTANCE.getEPackage(EcorePackage.eNS_URI);
 
 		// Create type parameters
@@ -225,7 +225,7 @@ public class RelatedPackageImpl extends EPackageImpl implements RelatedPackage {
 		// Set bounds for type parameters
 
 		// Add supertypes to classes
-		relationshipEClass.getESuperTypes().add(theCorePackage.getModelElement());
+		relationshipEClass.getESuperTypes().add(theBasePackage.getModelElement());
 
 		// Initialize classes, features, and operations; add parameters
 		initEClass(relatedEClass, Related.class, "Related", IS_ABSTRACT, IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);

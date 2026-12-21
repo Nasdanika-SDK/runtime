@@ -8,7 +8,7 @@ import org.eclipse.emf.ecore.EEnum;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 import org.nasdanika.sdk.runtime.models.diagram.DiagramPackage;
 
@@ -38,8 +38,8 @@ import org.nasdanika.sdk.runtime.models.presentation.PresentationPackage;
  * What maps where:
  *   - label        -> ModelElement.label as written (HTML if the style says html=1), and its text
  *                     in DiagramElement.name
- *   - tooltip      -> documentation, from core's Documented
- *   - properties   -> attributes, from core's Attributed (the <object> wrapper's attributes)
+ *   - tooltip      -> documentation, from the base model's Documented
+ *   - properties   -> attributes, from the base model's Attributed (the <object> wrapper's attributes)
  *   - style        -> ModelElement.style, an ordered map
  *   - tags         -> Page.tags and ModelElement.tags
  *   - link         -> ModelElement.link
@@ -1395,7 +1395,7 @@ public interface DrawioPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int TAG__ID = CorePackage.STRING_IDENTITY__ID;
+	int TAG__ID = BasePackage.STRING_IDENTITY__ID;
 
 	/**
 	 * The feature id for the '<em><b>Elements</b></em>' reference list.
@@ -1404,7 +1404,7 @@ public interface DrawioPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int TAG__ELEMENTS = CorePackage.STRING_IDENTITY_FEATURE_COUNT + 0;
+	int TAG__ELEMENTS = BasePackage.STRING_IDENTITY_FEATURE_COUNT + 0;
 
 	/**
 	 * The number of structural features of the '<em>Tag</em>' class.
@@ -1413,7 +1413,7 @@ public interface DrawioPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int TAG_FEATURE_COUNT = CorePackage.STRING_IDENTITY_FEATURE_COUNT + 1;
+	int TAG_FEATURE_COUNT = BasePackage.STRING_IDENTITY_FEATURE_COUNT + 1;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -1422,7 +1422,7 @@ public interface DrawioPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int TAG___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.STRING_IDENTITY___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int TAG___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.STRING_IDENTITY___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -1431,7 +1431,7 @@ public interface DrawioPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int TAG___GET_REFERRERS__EREFERENCE = CorePackage.STRING_IDENTITY___GET_REFERRERS__EREFERENCE;
+	int TAG___GET_REFERRERS__EREFERENCE = BasePackage.STRING_IDENTITY___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The number of operations of the '<em>Tag</em>' class.
@@ -1440,7 +1440,7 @@ public interface DrawioPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int TAG_OPERATION_COUNT = CorePackage.STRING_IDENTITY_OPERATION_COUNT + 0;
+	int TAG_OPERATION_COUNT = BasePackage.STRING_IDENTITY_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.drawio.impl.AbstractLinkImpl <em>Abstract Link</em>}' class.

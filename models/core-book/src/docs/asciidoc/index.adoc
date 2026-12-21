@@ -1,7 +1,7 @@
 = Core Model: A Nasdanika Zephyr Book
 Pavel Vlasov
 :doctype: book
-:description: Thirteen small EMF models that others extend: identity, documentation and provenance, relationships, changes, time, kinds, responsibility, access, signatures, stages, stakeholders, documents, charts and examples. Each with an overview, a class diagram and a reference generated from the model.
+:description: Thirteen small EMF models that others extend, and one that puts them together: identity, documentation and provenance, relationships, changes, time, kinds, responsibility, access, signatures, stages, stakeholders, documents, charts and examples. Each with an overview, a class diagram and a reference generated from the model.
 :keywords: EMF, Ecore, Xcore, core model, nano-models, access control, roles, lifecycle, signatures, provenance, documentation, Nasdanika
 :lang: en
 :sectnums:
@@ -83,23 +83,25 @@ include::chapters/15-charts.adoc[]
 
 include::chapters/16-examples.adoc[]
 
+include::chapters/17-together.adoc[]
+
 [#beyond]
 = Your Models
 
 [partintro]
 A reference such as the one in this book, for a model of your own, and what comes next for these.
 
-include::chapters/17-references.adoc[]
+include::chapters/18-references.adoc[]
 
-include::chapters/18-looking-ahead.adoc[]
+include::chapters/19-looking-ahead.adoc[]
 
 [#reference,toclevels=1]
 = Reference
 
 [partintro]
-Every class of the thirteen models, with its features and operations. This part is generated from the models when the book is built.
+Every class of the core module's models, with its features and operations. This part is generated from the models when the book is built.
 
-include::{reference}/core.adoc[leveloffset=+1]
+include::{reference}/base.adoc[leveloffset=+1]
 
 include::{reference}/related.adoc[leveloffset=+1]
 
@@ -124,6 +126,8 @@ include::{reference}/document.adoc[leveloffset=+1]
 include::{reference}/chart.adoc[leveloffset=+1]
 
 include::{reference}/example.adoc[leveloffset=+1]
+
+include::{reference}/core.adoc[leveloffset=+1]
 
 include::appendices/a-building.adoc[]
 

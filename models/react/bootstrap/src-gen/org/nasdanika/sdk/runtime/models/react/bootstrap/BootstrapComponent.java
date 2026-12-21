@@ -86,7 +86,7 @@ public interface BootstrapComponent extends LibraryComponent {
 	 * <!-- end-user-doc -->
 	 * @return the value of the '<em>Style</em>' map.
 	 * @see org.nasdanika.sdk.runtime.models.react.bootstrap.BootstrapPackage#getBootstrapComponent_Style()
-	 * @model mapType="org.nasdanika.sdk.runtime.models.core.StringToStringMapEntry&lt;org.eclipse.emf.ecore.EString, org.eclipse.emf.ecore.EString&gt;"
+	 * @model mapType="org.nasdanika.sdk.runtime.models.core.base.StringToStringMapEntry&lt;org.eclipse.emf.ecore.EString, org.eclipse.emf.ecore.EString&gt;"
 	 *        annotation="urn:org.nasdanika:react style='true'"
 	 * @generated
 	 */

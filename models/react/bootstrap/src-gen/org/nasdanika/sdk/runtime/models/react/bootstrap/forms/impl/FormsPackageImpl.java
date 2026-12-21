@@ -11,7 +11,7 @@ import org.eclipse.emf.ecore.EcorePackage;
 
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 import org.nasdanika.sdk.runtime.models.html.HtmlPackage;
 
@@ -208,7 +208,7 @@ public class FormsPackageImpl extends EPackageImpl implements FormsPackage {
 		// Initialize simple dependencies
 		EcorePackage.eINSTANCE.eClass();
 		BootstrapPackage.eINSTANCE.eClass();
-		CorePackage.eINSTANCE.eClass();
+		BasePackage.eINSTANCE.eClass();
 		ReactPackage.eINSTANCE.eClass();
 		TypescriptPackage.eINSTANCE.eClass();
 		HtmlPackage.eINSTANCE.eClass();

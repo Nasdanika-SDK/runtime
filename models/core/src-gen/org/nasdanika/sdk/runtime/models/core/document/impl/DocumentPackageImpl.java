@@ -11,7 +11,7 @@ import org.eclipse.emf.ecore.EcorePackage;
 
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 import org.nasdanika.sdk.runtime.models.core.document.AbstractFrame;
 import org.nasdanika.sdk.runtime.models.core.document.Block;
@@ -201,7 +201,7 @@ public class DocumentPackageImpl extends EPackageImpl implements DocumentPackage
 
 		// Initialize simple dependencies
 		EnterprisePackage.eINSTANCE.eClass();
-		CorePackage.eINSTANCE.eClass();
+		BasePackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();
 
 		// Create package meta-data objects
@@ -729,7 +729,7 @@ public class DocumentPackageImpl extends EPackageImpl implements DocumentPackage
 
 		// Obtain other dependent packages
 		EnterprisePackage theEnterprisePackage = (EnterprisePackage)EPackage.Registry.INSTANCE.getEPackage(EnterprisePackage.eNS_URI);
-		CorePackage theCorePackage = (CorePackage)EPackage.Registry.INSTANCE.getEPackage(CorePackage.eNS_URI);
+		BasePackage theBasePackage = (BasePackage)EPackage.Registry.INSTANCE.getEPackage(BasePackage.eNS_URI);
 		EcorePackage theEcorePackage = (EcorePackage)EPackage.Registry.INSTANCE.getEPackage(EcorePackage.eNS_URI);
 
 		// Create type parameters
@@ -738,11 +738,11 @@ public class DocumentPackageImpl extends EPackageImpl implements DocumentPackage
 
 		// Add supertypes to classes
 		documentEClass.getESuperTypes().add(theEnterprisePackage.getView());
-		documentEClass.getESuperTypes().add(theCorePackage.getAbstractDocument());
+		documentEClass.getESuperTypes().add(theBasePackage.getAbstractDocument());
 		sectionEClass.getESuperTypes().add(theEnterprisePackage.getRepresentation());
-		sectionEClass.getESuperTypes().add(theCorePackage.getAttributed());
+		sectionEClass.getESuperTypes().add(theBasePackage.getAttributed());
 		blockEClass.getESuperTypes().add(theEnterprisePackage.getRepresentationElement());
-		blockEClass.getESuperTypes().add(theCorePackage.getAttributed());
+		blockEClass.getESuperTypes().add(theBasePackage.getAttributed());
 		textEClass.getESuperTypes().add(this.getBlock());
 		includeEClass.getESuperTypes().add(this.getBlock());
 		linkEClass.getESuperTypes().add(this.getBlock());
@@ -750,15 +750,15 @@ public class DocumentPackageImpl extends EPackageImpl implements DocumentPackage
 		tableEClass.getESuperTypes().add(this.getBlock());
 		listingEClass.getESuperTypes().add(this.getBlock());
 		figureEClass.getESuperTypes().add(this.getBlock());
-		abstractFrameEClass.getESuperTypes().add(theCorePackage.getModelElement());
+		abstractFrameEClass.getESuperTypes().add(theBasePackage.getModelElement());
 		frameEClass.getESuperTypes().add(this.getAbstractFrame());
 		frameReferenceEClass.getESuperTypes().add(this.getAbstractFrame());
 
 		// Initialize classes, features, and operations; add parameters
-		initEClass(documentEClass, Document.class, "Document", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+		initEClass(documentEClass, Document.class, "Document", IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getDocument_Frames(), this.getFrame(), null, "frames", null, 0, -1, Document.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
-		initEClass(sectionEClass, Section.class, "Section", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+		initEClass(sectionEClass, Section.class, "Section", IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEAttribute(getSection_Title(), theEcorePackage.getEString(), "title", null, 0, 1, Section.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		initEClass(blockEClass, Block.class, "Block", IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
@@ -840,7 +840,7 @@ public class DocumentPackageImpl extends EPackageImpl implements DocumentPackage
 		  (this,
 		   source,
 		   new String[] {
-			   "documentation", "Documents: structure in the model, text in a named format.\n\nA document is an AbstractDocument of the core model, so it can be the documentation of an element\nwhere a text is not enough. It is also a view, and a section is a representation, from the\nenterprise nano-model, so a document says which viewpoint it was made from and each part says\nwhich model elements it shows.\n\nThe model is a pivot, as the one in Pandoc is: Markdown and Word are read into it, and AsciiDoc,\nMarkdown and HTML are written from it, N readers and N writers and not N by N converters. The\nmodel owns structure and the formats own text: a text block keeps its text in the format it was\nwritten in.\n\nA widget context can build this model where another writes Markdown, and a document can be\nplayed back through the widget kinds into any other context.\n\nData is a frame: named columns of equal length, as a data frame of pandas or a table of Arrow. A\ntable can be made from a frame, and a chart of the chart nano-model is always made from one. A\nblock that shows a frame holds an AbstractFrame: the frame itself, or a reference to a frame that\nis held elsewhere, so a table and a chart can show the same data. The kind nano-model has the\nsame pattern.\n\nTwo things are kept apart. A frame that lives in a file of its own needs no reference: the\ncontainments of frames resolve proxies, so the contained frame can be saved in its own resource,\nsuch as the results that an evaluation run wrote. A reference is for showing a frame more than\nonce. Such a frame is held by the document, in its frames, or in a resource of its own.",
+			   "documentation", "Documents: structure in the model, text in a named format.\n\nA document is an AbstractDocument of the base model, so it can be the documentation of an element\nwhere a text is not enough. It is also a view, and a section is a representation, from the\nenterprise nano-model, so a document says which viewpoint it was made from and each part says\nwhich model elements it shows.\n\nThe model is a pivot, as the one in Pandoc is: Markdown and Word are read into it, and AsciiDoc,\nMarkdown and HTML are written from it, N readers and N writers and not N by N converters. The\nmodel owns structure and the formats own text: a text block keeps its text in the format it was\nwritten in.\n\nA widget context can build this model where another writes Markdown, and a document can be\nplayed back through the widget kinds into any other context.\n\nData is a frame: named columns of equal length, as a data frame of pandas or a table of Arrow. A\ntable can be made from a frame, and a chart of the chart nano-model is always made from one. A\nblock that shows a frame holds an AbstractFrame: the frame itself, or a reference to a frame that\nis held elsewhere, so a table and a chart can show the same data. The kind nano-model has the\nsame pattern.\n\nTwo things are kept apart. A frame that lives in a file of its own needs no reference: the\ncontainments of frames resolve proxies, so the contained frame can be saved in its own resource,\nsuch as the results that an evaluation run wrote. A reference is for showing a frame more than\nonce. Such a frame is held by the document, in its frames, or in a resource of its own.\n\nDocument and Section are abstract here. The ones to create are in the core model, with those who\nanswer for them and where and when they hold.",
 			   "modelDirectory", "/org.nasdanika.sdk.runtime.models.core/src-gen",
 			   "featureDelegation", "Dynamic",
 			   "complianceLevel", "25",
@@ -849,6 +849,12 @@ public class DocumentPackageImpl extends EPackageImpl implements DocumentPackage
 			   "operationReflection", "true",
 			   "importOrganizing", "true",
 			   "basePackage", "org.nasdanika.sdk.runtime.models.core"
+		   });
+		addAnnotation
+		  (documentEClass,
+		   source,
+		   new String[] {
+			   "documentation", "*\nA view that is made of sections. The one to create is in the core model."
 		   });
 		addAnnotation
 		  (getDocument_Frames(),
@@ -860,7 +866,7 @@ public class DocumentPackageImpl extends EPackageImpl implements DocumentPackage
 		  (sectionEClass,
 		   source,
 		   new String[] {
-			   "documentation", "*\nA titled part of a document. Sections nest."
+			   "documentation", "*\nA titled part of a document. Sections nest. The one to create is in the core model."
 		   });
 		addAnnotation
 		  (blockEClass,

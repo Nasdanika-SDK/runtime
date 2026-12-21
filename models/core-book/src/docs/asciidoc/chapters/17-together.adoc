@@ -1,0 +1,70 @@
+// Defaults for previewing this file on its own; index.adoc and the Maven build set these
+ifndef::booktests[:booktests: ../../../test/java/org/nasdanika/sdk/runtime/models/core/book]
+ifndef::imagesdir[:imagesdir: ../../../../target/figures]
+
+[#together]
+== Together: one text and one section
+
+A policy can have an owner, a place in time and readers because its class takes them.
+Whoever writes a model writes that line.
+
+Nobody writes a class for a text or a section.
+A program that reads Markdown creates them, or a generator does, or `setDocumentation` with a string.
+If the class that they create cannot have an owner, there is no line to add `Undergoer` to.
+
+So one more model says it once and for everybody.
+The package `core` is built on the others, and has the classes that need several of them.
+
+.The core model
+image::core.svg["Five classes. TextDocument and DocumentCatalog extend the classes of the same name in base, and Undergoer, Situated and AccessControlled. Document and Section extend those in document, and Stakeholder the one in enterprise, and all three extend Undergoer and Situated.",pdfwidth=100%]
+
+These are the classes to create, with `CoreFactory`.
+What they extend is abstract, so there is one section to create and not two that look the same, one of which could never have an owner.
+What accepts a document or a section, such as a writer, accepts the abstract class, and with it a class of somebody else.
+
+=== A section for one country
+
+.A part of the document with an owner of its own (`TogetherTests.java`)
+[source,java]
+----
+include::{booktests}/TogetherTests.java[tag=section,indent=0]
+----
+<1> Nadia has the document, and Tom has this section (<<roles>>).
+<2> It holds in Canada, and says so where a program can read it, and not only in its title (<<occupancy>>).
+
+A generator that is told a place can leave out what does not hold there, as one that is told a reader can leave out what the reader may not see.
+Nothing in the runtime does either yet [.planned]#PLANNED#.
+
+=== Who answers for this part?
+
+A section without an owner is not without one: whoever has the document has it.
+The model does not say that, and a program can, in a few lines:
+
+.The nearest roles (`TogetherTests.java`)
+[source,java]
+----
+include::{booktests}/TogetherTests.java[tag=answerable,indent=0]
+----
+<1> Nobody, which is an answer too.
+
+So an owner is written down where it changes, and nowhere else.
+
+=== Somebody who speaks for a stakeholder
+
+A stakeholder is often a group: the customers, the auditors, a regulator.
+A project talks to a person.
+
+.Whom to ask (`TogetherTests.java`)
+[source,java]
+----
+include::{booktests}/TogetherTests.java[tag=stakeholder,indent=0]
+----
+<1> The contact is a role with an assignment, so there can be another one next year.
+
+=== What is not in it
+
+* *Nothing that would only be repeated.* There is no `NamedElement` in `core`. A second one would look like the one to extend, and the roles, kinds and concerns of the other models would not be instances of it. Your classes extend the one in `base`.
+* *Your classes.* A class that you define takes the models it needs in one line, as `Policy` does, and does not need this one.
+* *Stages* [.planned]#PLANNED#. A document can be a draft, as a policy can. Stages bring signatures and access with them, and are to be reworked (<<looking-ahead>>), so they come after that, or earlier if somebody needs them. They can be added without breaking what is built on these classes, and could not be taken away.
+
+The reference of the package is <<core-reference>>.

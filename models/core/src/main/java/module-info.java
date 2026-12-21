@@ -1,4 +1,5 @@
 import org.eclipse.emf.ecore.EPackage;
+import org.nasdanika.sdk.runtime.models.core.util.BaseEPackageProvider;
 import org.nasdanika.sdk.runtime.models.core.util.CoreEPackageProvider;
 import org.nasdanika.sdk.runtime.models.core.util.KindEPackageProvider;
 import org.nasdanika.sdk.runtime.models.core.util.ChangeEPackageProvider;
@@ -18,6 +19,10 @@ module org.nasdanika.sdk.runtime.models.core {
 	exports org.nasdanika.sdk.runtime.models.core;
 	exports org.nasdanika.sdk.runtime.models.core.impl;
 	exports org.nasdanika.sdk.runtime.models.core.util;
+	
+	exports org.nasdanika.sdk.runtime.models.core.base;
+	exports org.nasdanika.sdk.runtime.models.core.base.impl;
+	exports org.nasdanika.sdk.runtime.models.core.base.util;
 	
 	exports org.nasdanika.sdk.runtime.models.core.kind;
 	exports org.nasdanika.sdk.runtime.models.core.kind.impl;
@@ -73,6 +78,7 @@ module org.nasdanika.sdk.runtime.models.core {
 	
 	provides EPackage with 
 		CoreEPackageProvider, 
+		BaseEPackageProvider, 
 		ChangeEPackageProvider, 
 		ChartEPackageProvider, 
 		DocumentEPackageProvider, 

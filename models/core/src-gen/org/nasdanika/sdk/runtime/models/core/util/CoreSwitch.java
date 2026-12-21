@@ -2,14 +2,33 @@
  */
 package org.nasdanika.sdk.runtime.models.core.util;
 
-import java.util.Map;
-
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.EPackage;
 
 import org.eclipse.emf.ecore.util.Switch;
 
 import org.nasdanika.sdk.runtime.models.core.*;
+
+import org.nasdanika.sdk.runtime.models.core.base.AbstractDocument;
+import org.nasdanika.sdk.runtime.models.core.base.Attributed;
+import org.nasdanika.sdk.runtime.models.core.base.Documented;
+import org.nasdanika.sdk.runtime.models.core.base.Marked;
+import org.nasdanika.sdk.runtime.models.core.base.ModelElement;
+import org.nasdanika.sdk.runtime.models.core.base.Named;
+import org.nasdanika.sdk.runtime.models.core.base.NamedElement;
+import org.nasdanika.sdk.runtime.models.core.base.Referrable;
+import org.nasdanika.sdk.runtime.models.core.base.StringIdentity;
+
+import org.nasdanika.sdk.runtime.models.core.enterprise.AbstractView;
+import org.nasdanika.sdk.runtime.models.core.enterprise.Representation;
+import org.nasdanika.sdk.runtime.models.core.enterprise.RepresentationElement;
+import org.nasdanika.sdk.runtime.models.core.enterprise.View;
+
+import org.nasdanika.sdk.runtime.models.core.iam.AccessControlled;
+
+import org.nasdanika.sdk.runtime.models.core.occupancy.Situated;
+
+import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
 
 /**
  * <!-- begin-user-doc -->
@@ -68,69 +87,13 @@ public class CoreSwitch<T> extends Switch<T> {
 	@Override
 	protected T doSwitch(int classifierID, EObject theEObject) {
 		switch (classifierID) {
-			case CorePackage.REFERRABLE: {
-				Referrable referrable = (Referrable)theEObject;
-				T result = caseReferrable(referrable);
-				if (result == null) result = defaultCase(theEObject);
-				return result;
-			}
-			case CorePackage.STRING_IDENTITY: {
-				StringIdentity stringIdentity = (StringIdentity)theEObject;
-				T result = caseStringIdentity(stringIdentity);
-				if (result == null) result = caseReferrable(stringIdentity);
-				if (result == null) result = defaultCase(theEObject);
-				return result;
-			}
-			case CorePackage.STRING_TO_STRING_MAP_ENTRY: {
-				@SuppressWarnings("unchecked") Map.Entry<String, String> stringToStringMapEntry = (Map.Entry<String, String>)theEObject;
-				T result = caseStringToStringMapEntry(stringToStringMapEntry);
-				if (result == null) result = defaultCase(theEObject);
-				return result;
-			}
-			case CorePackage.ATTRIBUTED: {
-				Attributed attributed = (Attributed)theEObject;
-				T result = caseAttributed(attributed);
-				if (result == null) result = defaultCase(theEObject);
-				return result;
-			}
-			case CorePackage.MARKER: {
-				Marker marker = (Marker)theEObject;
-				T result = caseMarker(marker);
-				if (result == null) result = defaultCase(theEObject);
-				return result;
-			}
-			case CorePackage.GIT_MARKER: {
-				GitMarker gitMarker = (GitMarker)theEObject;
-				T result = caseGitMarker(gitMarker);
-				if (result == null) result = caseMarker(gitMarker);
-				if (result == null) result = defaultCase(theEObject);
-				return result;
-			}
-			case CorePackage.MARKED: {
-				Marked marked = (Marked)theEObject;
-				T result = caseMarked(marked);
-				if (result == null) result = defaultCase(theEObject);
-				return result;
-			}
-			case CorePackage.NAMED: {
-				Named named = (Named)theEObject;
-				T result = caseNamed(named);
-				if (result == null) result = defaultCase(theEObject);
-				return result;
-			}
-			case CorePackage.ABSTRACT_DOCUMENT: {
-				AbstractDocument abstractDocument = (AbstractDocument)theEObject;
-				T result = caseAbstractDocument(abstractDocument);
-				if (result == null) result = caseStringIdentity(abstractDocument);
-				if (result == null) result = caseNamed(abstractDocument);
-				if (result == null) result = caseMarked(abstractDocument);
-				if (result == null) result = caseReferrable(abstractDocument);
-				if (result == null) result = defaultCase(theEObject);
-				return result;
-			}
 			case CorePackage.TEXT_DOCUMENT: {
 				TextDocument textDocument = (TextDocument)theEObject;
 				T result = caseTextDocument(textDocument);
+				if (result == null) result = caseBase_TextDocument(textDocument);
+				if (result == null) result = caseUndergoer(textDocument);
+				if (result == null) result = caseSituated(textDocument);
+				if (result == null) result = caseAccessControlled(textDocument);
 				if (result == null) result = caseAbstractDocument(textDocument);
 				if (result == null) result = caseStringIdentity(textDocument);
 				if (result == null) result = caseNamed(textDocument);
@@ -139,20 +102,13 @@ public class CoreSwitch<T> extends Switch<T> {
 				if (result == null) result = defaultCase(theEObject);
 				return result;
 			}
-			case CorePackage.DOCUMENT_REFERENCE: {
-				DocumentReference documentReference = (DocumentReference)theEObject;
-				T result = caseDocumentReference(documentReference);
-				if (result == null) result = caseAbstractDocument(documentReference);
-				if (result == null) result = caseStringIdentity(documentReference);
-				if (result == null) result = caseNamed(documentReference);
-				if (result == null) result = caseMarked(documentReference);
-				if (result == null) result = caseReferrable(documentReference);
-				if (result == null) result = defaultCase(theEObject);
-				return result;
-			}
 			case CorePackage.DOCUMENT_CATALOG: {
 				DocumentCatalog documentCatalog = (DocumentCatalog)theEObject;
 				T result = caseDocumentCatalog(documentCatalog);
+				if (result == null) result = caseBase_DocumentCatalog(documentCatalog);
+				if (result == null) result = caseUndergoer(documentCatalog);
+				if (result == null) result = caseSituated(documentCatalog);
+				if (result == null) result = caseAccessControlled(documentCatalog);
 				if (result == null) result = caseAbstractDocument(documentCatalog);
 				if (result == null) result = caseDocumented(documentCatalog);
 				if (result == null) result = caseStringIdentity(documentCatalog);
@@ -162,102 +118,135 @@ public class CoreSwitch<T> extends Switch<T> {
 				if (result == null) result = defaultCase(theEObject);
 				return result;
 			}
-			case CorePackage.DOCUMENTED: {
-				Documented documented = (Documented)theEObject;
-				T result = caseDocumented(documented);
+			case CorePackage.DOCUMENT: {
+				Document document = (Document)theEObject;
+				T result = caseDocument(document);
+				if (result == null) result = caseDocument_Document(document);
+				if (result == null) result = caseUndergoer(document);
+				if (result == null) result = caseSituated(document);
+				if (result == null) result = caseView(document);
+				if (result == null) result = caseAbstractDocument(document);
+				if (result == null) result = caseNamedElement(document);
+				if (result == null) result = caseAbstractView(document);
+				if (result == null) result = caseModelElement(document);
+				if (result == null) result = caseNamed(document);
+				if (result == null) result = caseStringIdentity(document);
+				if (result == null) result = caseDocumented(document);
+				if (result == null) result = caseMarked(document);
+				if (result == null) result = caseReferrable(document);
 				if (result == null) result = defaultCase(theEObject);
 				return result;
 			}
-			case CorePackage.MODEL_ELEMENT: {
-				ModelElement modelElement = (ModelElement)theEObject;
-				T result = caseModelElement(modelElement);
-				if (result == null) result = caseStringIdentity(modelElement);
-				if (result == null) result = caseDocumented(modelElement);
-				if (result == null) result = caseMarked(modelElement);
-				if (result == null) result = caseReferrable(modelElement);
+			case CorePackage.SECTION: {
+				Section section = (Section)theEObject;
+				T result = caseSection(section);
+				if (result == null) result = caseDocument_Section(section);
+				if (result == null) result = caseUndergoer(section);
+				if (result == null) result = caseSituated(section);
+				if (result == null) result = caseRepresentation(section);
+				if (result == null) result = caseAttributed(section);
+				if (result == null) result = caseRepresentationElement(section);
+				if (result == null) result = caseModelElement(section);
+				if (result == null) result = caseStringIdentity(section);
+				if (result == null) result = caseDocumented(section);
+				if (result == null) result = caseMarked(section);
+				if (result == null) result = caseReferrable(section);
 				if (result == null) result = defaultCase(theEObject);
 				return result;
 			}
-			case CorePackage.NAMED_ELEMENT: {
-				NamedElement namedElement = (NamedElement)theEObject;
-				T result = caseNamedElement(namedElement);
-				if (result == null) result = caseModelElement(namedElement);
-				if (result == null) result = caseNamed(namedElement);
-				if (result == null) result = caseStringIdentity(namedElement);
-				if (result == null) result = caseDocumented(namedElement);
-				if (result == null) result = caseMarked(namedElement);
-				if (result == null) result = caseReferrable(namedElement);
-				if (result == null) result = defaultCase(theEObject);
-				return result;
-			}
-			case CorePackage.EVALUATOR: {
-				Evaluator evaluator = (Evaluator)theEObject;
-				T result = caseEvaluator(evaluator);
-				if (result == null) result = caseDocumented(evaluator);
-				if (result == null) result = caseMarked(evaluator);
-				if (result == null) result = defaultCase(theEObject);
-				return result;
-			}
-			case CorePackage.SOURCE_EVALUATOR: {
-				SourceEvaluator sourceEvaluator = (SourceEvaluator)theEObject;
-				T result = caseSourceEvaluator(sourceEvaluator);
-				if (result == null) result = caseEvaluator(sourceEvaluator);
-				if (result == null) result = caseDocumented(sourceEvaluator);
-				if (result == null) result = caseMarked(sourceEvaluator);
-				if (result == null) result = defaultCase(theEObject);
-				return result;
-			}
-			case CorePackage.EXPRESSION_EVALUATOR: {
-				ExpressionEvaluator expressionEvaluator = (ExpressionEvaluator)theEObject;
-				T result = caseExpressionEvaluator(expressionEvaluator);
-				if (result == null) result = caseEvaluator(expressionEvaluator);
-				if (result == null) result = caseDocumented(expressionEvaluator);
-				if (result == null) result = caseMarked(expressionEvaluator);
-				if (result == null) result = defaultCase(theEObject);
-				return result;
-			}
-			case CorePackage.SPEL_EVALUATOR: {
-				SpelEvaluator spelEvaluator = (SpelEvaluator)theEObject;
-				T result = caseSpelEvaluator(spelEvaluator);
-				if (result == null) result = caseExpressionEvaluator(spelEvaluator);
-				if (result == null) result = caseEvaluator(spelEvaluator);
-				if (result == null) result = caseDocumented(spelEvaluator);
-				if (result == null) result = caseMarked(spelEvaluator);
-				if (result == null) result = defaultCase(theEObject);
-				return result;
-			}
-			case CorePackage.XPATH_EVALUATOR: {
-				XPathEvaluator xPathEvaluator = (XPathEvaluator)theEObject;
-				T result = caseXPathEvaluator(xPathEvaluator);
-				if (result == null) result = caseExpressionEvaluator(xPathEvaluator);
-				if (result == null) result = caseEvaluator(xPathEvaluator);
-				if (result == null) result = caseDocumented(xPathEvaluator);
-				if (result == null) result = caseMarked(xPathEvaluator);
-				if (result == null) result = defaultCase(theEObject);
-				return result;
-			}
-			case CorePackage.SCRIPT_EVALUATOR: {
-				ScriptEvaluator scriptEvaluator = (ScriptEvaluator)theEObject;
-				T result = caseScriptEvaluator(scriptEvaluator);
-				if (result == null) result = caseSourceEvaluator(scriptEvaluator);
-				if (result == null) result = caseEvaluator(scriptEvaluator);
-				if (result == null) result = caseDocumented(scriptEvaluator);
-				if (result == null) result = caseMarked(scriptEvaluator);
-				if (result == null) result = defaultCase(theEObject);
-				return result;
-			}
-			case CorePackage.GROOVY_EVALUATOR: {
-				GroovyEvaluator groovyEvaluator = (GroovyEvaluator)theEObject;
-				T result = caseGroovyEvaluator(groovyEvaluator);
-				if (result == null) result = caseSourceEvaluator(groovyEvaluator);
-				if (result == null) result = caseEvaluator(groovyEvaluator);
-				if (result == null) result = caseDocumented(groovyEvaluator);
-				if (result == null) result = caseMarked(groovyEvaluator);
+			case CorePackage.STAKEHOLDER: {
+				Stakeholder stakeholder = (Stakeholder)theEObject;
+				T result = caseStakeholder(stakeholder);
+				if (result == null) result = caseEnterprise_Stakeholder(stakeholder);
+				if (result == null) result = caseUndergoer(stakeholder);
+				if (result == null) result = caseSituated(stakeholder);
+				if (result == null) result = caseNamedElement(stakeholder);
+				if (result == null) result = caseModelElement(stakeholder);
+				if (result == null) result = caseNamed(stakeholder);
+				if (result == null) result = caseStringIdentity(stakeholder);
+				if (result == null) result = caseDocumented(stakeholder);
+				if (result == null) result = caseMarked(stakeholder);
+				if (result == null) result = caseReferrable(stakeholder);
 				if (result == null) result = defaultCase(theEObject);
 				return result;
 			}
 			default: return defaultCase(theEObject);
 		}
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Text Document</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Text Document</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseTextDocument(TextDocument object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Document Catalog</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Document Catalog</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseDocumentCatalog(DocumentCatalog object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Document</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Document</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseDocument(Document object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Section</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Section</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseSection(Section object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Stakeholder</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Stakeholder</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseStakeholder(Stakeholder object) {
+		return null;
 	}
 
 	/**
@@ -291,62 +280,17 @@ public class CoreSwitch<T> extends Switch<T> {
 	}
 
 	/**
-	 * Returns the result of interpreting the object as an instance of '<em>String To String Map Entry</em>'.
+	 * Returns the result of interpreting the object as an instance of '<em>Named</em>'.
 	 * <!-- begin-user-doc -->
 	 * This implementation returns null;
 	 * returning a non-null result will terminate the switch.
 	 * <!-- end-user-doc -->
 	 * @param object the target of the switch.
-	 * @return the result of interpreting the object as an instance of '<em>String To String Map Entry</em>'.
+	 * @return the result of interpreting the object as an instance of '<em>Named</em>'.
 	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
 	 * @generated
 	 */
-	public T caseStringToStringMapEntry(Map.Entry<String, String> object) {
-		return null;
-	}
-
-	/**
-	 * Returns the result of interpreting the object as an instance of '<em>Attributed</em>'.
-	 * <!-- begin-user-doc -->
-	 * This implementation returns null;
-	 * returning a non-null result will terminate the switch.
-	 * <!-- end-user-doc -->
-	 * @param object the target of the switch.
-	 * @return the result of interpreting the object as an instance of '<em>Attributed</em>'.
-	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-	 * @generated
-	 */
-	public T caseAttributed(Attributed object) {
-		return null;
-	}
-
-	/**
-	 * Returns the result of interpreting the object as an instance of '<em>Marker</em>'.
-	 * <!-- begin-user-doc -->
-	 * This implementation returns null;
-	 * returning a non-null result will terminate the switch.
-	 * <!-- end-user-doc -->
-	 * @param object the target of the switch.
-	 * @return the result of interpreting the object as an instance of '<em>Marker</em>'.
-	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-	 * @generated
-	 */
-	public T caseMarker(Marker object) {
-		return null;
-	}
-
-	/**
-	 * Returns the result of interpreting the object as an instance of '<em>Git Marker</em>'.
-	 * <!-- begin-user-doc -->
-	 * This implementation returns null;
-	 * returning a non-null result will terminate the switch.
-	 * <!-- end-user-doc -->
-	 * @param object the target of the switch.
-	 * @return the result of interpreting the object as an instance of '<em>Git Marker</em>'.
-	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-	 * @generated
-	 */
-	public T caseGitMarker(GitMarker object) {
+	public T caseNamed(Named object) {
 		return null;
 	}
 
@@ -362,21 +306,6 @@ public class CoreSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseMarked(Marked object) {
-		return null;
-	}
-
-	/**
-	 * Returns the result of interpreting the object as an instance of '<em>Named</em>'.
-	 * <!-- begin-user-doc -->
-	 * This implementation returns null;
-	 * returning a non-null result will terminate the switch.
-	 * <!-- end-user-doc -->
-	 * @param object the target of the switch.
-	 * @return the result of interpreting the object as an instance of '<em>Named</em>'.
-	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-	 * @generated
-	 */
-	public T caseNamed(Named object) {
 		return null;
 	}
 
@@ -406,37 +335,52 @@ public class CoreSwitch<T> extends Switch<T> {
 	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
 	 * @generated
 	 */
-	public T caseTextDocument(TextDocument object) {
+	public T caseBase_TextDocument(org.nasdanika.sdk.runtime.models.core.base.TextDocument object) {
 		return null;
 	}
 
 	/**
-	 * Returns the result of interpreting the object as an instance of '<em>Document Reference</em>'.
+	 * Returns the result of interpreting the object as an instance of '<em>Undergoer</em>'.
 	 * <!-- begin-user-doc -->
 	 * This implementation returns null;
 	 * returning a non-null result will terminate the switch.
 	 * <!-- end-user-doc -->
 	 * @param object the target of the switch.
-	 * @return the result of interpreting the object as an instance of '<em>Document Reference</em>'.
+	 * @return the result of interpreting the object as an instance of '<em>Undergoer</em>'.
 	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
 	 * @generated
 	 */
-	public T caseDocumentReference(DocumentReference object) {
+	public T caseUndergoer(Undergoer object) {
 		return null;
 	}
 
 	/**
-	 * Returns the result of interpreting the object as an instance of '<em>Document Catalog</em>'.
+	 * Returns the result of interpreting the object as an instance of '<em>Situated</em>'.
 	 * <!-- begin-user-doc -->
 	 * This implementation returns null;
 	 * returning a non-null result will terminate the switch.
 	 * <!-- end-user-doc -->
 	 * @param object the target of the switch.
-	 * @return the result of interpreting the object as an instance of '<em>Document Catalog</em>'.
+	 * @return the result of interpreting the object as an instance of '<em>Situated</em>'.
 	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
 	 * @generated
 	 */
-	public T caseDocumentCatalog(DocumentCatalog object) {
+	public T caseSituated(Situated object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Access Controlled</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Access Controlled</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseAccessControlled(AccessControlled object) {
 		return null;
 	}
 
@@ -452,6 +396,21 @@ public class CoreSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseDocumented(Documented object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Document Catalog</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Document Catalog</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseBase_DocumentCatalog(org.nasdanika.sdk.runtime.models.core.base.DocumentCatalog object) {
 		return null;
 	}
 
@@ -486,107 +445,122 @@ public class CoreSwitch<T> extends Switch<T> {
 	}
 
 	/**
-	 * Returns the result of interpreting the object as an instance of '<em>Evaluator</em>'.
+	 * Returns the result of interpreting the object as an instance of '<em>Abstract View</em>'.
 	 * <!-- begin-user-doc -->
 	 * This implementation returns null;
 	 * returning a non-null result will terminate the switch.
 	 * <!-- end-user-doc -->
 	 * @param object the target of the switch.
-	 * @return the result of interpreting the object as an instance of '<em>Evaluator</em>'.
+	 * @return the result of interpreting the object as an instance of '<em>Abstract View</em>'.
 	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
 	 * @generated
 	 */
-	public T caseEvaluator(Evaluator object) {
+	public T caseAbstractView(AbstractView object) {
 		return null;
 	}
 
 	/**
-	 * Returns the result of interpreting the object as an instance of '<em>Source Evaluator</em>'.
+	 * Returns the result of interpreting the object as an instance of '<em>View</em>'.
 	 * <!-- begin-user-doc -->
 	 * This implementation returns null;
 	 * returning a non-null result will terminate the switch.
 	 * <!-- end-user-doc -->
 	 * @param object the target of the switch.
-	 * @return the result of interpreting the object as an instance of '<em>Source Evaluator</em>'.
+	 * @return the result of interpreting the object as an instance of '<em>View</em>'.
 	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
 	 * @generated
 	 */
-	public T caseSourceEvaluator(SourceEvaluator object) {
+	public T caseView(View object) {
 		return null;
 	}
 
 	/**
-	 * Returns the result of interpreting the object as an instance of '<em>Expression Evaluator</em>'.
+	 * Returns the result of interpreting the object as an instance of '<em>Document</em>'.
 	 * <!-- begin-user-doc -->
 	 * This implementation returns null;
 	 * returning a non-null result will terminate the switch.
 	 * <!-- end-user-doc -->
 	 * @param object the target of the switch.
-	 * @return the result of interpreting the object as an instance of '<em>Expression Evaluator</em>'.
+	 * @return the result of interpreting the object as an instance of '<em>Document</em>'.
 	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
 	 * @generated
 	 */
-	public T caseExpressionEvaluator(ExpressionEvaluator object) {
+	public T caseDocument_Document(org.nasdanika.sdk.runtime.models.core.document.Document object) {
 		return null;
 	}
 
 	/**
-	 * Returns the result of interpreting the object as an instance of '<em>Spel Evaluator</em>'.
+	 * Returns the result of interpreting the object as an instance of '<em>Representation Element</em>'.
 	 * <!-- begin-user-doc -->
 	 * This implementation returns null;
 	 * returning a non-null result will terminate the switch.
 	 * <!-- end-user-doc -->
 	 * @param object the target of the switch.
-	 * @return the result of interpreting the object as an instance of '<em>Spel Evaluator</em>'.
+	 * @return the result of interpreting the object as an instance of '<em>Representation Element</em>'.
 	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
 	 * @generated
 	 */
-	public T caseSpelEvaluator(SpelEvaluator object) {
+	public T caseRepresentationElement(RepresentationElement object) {
 		return null;
 	}
 
 	/**
-	 * Returns the result of interpreting the object as an instance of '<em>XPath Evaluator</em>'.
+	 * Returns the result of interpreting the object as an instance of '<em>Representation</em>'.
 	 * <!-- begin-user-doc -->
 	 * This implementation returns null;
 	 * returning a non-null result will terminate the switch.
 	 * <!-- end-user-doc -->
 	 * @param object the target of the switch.
-	 * @return the result of interpreting the object as an instance of '<em>XPath Evaluator</em>'.
+	 * @return the result of interpreting the object as an instance of '<em>Representation</em>'.
 	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
 	 * @generated
 	 */
-	public T caseXPathEvaluator(XPathEvaluator object) {
+	public T caseRepresentation(Representation object) {
 		return null;
 	}
 
 	/**
-	 * Returns the result of interpreting the object as an instance of '<em>Script Evaluator</em>'.
+	 * Returns the result of interpreting the object as an instance of '<em>Attributed</em>'.
 	 * <!-- begin-user-doc -->
 	 * This implementation returns null;
 	 * returning a non-null result will terminate the switch.
 	 * <!-- end-user-doc -->
 	 * @param object the target of the switch.
-	 * @return the result of interpreting the object as an instance of '<em>Script Evaluator</em>'.
+	 * @return the result of interpreting the object as an instance of '<em>Attributed</em>'.
 	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
 	 * @generated
 	 */
-	public T caseScriptEvaluator(ScriptEvaluator object) {
+	public T caseAttributed(Attributed object) {
 		return null;
 	}
 
 	/**
-	 * Returns the result of interpreting the object as an instance of '<em>Groovy Evaluator</em>'.
+	 * Returns the result of interpreting the object as an instance of '<em>Section</em>'.
 	 * <!-- begin-user-doc -->
 	 * This implementation returns null;
 	 * returning a non-null result will terminate the switch.
 	 * <!-- end-user-doc -->
 	 * @param object the target of the switch.
-	 * @return the result of interpreting the object as an instance of '<em>Groovy Evaluator</em>'.
+	 * @return the result of interpreting the object as an instance of '<em>Section</em>'.
 	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
 	 * @generated
 	 */
-	public T caseGroovyEvaluator(GroovyEvaluator object) {
+	public T caseDocument_Section(org.nasdanika.sdk.runtime.models.core.document.Section object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Stakeholder</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Stakeholder</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseEnterprise_Stakeholder(org.nasdanika.sdk.runtime.models.core.enterprise.Stakeholder object) {
 		return null;
 	}
 

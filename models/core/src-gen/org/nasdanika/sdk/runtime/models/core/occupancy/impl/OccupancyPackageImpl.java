@@ -11,7 +11,7 @@ import org.eclipse.emf.ecore.EcorePackage;
 
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 import org.nasdanika.sdk.runtime.models.core.change.ChangePackage;
 
@@ -170,7 +170,7 @@ public class OccupancyPackageImpl extends EPackageImpl implements OccupancyPacka
 		isInited = true;
 
 		// Initialize simple dependencies
-		CorePackage.eINSTANCE.eClass();
+		BasePackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();
 		RelatedPackage.eINSTANCE.eClass();
 		ChangePackage.eINSTANCE.eClass();
@@ -575,7 +575,7 @@ public class OccupancyPackageImpl extends EPackageImpl implements OccupancyPacka
 		setNsURI(eNS_URI);
 
 		// Obtain other dependent packages
-		CorePackage theCorePackage = (CorePackage)EPackage.Registry.INSTANCE.getEPackage(CorePackage.eNS_URI);
+		BasePackage theBasePackage = (BasePackage)EPackage.Registry.INSTANCE.getEPackage(BasePackage.eNS_URI);
 		EcorePackage theEcorePackage = (EcorePackage)EPackage.Registry.INSTANCE.getEPackage(EcorePackage.eNS_URI);
 		RelatedPackage theRelatedPackage = (RelatedPackage)EPackage.Registry.INSTANCE.getEPackage(RelatedPackage.eNS_URI);
 		ChangePackage theChangePackage = (ChangePackage)EPackage.Registry.INSTANCE.getEPackage(ChangePackage.eNS_URI);
@@ -585,14 +585,14 @@ public class OccupancyPackageImpl extends EPackageImpl implements OccupancyPacka
 		// Set bounds for type parameters
 
 		// Add supertypes to classes
-		abstractDimensionEClass.getESuperTypes().add(theCorePackage.getNamedElement());
+		abstractDimensionEClass.getESuperTypes().add(theBasePackage.getNamedElement());
 		dimensionEClass.getESuperTypes().add(this.getAbstractDimension());
-		positionEClass.getESuperTypes().add(theCorePackage.getNamedElement());
+		positionEClass.getESuperTypes().add(theBasePackage.getNamedElement());
 		dimensionReferenceEClass.getESuperTypes().add(this.getAbstractDimension());
-		dimensionCatalogEClass.getESuperTypes().add(theCorePackage.getNamedElement());
-		coordinateEClass.getESuperTypes().add(theCorePackage.getModelElement());
-		extentEClass.getESuperTypes().add(theCorePackage.getModelElement());
-		regionEClass.getESuperTypes().add(theCorePackage.getModelElement());
+		dimensionCatalogEClass.getESuperTypes().add(theBasePackage.getNamedElement());
+		coordinateEClass.getESuperTypes().add(theBasePackage.getModelElement());
+		extentEClass.getESuperTypes().add(theBasePackage.getModelElement());
+		regionEClass.getESuperTypes().add(theBasePackage.getModelElement());
 		occupancyEClass.getESuperTypes().add(this.getRegion());
 		occupancyEClass.getESuperTypes().add(theRelatedPackage.getRelated());
 		transitionEClass.getESuperTypes().add(theRelatedPackage.getRelationship());
@@ -605,7 +605,7 @@ public class OccupancyPackageImpl extends EPackageImpl implements OccupancyPacka
 		initEAttribute(getDimension_Unit(), theEcorePackage.getEString(), "unit", null, 0, 1, Dimension.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEAttribute(getDimension_Comparator(), theEcorePackage.getEString(), "comparator", null, 0, 1, Dimension.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEReference(getDimension_Positions(), this.getPosition(), null, "positions", null, 0, -1, Dimension.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEReference(getDimension_Comparison(), theCorePackage.getEvaluator(), null, "comparison", null, 0, 1, Dimension.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getDimension_Comparison(), theBasePackage.getEvaluator(), null, "comparison", null, 0, 1, Dimension.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		initEClass(positionEClass, Position.class, "Position", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEAttribute(getPosition_Ordinal(), theEcorePackage.getEInt(), "ordinal", null, 0, 1, Position.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);

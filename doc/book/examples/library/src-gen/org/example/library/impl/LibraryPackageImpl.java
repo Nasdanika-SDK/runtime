@@ -19,7 +19,7 @@ import org.example.library.Library;
 import org.example.library.LibraryFactory;
 import org.example.library.LibraryPackage;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 /**
  * <!-- begin-user-doc -->
@@ -103,7 +103,7 @@ public class LibraryPackageImpl extends EPackageImpl implements LibraryPackage {
 		isInited = true;
 
 		// Initialize simple dependencies
-		CorePackage.eINSTANCE.eClass();
+		BasePackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();
 
 		// Create package meta-data objects
@@ -308,7 +308,7 @@ public class LibraryPackageImpl extends EPackageImpl implements LibraryPackage {
 		setNsURI(eNS_URI);
 
 		// Obtain other dependent packages
-		CorePackage theCorePackage = (CorePackage)EPackage.Registry.INSTANCE.getEPackage(CorePackage.eNS_URI);
+		BasePackage theBasePackage = (BasePackage)EPackage.Registry.INSTANCE.getEPackage(BasePackage.eNS_URI);
 		EcorePackage theEcorePackage = (EcorePackage)EPackage.Registry.INSTANCE.getEPackage(EcorePackage.eNS_URI);
 
 		// Create type parameters
@@ -316,9 +316,9 @@ public class LibraryPackageImpl extends EPackageImpl implements LibraryPackage {
 		// Set bounds for type parameters
 
 		// Add supertypes to classes
-		libraryEClass.getESuperTypes().add(theCorePackage.getNamedElement());
-		authorEClass.getESuperTypes().add(theCorePackage.getNamedElement());
-		bookEClass.getESuperTypes().add(theCorePackage.getNamedElement());
+		libraryEClass.getESuperTypes().add(theBasePackage.getNamedElement());
+		authorEClass.getESuperTypes().add(theBasePackage.getNamedElement());
+		bookEClass.getESuperTypes().add(theBasePackage.getNamedElement());
 
 		// Initialize classes, features, and operations; add parameters
 		initEClass(libraryEClass, Library.class, "Library", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);

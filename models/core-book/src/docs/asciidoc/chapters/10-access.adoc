@@ -57,7 +57,7 @@ include::{booktests}/IamTests.java[tag=realm,indent=0]
 There are two ways to write a rule, and the model has both.
 
 .Entries and permissions
-image::statements.svg["AccessControlled contains entries. An entry has an effect, subjects, exceptions, actions, features, operations and a condition. A permission has an effect, actions, resources, features, operations and a condition. Section and Content extend AccessControlled.",pdfwidth=86%]
+image::statements.svg["AccessControlled contains entries. An entry has an effect, subjects, exceptions, actions, features, operations and a condition. A permission has an effect, actions, resources, features, operations and a condition.",pdfwidth=86%]
 
 * An *entry* is on the element: who may do what with this. It is the way of XACML, and of the permissions of a file.
 * A *permission* is on the subject, usually a role: what whoever has it may do, and with which elements. It is the way of Apache Shiro.
@@ -102,14 +102,14 @@ include::{booktests}/Access.java[tag=access,indent=0]
 ----
 include::{booktests}/Access.java[tag=identities,indent=0]
 ----
-<1> A group refers to its members, and `getReferrers` of the core model finds the groups of a member.
+<1> A group refers to its members, and `getReferrers` of the base model finds the groups of a member.
 
 With the entries above, Nadia may edit the policy, the assistant and Tom may read it, and Tom does not see the rule about applications.
 The example refuses entries that have a condition or a selector, because it cannot evaluate them, and a grant with a condition that nobody looked at is not a grant.
 
 === One source, several audiences
 
-`TextDocument` and `DocumentCatalog` of this model extend those of the role model, so a part of the documentation of an element can be for some readers:
+A text and a folder of texts are access controlled (<<together>>), so a part of the documentation of an element can be for some readers:
 
 .A document for the records group (`IamTests.java`)
 [source,java]

@@ -20,11 +20,11 @@ import org.example.policy.Policy;
 import org.example.policy.PolicyPackage;
 import org.example.policy.Rule;
 
+import org.nasdanika.sdk.runtime.models.core.base.impl.NamedElementImpl;
+
 import org.nasdanika.sdk.runtime.models.core.iam.AccessControlEntry;
 import org.nasdanika.sdk.runtime.models.core.iam.AccessControlled;
 import org.nasdanika.sdk.runtime.models.core.iam.IamPackage;
-
-import org.nasdanika.sdk.runtime.models.core.impl.NamedElementImpl;
 
 import org.nasdanika.sdk.runtime.models.core.kind.AbstractKind;
 import org.nasdanika.sdk.runtime.models.core.kind.KindPackage;

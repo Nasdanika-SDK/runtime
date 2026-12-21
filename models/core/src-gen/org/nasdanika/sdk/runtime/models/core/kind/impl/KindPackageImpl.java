@@ -10,7 +10,7 @@ import org.eclipse.emf.ecore.EcorePackage;
 
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 import org.nasdanika.sdk.runtime.models.core.change.ChangePackage;
 
@@ -123,7 +123,7 @@ public class KindPackageImpl extends EPackageImpl implements KindPackage {
 		isInited = true;
 
 		// Initialize simple dependencies
-		CorePackage.eINSTANCE.eClass();
+		BasePackage.eINSTANCE.eClass();
 		ChangePackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();
 		OccupancyPackage.eINSTANCE.eClass();
@@ -332,7 +332,7 @@ public class KindPackageImpl extends EPackageImpl implements KindPackage {
 		setNsURI(eNS_URI);
 
 		// Obtain other dependent packages
-		CorePackage theCorePackage = (CorePackage)EPackage.Registry.INSTANCE.getEPackage(CorePackage.eNS_URI);
+		BasePackage theBasePackage = (BasePackage)EPackage.Registry.INSTANCE.getEPackage(BasePackage.eNS_URI);
 		ChangePackage theChangePackage = (ChangePackage)EPackage.Registry.INSTANCE.getEPackage(ChangePackage.eNS_URI);
 		EcorePackage theEcorePackage = (EcorePackage)EPackage.Registry.INSTANCE.getEPackage(EcorePackage.eNS_URI);
 		OccupancyPackage theOccupancyPackage = (OccupancyPackage)EPackage.Registry.INSTANCE.getEPackage(OccupancyPackage.eNS_URI);
@@ -342,11 +342,11 @@ public class KindPackageImpl extends EPackageImpl implements KindPackage {
 		// Set bounds for type parameters
 
 		// Add supertypes to classes
-		abstractKindEClass.getESuperTypes().add(theCorePackage.getModelElement());
+		abstractKindEClass.getESuperTypes().add(theBasePackage.getModelElement());
 		kindEClass.getESuperTypes().add(this.getAbstractKind());
 		kindEClass.getESuperTypes().add(theChangePackage.getChanging());
 		kindReferenceEClass.getESuperTypes().add(this.getAbstractKind());
-		kindCatalogEClass.getESuperTypes().add(theCorePackage.getNamedElement());
+		kindCatalogEClass.getESuperTypes().add(theBasePackage.getNamedElement());
 		classificationEClass.getESuperTypes().add(theOccupancyPackage.getOccupancy());
 
 		// Initialize classes, features, and operations; add parameters

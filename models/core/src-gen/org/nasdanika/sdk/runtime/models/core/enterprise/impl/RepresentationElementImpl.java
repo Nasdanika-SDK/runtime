@@ -9,10 +9,10 @@ import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EObject;
 
+import org.nasdanika.sdk.runtime.models.core.base.impl.ModelElementImpl;
+
 import org.nasdanika.sdk.runtime.models.core.enterprise.EnterprisePackage;
 import org.nasdanika.sdk.runtime.models.core.enterprise.RepresentationElement;
-
-import org.nasdanika.sdk.runtime.models.core.impl.ModelElementImpl;
 
 /**
  * <!-- begin-user-doc -->

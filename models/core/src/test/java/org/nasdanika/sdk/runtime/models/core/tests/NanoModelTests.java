@@ -19,6 +19,10 @@ import org.eclipse.emf.ecore.resource.impl.ResourceSetImpl;
 import org.eclipse.emf.ecore.xmi.impl.XMIResourceFactoryImpl;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.nasdanika.sdk.runtime.models.core.CoreFactory;
+import org.nasdanika.sdk.runtime.models.core.Document;
+import org.nasdanika.sdk.runtime.models.core.Section;
+import org.nasdanika.sdk.runtime.models.core.Stakeholder;
 import org.nasdanika.sdk.runtime.models.core.change.ChangeFactory;
 import org.nasdanika.sdk.runtime.models.core.change.ChangeMode;
 import org.nasdanika.sdk.runtime.models.core.change.SetChange;
@@ -39,12 +43,10 @@ import org.nasdanika.sdk.runtime.models.core.chart.ReferenceLine;
 import org.nasdanika.sdk.runtime.models.core.chart.YAxis;
 import org.nasdanika.sdk.runtime.models.core.document.Column;
 import org.nasdanika.sdk.runtime.models.core.document.DataType;
-import org.nasdanika.sdk.runtime.models.core.document.Document;
 import org.nasdanika.sdk.runtime.models.core.document.DocumentFactory;
 import org.nasdanika.sdk.runtime.models.core.document.DocumentPackage;
 import org.nasdanika.sdk.runtime.models.core.document.Frame;
 import org.nasdanika.sdk.runtime.models.core.document.FrameReference;
-import org.nasdanika.sdk.runtime.models.core.document.Section;
 import org.nasdanika.sdk.runtime.models.core.document.Table;
 import org.nasdanika.sdk.runtime.models.core.document.Text;
 import org.nasdanika.sdk.runtime.models.core.enterprise.AbstractView;
@@ -56,7 +58,6 @@ import org.nasdanika.sdk.runtime.models.core.enterprise.EnterpriseFactory;
 import org.nasdanika.sdk.runtime.models.core.enterprise.Format;
 import org.nasdanika.sdk.runtime.models.core.enterprise.Message;
 import org.nasdanika.sdk.runtime.models.core.enterprise.Part;
-import org.nasdanika.sdk.runtime.models.core.enterprise.Stakeholder;
 import org.nasdanika.sdk.runtime.models.core.enterprise.View;
 import org.nasdanika.sdk.runtime.models.core.enterprise.ViewReference;
 import org.nasdanika.sdk.runtime.models.core.enterprise.Viewpoint;
@@ -109,7 +110,7 @@ class NanoModelTests {
 		Channel email = channel("E-mail", html, pdf);
 		Channel mcp = channel("MCP", markdown);
 
-		Stakeholder customer = EnterpriseFactory.eINSTANCE.createStakeholder();
+		Stakeholder customer = CoreFactory.eINSTANCE.createStakeholder();
 		customer.setName("Customer");
 		customer.getFormats().addAll(List.of(pdf, html));
 		customer.getChannels().add(email);
@@ -117,7 +118,7 @@ class NanoModelTests {
 		finances.setName("What is the state of my finances?");
 		customer.getConcerns().add(finances);
 
-		Stakeholder agent = EnterpriseFactory.eINSTANCE.createStakeholder();
+		Stakeholder agent = CoreFactory.eINSTANCE.createStakeholder();
 		agent.setName("Assistant");
 		agent.getFormats().add(markdown);
 		agent.getChannels().add(mcp);
@@ -139,11 +140,11 @@ class NanoModelTests {
 		Viewpoint statement = EnterpriseFactory.eINSTANCE.createViewpoint();
 		statement.setName("Monthly statement");
 
-		Document november = DocumentFactory.eINSTANCE.createDocument();
+		Document november = CoreFactory.eINSTANCE.createDocument();
 		november.setName("Statement for November 2026");
 		november.setViewpoint(statement);
 
-		Section transactions = DocumentFactory.eINSTANCE.createSection();
+		Section transactions = CoreFactory.eINSTANCE.createSection();
 		transactions.setTitle("Transactions");
 		Text note = DocumentFactory.eINSTANCE.createText();
 		note.setText("No fees were charged in **November**.");
@@ -191,9 +192,9 @@ class NanoModelTests {
 
 	@Test
 	void aMessageIsDeliveredAtTimesAndMayCopyAnother() {
-		Stakeholder architect = EnterpriseFactory.eINSTANCE.createStakeholder();
+		Stakeholder architect = CoreFactory.eINSTANCE.createStakeholder();
 		architect.setName("Architect");
-		Stakeholder developer = EnterpriseFactory.eINSTANCE.createStakeholder();
+		Stakeholder developer = CoreFactory.eINSTANCE.createStakeholder();
 		developer.setName("Developer");
 
 		View story = EnterpriseFactory.eINSTANCE.createView();
@@ -394,7 +395,7 @@ class NanoModelTests {
 		chart.getYAxes().add(percent);
 		chart.getReferenceLines().add(threshold);
 
-		Section evaluation = DocumentFactory.eINSTANCE.createSection();
+		Section evaluation = CoreFactory.eINSTANCE.createSection();
 		evaluation.setTitle("Evaluation");
 		evaluation.getElements().add(chart);
 
@@ -409,7 +410,7 @@ class NanoModelTests {
 	void costAndPassRateAsTwoSmallCharts() {
 		Frame results = results();
 		results.getColumns().add(column("cost", DataType.NUMBER, "1.2", "1.4", "2.1", "1.4"));
-		Document report = DocumentFactory.eINSTANCE.createDocument();
+		Document report = CoreFactory.eINSTANCE.createDocument();
 		report.getFrames().add(results);
 
 		Bar cost = ChartFactory.eINSTANCE.createBar();
@@ -432,7 +433,7 @@ class NanoModelTests {
 		passRates.getSeries().add(passRate);
 		passRates.getYAxes().add(percent);
 
-		Section evaluation = DocumentFactory.eINSTANCE.createSection();
+		Section evaluation = CoreFactory.eINSTANCE.createSection();
 		for (CartesianChart<?> chart : List.<CartesianChart<?>>of(costs, passRates)) {
 			chart.setData(reference(results));
 			chart.setHeight(200);
@@ -487,9 +488,9 @@ class NanoModelTests {
 		chart.getYAxes().add(percent);
 		chart.getSeries().addAll(List.<CartesianSeries>of(bar, line));
 
-		Section section = DocumentFactory.eINSTANCE.createSection();
+		Section section = CoreFactory.eINSTANCE.createSection();
 		section.getElements().add(chart);
-		Document document = DocumentFactory.eINSTANCE.createDocument();
+		Document document = CoreFactory.eINSTANCE.createDocument();
 		document.setViewpoint(evaluations);
 		document.getRepresentations().add(section);
 
@@ -519,7 +520,7 @@ class NanoModelTests {
 	@Test
 	void aTableAndAChartShowOneFrame(@TempDir Path directory) throws IOException {
 		Frame results = results();
-		Document report = DocumentFactory.eINSTANCE.createDocument();
+		Document report = CoreFactory.eINSTANCE.createDocument();
 		report.setName("Evaluation of the prompt");
 		report.getFrames().add(results);
 
@@ -531,7 +532,7 @@ class NanoModelTests {
 		chart.setData(reference(results));
 		chart.getSeries().add(passRate);
 
-		Section evaluation = DocumentFactory.eINSTANCE.createSection();
+		Section evaluation = CoreFactory.eINSTANCE.createSection();
 		evaluation.getElements().addAll(List.of(table, chart));
 		report.getRepresentations().add(evaluation);
 
@@ -566,7 +567,7 @@ class NanoModelTests {
 				.filter(provides -> provides.service().equals(EPackage.class.getName()))
 				.flatMap(provides -> provides.providers().stream())
 				.toList();
-		assertThat(providers).hasSize(13);
+		assertThat(providers).hasSize(14); // The core model, and the thirteen it is built on
 
 		assertThat(providers).allSatisfy(provider -> {
 			EPackage ePackage = (EPackage) Class.forName(provider).getMethod("provider").invoke(null);

@@ -28,7 +28,7 @@ class FigureTests {
 
 	/** Models with too many classes for one figure on a page, and the classes on each of their figures. */
 	private static final Map<String, Map<String, Set<String>>> PARTS = Map.of(
-			"core", Map.of(
+			"base", Map.of(
 					"elements", Set.of("Referrable", "StringIdentity", "Named", "Marked", "ModelElement", "NamedElement"),
 					"documents", Set.of("Documented", "AbstractDocument", "TextDocument", "DocumentReference", "DocumentCatalog"),
 					"parts", Set.of("Marker", "GitMarker", "Attributed", "StringToStringMapEntry"),
@@ -39,7 +39,7 @@ class FigureTests {
 					"occupancies", Set.of("Situated", "Occupancy", "Region", "Extent", "Coordinate", "Transition")),
 			"iam", Map.of(
 					"subjects", Set.of("Realm", "Action", "Subject", "Principal", "Group", "Role", "SubjectSelector", "EngagedSubject"),
-					"statements", Set.of("AccessControlled", "AccessControlEntry", "Permission", "TextDocument", "DocumentCatalog")),
+					"statements", Set.of("AccessControlled", "AccessControlEntry", "Permission")),
 			"seal", Map.of(
 					"signatures", Set.of("SealedElement", "Signature", "Author", "Key", "Keyring"),
 					"encryption", Set.of("EncryptedFeature", "EncryptedValue", "WrappedKey", "VariantFeature", "Variant")),

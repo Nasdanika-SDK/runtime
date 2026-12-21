@@ -25,10 +25,11 @@ import org.eclipse.emf.ecore.ETypeParameter;
 import org.eclipse.emf.ecore.ETypedElement;
 import org.eclipse.emf.ecore.EcorePackage;
 import org.eclipse.emf.ecore.util.EcoreUtil;
-import org.nasdanika.sdk.runtime.models.core.document.Document;
+import org.nasdanika.sdk.runtime.models.core.CoreFactory;
+import org.nasdanika.sdk.runtime.models.core.Document;
+import org.nasdanika.sdk.runtime.models.core.Section;
 import org.nasdanika.sdk.runtime.models.core.document.DocumentFactory;
 import org.nasdanika.sdk.runtime.models.core.document.Row;
-import org.nasdanika.sdk.runtime.models.core.document.Section;
 import org.nasdanika.sdk.runtime.models.core.document.Table;
 import org.nasdanika.sdk.runtime.models.core.document.Text;
 import org.nasdanika.sdk.runtime.models.core.enterprise.EnterpriseFactory;
@@ -105,7 +106,7 @@ public class EcoreReference {
 	}
 
 	private Document document(String prefix, EPackage ePackage) {
-		Document document = DocumentFactory.eINSTANCE.createDocument();
+		Document document = CoreFactory.eINSTANCE.createDocument();
 		document.setId(prefix + "-reference");
 		document.setName(ePackage.getName() + " reference");
 
@@ -125,7 +126,7 @@ public class EcoreReference {
 	}
 
 	private Section section(EClassifier classifier) {
-		Section section = DocumentFactory.eINSTANCE.createSection();
+		Section section = CoreFactory.eINSTANCE.createSection();
 		section.setId(anchor(classifier));
 		section.setTitle(classifier.getName());
 		section.getRepresents().add(classifier);
@@ -266,8 +267,8 @@ public class EcoreReference {
 	}
 
 	/**
-	 * With the name of the package if it is another one, since models specialize classes of the core model
-	 * under the same names. Data types of Ecore have the names they have in Xcore and Java.
+	 * With the name of the package if it is another one, since the core model specializes classes of
+	 * others under the same names. Data types of Ecore have the names they have in Xcore and Java.
 	 */
 	private String classifier(EClassifier classifier, EPackage from) {
 		EPackage ePackage = classifier.getEPackage();

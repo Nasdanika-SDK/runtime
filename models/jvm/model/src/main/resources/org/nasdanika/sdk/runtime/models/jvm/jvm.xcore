@@ -12,8 +12,8 @@
 )
 package org.nasdanika.sdk.runtime.models.jvm
 
-import org.nasdanika.sdk.runtime.models.core.NamedElement
-import org.nasdanika.sdk.runtime.models.core.ModelElement
+import org.nasdanika.sdk.runtime.models.core.base.NamedElement
+import org.nasdanika.sdk.runtime.models.core.base.ModelElement
 
 annotation "http://www.eclipse.org/emf/2002/Ecore" as Ecore
 annotation "http://www.eclipse.org/emf/2002/GenModel" as GenModel

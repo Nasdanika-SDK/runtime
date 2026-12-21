@@ -7,13 +7,13 @@ import org.eclipse.emf.ecore.EPackage;
 
 import org.eclipse.emf.ecore.util.Switch;
 
-import org.nasdanika.sdk.runtime.models.core.Attributed;
-import org.nasdanika.sdk.runtime.models.core.Documented;
-import org.nasdanika.sdk.runtime.models.core.Marked;
-import org.nasdanika.sdk.runtime.models.core.Named;
-import org.nasdanika.sdk.runtime.models.core.NamedElement;
-import org.nasdanika.sdk.runtime.models.core.Referrable;
-import org.nasdanika.sdk.runtime.models.core.StringIdentity;
+import org.nasdanika.sdk.runtime.models.core.base.Attributed;
+import org.nasdanika.sdk.runtime.models.core.base.Documented;
+import org.nasdanika.sdk.runtime.models.core.base.Marked;
+import org.nasdanika.sdk.runtime.models.core.base.Named;
+import org.nasdanika.sdk.runtime.models.core.base.NamedElement;
+import org.nasdanika.sdk.runtime.models.core.base.Referrable;
+import org.nasdanika.sdk.runtime.models.core.base.StringIdentity;
 
 import org.nasdanika.sdk.runtime.models.diagram.Connectable;
 import org.nasdanika.sdk.runtime.models.diagram.Diagram;
@@ -89,7 +89,7 @@ public class DrawioSwitch<T> extends Switch<T> {
 				if (result == null) result = caseDiagramElement(document);
 				if (result == null) result = caseNamedElement(document);
 				if (result == null) result = caseAttributed(document);
-				if (result == null) result = caseCore_ModelElement(document);
+				if (result == null) result = caseBase_ModelElement(document);
 				if (result == null) result = caseNamed(document);
 				if (result == null) result = caseStringIdentity(document);
 				if (result == null) result = caseDocumented(document);
@@ -113,7 +113,7 @@ public class DrawioSwitch<T> extends Switch<T> {
 				if (result == null) result = caseDiagramElement(page);
 				if (result == null) result = caseNamedElement(page);
 				if (result == null) result = caseAttributed(page);
-				if (result == null) result = caseCore_ModelElement(page);
+				if (result == null) result = caseBase_ModelElement(page);
 				if (result == null) result = caseNamed(page);
 				if (result == null) result = caseStringIdentity(page);
 				if (result == null) result = caseDocumented(page);
@@ -138,7 +138,7 @@ public class DrawioSwitch<T> extends Switch<T> {
 				if (result == null) result = caseLinkTarget(layer);
 				if (result == null) result = caseNamedElement(layer);
 				if (result == null) result = caseAttributed(layer);
-				if (result == null) result = caseCore_ModelElement(layer);
+				if (result == null) result = caseBase_ModelElement(layer);
 				if (result == null) result = caseNamed(layer);
 				if (result == null) result = caseStringIdentity(layer);
 				if (result == null) result = caseDocumented(layer);
@@ -157,7 +157,7 @@ public class DrawioSwitch<T> extends Switch<T> {
 				if (result == null) result = caseDiagramElement(node);
 				if (result == null) result = caseNamedElement(node);
 				if (result == null) result = caseAttributed(node);
-				if (result == null) result = caseCore_ModelElement(node);
+				if (result == null) result = caseBase_ModelElement(node);
 				if (result == null) result = caseNamed(node);
 				if (result == null) result = caseStringIdentity(node);
 				if (result == null) result = caseDocumented(node);
@@ -175,7 +175,7 @@ public class DrawioSwitch<T> extends Switch<T> {
 				if (result == null) result = caseLinkTarget(connection);
 				if (result == null) result = caseNamedElement(connection);
 				if (result == null) result = caseAttributed(connection);
-				if (result == null) result = caseCore_ModelElement(connection);
+				if (result == null) result = caseBase_ModelElement(connection);
 				if (result == null) result = caseNamed(connection);
 				if (result == null) result = caseStringIdentity(connection);
 				if (result == null) result = caseDocumented(connection);
@@ -1097,7 +1097,7 @@ public class DrawioSwitch<T> extends Switch<T> {
 	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
 	 * @generated
 	 */
-	public T caseCore_ModelElement(org.nasdanika.sdk.runtime.models.core.ModelElement object) {
+	public T caseBase_ModelElement(org.nasdanika.sdk.runtime.models.core.base.ModelElement object) {
 		return null;
 	}
 

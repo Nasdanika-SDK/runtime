@@ -2,6 +2,11 @@
  */
 package org.nasdanika.sdk.runtime.models.core;
 
+import org.nasdanika.sdk.runtime.models.core.iam.AccessControlled;
+
+import org.nasdanika.sdk.runtime.models.core.occupancy.Situated;
+
+import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
 
 /**
  * <!-- begin-user-doc -->
@@ -9,8 +14,7 @@ package org.nasdanika.sdk.runtime.models.core;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- * Documents that are kept together, as a folder keeps files. Catalogs nest. The documentation of a
- * catalog is its first page, as README.md is that of a folder, and its documents are the rest.
+ * A folder of documents with those who answer for it, where and when it holds, and who may read it.
  * <!-- end-model-doc -->
  *
  *
@@ -18,5 +22,5 @@ package org.nasdanika.sdk.runtime.models.core;
  * @model
  * @generated
  */
-public interface DocumentCatalog extends AbstractDocument, Documented {
+public interface DocumentCatalog extends org.nasdanika.sdk.runtime.models.core.base.DocumentCatalog, Undergoer, Situated, AccessControlled {
 } // DocumentCatalog

@@ -4,10 +4,10 @@ package org.nasdanika.sdk.runtime.models.core.document.impl;
 
 import org.eclipse.emf.ecore.EClass;
 
+import org.nasdanika.sdk.runtime.models.core.base.impl.ModelElementImpl;
+
 import org.nasdanika.sdk.runtime.models.core.document.AbstractFrame;
 import org.nasdanika.sdk.runtime.models.core.document.DocumentPackage;
-
-import org.nasdanika.sdk.runtime.models.core.impl.ModelElementImpl;
 
 /**
  * <!-- begin-user-doc -->

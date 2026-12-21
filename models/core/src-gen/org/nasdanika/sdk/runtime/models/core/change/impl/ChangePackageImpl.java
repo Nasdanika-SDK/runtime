@@ -11,7 +11,7 @@ import org.eclipse.emf.ecore.EcorePackage;
 
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 import org.nasdanika.sdk.runtime.models.core.change.AbstractChange;
 import org.nasdanika.sdk.runtime.models.core.change.AddChange;
@@ -174,7 +174,7 @@ public class ChangePackageImpl extends EPackageImpl implements ChangePackage {
 		isInited = true;
 
 		// Initialize simple dependencies
-		CorePackage.eINSTANCE.eClass();
+		BasePackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();
 
 		// Create package meta-data objects
@@ -518,7 +518,7 @@ public class ChangePackageImpl extends EPackageImpl implements ChangePackage {
 		setNsURI(eNS_URI);
 
 		// Obtain other dependent packages
-		CorePackage theCorePackage = (CorePackage)EPackage.Registry.INSTANCE.getEPackage(CorePackage.eNS_URI);
+		BasePackage theBasePackage = (BasePackage)EPackage.Registry.INSTANCE.getEPackage(BasePackage.eNS_URI);
 		EcorePackage theEcorePackage = (EcorePackage)EPackage.Registry.INSTANCE.getEPackage(EcorePackage.eNS_URI);
 
 		// Create type parameters
@@ -526,7 +526,7 @@ public class ChangePackageImpl extends EPackageImpl implements ChangePackage {
 		// Set bounds for type parameters
 
 		// Add supertypes to classes
-		abstractChangeEClass.getESuperTypes().add(theCorePackage.getModelElement());
+		abstractChangeEClass.getESuperTypes().add(theBasePackage.getModelElement());
 		changeSetEClass.getESuperTypes().add(this.getAbstractChange());
 		changeSetEClass.getESuperTypes().add(this.getChanging());
 		changeReferenceEClass.getESuperTypes().add(this.getAbstractChange());
@@ -537,7 +537,7 @@ public class ChangePackageImpl extends EPackageImpl implements ChangePackage {
 		addChangeEClass.getESuperTypes().add(this.getFeatureChange());
 		removeChangeEClass.getESuperTypes().add(this.getFeatureChange());
 		deleteChangeEClass.getESuperTypes().add(this.getChange());
-		changeCatalogEClass.getESuperTypes().add(theCorePackage.getNamedElement());
+		changeCatalogEClass.getESuperTypes().add(theBasePackage.getNamedElement());
 
 		// Initialize classes, features, and operations; add parameters
 		initEClass(changingEClass, Changing.class, "Changing", IS_ABSTRACT, IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
@@ -551,25 +551,25 @@ public class ChangePackageImpl extends EPackageImpl implements ChangePackage {
 		initEReference(getChangeReference_Target(), this.getAbstractChange(), null, "target", null, 0, 1, ChangeReference.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		initEClass(changeEClass, Change.class, "Change", IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-		initEReference(getChange_Selector(), theCorePackage.getEvaluator(), null, "selector", null, 0, 1, Change.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getChange_Selector(), theBasePackage.getEvaluator(), null, "selector", null, 0, 1, Change.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEAttribute(getChange_Mode(), this.getChangeMode(), "mode", null, 0, 1, Change.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		initEClass(featureChangeEClass, FeatureChange.class, "FeatureChange", IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEAttribute(getFeatureChange_Feature(), theEcorePackage.getEString(), "feature", null, 0, 1, FeatureChange.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		initEClass(setChangeEClass, SetChange.class, "SetChange", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-		initEReference(getSetChange_Value(), theCorePackage.getEvaluator(), null, "value", null, 0, 1, SetChange.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getSetChange_Value(), theBasePackage.getEvaluator(), null, "value", null, 0, 1, SetChange.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEAttribute(getSetChange_Literal(), theEcorePackage.getEString(), "literal", null, 0, 1, SetChange.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		initEClass(unsetChangeEClass, UnsetChange.class, "UnsetChange", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 
 		initEClass(addChangeEClass, AddChange.class, "AddChange", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-		initEReference(getAddChange_Value(), theCorePackage.getEvaluator(), null, "value", null, 0, 1, AddChange.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getAddChange_Value(), theBasePackage.getEvaluator(), null, "value", null, 0, 1, AddChange.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEAttribute(getAddChange_Literal(), theEcorePackage.getEString(), "literal", null, 0, 1, AddChange.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEAttribute(getAddChange_Position(), theEcorePackage.getEInt(), "position", "-1", 0, 1, AddChange.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		initEClass(removeChangeEClass, RemoveChange.class, "RemoveChange", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-		initEReference(getRemoveChange_Value(), theCorePackage.getEvaluator(), null, "value", null, 0, 1, RemoveChange.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getRemoveChange_Value(), theBasePackage.getEvaluator(), null, "value", null, 0, 1, RemoveChange.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		initEClass(deleteChangeEClass, DeleteChange.class, "DeleteChange", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 

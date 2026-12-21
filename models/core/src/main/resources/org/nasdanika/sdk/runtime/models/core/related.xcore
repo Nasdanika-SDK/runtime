@@ -22,7 +22,7 @@
 package org.nasdanika.sdk.runtime.models.core.related
 
 import org.eclipse.emf.ecore.EObject
-import org.nasdanika.sdk.runtime.models.core.ModelElement
+import org.nasdanika.sdk.runtime.models.core.base.ModelElement
 
 /**
  * An element that has relationships to other elements, each a model element of its own.

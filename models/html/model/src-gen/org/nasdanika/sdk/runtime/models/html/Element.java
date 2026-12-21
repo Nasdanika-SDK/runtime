@@ -73,7 +73,7 @@ public interface Element extends Node {
 	 * <!-- end-model-doc -->
 	 * @return the value of the '<em>Style</em>' map.
 	 * @see org.nasdanika.sdk.runtime.models.html.HtmlPackage#getElement_Style()
-	 * @model mapType="org.nasdanika.sdk.runtime.models.core.StringToStringMapEntry&lt;org.eclipse.emf.ecore.EString, org.eclipse.emf.ecore.EString&gt;"
+	 * @model mapType="org.nasdanika.sdk.runtime.models.core.base.StringToStringMapEntry&lt;org.eclipse.emf.ecore.EString, org.eclipse.emf.ecore.EString&gt;"
 	 * @generated
 	 */
 	EMap<String, String> getStyle();
@@ -90,7 +90,7 @@ public interface Element extends Node {
 	 * <!-- end-model-doc -->
 	 * @return the value of the '<em>Attributes</em>' map.
 	 * @see org.nasdanika.sdk.runtime.models.html.HtmlPackage#getElement_Attributes()
-	 * @model mapType="org.nasdanika.sdk.runtime.models.core.StringToStringMapEntry&lt;org.eclipse.emf.ecore.EString, org.eclipse.emf.ecore.EString&gt;"
+	 * @model mapType="org.nasdanika.sdk.runtime.models.core.base.StringToStringMapEntry&lt;org.eclipse.emf.ecore.EString, org.eclipse.emf.ecore.EString&gt;"
 	 * @generated
 	 */
 	EMap<String, String> getAttributes();

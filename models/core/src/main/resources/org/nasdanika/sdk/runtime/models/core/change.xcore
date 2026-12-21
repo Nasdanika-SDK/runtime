@@ -30,9 +30,9 @@
 )
 package org.nasdanika.sdk.runtime.models.core.change
 
-import org.nasdanika.sdk.runtime.models.core.Evaluator
-import org.nasdanika.sdk.runtime.models.core.ModelElement
-import org.nasdanika.sdk.runtime.models.core.NamedElement
+import org.nasdanika.sdk.runtime.models.core.base.Evaluator
+import org.nasdanika.sdk.runtime.models.core.base.ModelElement
+import org.nasdanika.sdk.runtime.models.core.base.NamedElement
 
 /**
  * Whether the host may say otherwise.

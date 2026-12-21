@@ -15,8 +15,8 @@ import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
 
 import org.eclipse.emf.ecore.util.InternalEList;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
-import org.nasdanika.sdk.runtime.models.core.Marker;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
+import org.nasdanika.sdk.runtime.models.core.base.Marker;
 
 import org.nasdanika.sdk.runtime.models.html.HtmlPackage;
 import org.nasdanika.sdk.runtime.models.html.Node;
@@ -71,7 +71,7 @@ public abstract class NodeImpl extends MinimalEObjectImpl.Container implements N
 	 */
 	@SuppressWarnings("unchecked")
 	public EList<Marker> getMarkers() {
-		return (EList<Marker>)eDynamicGet(HtmlPackage.NODE__MARKERS, CorePackage.Literals.MARKED__MARKERS, true, true);
+		return (EList<Marker>)eDynamicGet(HtmlPackage.NODE__MARKERS, BasePackage.Literals.MARKED__MARKERS, true, true);
 	}
 
 	/**

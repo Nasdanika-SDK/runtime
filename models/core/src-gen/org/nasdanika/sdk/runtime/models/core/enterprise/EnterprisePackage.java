@@ -7,7 +7,7 @@ import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 /**
  * <!-- begin-user-doc -->
@@ -99,7 +99,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int STAKEHOLDER__ID = CorePackage.NAMED_ELEMENT__ID;
+	int STAKEHOLDER__ID = BasePackage.NAMED_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -108,7 +108,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int STAKEHOLDER__DOCUMENTATION = CorePackage.NAMED_ELEMENT__DOCUMENTATION;
+	int STAKEHOLDER__DOCUMENTATION = BasePackage.NAMED_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -117,7 +117,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int STAKEHOLDER__DOCUMENTS = CorePackage.NAMED_ELEMENT__DOCUMENTS;
+	int STAKEHOLDER__DOCUMENTS = BasePackage.NAMED_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -126,7 +126,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int STAKEHOLDER__MARKERS = CorePackage.NAMED_ELEMENT__MARKERS;
+	int STAKEHOLDER__MARKERS = BasePackage.NAMED_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -135,7 +135,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int STAKEHOLDER__ICON = CorePackage.NAMED_ELEMENT__ICON;
+	int STAKEHOLDER__ICON = BasePackage.NAMED_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -144,7 +144,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int STAKEHOLDER__URIS = CorePackage.NAMED_ELEMENT__URIS;
+	int STAKEHOLDER__URIS = BasePackage.NAMED_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -153,7 +153,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int STAKEHOLDER__NAME = CorePackage.NAMED_ELEMENT__NAME;
+	int STAKEHOLDER__NAME = BasePackage.NAMED_ELEMENT__NAME;
 
 	/**
 	 * The feature id for the '<em><b>Concerns</b></em>' containment reference list.
@@ -162,7 +162,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int STAKEHOLDER__CONCERNS = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
+	int STAKEHOLDER__CONCERNS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The feature id for the '<em><b>Formats</b></em>' reference list.
@@ -171,7 +171,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int STAKEHOLDER__FORMATS = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
+	int STAKEHOLDER__FORMATS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The feature id for the '<em><b>Channels</b></em>' reference list.
@@ -180,7 +180,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int STAKEHOLDER__CHANNELS = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 2;
+	int STAKEHOLDER__CHANNELS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 2;
 
 	/**
 	 * The number of structural features of the '<em>Stakeholder</em>' class.
@@ -189,7 +189,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int STAKEHOLDER_FEATURE_COUNT = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 3;
+	int STAKEHOLDER_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 3;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -198,7 +198,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int STAKEHOLDER___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int STAKEHOLDER___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -207,7 +207,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int STAKEHOLDER___GET_REFERRERS__EREFERENCE = CorePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int STAKEHOLDER___GET_REFERRERS__EREFERENCE = BasePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -216,7 +216,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int STAKEHOLDER___GET_DOCUMENTATION_TEXT = CorePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int STAKEHOLDER___GET_DOCUMENTATION_TEXT = BasePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -225,7 +225,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int STAKEHOLDER___SET_DOCUMENTATION__STRING = CorePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
+	int STAKEHOLDER___SET_DOCUMENTATION__STRING = BasePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Stakeholder</em>' class.
@@ -234,7 +234,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int STAKEHOLDER_OPERATION_COUNT = CorePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
+	int STAKEHOLDER_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.enterprise.impl.ConcernImpl <em>Concern</em>}' class.
@@ -253,7 +253,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CONCERN__ID = CorePackage.NAMED_ELEMENT__ID;
+	int CONCERN__ID = BasePackage.NAMED_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -262,7 +262,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CONCERN__DOCUMENTATION = CorePackage.NAMED_ELEMENT__DOCUMENTATION;
+	int CONCERN__DOCUMENTATION = BasePackage.NAMED_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -271,7 +271,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CONCERN__DOCUMENTS = CorePackage.NAMED_ELEMENT__DOCUMENTS;
+	int CONCERN__DOCUMENTS = BasePackage.NAMED_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -280,7 +280,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CONCERN__MARKERS = CorePackage.NAMED_ELEMENT__MARKERS;
+	int CONCERN__MARKERS = BasePackage.NAMED_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -289,7 +289,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CONCERN__ICON = CorePackage.NAMED_ELEMENT__ICON;
+	int CONCERN__ICON = BasePackage.NAMED_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -298,7 +298,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CONCERN__URIS = CorePackage.NAMED_ELEMENT__URIS;
+	int CONCERN__URIS = BasePackage.NAMED_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -307,7 +307,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CONCERN__NAME = CorePackage.NAMED_ELEMENT__NAME;
+	int CONCERN__NAME = BasePackage.NAMED_ELEMENT__NAME;
 
 	/**
 	 * The feature id for the '<em><b>Stakeholder</b></em>' container reference.
@@ -316,7 +316,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CONCERN__STAKEHOLDER = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
+	int CONCERN__STAKEHOLDER = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The number of structural features of the '<em>Concern</em>' class.
@@ -325,7 +325,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CONCERN_FEATURE_COUNT = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
+	int CONCERN_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -334,7 +334,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CONCERN___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int CONCERN___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -343,7 +343,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CONCERN___GET_REFERRERS__EREFERENCE = CorePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int CONCERN___GET_REFERRERS__EREFERENCE = BasePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -352,7 +352,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CONCERN___GET_DOCUMENTATION_TEXT = CorePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int CONCERN___GET_DOCUMENTATION_TEXT = BasePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -361,7 +361,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CONCERN___SET_DOCUMENTATION__STRING = CorePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
+	int CONCERN___SET_DOCUMENTATION__STRING = BasePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Concern</em>' class.
@@ -370,7 +370,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CONCERN_OPERATION_COUNT = CorePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
+	int CONCERN_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.enterprise.impl.ViewpointImpl <em>Viewpoint</em>}' class.
@@ -389,7 +389,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VIEWPOINT__ID = CorePackage.NAMED_ELEMENT__ID;
+	int VIEWPOINT__ID = BasePackage.NAMED_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -398,7 +398,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VIEWPOINT__DOCUMENTATION = CorePackage.NAMED_ELEMENT__DOCUMENTATION;
+	int VIEWPOINT__DOCUMENTATION = BasePackage.NAMED_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -407,7 +407,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VIEWPOINT__DOCUMENTS = CorePackage.NAMED_ELEMENT__DOCUMENTS;
+	int VIEWPOINT__DOCUMENTS = BasePackage.NAMED_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -416,7 +416,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VIEWPOINT__MARKERS = CorePackage.NAMED_ELEMENT__MARKERS;
+	int VIEWPOINT__MARKERS = BasePackage.NAMED_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -425,7 +425,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VIEWPOINT__ICON = CorePackage.NAMED_ELEMENT__ICON;
+	int VIEWPOINT__ICON = BasePackage.NAMED_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -434,7 +434,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VIEWPOINT__URIS = CorePackage.NAMED_ELEMENT__URIS;
+	int VIEWPOINT__URIS = BasePackage.NAMED_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -443,7 +443,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VIEWPOINT__NAME = CorePackage.NAMED_ELEMENT__NAME;
+	int VIEWPOINT__NAME = BasePackage.NAMED_ELEMENT__NAME;
 
 	/**
 	 * The feature id for the '<em><b>Frames</b></em>' reference list.
@@ -452,7 +452,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VIEWPOINT__FRAMES = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
+	int VIEWPOINT__FRAMES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The feature id for the '<em><b>Element Kinds</b></em>' reference list.
@@ -461,7 +461,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VIEWPOINT__ELEMENT_KINDS = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
+	int VIEWPOINT__ELEMENT_KINDS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The number of structural features of the '<em>Viewpoint</em>' class.
@@ -470,7 +470,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VIEWPOINT_FEATURE_COUNT = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 2;
+	int VIEWPOINT_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 2;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -479,7 +479,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VIEWPOINT___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int VIEWPOINT___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -488,7 +488,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VIEWPOINT___GET_REFERRERS__EREFERENCE = CorePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int VIEWPOINT___GET_REFERRERS__EREFERENCE = BasePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -497,7 +497,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VIEWPOINT___GET_DOCUMENTATION_TEXT = CorePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int VIEWPOINT___GET_DOCUMENTATION_TEXT = BasePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -506,7 +506,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VIEWPOINT___SET_DOCUMENTATION__STRING = CorePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
+	int VIEWPOINT___SET_DOCUMENTATION__STRING = BasePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Viewpoint</em>' class.
@@ -515,7 +515,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VIEWPOINT_OPERATION_COUNT = CorePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
+	int VIEWPOINT_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.enterprise.impl.FormatImpl <em>Format</em>}' class.
@@ -534,7 +534,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FORMAT__ID = CorePackage.NAMED_ELEMENT__ID;
+	int FORMAT__ID = BasePackage.NAMED_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -543,7 +543,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FORMAT__DOCUMENTATION = CorePackage.NAMED_ELEMENT__DOCUMENTATION;
+	int FORMAT__DOCUMENTATION = BasePackage.NAMED_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -552,7 +552,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FORMAT__DOCUMENTS = CorePackage.NAMED_ELEMENT__DOCUMENTS;
+	int FORMAT__DOCUMENTS = BasePackage.NAMED_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -561,7 +561,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FORMAT__MARKERS = CorePackage.NAMED_ELEMENT__MARKERS;
+	int FORMAT__MARKERS = BasePackage.NAMED_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -570,7 +570,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FORMAT__ICON = CorePackage.NAMED_ELEMENT__ICON;
+	int FORMAT__ICON = BasePackage.NAMED_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -579,7 +579,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FORMAT__URIS = CorePackage.NAMED_ELEMENT__URIS;
+	int FORMAT__URIS = BasePackage.NAMED_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -588,7 +588,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FORMAT__NAME = CorePackage.NAMED_ELEMENT__NAME;
+	int FORMAT__NAME = BasePackage.NAMED_ELEMENT__NAME;
 
 	/**
 	 * The number of structural features of the '<em>Format</em>' class.
@@ -597,7 +597,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FORMAT_FEATURE_COUNT = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
+	int FORMAT_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -606,7 +606,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FORMAT___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int FORMAT___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -615,7 +615,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FORMAT___GET_REFERRERS__EREFERENCE = CorePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int FORMAT___GET_REFERRERS__EREFERENCE = BasePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -624,7 +624,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FORMAT___GET_DOCUMENTATION_TEXT = CorePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int FORMAT___GET_DOCUMENTATION_TEXT = BasePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -633,7 +633,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FORMAT___SET_DOCUMENTATION__STRING = CorePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
+	int FORMAT___SET_DOCUMENTATION__STRING = BasePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Format</em>' class.
@@ -642,7 +642,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int FORMAT_OPERATION_COUNT = CorePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
+	int FORMAT_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.enterprise.impl.ChannelImpl <em>Channel</em>}' class.
@@ -661,7 +661,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CHANNEL__ID = CorePackage.NAMED_ELEMENT__ID;
+	int CHANNEL__ID = BasePackage.NAMED_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -670,7 +670,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CHANNEL__DOCUMENTATION = CorePackage.NAMED_ELEMENT__DOCUMENTATION;
+	int CHANNEL__DOCUMENTATION = BasePackage.NAMED_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -679,7 +679,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CHANNEL__DOCUMENTS = CorePackage.NAMED_ELEMENT__DOCUMENTS;
+	int CHANNEL__DOCUMENTS = BasePackage.NAMED_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -688,7 +688,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CHANNEL__MARKERS = CorePackage.NAMED_ELEMENT__MARKERS;
+	int CHANNEL__MARKERS = BasePackage.NAMED_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -697,7 +697,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CHANNEL__ICON = CorePackage.NAMED_ELEMENT__ICON;
+	int CHANNEL__ICON = BasePackage.NAMED_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -706,7 +706,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CHANNEL__URIS = CorePackage.NAMED_ELEMENT__URIS;
+	int CHANNEL__URIS = BasePackage.NAMED_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -715,7 +715,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CHANNEL__NAME = CorePackage.NAMED_ELEMENT__NAME;
+	int CHANNEL__NAME = BasePackage.NAMED_ELEMENT__NAME;
 
 	/**
 	 * The feature id for the '<em><b>Accepts</b></em>' reference list.
@@ -724,7 +724,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CHANNEL__ACCEPTS = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
+	int CHANNEL__ACCEPTS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The number of structural features of the '<em>Channel</em>' class.
@@ -733,7 +733,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CHANNEL_FEATURE_COUNT = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
+	int CHANNEL_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -742,7 +742,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CHANNEL___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int CHANNEL___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -751,7 +751,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CHANNEL___GET_REFERRERS__EREFERENCE = CorePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int CHANNEL___GET_REFERRERS__EREFERENCE = BasePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -760,7 +760,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CHANNEL___GET_DOCUMENTATION_TEXT = CorePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int CHANNEL___GET_DOCUMENTATION_TEXT = BasePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -769,7 +769,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CHANNEL___SET_DOCUMENTATION__STRING = CorePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
+	int CHANNEL___SET_DOCUMENTATION__STRING = BasePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Channel</em>' class.
@@ -778,7 +778,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CHANNEL_OPERATION_COUNT = CorePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
+	int CHANNEL_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.enterprise.impl.RepresentationElementImpl <em>Representation Element</em>}' class.
@@ -797,7 +797,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REPRESENTATION_ELEMENT__ID = CorePackage.MODEL_ELEMENT__ID;
+	int REPRESENTATION_ELEMENT__ID = BasePackage.MODEL_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -806,7 +806,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REPRESENTATION_ELEMENT__DOCUMENTATION = CorePackage.MODEL_ELEMENT__DOCUMENTATION;
+	int REPRESENTATION_ELEMENT__DOCUMENTATION = BasePackage.MODEL_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -815,7 +815,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REPRESENTATION_ELEMENT__DOCUMENTS = CorePackage.MODEL_ELEMENT__DOCUMENTS;
+	int REPRESENTATION_ELEMENT__DOCUMENTS = BasePackage.MODEL_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -824,7 +824,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REPRESENTATION_ELEMENT__MARKERS = CorePackage.MODEL_ELEMENT__MARKERS;
+	int REPRESENTATION_ELEMENT__MARKERS = BasePackage.MODEL_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -833,7 +833,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REPRESENTATION_ELEMENT__ICON = CorePackage.MODEL_ELEMENT__ICON;
+	int REPRESENTATION_ELEMENT__ICON = BasePackage.MODEL_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -842,7 +842,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REPRESENTATION_ELEMENT__URIS = CorePackage.MODEL_ELEMENT__URIS;
+	int REPRESENTATION_ELEMENT__URIS = BasePackage.MODEL_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Represents</b></em>' reference list.
@@ -851,7 +851,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REPRESENTATION_ELEMENT__REPRESENTS = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
+	int REPRESENTATION_ELEMENT__REPRESENTS = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The number of structural features of the '<em>Representation Element</em>' class.
@@ -860,7 +860,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REPRESENTATION_ELEMENT_FEATURE_COUNT = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
+	int REPRESENTATION_ELEMENT_FEATURE_COUNT = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -869,7 +869,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REPRESENTATION_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int REPRESENTATION_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -878,7 +878,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REPRESENTATION_ELEMENT___GET_REFERRERS__EREFERENCE = CorePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int REPRESENTATION_ELEMENT___GET_REFERRERS__EREFERENCE = BasePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -887,7 +887,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REPRESENTATION_ELEMENT___GET_DOCUMENTATION_TEXT = CorePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int REPRESENTATION_ELEMENT___GET_DOCUMENTATION_TEXT = BasePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -896,7 +896,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REPRESENTATION_ELEMENT___SET_DOCUMENTATION__STRING = CorePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+	int REPRESENTATION_ELEMENT___SET_DOCUMENTATION__STRING = BasePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Representation Element</em>' class.
@@ -905,7 +905,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REPRESENTATION_ELEMENT_OPERATION_COUNT = CorePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
+	int REPRESENTATION_ELEMENT_OPERATION_COUNT = BasePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.enterprise.impl.RepresentationImpl <em>Representation</em>}' class.
@@ -1060,7 +1060,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_VIEW__ID = CorePackage.MODEL_ELEMENT__ID;
+	int ABSTRACT_VIEW__ID = BasePackage.MODEL_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -1069,7 +1069,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_VIEW__DOCUMENTATION = CorePackage.MODEL_ELEMENT__DOCUMENTATION;
+	int ABSTRACT_VIEW__DOCUMENTATION = BasePackage.MODEL_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -1078,7 +1078,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_VIEW__DOCUMENTS = CorePackage.MODEL_ELEMENT__DOCUMENTS;
+	int ABSTRACT_VIEW__DOCUMENTS = BasePackage.MODEL_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1087,7 +1087,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_VIEW__MARKERS = CorePackage.MODEL_ELEMENT__MARKERS;
+	int ABSTRACT_VIEW__MARKERS = BasePackage.MODEL_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -1096,7 +1096,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_VIEW__ICON = CorePackage.MODEL_ELEMENT__ICON;
+	int ABSTRACT_VIEW__ICON = BasePackage.MODEL_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -1105,7 +1105,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_VIEW__URIS = CorePackage.MODEL_ELEMENT__URIS;
+	int ABSTRACT_VIEW__URIS = BasePackage.MODEL_ELEMENT__URIS;
 
 	/**
 	 * The number of structural features of the '<em>Abstract View</em>' class.
@@ -1114,7 +1114,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_VIEW_FEATURE_COUNT = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
+	int ABSTRACT_VIEW_FEATURE_COUNT = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -1123,7 +1123,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_VIEW___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int ABSTRACT_VIEW___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -1132,7 +1132,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_VIEW___GET_REFERRERS__EREFERENCE = CorePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int ABSTRACT_VIEW___GET_REFERRERS__EREFERENCE = BasePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -1141,7 +1141,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_VIEW___GET_DOCUMENTATION_TEXT = CorePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int ABSTRACT_VIEW___GET_DOCUMENTATION_TEXT = BasePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -1150,7 +1150,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_VIEW___SET_DOCUMENTATION__STRING = CorePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+	int ABSTRACT_VIEW___SET_DOCUMENTATION__STRING = BasePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Abstract View</em>' class.
@@ -1159,7 +1159,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_VIEW_OPERATION_COUNT = CorePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
+	int ABSTRACT_VIEW_OPERATION_COUNT = BasePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.enterprise.impl.ViewImpl <em>View</em>}' class.
@@ -1178,7 +1178,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VIEW__ID = CorePackage.NAMED_ELEMENT__ID;
+	int VIEW__ID = BasePackage.NAMED_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -1187,7 +1187,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VIEW__DOCUMENTATION = CorePackage.NAMED_ELEMENT__DOCUMENTATION;
+	int VIEW__DOCUMENTATION = BasePackage.NAMED_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -1196,7 +1196,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VIEW__DOCUMENTS = CorePackage.NAMED_ELEMENT__DOCUMENTS;
+	int VIEW__DOCUMENTS = BasePackage.NAMED_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1205,7 +1205,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VIEW__MARKERS = CorePackage.NAMED_ELEMENT__MARKERS;
+	int VIEW__MARKERS = BasePackage.NAMED_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -1214,7 +1214,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VIEW__ICON = CorePackage.NAMED_ELEMENT__ICON;
+	int VIEW__ICON = BasePackage.NAMED_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -1223,7 +1223,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VIEW__URIS = CorePackage.NAMED_ELEMENT__URIS;
+	int VIEW__URIS = BasePackage.NAMED_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -1232,7 +1232,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VIEW__NAME = CorePackage.NAMED_ELEMENT__NAME;
+	int VIEW__NAME = BasePackage.NAMED_ELEMENT__NAME;
 
 	/**
 	 * The feature id for the '<em><b>Viewpoint</b></em>' reference.
@@ -1241,7 +1241,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VIEW__VIEWPOINT = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
+	int VIEW__VIEWPOINT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The feature id for the '<em><b>Representations</b></em>' containment reference list.
@@ -1250,7 +1250,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VIEW__REPRESENTATIONS = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
+	int VIEW__REPRESENTATIONS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The number of structural features of the '<em>View</em>' class.
@@ -1259,7 +1259,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VIEW_FEATURE_COUNT = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 2;
+	int VIEW_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 2;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -1268,7 +1268,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VIEW___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int VIEW___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -1277,7 +1277,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VIEW___GET_REFERRERS__EREFERENCE = CorePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int VIEW___GET_REFERRERS__EREFERENCE = BasePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -1286,7 +1286,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VIEW___GET_DOCUMENTATION_TEXT = CorePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int VIEW___GET_DOCUMENTATION_TEXT = BasePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -1295,7 +1295,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VIEW___SET_DOCUMENTATION__STRING = CorePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
+	int VIEW___SET_DOCUMENTATION__STRING = BasePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>View</em>' class.
@@ -1304,7 +1304,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int VIEW_OPERATION_COUNT = CorePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
+	int VIEW_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.enterprise.impl.ViewReferenceImpl <em>View Reference</em>}' class.
@@ -1450,7 +1450,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int MESSAGE__ID = CorePackage.NAMED_ELEMENT__ID;
+	int MESSAGE__ID = BasePackage.NAMED_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -1459,7 +1459,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int MESSAGE__DOCUMENTATION = CorePackage.NAMED_ELEMENT__DOCUMENTATION;
+	int MESSAGE__DOCUMENTATION = BasePackage.NAMED_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -1468,7 +1468,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int MESSAGE__DOCUMENTS = CorePackage.NAMED_ELEMENT__DOCUMENTS;
+	int MESSAGE__DOCUMENTS = BasePackage.NAMED_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1477,7 +1477,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int MESSAGE__MARKERS = CorePackage.NAMED_ELEMENT__MARKERS;
+	int MESSAGE__MARKERS = BasePackage.NAMED_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -1486,7 +1486,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int MESSAGE__ICON = CorePackage.NAMED_ELEMENT__ICON;
+	int MESSAGE__ICON = BasePackage.NAMED_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -1495,7 +1495,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int MESSAGE__URIS = CorePackage.NAMED_ELEMENT__URIS;
+	int MESSAGE__URIS = BasePackage.NAMED_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -1504,7 +1504,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int MESSAGE__NAME = CorePackage.NAMED_ELEMENT__NAME;
+	int MESSAGE__NAME = BasePackage.NAMED_ELEMENT__NAME;
 
 	/**
 	 * The feature id for the '<em><b>Parts</b></em>' containment reference list.
@@ -1513,7 +1513,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int MESSAGE__PARTS = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
+	int MESSAGE__PARTS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The feature id for the '<em><b>Channel</b></em>' reference.
@@ -1522,7 +1522,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int MESSAGE__CHANNEL = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
+	int MESSAGE__CHANNEL = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The feature id for the '<em><b>Original</b></em>' reference.
@@ -1531,7 +1531,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int MESSAGE__ORIGINAL = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 2;
+	int MESSAGE__ORIGINAL = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 2;
 
 	/**
 	 * The feature id for the '<em><b>Deliveries</b></em>' containment reference list.
@@ -1540,7 +1540,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int MESSAGE__DELIVERIES = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 3;
+	int MESSAGE__DELIVERIES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 3;
 
 	/**
 	 * The number of structural features of the '<em>Message</em>' class.
@@ -1549,7 +1549,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int MESSAGE_FEATURE_COUNT = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 4;
+	int MESSAGE_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 4;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -1558,7 +1558,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int MESSAGE___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int MESSAGE___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -1567,7 +1567,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int MESSAGE___GET_REFERRERS__EREFERENCE = CorePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int MESSAGE___GET_REFERRERS__EREFERENCE = BasePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -1576,7 +1576,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int MESSAGE___GET_DOCUMENTATION_TEXT = CorePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int MESSAGE___GET_DOCUMENTATION_TEXT = BasePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -1585,7 +1585,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int MESSAGE___SET_DOCUMENTATION__STRING = CorePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
+	int MESSAGE___SET_DOCUMENTATION__STRING = BasePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Message</em>' class.
@@ -1594,7 +1594,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int MESSAGE_OPERATION_COUNT = CorePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
+	int MESSAGE_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.enterprise.impl.PartImpl <em>Part</em>}' class.
@@ -1613,7 +1613,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PART__ID = CorePackage.MODEL_ELEMENT__ID;
+	int PART__ID = BasePackage.MODEL_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -1622,7 +1622,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PART__DOCUMENTATION = CorePackage.MODEL_ELEMENT__DOCUMENTATION;
+	int PART__DOCUMENTATION = BasePackage.MODEL_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -1631,7 +1631,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PART__DOCUMENTS = CorePackage.MODEL_ELEMENT__DOCUMENTS;
+	int PART__DOCUMENTS = BasePackage.MODEL_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1640,7 +1640,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PART__MARKERS = CorePackage.MODEL_ELEMENT__MARKERS;
+	int PART__MARKERS = BasePackage.MODEL_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -1649,7 +1649,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PART__ICON = CorePackage.MODEL_ELEMENT__ICON;
+	int PART__ICON = BasePackage.MODEL_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -1658,7 +1658,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PART__URIS = CorePackage.MODEL_ELEMENT__URIS;
+	int PART__URIS = BasePackage.MODEL_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Message</b></em>' container reference.
@@ -1667,7 +1667,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PART__MESSAGE = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
+	int PART__MESSAGE = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The feature id for the '<em><b>View</b></em>' containment reference.
@@ -1676,7 +1676,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PART__VIEW = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
+	int PART__VIEW = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The feature id for the '<em><b>Format</b></em>' reference.
@@ -1685,7 +1685,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PART__FORMAT = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 2;
+	int PART__FORMAT = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 2;
 
 	/**
 	 * The number of structural features of the '<em>Part</em>' class.
@@ -1694,7 +1694,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PART_FEATURE_COUNT = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 3;
+	int PART_FEATURE_COUNT = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 3;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -1703,7 +1703,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PART___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int PART___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -1712,7 +1712,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PART___GET_REFERRERS__EREFERENCE = CorePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int PART___GET_REFERRERS__EREFERENCE = BasePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -1721,7 +1721,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PART___GET_DOCUMENTATION_TEXT = CorePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int PART___GET_DOCUMENTATION_TEXT = BasePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -1730,7 +1730,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PART___SET_DOCUMENTATION__STRING = CorePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+	int PART___SET_DOCUMENTATION__STRING = BasePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Part</em>' class.
@@ -1739,7 +1739,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PART_OPERATION_COUNT = CorePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
+	int PART_OPERATION_COUNT = BasePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.enterprise.impl.DeliveryImpl <em>Delivery</em>}' class.
@@ -1758,7 +1758,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DELIVERY__ID = CorePackage.MODEL_ELEMENT__ID;
+	int DELIVERY__ID = BasePackage.MODEL_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -1767,7 +1767,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DELIVERY__DOCUMENTATION = CorePackage.MODEL_ELEMENT__DOCUMENTATION;
+	int DELIVERY__DOCUMENTATION = BasePackage.MODEL_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -1776,7 +1776,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DELIVERY__DOCUMENTS = CorePackage.MODEL_ELEMENT__DOCUMENTS;
+	int DELIVERY__DOCUMENTS = BasePackage.MODEL_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1785,7 +1785,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DELIVERY__MARKERS = CorePackage.MODEL_ELEMENT__MARKERS;
+	int DELIVERY__MARKERS = BasePackage.MODEL_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -1794,7 +1794,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DELIVERY__ICON = CorePackage.MODEL_ELEMENT__ICON;
+	int DELIVERY__ICON = BasePackage.MODEL_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -1803,7 +1803,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DELIVERY__URIS = CorePackage.MODEL_ELEMENT__URIS;
+	int DELIVERY__URIS = BasePackage.MODEL_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Message</b></em>' container reference.
@@ -1812,7 +1812,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DELIVERY__MESSAGE = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
+	int DELIVERY__MESSAGE = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The feature id for the '<em><b>Recipients</b></em>' reference list.
@@ -1821,7 +1821,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DELIVERY__RECIPIENTS = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
+	int DELIVERY__RECIPIENTS = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The feature id for the '<em><b>At</b></em>' attribute.
@@ -1830,7 +1830,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DELIVERY__AT = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 2;
+	int DELIVERY__AT = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 2;
 
 	/**
 	 * The number of structural features of the '<em>Delivery</em>' class.
@@ -1839,7 +1839,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DELIVERY_FEATURE_COUNT = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 3;
+	int DELIVERY_FEATURE_COUNT = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 3;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -1848,7 +1848,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DELIVERY___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int DELIVERY___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -1857,7 +1857,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DELIVERY___GET_REFERRERS__EREFERENCE = CorePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int DELIVERY___GET_REFERRERS__EREFERENCE = BasePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -1866,7 +1866,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DELIVERY___GET_DOCUMENTATION_TEXT = CorePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int DELIVERY___GET_DOCUMENTATION_TEXT = BasePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -1875,7 +1875,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DELIVERY___SET_DOCUMENTATION__STRING = CorePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+	int DELIVERY___SET_DOCUMENTATION__STRING = BasePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Delivery</em>' class.
@@ -1884,7 +1884,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DELIVERY_OPERATION_COUNT = CorePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
+	int DELIVERY_OPERATION_COUNT = BasePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.enterprise.impl.EnterpriseCatalogImpl <em>Catalog</em>}' class.
@@ -1903,7 +1903,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENTERPRISE_CATALOG__ID = CorePackage.NAMED_ELEMENT__ID;
+	int ENTERPRISE_CATALOG__ID = BasePackage.NAMED_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -1912,7 +1912,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENTERPRISE_CATALOG__DOCUMENTATION = CorePackage.NAMED_ELEMENT__DOCUMENTATION;
+	int ENTERPRISE_CATALOG__DOCUMENTATION = BasePackage.NAMED_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -1921,7 +1921,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENTERPRISE_CATALOG__DOCUMENTS = CorePackage.NAMED_ELEMENT__DOCUMENTS;
+	int ENTERPRISE_CATALOG__DOCUMENTS = BasePackage.NAMED_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1930,7 +1930,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENTERPRISE_CATALOG__MARKERS = CorePackage.NAMED_ELEMENT__MARKERS;
+	int ENTERPRISE_CATALOG__MARKERS = BasePackage.NAMED_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -1939,7 +1939,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENTERPRISE_CATALOG__ICON = CorePackage.NAMED_ELEMENT__ICON;
+	int ENTERPRISE_CATALOG__ICON = BasePackage.NAMED_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -1948,7 +1948,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENTERPRISE_CATALOG__URIS = CorePackage.NAMED_ELEMENT__URIS;
+	int ENTERPRISE_CATALOG__URIS = BasePackage.NAMED_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -1957,7 +1957,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENTERPRISE_CATALOG__NAME = CorePackage.NAMED_ELEMENT__NAME;
+	int ENTERPRISE_CATALOG__NAME = BasePackage.NAMED_ELEMENT__NAME;
 
 	/**
 	 * The feature id for the '<em><b>Stakeholders</b></em>' containment reference list.
@@ -1966,7 +1966,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENTERPRISE_CATALOG__STAKEHOLDERS = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
+	int ENTERPRISE_CATALOG__STAKEHOLDERS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The feature id for the '<em><b>Viewpoints</b></em>' containment reference list.
@@ -1975,7 +1975,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENTERPRISE_CATALOG__VIEWPOINTS = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
+	int ENTERPRISE_CATALOG__VIEWPOINTS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The feature id for the '<em><b>Formats</b></em>' containment reference list.
@@ -1984,7 +1984,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENTERPRISE_CATALOG__FORMATS = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 2;
+	int ENTERPRISE_CATALOG__FORMATS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 2;
 
 	/**
 	 * The feature id for the '<em><b>Channels</b></em>' containment reference list.
@@ -1993,7 +1993,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENTERPRISE_CATALOG__CHANNELS = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 3;
+	int ENTERPRISE_CATALOG__CHANNELS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 3;
 
 	/**
 	 * The feature id for the '<em><b>Catalogs</b></em>' containment reference list.
@@ -2002,7 +2002,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENTERPRISE_CATALOG__CATALOGS = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 4;
+	int ENTERPRISE_CATALOG__CATALOGS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 4;
 
 	/**
 	 * The number of structural features of the '<em>Catalog</em>' class.
@@ -2011,7 +2011,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENTERPRISE_CATALOG_FEATURE_COUNT = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 5;
+	int ENTERPRISE_CATALOG_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 5;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -2020,7 +2020,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENTERPRISE_CATALOG___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int ENTERPRISE_CATALOG___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -2029,7 +2029,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENTERPRISE_CATALOG___GET_REFERRERS__EREFERENCE = CorePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int ENTERPRISE_CATALOG___GET_REFERRERS__EREFERENCE = BasePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -2038,7 +2038,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENTERPRISE_CATALOG___GET_DOCUMENTATION_TEXT = CorePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int ENTERPRISE_CATALOG___GET_DOCUMENTATION_TEXT = BasePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -2047,7 +2047,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENTERPRISE_CATALOG___SET_DOCUMENTATION__STRING = CorePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
+	int ENTERPRISE_CATALOG___SET_DOCUMENTATION__STRING = BasePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Catalog</em>' class.
@@ -2056,7 +2056,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENTERPRISE_CATALOG_OPERATION_COUNT = CorePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
+	int ENTERPRISE_CATALOG_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
 
 
 	/**

@@ -25,7 +25,7 @@ import org.eclipse.emf.ecore.resource.ResourceSet;
 
 import org.eclipse.emf.ecore.util.InternalEList;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 import org.nasdanika.sdk.runtime.models.drawio.DrawioPackage;
 import org.nasdanika.sdk.runtime.models.drawio.ModelElement;
@@ -91,7 +91,7 @@ public class TagImpl extends MinimalEObjectImpl.Container implements Tag {
 	 * @generated
 	 */
 	public String getId() {
-		return (String)eDynamicGet(DrawioPackage.TAG__ID, CorePackage.Literals.STRING_IDENTITY__ID, true, true);
+		return (String)eDynamicGet(DrawioPackage.TAG__ID, BasePackage.Literals.STRING_IDENTITY__ID, true, true);
 	}
 
 	/**
@@ -100,7 +100,7 @@ public class TagImpl extends MinimalEObjectImpl.Container implements Tag {
 	 * @generated
 	 */
 	public void setId(String newId) {
-		eDynamicSet(DrawioPackage.TAG__ID, CorePackage.Literals.STRING_IDENTITY__ID, newId);
+		eDynamicSet(DrawioPackage.TAG__ID, BasePackage.Literals.STRING_IDENTITY__ID, newId);
 	}
 
 	/**

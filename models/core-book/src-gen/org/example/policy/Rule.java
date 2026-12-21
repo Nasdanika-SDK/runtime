@@ -2,7 +2,7 @@
  */
 package org.example.policy;
 
-import org.nasdanika.sdk.runtime.models.core.NamedElement;
+import org.nasdanika.sdk.runtime.models.core.base.NamedElement;
 
 import org.nasdanika.sdk.runtime.models.core.example.Exemplified;
 

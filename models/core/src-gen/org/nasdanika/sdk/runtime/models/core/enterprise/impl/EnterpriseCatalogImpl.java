@@ -13,14 +13,14 @@ import org.eclipse.emf.ecore.InternalEObject;
 
 import org.eclipse.emf.ecore.util.InternalEList;
 
+import org.nasdanika.sdk.runtime.models.core.base.impl.NamedElementImpl;
+
 import org.nasdanika.sdk.runtime.models.core.enterprise.Channel;
 import org.nasdanika.sdk.runtime.models.core.enterprise.EnterpriseCatalog;
 import org.nasdanika.sdk.runtime.models.core.enterprise.EnterprisePackage;
 import org.nasdanika.sdk.runtime.models.core.enterprise.Format;
 import org.nasdanika.sdk.runtime.models.core.enterprise.Stakeholder;
 import org.nasdanika.sdk.runtime.models.core.enterprise.Viewpoint;
-
-import org.nasdanika.sdk.runtime.models.core.impl.NamedElementImpl;
 
 /**
  * <!-- begin-user-doc -->

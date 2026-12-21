@@ -17,7 +17,7 @@ import org.example.library.Author;
 import org.example.library.Book;
 import org.example.library.LibraryPackage;
 
-import org.nasdanika.sdk.runtime.models.core.impl.NamedElementImpl;
+import org.nasdanika.sdk.runtime.models.core.base.impl.NamedElementImpl;
 
 /**
  * <!-- begin-user-doc -->

@@ -22,5 +22,5 @@ A listing line holds at most 96 characters, and a warning fails the build.
 The figure, `diagram-model.png` in `src/test/resources/org/nasdanika/sdk/runtime/models/diagram/tests/book`, is a PNG image with the Draw.io diagram embedded.
 Open it in Draw.io, edit it, and save it as PNG with _Include a copy of my diagram_ checked and a zoom of 200 percent.
 
-The figure follows conventions that its test relies on: a box's label is a class name and its `package` property is `diagram`, `core` or `ecore`; an arrow's label is a reference name, its `relationship` property is `reference` or `extends`, and an `opposite` property names the opposite reference.
+The figure follows conventions that its test relies on: a box's label is a class name and its `package` property is `diagram`, `base` or `ecore`; an arrow's label is a reference name, its `relationship` property is `reference` or `extends`, and an `opposite` property names the opposite reference.
 After changing the model, run the tests: the figure test fails until the figure depicts the model again.

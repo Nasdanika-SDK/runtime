@@ -13,7 +13,7 @@ import org.eclipse.emf.ecore.InternalEObject;
 
 import org.eclipse.emf.ecore.util.InternalEList;
 
-import org.nasdanika.sdk.runtime.models.core.impl.NamedElementImpl;
+import org.nasdanika.sdk.runtime.models.core.base.impl.NamedElementImpl;
 
 import org.nasdanika.sdk.runtime.models.meta.Annotation;
 import org.nasdanika.sdk.runtime.models.meta.MetaPackage;

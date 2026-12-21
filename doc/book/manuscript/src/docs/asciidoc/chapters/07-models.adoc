@@ -88,7 +88,7 @@ The namespace URI is the package's identity: it is how serialized instances name
 * `+featureDelegation="Dynamic"+` makes generated getters and setters go through EMF's dynamic feature storage, which keeps generated classes small and lets a base class intercept feature access.
 * `+operationReflection="true"+` generates `eInvoke`, so that operations can be called by name.
 
-The `import` brings in `NamedElement` from the core model, which is resolved from the module's compile class path when the model is generated.
+The `import` brings in `NamedElement` from the package `base` of the core model, which is resolved from the module's compile class path when the model is generated.
 Comments in `/* */` before a class or feature become its documentation in the generated model.
 Operation bodies are written in Xbase, a Java-like expression language; the body of `publishedBefore` compiles to the loop you would expect.
 

@@ -2,7 +2,7 @@
  */
 package org.nasdanika.sdk.runtime.models.core.document;
 
-import org.nasdanika.sdk.runtime.models.core.Attributed;
+import org.nasdanika.sdk.runtime.models.core.base.Attributed;
 
 import org.nasdanika.sdk.runtime.models.core.enterprise.Representation;
 
@@ -13,7 +13,7 @@ import org.nasdanika.sdk.runtime.models.core.enterprise.Representation;
  *
  * <!-- begin-model-doc -->
  * *
- * A titled part of a document. Sections nest.
+ * A titled part of a document. Sections nest. The one to create is in the core model.
  * <!-- end-model-doc -->
  *
  * <p>
@@ -24,7 +24,7 @@ import org.nasdanika.sdk.runtime.models.core.enterprise.Representation;
  * </ul>
  *
  * @see org.nasdanika.sdk.runtime.models.core.document.DocumentPackage#getSection()
- * @model
+ * @model abstract="true"
  * @generated
  */
 public interface Section extends Representation, Attributed {

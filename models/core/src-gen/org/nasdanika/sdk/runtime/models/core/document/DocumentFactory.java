@@ -22,24 +22,6 @@ public interface DocumentFactory extends EFactory {
 	DocumentFactory eINSTANCE = org.nasdanika.sdk.runtime.models.core.document.impl.DocumentFactoryImpl.init();
 
 	/**
-	 * Returns a new object of class '<em>Document</em>'.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @return a new object of class '<em>Document</em>'.
-	 * @generated
-	 */
-	Document createDocument();
-
-	/**
-	 * Returns a new object of class '<em>Section</em>'.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @return a new object of class '<em>Section</em>'.
-	 * @generated
-	 */
-	Section createSection();
-
-	/**
 	 * Returns a new object of class '<em>Text</em>'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->

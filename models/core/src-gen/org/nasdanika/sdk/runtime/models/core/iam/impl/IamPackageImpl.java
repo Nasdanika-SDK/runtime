@@ -11,14 +11,13 @@ import org.eclipse.emf.ecore.EcorePackage;
 
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 import org.nasdanika.sdk.runtime.models.core.change.ChangePackage;
 
 import org.nasdanika.sdk.runtime.models.core.iam.AccessControlEntry;
 import org.nasdanika.sdk.runtime.models.core.iam.AccessControlled;
 import org.nasdanika.sdk.runtime.models.core.iam.Action;
-import org.nasdanika.sdk.runtime.models.core.iam.DocumentCatalog;
 import org.nasdanika.sdk.runtime.models.core.iam.Effect;
 import org.nasdanika.sdk.runtime.models.core.iam.EngagedSubject;
 import org.nasdanika.sdk.runtime.models.core.iam.Group;
@@ -30,13 +29,10 @@ import org.nasdanika.sdk.runtime.models.core.iam.Realm;
 import org.nasdanika.sdk.runtime.models.core.iam.Role;
 import org.nasdanika.sdk.runtime.models.core.iam.Subject;
 import org.nasdanika.sdk.runtime.models.core.iam.SubjectSelector;
-import org.nasdanika.sdk.runtime.models.core.iam.TextDocument;
 
 import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyPackage;
 
 import org.nasdanika.sdk.runtime.models.core.related.RelatedPackage;
-
-import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
 
 /**
  * <!-- begin-user-doc -->
@@ -127,20 +123,6 @@ public class IamPackageImpl extends EPackageImpl implements IamPackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	private EClass textDocumentEClass = null;
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	private EClass documentCatalogEClass = null;
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
 	private EEnum effectEEnum = null;
 
 	/**
@@ -190,10 +172,9 @@ public class IamPackageImpl extends EPackageImpl implements IamPackage {
 		isInited = true;
 
 		// Initialize simple dependencies
-		CorePackage.eINSTANCE.eClass();
+		BasePackage.eINSTANCE.eClass();
 		OccupancyPackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();
-		RolePackage.eINSTANCE.eClass();
 		RelatedPackage.eINSTANCE.eClass();
 		ChangePackage.eINSTANCE.eClass();
 
@@ -567,24 +548,6 @@ public class IamPackageImpl extends EPackageImpl implements IamPackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public EClass getTextDocument() {
-		return textDocumentEClass;
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public EClass getDocumentCatalog() {
-		return documentCatalogEClass;
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
 	public EEnum getEffect() {
 		return effectEEnum;
 	}
@@ -667,10 +630,6 @@ public class IamPackageImpl extends EPackageImpl implements IamPackage {
 		accessControlledEClass = createEClass(ACCESS_CONTROLLED);
 		createEReference(accessControlledEClass, ACCESS_CONTROLLED__ACCESS_CONTROL);
 
-		textDocumentEClass = createEClass(TEXT_DOCUMENT);
-
-		documentCatalogEClass = createEClass(DOCUMENT_CATALOG);
-
 		// Create enums
 		effectEEnum = createEEnum(EFFECT);
 	}
@@ -699,36 +658,31 @@ public class IamPackageImpl extends EPackageImpl implements IamPackage {
 		setNsURI(eNS_URI);
 
 		// Obtain other dependent packages
-		CorePackage theCorePackage = (CorePackage)EPackage.Registry.INSTANCE.getEPackage(CorePackage.eNS_URI);
+		BasePackage theBasePackage = (BasePackage)EPackage.Registry.INSTANCE.getEPackage(BasePackage.eNS_URI);
 		OccupancyPackage theOccupancyPackage = (OccupancyPackage)EPackage.Registry.INSTANCE.getEPackage(OccupancyPackage.eNS_URI);
 		EcorePackage theEcorePackage = (EcorePackage)EPackage.Registry.INSTANCE.getEPackage(EcorePackage.eNS_URI);
-		RolePackage theRolePackage = (RolePackage)EPackage.Registry.INSTANCE.getEPackage(RolePackage.eNS_URI);
 
 		// Create type parameters
 
 		// Set bounds for type parameters
 
 		// Add supertypes to classes
-		actionEClass.getESuperTypes().add(theCorePackage.getModelElement());
+		actionEClass.getESuperTypes().add(theBasePackage.getModelElement());
 		actionEClass.getESuperTypes().add(theOccupancyPackage.getSituated());
-		subjectEClass.getESuperTypes().add(theCorePackage.getModelElement());
+		subjectEClass.getESuperTypes().add(theBasePackage.getModelElement());
 		subjectEClass.getESuperTypes().add(theOccupancyPackage.getSituated());
 		principalEClass.getESuperTypes().add(this.getSubject());
 		groupEClass.getESuperTypes().add(this.getSubject());
 		roleEClass.getESuperTypes().add(this.getSubject());
 		subjectSelectorEClass.getESuperTypes().add(this.getSubject());
 		engagedSubjectEClass.getESuperTypes().add(this.getSubject());
-		realmEClass.getESuperTypes().add(theCorePackage.getNamedElement());
+		realmEClass.getESuperTypes().add(theBasePackage.getNamedElement());
 		realmEClass.getESuperTypes().add(theOccupancyPackage.getSituated());
 		realmEClass.getESuperTypes().add(this.getAccessControlled());
-		accessControlEntryEClass.getESuperTypes().add(theCorePackage.getModelElement());
+		accessControlEntryEClass.getESuperTypes().add(theBasePackage.getModelElement());
 		accessControlEntryEClass.getESuperTypes().add(theOccupancyPackage.getSituated());
-		permissionEClass.getESuperTypes().add(theCorePackage.getModelElement());
+		permissionEClass.getESuperTypes().add(theBasePackage.getModelElement());
 		permissionEClass.getESuperTypes().add(theOccupancyPackage.getSituated());
-		textDocumentEClass.getESuperTypes().add(theRolePackage.getTextDocument());
-		textDocumentEClass.getESuperTypes().add(this.getAccessControlled());
-		documentCatalogEClass.getESuperTypes().add(theRolePackage.getDocumentCatalog());
-		documentCatalogEClass.getESuperTypes().add(this.getAccessControlled());
 
 		// Initialize classes, features, and operations; add parameters
 		initEClass(actionEClass, Action.class, "Action", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
@@ -762,28 +716,24 @@ public class IamPackageImpl extends EPackageImpl implements IamPackage {
 		initEAttribute(getAccessControlEntry_Effect(), this.getEffect(), "effect", null, 0, 1, AccessControlEntry.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEReference(getAccessControlEntry_Subjects(), this.getSubject(), null, "subjects", null, 0, -1, AccessControlEntry.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEReference(getAccessControlEntry_Except(), this.getSubject(), null, "except", null, 0, -1, AccessControlEntry.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEReference(getAccessControlEntry_SubjectEvaluator(), theCorePackage.getEvaluator(), null, "subjectEvaluator", null, 0, 1, AccessControlEntry.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getAccessControlEntry_SubjectEvaluator(), theBasePackage.getEvaluator(), null, "subjectEvaluator", null, 0, 1, AccessControlEntry.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEReference(getAccessControlEntry_Actions(), this.getAction(), null, "actions", null, 0, -1, AccessControlEntry.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEReference(getAccessControlEntry_ActionEvaluator(), theCorePackage.getEvaluator(), null, "actionEvaluator", null, 0, 1, AccessControlEntry.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEReference(getAccessControlEntry_TargetEvaluator(), theCorePackage.getEvaluator(), null, "targetEvaluator", null, 0, 1, AccessControlEntry.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getAccessControlEntry_ActionEvaluator(), theBasePackage.getEvaluator(), null, "actionEvaluator", null, 0, 1, AccessControlEntry.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getAccessControlEntry_TargetEvaluator(), theBasePackage.getEvaluator(), null, "targetEvaluator", null, 0, 1, AccessControlEntry.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEAttribute(getAccessControlEntry_Features(), theEcorePackage.getEString(), "features", null, 0, -1, AccessControlEntry.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEAttribute(getAccessControlEntry_Operations(), theEcorePackage.getEString(), "operations", null, 0, -1, AccessControlEntry.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEReference(getAccessControlEntry_Condition(), theCorePackage.getEvaluator(), null, "condition", null, 0, 1, AccessControlEntry.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getAccessControlEntry_Condition(), theBasePackage.getEvaluator(), null, "condition", null, 0, 1, AccessControlEntry.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		initEClass(permissionEClass, Permission.class, "Permission", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEAttribute(getPermission_Effect(), this.getEffect(), "effect", null, 0, 1, Permission.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEReference(getPermission_Actions(), this.getAction(), null, "actions", null, 0, -1, Permission.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEReference(getPermission_Resources(), theCorePackage.getEvaluator(), null, "resources", null, 0, 1, Permission.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getPermission_Resources(), theBasePackage.getEvaluator(), null, "resources", null, 0, 1, Permission.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEAttribute(getPermission_Features(), theEcorePackage.getEString(), "features", null, 0, -1, Permission.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEAttribute(getPermission_Operations(), theEcorePackage.getEString(), "operations", null, 0, -1, Permission.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEReference(getPermission_Condition(), theCorePackage.getEvaluator(), null, "condition", null, 0, 1, Permission.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getPermission_Condition(), theBasePackage.getEvaluator(), null, "condition", null, 0, 1, Permission.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		initEClass(accessControlledEClass, AccessControlled.class, "AccessControlled", IS_ABSTRACT, IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getAccessControlled_AccessControl(), this.getAccessControlEntry(), null, "accessControl", null, 0, -1, AccessControlled.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-
-		initEClass(textDocumentEClass, TextDocument.class, "TextDocument", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-
-		initEClass(documentCatalogEClass, DocumentCatalog.class, "DocumentCatalog", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 
 		// Initialize enums and add enum literals
 		initEEnum(effectEEnum, Effect.class, "Effect");
@@ -964,18 +914,6 @@ public class IamPackageImpl extends EPackageImpl implements IamPackage {
 		   source,
 		   new String[] {
 			   "documentation", "Anything which needs protection: a capability, an agent, an MCP server,\na document, a realm. Domain models extend this class (possibly alongside\nlifecycle, role, and governance model classes) to acquire the access\ncontrol aspect.\n\nEffective access for a (subject, action, element) triple: collect\nentries from the element and its AccessControlled ancestors (nearest\nfirst) whose target selector matches, plus the subject\'s own and\nrole-carried permissions whose resource selector matches; explicit DENY\noverrides ALLOW; no match means DENY."
-		   });
-		addAnnotation
-		  (textDocumentEClass,
-		   source,
-		   new String[] {
-			   "documentation", "*\nAn access controlled text, e.g. targeted for specific audiences"
-		   });
-		addAnnotation
-		  (documentCatalogEClass,
-		   source,
-		   new String[] {
-			   "documentation", "*\nAn access controlled catalog of documents, e.g. targeted for specific audiences"
 		   });
 	}
 

@@ -10,7 +10,7 @@ import org.eclipse.emf.ecore.EcorePackage;
 
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 import org.nasdanika.sdk.runtime.models.core.change.ChangePackage;
 
@@ -19,8 +19,6 @@ import org.nasdanika.sdk.runtime.models.core.iam.IamPackage;
 import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyPackage;
 
 import org.nasdanika.sdk.runtime.models.core.related.RelatedPackage;
-
-import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
 
 import org.nasdanika.sdk.runtime.models.core.seal.Author;
 import org.nasdanika.sdk.runtime.models.core.seal.EncryptedFeature;
@@ -159,11 +157,10 @@ public class SealPackageImpl extends EPackageImpl implements SealPackage {
 		isInited = true;
 
 		// Initialize simple dependencies
-		CorePackage.eINSTANCE.eClass();
+		BasePackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();
 		IamPackage.eINSTANCE.eClass();
 		OccupancyPackage.eINSTANCE.eClass();
-		RolePackage.eINSTANCE.eClass();
 		RelatedPackage.eINSTANCE.eClass();
 		ChangePackage.eINSTANCE.eClass();
 
@@ -714,7 +711,7 @@ public class SealPackageImpl extends EPackageImpl implements SealPackage {
 		setNsURI(eNS_URI);
 
 		// Obtain other dependent packages
-		CorePackage theCorePackage = (CorePackage)EPackage.Registry.INSTANCE.getEPackage(CorePackage.eNS_URI);
+		BasePackage theBasePackage = (BasePackage)EPackage.Registry.INSTANCE.getEPackage(BasePackage.eNS_URI);
 		EcorePackage theEcorePackage = (EcorePackage)EPackage.Registry.INSTANCE.getEPackage(EcorePackage.eNS_URI);
 		IamPackage theIamPackage = (IamPackage)EPackage.Registry.INSTANCE.getEPackage(IamPackage.eNS_URI);
 
@@ -723,13 +720,13 @@ public class SealPackageImpl extends EPackageImpl implements SealPackage {
 		// Set bounds for type parameters
 
 		// Add supertypes to classes
-		keyEClass.getESuperTypes().add(theCorePackage.getModelElement());
-		keyringEClass.getESuperTypes().add(theCorePackage.getModelElement());
-		encryptedValueEClass.getESuperTypes().add(theCorePackage.getModelElement());
-		encryptedFeatureEClass.getESuperTypes().add(theCorePackage.getModelElement());
-		variantFeatureEClass.getESuperTypes().add(theCorePackage.getModelElement());
-		variantEClass.getESuperTypes().add(theCorePackage.getModelElement());
-		signatureEClass.getESuperTypes().add(theCorePackage.getModelElement());
+		keyEClass.getESuperTypes().add(theBasePackage.getModelElement());
+		keyringEClass.getESuperTypes().add(theBasePackage.getModelElement());
+		encryptedValueEClass.getESuperTypes().add(theBasePackage.getModelElement());
+		encryptedFeatureEClass.getESuperTypes().add(theBasePackage.getModelElement());
+		variantFeatureEClass.getESuperTypes().add(theBasePackage.getModelElement());
+		variantEClass.getESuperTypes().add(theBasePackage.getModelElement());
+		signatureEClass.getESuperTypes().add(theBasePackage.getModelElement());
 		sealedElementEClass.getESuperTypes().add(theIamPackage.getAccessControlled());
 
 		// Initialize classes, features, and operations; add parameters

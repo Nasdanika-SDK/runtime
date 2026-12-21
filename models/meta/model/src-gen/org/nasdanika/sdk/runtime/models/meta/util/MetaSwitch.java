@@ -7,12 +7,12 @@ import org.eclipse.emf.ecore.EPackage;
 
 import org.eclipse.emf.ecore.util.Switch;
 
-import org.nasdanika.sdk.runtime.models.core.Documented;
-import org.nasdanika.sdk.runtime.models.core.Marked;
-import org.nasdanika.sdk.runtime.models.core.Named;
-import org.nasdanika.sdk.runtime.models.core.NamedElement;
-import org.nasdanika.sdk.runtime.models.core.Referrable;
-import org.nasdanika.sdk.runtime.models.core.StringIdentity;
+import org.nasdanika.sdk.runtime.models.core.base.Documented;
+import org.nasdanika.sdk.runtime.models.core.base.Marked;
+import org.nasdanika.sdk.runtime.models.core.base.Named;
+import org.nasdanika.sdk.runtime.models.core.base.NamedElement;
+import org.nasdanika.sdk.runtime.models.core.base.Referrable;
+import org.nasdanika.sdk.runtime.models.core.base.StringIdentity;
 
 import org.nasdanika.sdk.runtime.models.meta.Annotation;
 import org.nasdanika.sdk.runtime.models.meta.Attribute;
@@ -98,7 +98,7 @@ public class MetaSwitch<T> extends Switch<T> {
 				ModelElement modelElement = (ModelElement)theEObject;
 				T result = caseModelElement(modelElement);
 				if (result == null) result = caseNamedElement(modelElement);
-				if (result == null) result = caseCore_ModelElement(modelElement);
+				if (result == null) result = caseBase_ModelElement(modelElement);
 				if (result == null) result = caseNamed(modelElement);
 				if (result == null) result = caseStringIdentity(modelElement);
 				if (result == null) result = caseDocumented(modelElement);
@@ -112,7 +112,7 @@ public class MetaSwitch<T> extends Switch<T> {
 				T result = caseAnnotation(annotation);
 				if (result == null) result = caseModelElement(annotation);
 				if (result == null) result = caseNamedElement(annotation);
-				if (result == null) result = caseCore_ModelElement(annotation);
+				if (result == null) result = caseBase_ModelElement(annotation);
 				if (result == null) result = caseNamed(annotation);
 				if (result == null) result = caseStringIdentity(annotation);
 				if (result == null) result = caseDocumented(annotation);
@@ -126,7 +126,7 @@ public class MetaSwitch<T> extends Switch<T> {
 				T result = casePackage(package_);
 				if (result == null) result = caseModelElement(package_);
 				if (result == null) result = caseNamedElement(package_);
-				if (result == null) result = caseCore_ModelElement(package_);
+				if (result == null) result = caseBase_ModelElement(package_);
 				if (result == null) result = caseNamed(package_);
 				if (result == null) result = caseStringIdentity(package_);
 				if (result == null) result = caseDocumented(package_);
@@ -140,7 +140,7 @@ public class MetaSwitch<T> extends Switch<T> {
 				T result = caseClassifier(classifier);
 				if (result == null) result = caseModelElement(classifier);
 				if (result == null) result = caseNamedElement(classifier);
-				if (result == null) result = caseCore_ModelElement(classifier);
+				if (result == null) result = caseBase_ModelElement(classifier);
 				if (result == null) result = caseNamed(classifier);
 				if (result == null) result = caseStringIdentity(classifier);
 				if (result == null) result = caseDocumented(classifier);
@@ -155,7 +155,7 @@ public class MetaSwitch<T> extends Switch<T> {
 				if (result == null) result = caseClassifier(class_);
 				if (result == null) result = caseModelElement(class_);
 				if (result == null) result = caseNamedElement(class_);
-				if (result == null) result = caseCore_ModelElement(class_);
+				if (result == null) result = caseBase_ModelElement(class_);
 				if (result == null) result = caseNamed(class_);
 				if (result == null) result = caseStringIdentity(class_);
 				if (result == null) result = caseDocumented(class_);
@@ -170,7 +170,7 @@ public class MetaSwitch<T> extends Switch<T> {
 				if (result == null) result = caseClassifier(dataType);
 				if (result == null) result = caseModelElement(dataType);
 				if (result == null) result = caseNamedElement(dataType);
-				if (result == null) result = caseCore_ModelElement(dataType);
+				if (result == null) result = caseBase_ModelElement(dataType);
 				if (result == null) result = caseNamed(dataType);
 				if (result == null) result = caseStringIdentity(dataType);
 				if (result == null) result = caseDocumented(dataType);
@@ -185,7 +185,7 @@ public class MetaSwitch<T> extends Switch<T> {
 				if (result == null) result = caseClassifier(enum_);
 				if (result == null) result = caseModelElement(enum_);
 				if (result == null) result = caseNamedElement(enum_);
-				if (result == null) result = caseCore_ModelElement(enum_);
+				if (result == null) result = caseBase_ModelElement(enum_);
 				if (result == null) result = caseNamed(enum_);
 				if (result == null) result = caseStringIdentity(enum_);
 				if (result == null) result = caseDocumented(enum_);
@@ -199,7 +199,7 @@ public class MetaSwitch<T> extends Switch<T> {
 				T result = caseEnumLiteral(enumLiteral);
 				if (result == null) result = caseModelElement(enumLiteral);
 				if (result == null) result = caseNamedElement(enumLiteral);
-				if (result == null) result = caseCore_ModelElement(enumLiteral);
+				if (result == null) result = caseBase_ModelElement(enumLiteral);
 				if (result == null) result = caseNamed(enumLiteral);
 				if (result == null) result = caseStringIdentity(enumLiteral);
 				if (result == null) result = caseDocumented(enumLiteral);
@@ -213,7 +213,7 @@ public class MetaSwitch<T> extends Switch<T> {
 				T result = caseTypedElement(typedElement);
 				if (result == null) result = caseModelElement(typedElement);
 				if (result == null) result = caseNamedElement(typedElement);
-				if (result == null) result = caseCore_ModelElement(typedElement);
+				if (result == null) result = caseBase_ModelElement(typedElement);
 				if (result == null) result = caseNamed(typedElement);
 				if (result == null) result = caseStringIdentity(typedElement);
 				if (result == null) result = caseDocumented(typedElement);
@@ -228,7 +228,7 @@ public class MetaSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypedElement(feature);
 				if (result == null) result = caseModelElement(feature);
 				if (result == null) result = caseNamedElement(feature);
-				if (result == null) result = caseCore_ModelElement(feature);
+				if (result == null) result = caseBase_ModelElement(feature);
 				if (result == null) result = caseNamed(feature);
 				if (result == null) result = caseStringIdentity(feature);
 				if (result == null) result = caseDocumented(feature);
@@ -244,7 +244,7 @@ public class MetaSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypedElement(attribute);
 				if (result == null) result = caseModelElement(attribute);
 				if (result == null) result = caseNamedElement(attribute);
-				if (result == null) result = caseCore_ModelElement(attribute);
+				if (result == null) result = caseBase_ModelElement(attribute);
 				if (result == null) result = caseNamed(attribute);
 				if (result == null) result = caseStringIdentity(attribute);
 				if (result == null) result = caseDocumented(attribute);
@@ -260,7 +260,7 @@ public class MetaSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypedElement(reference);
 				if (result == null) result = caseModelElement(reference);
 				if (result == null) result = caseNamedElement(reference);
-				if (result == null) result = caseCore_ModelElement(reference);
+				if (result == null) result = caseBase_ModelElement(reference);
 				if (result == null) result = caseNamed(reference);
 				if (result == null) result = caseStringIdentity(reference);
 				if (result == null) result = caseDocumented(reference);
@@ -275,7 +275,7 @@ public class MetaSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypedElement(operation);
 				if (result == null) result = caseModelElement(operation);
 				if (result == null) result = caseNamedElement(operation);
-				if (result == null) result = caseCore_ModelElement(operation);
+				if (result == null) result = caseBase_ModelElement(operation);
 				if (result == null) result = caseNamed(operation);
 				if (result == null) result = caseStringIdentity(operation);
 				if (result == null) result = caseDocumented(operation);
@@ -290,7 +290,7 @@ public class MetaSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypedElement(parameter);
 				if (result == null) result = caseModelElement(parameter);
 				if (result == null) result = caseNamedElement(parameter);
-				if (result == null) result = caseCore_ModelElement(parameter);
+				if (result == null) result = caseBase_ModelElement(parameter);
 				if (result == null) result = caseNamed(parameter);
 				if (result == null) result = caseStringIdentity(parameter);
 				if (result == null) result = caseDocumented(parameter);
@@ -304,7 +304,7 @@ public class MetaSwitch<T> extends Switch<T> {
 				T result = caseTypeParameter(typeParameter);
 				if (result == null) result = caseModelElement(typeParameter);
 				if (result == null) result = caseNamedElement(typeParameter);
-				if (result == null) result = caseCore_ModelElement(typeParameter);
+				if (result == null) result = caseBase_ModelElement(typeParameter);
 				if (result == null) result = caseNamed(typeParameter);
 				if (result == null) result = caseStringIdentity(typeParameter);
 				if (result == null) result = caseDocumented(typeParameter);
@@ -318,7 +318,7 @@ public class MetaSwitch<T> extends Switch<T> {
 				T result = caseTypeReference(typeReference);
 				if (result == null) result = caseModelElement(typeReference);
 				if (result == null) result = caseNamedElement(typeReference);
-				if (result == null) result = caseCore_ModelElement(typeReference);
+				if (result == null) result = caseBase_ModelElement(typeReference);
 				if (result == null) result = caseNamed(typeReference);
 				if (result == null) result = caseStringIdentity(typeReference);
 				if (result == null) result = caseDocumented(typeReference);
@@ -333,7 +333,7 @@ public class MetaSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeReference(classifierReference);
 				if (result == null) result = caseModelElement(classifierReference);
 				if (result == null) result = caseNamedElement(classifierReference);
-				if (result == null) result = caseCore_ModelElement(classifierReference);
+				if (result == null) result = caseBase_ModelElement(classifierReference);
 				if (result == null) result = caseNamed(classifierReference);
 				if (result == null) result = caseStringIdentity(classifierReference);
 				if (result == null) result = caseDocumented(classifierReference);
@@ -348,7 +348,7 @@ public class MetaSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeReference(typeParameterReference);
 				if (result == null) result = caseModelElement(typeParameterReference);
 				if (result == null) result = caseNamedElement(typeParameterReference);
-				if (result == null) result = caseCore_ModelElement(typeParameterReference);
+				if (result == null) result = caseBase_ModelElement(typeParameterReference);
 				if (result == null) result = caseNamed(typeParameterReference);
 				if (result == null) result = caseStringIdentity(typeParameterReference);
 				if (result == null) result = caseDocumented(typeParameterReference);
@@ -363,7 +363,7 @@ public class MetaSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeReference(primitiveTypeReference);
 				if (result == null) result = caseModelElement(primitiveTypeReference);
 				if (result == null) result = caseNamedElement(primitiveTypeReference);
-				if (result == null) result = caseCore_ModelElement(primitiveTypeReference);
+				if (result == null) result = caseBase_ModelElement(primitiveTypeReference);
 				if (result == null) result = caseNamed(primitiveTypeReference);
 				if (result == null) result = caseStringIdentity(primitiveTypeReference);
 				if (result == null) result = caseDocumented(primitiveTypeReference);
@@ -378,7 +378,7 @@ public class MetaSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeReference(unionTypeReference);
 				if (result == null) result = caseModelElement(unionTypeReference);
 				if (result == null) result = caseNamedElement(unionTypeReference);
-				if (result == null) result = caseCore_ModelElement(unionTypeReference);
+				if (result == null) result = caseBase_ModelElement(unionTypeReference);
 				if (result == null) result = caseNamed(unionTypeReference);
 				if (result == null) result = caseStringIdentity(unionTypeReference);
 				if (result == null) result = caseDocumented(unionTypeReference);
@@ -393,7 +393,7 @@ public class MetaSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeReference(intersectionTypeReference);
 				if (result == null) result = caseModelElement(intersectionTypeReference);
 				if (result == null) result = caseNamedElement(intersectionTypeReference);
-				if (result == null) result = caseCore_ModelElement(intersectionTypeReference);
+				if (result == null) result = caseBase_ModelElement(intersectionTypeReference);
 				if (result == null) result = caseNamed(intersectionTypeReference);
 				if (result == null) result = caseStringIdentity(intersectionTypeReference);
 				if (result == null) result = caseDocumented(intersectionTypeReference);
@@ -408,7 +408,7 @@ public class MetaSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeReference(wildcardTypeReference);
 				if (result == null) result = caseModelElement(wildcardTypeReference);
 				if (result == null) result = caseNamedElement(wildcardTypeReference);
-				if (result == null) result = caseCore_ModelElement(wildcardTypeReference);
+				if (result == null) result = caseBase_ModelElement(wildcardTypeReference);
 				if (result == null) result = caseNamed(wildcardTypeReference);
 				if (result == null) result = caseStringIdentity(wildcardTypeReference);
 				if (result == null) result = caseDocumented(wildcardTypeReference);
@@ -423,7 +423,7 @@ public class MetaSwitch<T> extends Switch<T> {
 				if (result == null) result = caseTypeReference(opaqueTypeReference);
 				if (result == null) result = caseModelElement(opaqueTypeReference);
 				if (result == null) result = caseNamedElement(opaqueTypeReference);
-				if (result == null) result = caseCore_ModelElement(opaqueTypeReference);
+				if (result == null) result = caseBase_ModelElement(opaqueTypeReference);
 				if (result == null) result = caseNamed(opaqueTypeReference);
 				if (result == null) result = caseStringIdentity(opaqueTypeReference);
 				if (result == null) result = caseDocumented(opaqueTypeReference);
@@ -894,7 +894,7 @@ public class MetaSwitch<T> extends Switch<T> {
 	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
 	 * @generated
 	 */
-	public T caseCore_ModelElement(org.nasdanika.sdk.runtime.models.core.ModelElement object) {
+	public T caseBase_ModelElement(org.nasdanika.sdk.runtime.models.core.base.ModelElement object) {
 		return null;
 	}
 

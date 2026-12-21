@@ -10,7 +10,8 @@ import org.example.policy.Policy;
 import org.example.policy.Rule;
 import org.junit.jupiter.api.Test;
 import org.nasdanika.sdk.runtime.models.core.CoreFactory;
-import org.nasdanika.sdk.runtime.models.core.SpelEvaluator;
+import org.nasdanika.sdk.runtime.models.core.base.BaseFactory;
+import org.nasdanika.sdk.runtime.models.core.base.SpelEvaluator;
 import org.nasdanika.sdk.runtime.models.core.iam.AccessControlEntry;
 import org.nasdanika.sdk.runtime.models.core.iam.Action;
 import org.nasdanika.sdk.runtime.models.core.iam.Effect;
@@ -100,7 +101,7 @@ class IamTests {
 		owner.setInherited(true);
 		AccessControlEntry entry = entry(Effect.ALLOW, edit, owner);
 
-		SpelEvaluator draft = CoreFactory.eINSTANCE.createSpelEvaluator(); // <2>
+		SpelEvaluator draft = BaseFactory.eINSTANCE.createSpelEvaluator(); // <2>
 		draft.setExpression("element.sojourns.?[end == null and stage.id == 'draft'].size() > 0");
 		entry.setCondition(draft);
 
@@ -115,7 +116,7 @@ class IamTests {
 	@Test
 	void documentationCanBeForSomeReaders() {
 		// tag::document[]
-		var internal = IamFactory.eINSTANCE.createTextDocument();
+		var internal = CoreFactory.eINSTANCE.createTextDocument();
 		internal.setName("Where the archive is");
 		internal.getAccessControl().add(entry(Effect.ALLOW, view, records));
 		Policy policy = Retention.policy();

@@ -10,7 +10,7 @@ import org.eclipse.emf.ecore.EcorePackage;
 
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 import org.nasdanika.sdk.runtime.models.core.example.AbstractExample;
 import org.nasdanika.sdk.runtime.models.core.example.Example;
@@ -117,7 +117,7 @@ public class ExamplePackageImpl extends EPackageImpl implements ExamplePackage {
 		isInited = true;
 
 		// Initialize simple dependencies
-		CorePackage.eINSTANCE.eClass();
+		BasePackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();
 
 		// Create package meta-data objects
@@ -373,7 +373,7 @@ public class ExamplePackageImpl extends EPackageImpl implements ExamplePackage {
 		setNsURI(eNS_URI);
 
 		// Obtain other dependent packages
-		CorePackage theCorePackage = (CorePackage)EPackage.Registry.INSTANCE.getEPackage(CorePackage.eNS_URI);
+		BasePackage theBasePackage = (BasePackage)EPackage.Registry.INSTANCE.getEPackage(BasePackage.eNS_URI);
 		EcorePackage theEcorePackage = (EcorePackage)EPackage.Registry.INSTANCE.getEPackage(EcorePackage.eNS_URI);
 
 		// Create type parameters
@@ -381,10 +381,10 @@ public class ExamplePackageImpl extends EPackageImpl implements ExamplePackage {
 		// Set bounds for type parameters
 
 		// Add supertypes to classes
-		abstractExampleEClass.getESuperTypes().add(theCorePackage.getModelElement());
+		abstractExampleEClass.getESuperTypes().add(theBasePackage.getModelElement());
 		exampleEClass.getESuperTypes().add(this.getAbstractExample());
 		exampleReferenceEClass.getESuperTypes().add(this.getAbstractExample());
-		exampleCatalogEClass.getESuperTypes().add(theCorePackage.getNamedElement());
+		exampleCatalogEClass.getESuperTypes().add(theBasePackage.getNamedElement());
 
 		// Initialize classes, features, and operations; add parameters
 		initEClass(exemplifiedEClass, Exemplified.class, "Exemplified", IS_ABSTRACT, IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);

@@ -8,15 +8,15 @@ import org.example.library.Book;
 import org.example.library.Library;
 import org.example.library.services.Samples;
 import org.junit.jupiter.api.Test;
-import org.nasdanika.sdk.runtime.models.core.CoreFactory;
-import org.nasdanika.sdk.runtime.models.core.ScriptEvaluator;
+import org.nasdanika.sdk.runtime.models.core.base.BaseFactory;
+import org.nasdanika.sdk.runtime.models.core.base.ScriptEvaluator;
 
 class TestEvaluators {
 
 	@Test
 	void aRuleInTheModel() {
 		// tag::evaluator[]
-		ScriptEvaluator classic = CoreFactory.eINSTANCE.createScriptEvaluator();
+		ScriptEvaluator classic = BaseFactory.eINSTANCE.createScriptEvaluator();
 		classic.setLanguage("groovy");                                           // <1>
 		classic.setScript("book.year < 1980 && book.authors.size() == 1");
 		classic.setDocumentation("A classic: older than 1980, with a single author.");

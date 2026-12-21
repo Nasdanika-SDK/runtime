@@ -8,7 +8,7 @@ import org.eclipse.emf.ecore.EEnum;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 import org.nasdanika.sdk.runtime.models.core.enterprise.EnterprisePackage;
 
@@ -27,7 +27,7 @@ import org.nasdanika.sdk.runtime.models.core.enterprise.EnterprisePackage;
  * <!-- begin-model-doc -->
  * Documents: structure in the model, text in a named format.
  * 
- * A document is an AbstractDocument of the core model, so it can be the documentation of an element
+ * A document is an AbstractDocument of the base model, so it can be the documentation of an element
  * where a text is not enough. It is also a view, and a section is a representation, from the
  * enterprise nano-model, so a document says which viewpoint it was made from and each part says
  * which model elements it shows.
@@ -50,6 +50,9 @@ import org.nasdanika.sdk.runtime.models.core.enterprise.EnterprisePackage;
  * containments of frames resolve proxies, so the contained frame can be saved in its own resource,
  * such as the results that an evaluation run wrote. A reference is for showing a frame more than
  * once. Such a frame is held by the document, in its frames, or in a resource of its own.
+ * 
+ * Document and Section are abstract here. The ones to create are in the core model, with those who
+ * answer for them and where and when they hold.
  * <!-- end-model-doc -->
  * @see org.nasdanika.sdk.runtime.models.core.document.DocumentFactory
  * @model kind="package"
@@ -1701,7 +1704,7 @@ public interface DocumentPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_FRAME__ID = CorePackage.MODEL_ELEMENT__ID;
+	int ABSTRACT_FRAME__ID = BasePackage.MODEL_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -1710,7 +1713,7 @@ public interface DocumentPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_FRAME__DOCUMENTATION = CorePackage.MODEL_ELEMENT__DOCUMENTATION;
+	int ABSTRACT_FRAME__DOCUMENTATION = BasePackage.MODEL_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -1719,7 +1722,7 @@ public interface DocumentPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_FRAME__DOCUMENTS = CorePackage.MODEL_ELEMENT__DOCUMENTS;
+	int ABSTRACT_FRAME__DOCUMENTS = BasePackage.MODEL_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1728,7 +1731,7 @@ public interface DocumentPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_FRAME__MARKERS = CorePackage.MODEL_ELEMENT__MARKERS;
+	int ABSTRACT_FRAME__MARKERS = BasePackage.MODEL_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -1737,7 +1740,7 @@ public interface DocumentPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_FRAME__ICON = CorePackage.MODEL_ELEMENT__ICON;
+	int ABSTRACT_FRAME__ICON = BasePackage.MODEL_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -1746,7 +1749,7 @@ public interface DocumentPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_FRAME__URIS = CorePackage.MODEL_ELEMENT__URIS;
+	int ABSTRACT_FRAME__URIS = BasePackage.MODEL_ELEMENT__URIS;
 
 	/**
 	 * The number of structural features of the '<em>Abstract Frame</em>' class.
@@ -1755,7 +1758,7 @@ public interface DocumentPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_FRAME_FEATURE_COUNT = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
+	int ABSTRACT_FRAME_FEATURE_COUNT = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -1764,7 +1767,7 @@ public interface DocumentPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_FRAME___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int ABSTRACT_FRAME___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -1773,7 +1776,7 @@ public interface DocumentPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_FRAME___GET_REFERRERS__EREFERENCE = CorePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int ABSTRACT_FRAME___GET_REFERRERS__EREFERENCE = BasePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -1782,7 +1785,7 @@ public interface DocumentPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_FRAME___GET_DOCUMENTATION_TEXT = CorePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int ABSTRACT_FRAME___GET_DOCUMENTATION_TEXT = BasePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -1791,7 +1794,7 @@ public interface DocumentPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_FRAME___SET_DOCUMENTATION__STRING = CorePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+	int ABSTRACT_FRAME___SET_DOCUMENTATION__STRING = BasePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Abstract Frame</em>' class.
@@ -1800,7 +1803,7 @@ public interface DocumentPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_FRAME_OPERATION_COUNT = CorePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
+	int ABSTRACT_FRAME_OPERATION_COUNT = BasePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.document.impl.FrameImpl <em>Frame</em>}' class.

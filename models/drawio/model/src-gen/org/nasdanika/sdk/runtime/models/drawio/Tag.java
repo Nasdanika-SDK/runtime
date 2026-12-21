@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.drawio;
 
 import org.eclipse.emf.common.util.EList;
 
-import org.nasdanika.sdk.runtime.models.core.StringIdentity;
+import org.nasdanika.sdk.runtime.models.core.base.StringIdentity;
 
 /**
  * <!-- begin-user-doc -->

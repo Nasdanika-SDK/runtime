@@ -61,8 +61,6 @@ public class RoleFactoryImpl extends EFactoryImpl implements RoleFactory {
 			case RolePackage.ACTOR: return createActor();
 			case RolePackage.ACTOR_DOMAIN: return createActorDomain();
 			case RolePackage.ACTOR_REFERENCE: return createActorReference();
-			case RolePackage.TEXT_DOCUMENT: return createTextDocument();
-			case RolePackage.DOCUMENT_CATALOG: return createDocumentCatalog();
 			default:
 				throw new IllegalArgumentException("The class '" + eClass.getName() + "' is not a valid classifier");
 		}
@@ -116,26 +114,6 @@ public class RoleFactoryImpl extends EFactoryImpl implements RoleFactory {
 	public ActorReference createActorReference() {
 		ActorReferenceImpl actorReference = new ActorReferenceImpl();
 		return actorReference;
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public TextDocument createTextDocument() {
-		TextDocumentImpl textDocument = new TextDocumentImpl();
-		return textDocument;
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public DocumentCatalog createDocumentCatalog() {
-		DocumentCatalogImpl documentCatalog = new DocumentCatalogImpl();
-		return documentCatalog;
 	}
 
 	/**

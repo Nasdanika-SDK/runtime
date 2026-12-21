@@ -10,7 +10,7 @@ import org.eclipse.emf.ecore.EcorePackage;
 
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 import org.nasdanika.sdk.runtime.models.core.change.ChangePackage;
 
@@ -27,8 +27,6 @@ import org.nasdanika.sdk.runtime.models.core.lifecycle.Transition;
 import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyPackage;
 
 import org.nasdanika.sdk.runtime.models.core.related.RelatedPackage;
-
-import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
 
 import org.nasdanika.sdk.runtime.models.core.seal.SealPackage;
 
@@ -124,9 +122,8 @@ public class LifecyclePackageImpl extends EPackageImpl implements LifecyclePacka
 		SealPackage.eINSTANCE.eClass();
 		IamPackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();
-		CorePackage.eINSTANCE.eClass();
+		BasePackage.eINSTANCE.eClass();
 		OccupancyPackage.eINSTANCE.eClass();
-		RolePackage.eINSTANCE.eClass();
 		RelatedPackage.eINSTANCE.eClass();
 		ChangePackage.eINSTANCE.eClass();
 

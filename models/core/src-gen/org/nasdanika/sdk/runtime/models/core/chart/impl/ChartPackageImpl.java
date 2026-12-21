@@ -13,7 +13,7 @@ import org.eclipse.emf.ecore.EcorePackage;
 
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 import org.nasdanika.sdk.runtime.models.core.chart.Area;
 import org.nasdanika.sdk.runtime.models.core.chart.AreaChart;
@@ -341,7 +341,7 @@ public class ChartPackageImpl extends EPackageImpl implements ChartPackage {
 
 		// Initialize simple dependencies
 		DocumentPackage.eINSTANCE.eClass();
-		CorePackage.eINSTANCE.eClass();
+		BasePackage.eINSTANCE.eClass();
 		EnterprisePackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();
 

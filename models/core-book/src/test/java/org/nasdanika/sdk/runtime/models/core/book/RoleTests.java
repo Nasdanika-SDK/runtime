@@ -16,6 +16,8 @@ import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.example.policy.Policy;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.nasdanika.sdk.runtime.models.core.CoreFactory;
+import org.nasdanika.sdk.runtime.models.core.TextDocument;
 import org.nasdanika.sdk.runtime.models.core.role.AbstractActor;
 import org.nasdanika.sdk.runtime.models.core.role.Actor;
 import org.nasdanika.sdk.runtime.models.core.role.ActorDomain;
@@ -24,7 +26,6 @@ import org.nasdanika.sdk.runtime.models.core.role.Role;
 import org.nasdanika.sdk.runtime.models.core.role.RoleAssignment;
 import org.nasdanika.sdk.runtime.models.core.role.RoleFactory;
 import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
-import org.nasdanika.sdk.runtime.models.core.role.TextDocument;
 import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
 
 class RoleTests {
@@ -89,7 +90,7 @@ class RoleTests {
 				occupancy(period(time(), "2027-01-01", null)));
 		policy.getRoles().add(role("Reviewer", records)); // <3>
 
-		TextDocument exceptions = RoleFactory.eINSTANCE.createTextDocument(); // <4>
+		TextDocument exceptions = CoreFactory.eINSTANCE.createTextDocument(); // <4>
 		exceptions.setName("Exceptions");
 		exceptions.getRoles().add(role("Author", tom, nadia));
 		policy.getDocuments().add(exceptions);

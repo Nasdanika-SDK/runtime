@@ -11,7 +11,7 @@ import org.eclipse.emf.ecore.EcorePackage;
 
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 import org.nasdanika.sdk.runtime.models.html.HtmlPackage;
 
@@ -236,7 +236,7 @@ public class BootstrapPackageImpl extends EPackageImpl implements BootstrapPacka
 
 		// Initialize simple dependencies
 		ReactPackage.eINSTANCE.eClass();
-		CorePackage.eINSTANCE.eClass();
+		BasePackage.eINSTANCE.eClass();
 		TypescriptPackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();
 		HtmlPackage.eINSTANCE.eClass();
@@ -866,7 +866,7 @@ public class BootstrapPackageImpl extends EPackageImpl implements BootstrapPacka
 		// Obtain other dependent packages
 		ReactPackage theReactPackage = (ReactPackage)EPackage.Registry.INSTANCE.getEPackage(ReactPackage.eNS_URI);
 		EcorePackage theEcorePackage = (EcorePackage)EPackage.Registry.INSTANCE.getEPackage(EcorePackage.eNS_URI);
-		CorePackage theCorePackage = (CorePackage)EPackage.Registry.INSTANCE.getEPackage(CorePackage.eNS_URI);
+		BasePackage theBasePackage = (BasePackage)EPackage.Registry.INSTANCE.getEPackage(BasePackage.eNS_URI);
 		TypescriptPackage theTypescriptPackage = (TypescriptPackage)EPackage.Registry.INSTANCE.getEPackage(TypescriptPackage.eNS_URI);
 
 		// Create type parameters
@@ -891,7 +891,7 @@ public class BootstrapPackageImpl extends EPackageImpl implements BootstrapPacka
 		initEClass(bootstrapComponentEClass, BootstrapComponent.class, "BootstrapComponent", IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEAttribute(getBootstrapComponent_ElementId(), theEcorePackage.getEString(), "elementId", null, 0, 1, BootstrapComponent.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEAttribute(getBootstrapComponent_Classes(), theEcorePackage.getEString(), "classes", null, 0, -1, BootstrapComponent.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEReference(getBootstrapComponent_Style(), theCorePackage.getStringToStringMapEntry(), null, "style", null, 0, -1, BootstrapComponent.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getBootstrapComponent_Style(), theBasePackage.getStringToStringMapEntry(), null, "style", null, 0, -1, BootstrapComponent.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEAttribute(getBootstrapComponent_As(), theEcorePackage.getEString(), "as", null, 0, 1, BootstrapComponent.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEReference(getBootstrapComponent_AsComponent(), theTypescriptPackage.getNamedTypeReference(), null, "asComponent", null, 0, 1, BootstrapComponent.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 

@@ -128,7 +128,7 @@ Extension happens at the edge: a model extends the models below it, and they nev
 Meta and the JVM model are micro-models.
 
 A *nano-model* is smaller still: one of several models in one module, because they are reused and changed together.
-The core module has thirteen, from identity and documentation to roles, lifecycles and charts (<<core-model>>); telemetry, traces, logs and metrics are four in another.
+The core module has thirteen, from identity and documentation to roles, lifecycles and charts, and one that puts them together (<<core-model>>); telemetry, traces, logs and metrics are four in another.
 The Xtext Maven plugin generates every `.xcore` file under its source root in one go, so a nano-model costs one file.
 One model per project was an Eclipse convention, and nothing in the runtime needs it.
 

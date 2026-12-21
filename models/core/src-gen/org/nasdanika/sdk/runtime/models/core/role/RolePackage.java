@@ -7,7 +7,7 @@ import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyPackage;
 
@@ -132,7 +132,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ROLE__ID = CorePackage.NAMED_ELEMENT__ID;
+	int ROLE__ID = BasePackage.NAMED_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -141,7 +141,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ROLE__DOCUMENTATION = CorePackage.NAMED_ELEMENT__DOCUMENTATION;
+	int ROLE__DOCUMENTATION = BasePackage.NAMED_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -150,7 +150,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ROLE__DOCUMENTS = CorePackage.NAMED_ELEMENT__DOCUMENTS;
+	int ROLE__DOCUMENTS = BasePackage.NAMED_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -159,7 +159,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ROLE__MARKERS = CorePackage.NAMED_ELEMENT__MARKERS;
+	int ROLE__MARKERS = BasePackage.NAMED_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -168,7 +168,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ROLE__ICON = CorePackage.NAMED_ELEMENT__ICON;
+	int ROLE__ICON = BasePackage.NAMED_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -177,7 +177,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ROLE__URIS = CorePackage.NAMED_ELEMENT__URIS;
+	int ROLE__URIS = BasePackage.NAMED_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -186,7 +186,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ROLE__NAME = CorePackage.NAMED_ELEMENT__NAME;
+	int ROLE__NAME = BasePackage.NAMED_ELEMENT__NAME;
 
 	/**
 	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
@@ -195,7 +195,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ROLE__OCCUPANCIES = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
+	int ROLE__OCCUPANCIES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The feature id for the '<em><b>Assignments</b></em>' containment reference list.
@@ -204,7 +204,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ROLE__ASSIGNMENTS = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
+	int ROLE__ASSIGNMENTS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The number of structural features of the '<em>Role</em>' class.
@@ -213,7 +213,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ROLE_FEATURE_COUNT = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 2;
+	int ROLE_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 2;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -222,7 +222,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ROLE___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int ROLE___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -231,7 +231,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ROLE___GET_REFERRERS__EREFERENCE = CorePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int ROLE___GET_REFERRERS__EREFERENCE = BasePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -240,7 +240,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ROLE___GET_DOCUMENTATION_TEXT = CorePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int ROLE___GET_DOCUMENTATION_TEXT = BasePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -249,7 +249,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ROLE___SET_DOCUMENTATION__STRING = CorePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
+	int ROLE___SET_DOCUMENTATION__STRING = BasePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Role</em>' class.
@@ -258,7 +258,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ROLE_OPERATION_COUNT = CorePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
+	int ROLE_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.role.impl.RoleAssignmentImpl <em>Assignment</em>}' class.
@@ -332,7 +332,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_ACTOR__ID = CorePackage.STRING_IDENTITY__ID;
+	int ABSTRACT_ACTOR__ID = BasePackage.STRING_IDENTITY__ID;
 
 	/**
 	 * The number of structural features of the '<em>Abstract Actor</em>' class.
@@ -341,7 +341,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_ACTOR_FEATURE_COUNT = CorePackage.STRING_IDENTITY_FEATURE_COUNT + 0;
+	int ABSTRACT_ACTOR_FEATURE_COUNT = BasePackage.STRING_IDENTITY_FEATURE_COUNT + 0;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -350,7 +350,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_ACTOR___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.STRING_IDENTITY___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int ABSTRACT_ACTOR___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.STRING_IDENTITY___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -359,7 +359,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_ACTOR___GET_REFERRERS__EREFERENCE = CorePackage.STRING_IDENTITY___GET_REFERRERS__EREFERENCE;
+	int ABSTRACT_ACTOR___GET_REFERRERS__EREFERENCE = BasePackage.STRING_IDENTITY___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The number of operations of the '<em>Abstract Actor</em>' class.
@@ -368,7 +368,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_ACTOR_OPERATION_COUNT = CorePackage.STRING_IDENTITY_OPERATION_COUNT + 0;
+	int ABSTRACT_ACTOR_OPERATION_COUNT = BasePackage.STRING_IDENTITY_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.role.impl.ActorImpl <em>Actor</em>}' class.
@@ -387,7 +387,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR__ID = CorePackage.NAMED_ELEMENT__ID;
+	int ACTOR__ID = BasePackage.NAMED_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -396,7 +396,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR__DOCUMENTATION = CorePackage.NAMED_ELEMENT__DOCUMENTATION;
+	int ACTOR__DOCUMENTATION = BasePackage.NAMED_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -405,7 +405,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR__DOCUMENTS = CorePackage.NAMED_ELEMENT__DOCUMENTS;
+	int ACTOR__DOCUMENTS = BasePackage.NAMED_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -414,7 +414,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR__MARKERS = CorePackage.NAMED_ELEMENT__MARKERS;
+	int ACTOR__MARKERS = BasePackage.NAMED_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -423,7 +423,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR__ICON = CorePackage.NAMED_ELEMENT__ICON;
+	int ACTOR__ICON = BasePackage.NAMED_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -432,7 +432,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR__URIS = CorePackage.NAMED_ELEMENT__URIS;
+	int ACTOR__URIS = BasePackage.NAMED_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -441,7 +441,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR__NAME = CorePackage.NAMED_ELEMENT__NAME;
+	int ACTOR__NAME = BasePackage.NAMED_ELEMENT__NAME;
 
 	/**
 	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
@@ -450,7 +450,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR__OCCUPANCIES = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
+	int ACTOR__OCCUPANCIES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The number of structural features of the '<em>Actor</em>' class.
@@ -459,7 +459,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR_FEATURE_COUNT = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
+	int ACTOR_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -468,7 +468,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int ACTOR___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -477,7 +477,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR___GET_REFERRERS__EREFERENCE = CorePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int ACTOR___GET_REFERRERS__EREFERENCE = BasePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -486,7 +486,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR___GET_DOCUMENTATION_TEXT = CorePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int ACTOR___GET_DOCUMENTATION_TEXT = BasePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -495,7 +495,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR___SET_DOCUMENTATION__STRING = CorePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
+	int ACTOR___SET_DOCUMENTATION__STRING = BasePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Actor</em>' class.
@@ -504,7 +504,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR_OPERATION_COUNT = CorePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
+	int ACTOR_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.role.impl.ActorDomainImpl <em>Actor Domain</em>}' class.
@@ -523,7 +523,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR_DOMAIN__ID = CorePackage.NAMED_ELEMENT__ID;
+	int ACTOR_DOMAIN__ID = BasePackage.NAMED_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -532,7 +532,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR_DOMAIN__DOCUMENTATION = CorePackage.NAMED_ELEMENT__DOCUMENTATION;
+	int ACTOR_DOMAIN__DOCUMENTATION = BasePackage.NAMED_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -541,7 +541,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR_DOMAIN__DOCUMENTS = CorePackage.NAMED_ELEMENT__DOCUMENTS;
+	int ACTOR_DOMAIN__DOCUMENTS = BasePackage.NAMED_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -550,7 +550,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR_DOMAIN__MARKERS = CorePackage.NAMED_ELEMENT__MARKERS;
+	int ACTOR_DOMAIN__MARKERS = BasePackage.NAMED_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -559,7 +559,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR_DOMAIN__ICON = CorePackage.NAMED_ELEMENT__ICON;
+	int ACTOR_DOMAIN__ICON = BasePackage.NAMED_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -568,7 +568,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR_DOMAIN__URIS = CorePackage.NAMED_ELEMENT__URIS;
+	int ACTOR_DOMAIN__URIS = BasePackage.NAMED_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -577,7 +577,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR_DOMAIN__NAME = CorePackage.NAMED_ELEMENT__NAME;
+	int ACTOR_DOMAIN__NAME = BasePackage.NAMED_ELEMENT__NAME;
 
 	/**
 	 * The feature id for the '<em><b>Actors</b></em>' containment reference list.
@@ -586,7 +586,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR_DOMAIN__ACTORS = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
+	int ACTOR_DOMAIN__ACTORS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The number of structural features of the '<em>Actor Domain</em>' class.
@@ -595,7 +595,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR_DOMAIN_FEATURE_COUNT = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
+	int ACTOR_DOMAIN_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -604,7 +604,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR_DOMAIN___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int ACTOR_DOMAIN___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -613,7 +613,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR_DOMAIN___GET_REFERRERS__EREFERENCE = CorePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int ACTOR_DOMAIN___GET_REFERRERS__EREFERENCE = BasePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -622,7 +622,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR_DOMAIN___GET_DOCUMENTATION_TEXT = CorePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int ACTOR_DOMAIN___GET_DOCUMENTATION_TEXT = BasePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -631,7 +631,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR_DOMAIN___SET_DOCUMENTATION__STRING = CorePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
+	int ACTOR_DOMAIN___SET_DOCUMENTATION__STRING = BasePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Actor Domain</em>' class.
@@ -640,7 +640,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR_DOMAIN_OPERATION_COUNT = CorePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
+	int ACTOR_DOMAIN_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.role.impl.ActorReferenceImpl <em>Actor Reference</em>}' class.
@@ -659,7 +659,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR_REFERENCE__ID = CorePackage.MODEL_ELEMENT__ID;
+	int ACTOR_REFERENCE__ID = BasePackage.MODEL_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -668,7 +668,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR_REFERENCE__DOCUMENTATION = CorePackage.MODEL_ELEMENT__DOCUMENTATION;
+	int ACTOR_REFERENCE__DOCUMENTATION = BasePackage.MODEL_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -677,7 +677,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR_REFERENCE__DOCUMENTS = CorePackage.MODEL_ELEMENT__DOCUMENTS;
+	int ACTOR_REFERENCE__DOCUMENTS = BasePackage.MODEL_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -686,7 +686,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR_REFERENCE__MARKERS = CorePackage.MODEL_ELEMENT__MARKERS;
+	int ACTOR_REFERENCE__MARKERS = BasePackage.MODEL_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -695,7 +695,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR_REFERENCE__ICON = CorePackage.MODEL_ELEMENT__ICON;
+	int ACTOR_REFERENCE__ICON = BasePackage.MODEL_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -704,7 +704,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR_REFERENCE__URIS = CorePackage.MODEL_ELEMENT__URIS;
+	int ACTOR_REFERENCE__URIS = BasePackage.MODEL_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Target</b></em>' reference.
@@ -713,7 +713,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR_REFERENCE__TARGET = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
+	int ACTOR_REFERENCE__TARGET = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The number of structural features of the '<em>Actor Reference</em>' class.
@@ -722,7 +722,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR_REFERENCE_FEATURE_COUNT = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
+	int ACTOR_REFERENCE_FEATURE_COUNT = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -731,7 +731,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR_REFERENCE___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int ACTOR_REFERENCE___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -740,7 +740,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR_REFERENCE___GET_REFERRERS__EREFERENCE = CorePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int ACTOR_REFERENCE___GET_REFERRERS__EREFERENCE = BasePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -749,7 +749,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR_REFERENCE___GET_DOCUMENTATION_TEXT = CorePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int ACTOR_REFERENCE___GET_DOCUMENTATION_TEXT = BasePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -758,7 +758,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR_REFERENCE___SET_DOCUMENTATION__STRING = CorePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+	int ACTOR_REFERENCE___SET_DOCUMENTATION__STRING = BasePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Actor Reference</em>' class.
@@ -767,270 +767,7 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTOR_REFERENCE_OPERATION_COUNT = CorePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
-
-	/**
-	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.role.impl.TextDocumentImpl <em>Text Document</em>}' class.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @see org.nasdanika.sdk.runtime.models.core.role.impl.TextDocumentImpl
-	 * @see org.nasdanika.sdk.runtime.models.core.role.impl.RolePackageImpl#getTextDocument()
-	 * @generated
-	 */
-	int TEXT_DOCUMENT = 7;
-
-	/**
-	 * The feature id for the '<em><b>Id</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT_DOCUMENT__ID = CorePackage.TEXT_DOCUMENT__ID;
-
-	/**
-	 * The feature id for the '<em><b>Name</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT_DOCUMENT__NAME = CorePackage.TEXT_DOCUMENT__NAME;
-
-	/**
-	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT_DOCUMENT__MARKERS = CorePackage.TEXT_DOCUMENT__MARKERS;
-
-	/**
-	 * The feature id for the '<em><b>Summary</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT_DOCUMENT__SUMMARY = CorePackage.TEXT_DOCUMENT__SUMMARY;
-
-	/**
-	 * The feature id for the '<em><b>Content</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT_DOCUMENT__CONTENT = CorePackage.TEXT_DOCUMENT__CONTENT;
-
-	/**
-	 * The feature id for the '<em><b>Content Ref</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT_DOCUMENT__CONTENT_REF = CorePackage.TEXT_DOCUMENT__CONTENT_REF;
-
-	/**
-	 * The feature id for the '<em><b>Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT_DOCUMENT__FORMAT = CorePackage.TEXT_DOCUMENT__FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT_DOCUMENT__ROLES = CorePackage.TEXT_DOCUMENT_FEATURE_COUNT + 0;
-
-	/**
-	 * The number of structural features of the '<em>Text Document</em>' class.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT_DOCUMENT_FEATURE_COUNT = CorePackage.TEXT_DOCUMENT_FEATURE_COUNT + 1;
-
-	/**
-	 * The operation id for the '<em>Collect</em>' operation.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT_DOCUMENT___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.TEXT_DOCUMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
-
-	/**
-	 * The operation id for the '<em>Get Referrers</em>' operation.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT_DOCUMENT___GET_REFERRERS__EREFERENCE = CorePackage.TEXT_DOCUMENT___GET_REFERRERS__EREFERENCE;
-
-	/**
-	 * The operation id for the '<em>Get Text</em>' operation.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT_DOCUMENT___GET_TEXT = CorePackage.TEXT_DOCUMENT___GET_TEXT;
-
-	/**
-	 * The operation id for the '<em>Get Text Format</em>' operation.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT_DOCUMENT___GET_TEXT_FORMAT = CorePackage.TEXT_DOCUMENT___GET_TEXT_FORMAT;
-
-	/**
-	 * The number of operations of the '<em>Text Document</em>' class.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT_DOCUMENT_OPERATION_COUNT = CorePackage.TEXT_DOCUMENT_OPERATION_COUNT + 0;
-
-	/**
-	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.role.impl.DocumentCatalogImpl <em>Document Catalog</em>}' class.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @see org.nasdanika.sdk.runtime.models.core.role.impl.DocumentCatalogImpl
-	 * @see org.nasdanika.sdk.runtime.models.core.role.impl.RolePackageImpl#getDocumentCatalog()
-	 * @generated
-	 */
-	int DOCUMENT_CATALOG = 8;
-
-	/**
-	 * The feature id for the '<em><b>Id</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DOCUMENT_CATALOG__ID = CorePackage.DOCUMENT_CATALOG__ID;
-
-	/**
-	 * The feature id for the '<em><b>Name</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DOCUMENT_CATALOG__NAME = CorePackage.DOCUMENT_CATALOG__NAME;
-
-	/**
-	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DOCUMENT_CATALOG__MARKERS = CorePackage.DOCUMENT_CATALOG__MARKERS;
-
-	/**
-	 * The feature id for the '<em><b>Summary</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DOCUMENT_CATALOG__SUMMARY = CorePackage.DOCUMENT_CATALOG__SUMMARY;
-
-	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DOCUMENT_CATALOG__DOCUMENTATION = CorePackage.DOCUMENT_CATALOG__DOCUMENTATION;
-
-	/**
-	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DOCUMENT_CATALOG__DOCUMENTS = CorePackage.DOCUMENT_CATALOG__DOCUMENTS;
-
-	/**
-	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DOCUMENT_CATALOG__ROLES = CorePackage.DOCUMENT_CATALOG_FEATURE_COUNT + 0;
-
-	/**
-	 * The number of structural features of the '<em>Document Catalog</em>' class.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DOCUMENT_CATALOG_FEATURE_COUNT = CorePackage.DOCUMENT_CATALOG_FEATURE_COUNT + 1;
-
-	/**
-	 * The operation id for the '<em>Collect</em>' operation.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DOCUMENT_CATALOG___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.DOCUMENT_CATALOG___COLLECT__OBJECT_EREFERENCE_ELIST;
-
-	/**
-	 * The operation id for the '<em>Get Referrers</em>' operation.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DOCUMENT_CATALOG___GET_REFERRERS__EREFERENCE = CorePackage.DOCUMENT_CATALOG___GET_REFERRERS__EREFERENCE;
-
-	/**
-	 * The operation id for the '<em>Get Documentation Text</em>' operation.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DOCUMENT_CATALOG___GET_DOCUMENTATION_TEXT = CorePackage.DOCUMENT_CATALOG___GET_DOCUMENTATION_TEXT;
-
-	/**
-	 * The operation id for the '<em>Set Documentation</em>' operation.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DOCUMENT_CATALOG___SET_DOCUMENTATION__STRING = CorePackage.DOCUMENT_CATALOG___SET_DOCUMENTATION__STRING;
-
-	/**
-	 * The number of operations of the '<em>Document Catalog</em>' class.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DOCUMENT_CATALOG_OPERATION_COUNT = CorePackage.DOCUMENT_CATALOG_OPERATION_COUNT + 0;
+	int ACTOR_REFERENCE_OPERATION_COUNT = BasePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
 
 
 	/**
@@ -1168,26 +905,6 @@ public interface RolePackage extends EPackage {
 	 * @generated
 	 */
 	EReference getActorReference_Target();
-
-	/**
-	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.core.role.TextDocument <em>Text Document</em>}'.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @return the meta object for class '<em>Text Document</em>'.
-	 * @see org.nasdanika.sdk.runtime.models.core.role.TextDocument
-	 * @generated
-	 */
-	EClass getTextDocument();
-
-	/**
-	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.core.role.DocumentCatalog <em>Document Catalog</em>}'.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @return the meta object for class '<em>Document Catalog</em>'.
-	 * @see org.nasdanika.sdk.runtime.models.core.role.DocumentCatalog
-	 * @generated
-	 */
-	EClass getDocumentCatalog();
 
 	/**
 	 * Returns the factory that creates the instances of the model.
@@ -1329,26 +1046,6 @@ public interface RolePackage extends EPackage {
 		 * @generated
 		 */
 		EReference ACTOR_REFERENCE__TARGET = eINSTANCE.getActorReference_Target();
-
-		/**
-		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.core.role.impl.TextDocumentImpl <em>Text Document</em>}' class.
-		 * <!-- begin-user-doc -->
-		 * <!-- end-user-doc -->
-		 * @see org.nasdanika.sdk.runtime.models.core.role.impl.TextDocumentImpl
-		 * @see org.nasdanika.sdk.runtime.models.core.role.impl.RolePackageImpl#getTextDocument()
-		 * @generated
-		 */
-		EClass TEXT_DOCUMENT = eINSTANCE.getTextDocument();
-
-		/**
-		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.core.role.impl.DocumentCatalogImpl <em>Document Catalog</em>}' class.
-		 * <!-- begin-user-doc -->
-		 * <!-- end-user-doc -->
-		 * @see org.nasdanika.sdk.runtime.models.core.role.impl.DocumentCatalogImpl
-		 * @see org.nasdanika.sdk.runtime.models.core.role.impl.RolePackageImpl#getDocumentCatalog()
-		 * @generated
-		 */
-		EClass DOCUMENT_CATALOG = eINSTANCE.getDocumentCatalog();
 
 	}
 

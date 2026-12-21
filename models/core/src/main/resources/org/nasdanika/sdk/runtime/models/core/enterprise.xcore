@@ -35,13 +35,14 @@ package org.nasdanika.sdk.runtime.models.core.enterprise
 
 import org.eclipse.emf.ecore.EClass
 import org.eclipse.emf.ecore.EObject
-import org.nasdanika.sdk.runtime.models.core.ModelElement
-import org.nasdanika.sdk.runtime.models.core.NamedElement
+import org.nasdanika.sdk.runtime.models.core.base.ModelElement
+import org.nasdanika.sdk.runtime.models.core.base.NamedElement
 
 /**
  * Someone, or something, with an interest: a customer, an auditor, an operator, an AI agent.
+ * The one to create is in the core model, with those who speak for it.
  */
-class Stakeholder extends NamedElement {
+abstract class Stakeholder extends NamedElement {
 
 	contains Concern[] concerns opposite stakeholder
 
@@ -77,7 +78,7 @@ class Viewpoint extends NamedElement {
 
 /**
  * A way of writing a representation down: markdown, asciidoc, html, svg, drawio. The id is the
- * string that docFormat and contentType of the core model already use.
+ * string that the format of a text document in the base model uses.
  */
 class Format extends NamedElement {
 

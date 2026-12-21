@@ -745,7 +745,7 @@ public class Generator {
 
 	// --- Text helpers -------------------------------------------------------
 
-	protected String name(org.nasdanika.sdk.runtime.models.core.NamedElement element) {
+	protected String name(org.nasdanika.sdk.runtime.models.core.base.NamedElement element) {
 		String name = element.getName();
 		if (isBlank(name)) {
 			throw new NasdanikaException("Name is not set: " + element);
@@ -753,7 +753,7 @@ public class Generator {
 		return name;
 	}
 
-	protected String jsDoc(org.nasdanika.sdk.runtime.models.core.ModelElement element, String prefix) {
+	protected String jsDoc(org.nasdanika.sdk.runtime.models.core.base.ModelElement element, String prefix) {
 		String documentation = element.getDocumentationText();
 		if (isBlank(documentation)) {
 			return "";

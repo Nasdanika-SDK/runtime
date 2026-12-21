@@ -9,7 +9,7 @@ import org.eclipse.emf.common.notify.impl.AdapterFactoryImpl;
 
 import org.eclipse.emf.ecore.EObject;
 
-import org.nasdanika.sdk.runtime.models.core.Marked;
+import org.nasdanika.sdk.runtime.models.core.base.Marked;
 
 import org.nasdanika.sdk.runtime.models.html.Document;
 import org.nasdanika.sdk.runtime.models.html.Element;
@@ -371,13 +371,13 @@ public class BootstrapAdapterFactory extends AdapterFactoryImpl {
 	}
 
 	/**
-	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.Marked <em>Marked</em>}'.
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.base.Marked <em>Marked</em>}'.
 	 * <!-- begin-user-doc -->
 	 * This default implementation returns null so that we can easily ignore cases;
 	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
 	 * <!-- end-user-doc -->
 	 * @return the new adapter.
-	 * @see org.nasdanika.sdk.runtime.models.core.Marked
+	 * @see org.nasdanika.sdk.runtime.models.core.base.Marked
 	 * @generated
 	 */
 	public Adapter createMarkedAdapter() {

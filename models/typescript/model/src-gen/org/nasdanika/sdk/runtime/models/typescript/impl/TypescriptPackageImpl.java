@@ -11,7 +11,7 @@ import org.eclipse.emf.ecore.EcorePackage;
 
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 import org.nasdanika.sdk.runtime.models.typescript.Accessor;
 import org.nasdanika.sdk.runtime.models.typescript.AccessorKind;
@@ -380,7 +380,7 @@ public class TypescriptPackageImpl extends EPackageImpl implements TypescriptPac
 		isInited = true;
 
 		// Initialize simple dependencies
-		CorePackage.eINSTANCE.eClass();
+		BasePackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();
 
 		// Create package meta-data objects
@@ -1665,7 +1665,7 @@ public class TypescriptPackageImpl extends EPackageImpl implements TypescriptPac
 		setNsURI(eNS_URI);
 
 		// Obtain other dependent packages
-		CorePackage theCorePackage = (CorePackage)EPackage.Registry.INSTANCE.getEPackage(CorePackage.eNS_URI);
+		BasePackage theBasePackage = (BasePackage)EPackage.Registry.INSTANCE.getEPackage(BasePackage.eNS_URI);
 		EcorePackage theEcorePackage = (EcorePackage)EPackage.Registry.INSTANCE.getEPackage(EcorePackage.eNS_URI);
 
 		// Create type parameters
@@ -1673,7 +1673,7 @@ public class TypescriptPackageImpl extends EPackageImpl implements TypescriptPac
 		// Set bounds for type parameters
 
 		// Add supertypes to classes
-		typeScriptElementEClass.getESuperTypes().add(theCorePackage.getNamedElement());
+		typeScriptElementEClass.getESuperTypes().add(theBasePackage.getNamedElement());
 		packageEClass.getESuperTypes().add(this.getTypeScriptElement());
 		moduleEClass.getESuperTypes().add(this.getTypeScriptElement());
 		importEClass.getESuperTypes().add(this.getTypeScriptElement());

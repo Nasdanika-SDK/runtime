@@ -11,7 +11,7 @@ import org.eclipse.emf.ecore.EcorePackage;
 
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 import org.nasdanika.sdk.runtime.models.jvm.AccessLevel;
 import org.nasdanika.sdk.runtime.models.jvm.DirectiveModifier;
@@ -227,7 +227,7 @@ public class JvmPackageImpl extends EPackageImpl implements JvmPackage {
 		isInited = true;
 
 		// Initialize simple dependencies
-		CorePackage.eINSTANCE.eClass();
+		BasePackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();
 
 		// Create package meta-data objects
@@ -1384,7 +1384,7 @@ public class JvmPackageImpl extends EPackageImpl implements JvmPackage {
 		setNsURI(eNS_URI);
 
 		// Obtain other dependent packages
-		CorePackage theCorePackage = (CorePackage)EPackage.Registry.INSTANCE.getEPackage(CorePackage.eNS_URI);
+		BasePackage theBasePackage = (BasePackage)EPackage.Registry.INSTANCE.getEPackage(BasePackage.eNS_URI);
 		EcorePackage theEcorePackage = (EcorePackage)EPackage.Registry.INSTANCE.getEPackage(EcorePackage.eNS_URI);
 
 		// Create type parameters
@@ -1392,8 +1392,8 @@ public class JvmPackageImpl extends EPackageImpl implements JvmPackage {
 		// Set bounds for type parameters
 
 		// Add supertypes to classes
-		jvmElementEClass.getESuperTypes().add(theCorePackage.getNamedElement());
-		javaVirtualMachineEClass.getESuperTypes().add(theCorePackage.getModelElement());
+		jvmElementEClass.getESuperTypes().add(theBasePackage.getNamedElement());
+		javaVirtualMachineEClass.getESuperTypes().add(theBasePackage.getModelElement());
 		layerEClass.getESuperTypes().add(this.getJvmElement());
 		classLoaderEClass.getESuperTypes().add(this.getJvmElement());
 		moduleEClass.getESuperTypes().add(this.getJvmElement());

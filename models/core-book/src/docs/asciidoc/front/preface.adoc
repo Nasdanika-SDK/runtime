@@ -9,6 +9,7 @@ The questions are the same for a policy, a system, a contract and a course, and 
 
 This book is about thirteen small models that answer them once.
 A model of your own extends the ones it needs, and then says only what is particular to it.
+One more model puts them together for what nobody defines and everybody creates: a text, a section, a stakeholder.
 
 The first part of the book is the why.
 The second takes the models one at a time, each with an overview, a class diagram and a policy that gains one more thing.
@@ -37,7 +38,7 @@ The series is named after the Bootswatch theme it is styled with, Zephyr, and ha
 === Conventions
 
 * *Every listing of Java is included from the book's tests* and compiled and run when the book is built. Callouts, such as <1>, explain the lines they mark.
-* *Class diagrams are drawn from the models.* A box with an _italic_ name on white is an abstract class or an interface. A hollow triangle points to what a class extends, and an open arrow to what it refers to. A diamond at the start of an arrow means that the object contains what the arrow leads to. An asterisk means any number of them. What a class has from classes that are not on the figure is written in its box, except for the superclasses from the core package, which nearly every class has.
+* *Class diagrams are drawn from the models.* A box with an _italic_ name on white is an abstract class or an interface. A hollow triangle points to what a class extends, and an open arrow to what it refers to. A diamond at the start of an arrow means that the object contains what the arrow leads to. An asterisk means any number of them. What a class has from classes that are not on the figure is written in its box, except for the superclasses from the package `base`, which nearly every class has.
 * *Status labels* mark what this edition does not have yet: [.planned]#PLANNED# for designed but not built, [.sketch]#SKETCH# for partly built.
 * *Voice.* I write in the first person.
 

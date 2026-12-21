@@ -7,11 +7,12 @@ import java.util.Date;
 import org.example.library.services.Samples;
 import org.junit.jupiter.api.Test;
 import org.nasdanika.sdk.runtime.models.core.CoreFactory;
-import org.nasdanika.sdk.runtime.models.core.Marker;
 import org.nasdanika.sdk.runtime.models.core.TextDocument;
+import org.nasdanika.sdk.runtime.models.core.base.BaseFactory;
+import org.nasdanika.sdk.runtime.models.core.base.Marker;
 
 /**
- * What the library model gets from extending the core model's NamedElement.
+ * What the library model gets from extending the base model's NamedElement.
  */
 class TestCoreFeatures {
 
@@ -45,7 +46,7 @@ class TestCoreFeatures {
 	void markers() {
 		// tag::markers[]
 		Book ddd = book(Samples.library(), "Domain-Driven Design");
-		Marker marker = CoreFactory.eINSTANCE.createMarker();
+		Marker marker = BaseFactory.eINSTANCE.createMarker();
 		marker.setLocation("https://example.org/catalogs/2026/books.csv"); // <1>
 		marker.setPosition("42");                                          // <2>
 		marker.setDate(new Date());

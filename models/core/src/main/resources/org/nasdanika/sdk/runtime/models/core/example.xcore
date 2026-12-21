@@ -26,8 +26,8 @@
 )
 package org.nasdanika.sdk.runtime.models.core.example
 
-import org.nasdanika.sdk.runtime.models.core.ModelElement
-import org.nasdanika.sdk.runtime.models.core.NamedElement
+import org.nasdanika.sdk.runtime.models.core.base.ModelElement
+import org.nasdanika.sdk.runtime.models.core.base.NamedElement
 
 /**
  * An element that has examples.

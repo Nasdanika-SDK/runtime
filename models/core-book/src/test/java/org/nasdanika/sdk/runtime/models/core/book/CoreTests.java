@@ -18,12 +18,13 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.nasdanika.sdk.runtime.models.core.CoreFactory;
 import org.nasdanika.sdk.runtime.models.core.DocumentCatalog;
-import org.nasdanika.sdk.runtime.models.core.DocumentReference;
-import org.nasdanika.sdk.runtime.models.core.GitMarker;
-import org.nasdanika.sdk.runtime.models.core.Marker;
-import org.nasdanika.sdk.runtime.models.core.NamedElement;
-import org.nasdanika.sdk.runtime.models.core.ScriptEvaluator;
 import org.nasdanika.sdk.runtime.models.core.TextDocument;
+import org.nasdanika.sdk.runtime.models.core.base.BaseFactory;
+import org.nasdanika.sdk.runtime.models.core.base.DocumentReference;
+import org.nasdanika.sdk.runtime.models.core.base.GitMarker;
+import org.nasdanika.sdk.runtime.models.core.base.Marker;
+import org.nasdanika.sdk.runtime.models.core.base.NamedElement;
+import org.nasdanika.sdk.runtime.models.core.base.ScriptEvaluator;
 import org.nasdanika.sdk.runtime.models.core.related.RelatedFactory;
 import org.nasdanika.sdk.runtime.models.core.related.RelatedPackage;
 import org.nasdanika.sdk.runtime.models.core.related.Relationship;
@@ -87,7 +88,7 @@ class CoreTests {
 		exceptions.getDocuments().add(hold);
 		policy.getDocuments().add(exceptions);
 
-		DocumentReference shared = CoreFactory.eINSTANCE.createDocumentReference(); // <4>
+		DocumentReference shared = BaseFactory.eINSTANCE.createDocumentReference(); // <4>
 		shared.setTarget(hold);
 		Policy mail = Retention.policy();
 		mail.setDocumentation(shared);
@@ -104,7 +105,7 @@ class CoreTests {
 	void markersSayWhereAnElementCameFrom() {
 		// tag::markers[]
 		Policy policy = Retention.policy();
-		GitMarker source = CoreFactory.eINSTANCE.createGitMarker();
+		GitMarker source = BaseFactory.eINSTANCE.createGitMarker();
 		source.setPath("policies/retention.md"); // <1>
 		source.setPosition("12:1");
 		source.setHead("8c1f2ab");
@@ -112,7 +113,7 @@ class CoreTests {
 		source.getRemotes().put("origin", "https://git.example.org/policies.git");
 		policy.getMarkers().add(source);
 
-		Marker review = CoreFactory.eINSTANCE.createMarker();
+		Marker review = BaseFactory.eINSTANCE.createMarker();
 		review.setFeature(PolicyPackage.Literals.POLICY__REVIEW_MONTHS.getName()); // <2>
 		review.setLocation("minutes/2026-11-03.md");
 		review.setComment("Agreed in the November meeting");
@@ -124,7 +125,7 @@ class CoreTests {
 	@Test
 	void anEvaluatorIsARuleInTheModel() {
 		// tag::evaluator[]
-		ScriptEvaluator shortLived = CoreFactory.eINSTANCE.createScriptEvaluator();
+		ScriptEvaluator shortLived = BaseFactory.eINSTANCE.createScriptEvaluator();
 		shortLived.setLanguage("groovy"); // <1>
 		shortLived.setScript(
 				"policy.rules.findAll { java.time.Period.parse(it.retention).years < 2 }.name");
@@ -137,7 +138,7 @@ class CoreTests {
 
 	@Test
 	void threeEvaluatorsAreDeclaredAndDoNotEvaluate() {
-		for (var evaluator: List.of(CoreFactory.eINSTANCE.createGroovyEvaluator(), CoreFactory.eINSTANCE.createSpelEvaluator(), CoreFactory.eINSTANCE.createXPathEvaluator())) {
+		for (var evaluator: List.of(BaseFactory.eINSTANCE.createGroovyEvaluator(), BaseFactory.eINSTANCE.createSpelEvaluator(), BaseFactory.eINSTANCE.createXPathEvaluator())) {
 			assertThatThrownBy(() -> evaluator.evaluate()).isInstanceOf(UnsupportedOperationException.class);
 		}
 	}

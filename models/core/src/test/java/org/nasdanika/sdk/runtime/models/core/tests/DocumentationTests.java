@@ -19,11 +19,12 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.nasdanika.sdk.runtime.models.core.CoreFactory;
 import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.Document;
 import org.nasdanika.sdk.runtime.models.core.DocumentCatalog;
-import org.nasdanika.sdk.runtime.models.core.DocumentReference;
 import org.nasdanika.sdk.runtime.models.core.TextDocument;
-import org.nasdanika.sdk.runtime.models.core.document.Document;
-import org.nasdanika.sdk.runtime.models.core.document.DocumentFactory;
+import org.nasdanika.sdk.runtime.models.core.base.BaseFactory;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
+import org.nasdanika.sdk.runtime.models.core.base.DocumentReference;
 import org.nasdanika.sdk.runtime.models.core.document.DocumentPackage;
 import org.nasdanika.sdk.runtime.models.core.enterprise.EnterpriseFactory;
 import org.nasdanika.sdk.runtime.models.core.enterprise.EnterprisePackage;
@@ -38,7 +39,7 @@ class DocumentationTests {
 	private static ResourceSet resourceSet() {
 		ResourceSet ret = new ResourceSetImpl();
 		ret.getResourceFactoryRegistry().getExtensionToFactoryMap().put("xmi", new XMIResourceFactoryImpl());
-		for (EPackage ePackage: List.of(CorePackage.eINSTANCE, EnterprisePackage.eINSTANCE, DocumentPackage.eINSTANCE)) {
+		for (EPackage ePackage: List.of(BasePackage.eINSTANCE, EnterprisePackage.eINSTANCE, DocumentPackage.eINSTANCE, CorePackage.eINSTANCE)) {
 			ret.getPackageRegistry().put(ePackage.getNsURI(), ePackage);
 		}
 		return ret;
@@ -133,13 +134,13 @@ class DocumentationTests {
 		TextDocument glossary = CoreFactory.eINSTANCE.createTextDocument();
 		glossary.setContent("The words we use.");
 
-		DocumentReference reference = CoreFactory.eINSTANCE.createDocumentReference();
+		DocumentReference reference = BaseFactory.eINSTANCE.createDocumentReference();
 		reference.setTarget(glossary);
 		Viewpoint statement = EnterpriseFactory.eINSTANCE.createViewpoint();
 		statement.setDocumentation(reference);
 		assertThat(statement.getDocumentationText()).isEqualTo("The words we use.");
 
-		DocumentReference back = CoreFactory.eINSTANCE.createDocumentReference();
+		DocumentReference back = BaseFactory.eINSTANCE.createDocumentReference();
 		back.setTarget(reference);
 		reference.setTarget(back);
 		assertThatThrownBy(statement::getDocumentationText).isInstanceOf(IllegalStateException.class).hasMessageContaining("lead to each other");
@@ -147,10 +148,10 @@ class DocumentationTests {
 
 	@Test
 	void aDocumentWithStructureGoesWhereATextGoes() {
-		Document guide = DocumentFactory.eINSTANCE.createDocument();
+		Document guide = CoreFactory.eINSTANCE.createDocument();
 		guide.setName("How to read a statement");
 		guide.setSummary("Three sections and a table.");
-		guide.getRepresentations().add(DocumentFactory.eINSTANCE.createSection());
+		guide.getRepresentations().add(CoreFactory.eINSTANCE.createSection());
 
 		Viewpoint statement = EnterpriseFactory.eINSTANCE.createViewpoint();
 		statement.setDocumentation(guide);
@@ -165,11 +166,11 @@ class DocumentationTests {
 	 */
 	@Test
 	void anElementHasDocumentsAndIsNotOne() {
-		EClass document = CorePackage.Literals.ABSTRACT_DOCUMENT;
-		assertThat(document.isSuperTypeOf(CorePackage.Literals.MODEL_ELEMENT)).isFalse();
+		EClass document = BasePackage.Literals.ABSTRACT_DOCUMENT;
+		assertThat(document.isSuperTypeOf(BasePackage.Literals.MODEL_ELEMENT)).isFalse();
 		assertThat(document.isSuperTypeOf(EnterprisePackage.Literals.VIEWPOINT)).isFalse();
 		assertThat(document.isSuperTypeOf(CorePackage.Literals.DOCUMENT_CATALOG)).isTrue();
-		assertThat(document.isSuperTypeOf(DocumentPackage.Literals.DOCUMENT)).isTrue();
+		assertThat(document.isSuperTypeOf(CorePackage.Literals.DOCUMENT)).isTrue();
 	}
 
 }

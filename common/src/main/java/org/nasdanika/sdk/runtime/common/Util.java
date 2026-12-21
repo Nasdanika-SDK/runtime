@@ -251,7 +251,7 @@ public class Util {
 	/**
 	 * Sets a reference that contains one object from a text, if the class of the element says how:
 	 * by an operation that is named as the setter of the reference and takes one string.
-	 * Documentation in the core model is such a reference: {@code setDocumentation(String)} makes a
+	 * Documentation in the base model is such a reference: {@code setDocumentation(String)} makes a
 	 * document of the text. Formats that people write, such as YAML and the Groovy DSL, use this to
 	 * read a text where an object is expected.
 	 *

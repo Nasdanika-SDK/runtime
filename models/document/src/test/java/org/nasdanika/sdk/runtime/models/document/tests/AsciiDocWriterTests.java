@@ -6,9 +6,11 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
+import org.nasdanika.sdk.runtime.models.core.CoreFactory;
+import org.nasdanika.sdk.runtime.models.core.Document;
+import org.nasdanika.sdk.runtime.models.core.Section;
 import org.nasdanika.sdk.runtime.models.core.chart.ChartFactory;
 import org.nasdanika.sdk.runtime.models.core.document.Column;
-import org.nasdanika.sdk.runtime.models.core.document.Document;
 import org.nasdanika.sdk.runtime.models.core.document.DocumentFactory;
 import org.nasdanika.sdk.runtime.models.core.document.Figure;
 import org.nasdanika.sdk.runtime.models.core.document.Frame;
@@ -18,7 +20,6 @@ import org.nasdanika.sdk.runtime.models.core.document.ItemList;
 import org.nasdanika.sdk.runtime.models.core.document.Link;
 import org.nasdanika.sdk.runtime.models.core.document.Listing;
 import org.nasdanika.sdk.runtime.models.core.document.Row;
-import org.nasdanika.sdk.runtime.models.core.document.Section;
 import org.nasdanika.sdk.runtime.models.core.document.Table;
 import org.nasdanika.sdk.runtime.models.core.document.Text;
 import org.nasdanika.sdk.runtime.models.core.enterprise.EnterpriseFactory;
@@ -34,7 +35,7 @@ class AsciiDocWriterTests {
 
 	@Test
 	void aDocumentIsATitleAndNestedSections() {
-		Document document = FACTORY.createDocument();
+		Document document = CoreFactory.eINSTANCE.createDocument();
 		document.setId("doc");
 		document.setName("A *document*");
 		Section section = section("one", "One", text("# Heading\n\ntext"), section("two", "Two", text("**deeper**")));
@@ -188,7 +189,7 @@ class AsciiDocWriterTests {
 	}
 
 	private String write(RepresentationElement... elements) {
-		Document document = FACTORY.createDocument();
+		Document document = CoreFactory.eINSTANCE.createDocument();
 		document.getRepresentations().add(group(elements));
 		return writer.write(document);
 	}
@@ -200,7 +201,7 @@ class AsciiDocWriterTests {
 	}
 
 	private static Section section(String id, String title, RepresentationElement... elements) {
-		Section section = FACTORY.createSection();
+		Section section = CoreFactory.eINSTANCE.createSection();
 		section.setId(id);
 		section.setTitle(title);
 		section.getElements().addAll(List.of(elements));

@@ -77,7 +77,7 @@ include::{booktests}/EcoreDiagrams.java[tag=package,indent=0]
 .The diagram package, generated, laid out by ELK, and rendered by Draw.io's viewer
 image::diagram-package.png[The diagram package,pdfwidth=100%,width=860]
 
-The ten classes of the package are in the _diagram_ container; the three classes of the runtime's core model it uses, in _core_; and `EObject`, the type of `semanticElements`, in _ecore_.
+The ten classes of the package are in the _diagram_ container; the three classes of the runtime's core model it uses, in _base_; and `EObject`, the type of `semanticElements`, in _ecore_.
 Generalizations rise from the subclasses into shared ports, and the two pairs of opposites, `source` and `outgoingConnections`, `target` and `incomingConnections`, are one connection each, labeled at both ends.
 
 === The class context diagram

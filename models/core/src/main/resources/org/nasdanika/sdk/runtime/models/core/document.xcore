@@ -1,7 +1,7 @@
 /*
  * Documents: structure in the model, text in a named format.
  *
- * A document is an AbstractDocument of the core model, so it can be the documentation of an element
+ * A document is an AbstractDocument of the base model, so it can be the documentation of an element
  * where a text is not enough. It is also a view, and a section is a representation, from the
  * enterprise nano-model, so a document says which viewpoint it was made from and each part says
  * which model elements it shows.
@@ -24,6 +24,9 @@
  * containments of frames resolve proxies, so the contained frame can be saved in its own resource,
  * such as the results that an evaluation run wrote. A reference is for showing a frame more than
  * once. Such a frame is held by the document, in its frames, or in a resource of its own.
+ *
+ * Document and Section are abstract here. The ones to create are in the core model, with those who
+ * answer for them and where and when they hold.
  */
 @Ecore(nsURI="https://runtime.sdk.nasdanika.org/models/core/document", nsPrefix="org.nasdanika.sdk.runtime.models.core.document")
 @GenModel(
@@ -40,11 +43,14 @@ package org.nasdanika.sdk.runtime.models.core.document
 import org.nasdanika.sdk.runtime.models.core.enterprise.Representation
 import org.nasdanika.sdk.runtime.models.core.enterprise.RepresentationElement
 import org.nasdanika.sdk.runtime.models.core.enterprise.View
-import org.nasdanika.sdk.runtime.models.core.AbstractDocument
-import org.nasdanika.sdk.runtime.models.core.Attributed
-import org.nasdanika.sdk.runtime.models.core.ModelElement
+import org.nasdanika.sdk.runtime.models.core.base.AbstractDocument
+import org.nasdanika.sdk.runtime.models.core.base.Attributed
+import org.nasdanika.sdk.runtime.models.core.base.ModelElement
 
-class Document extends View, AbstractDocument {
+/**
+ * A view that is made of sections. The one to create is in the core model.
+ */
+abstract class Document extends View, AbstractDocument {
 
 	/** Data that blocks refer to: frames shown more than once, or not shown yet. */
 	contains resolving Frame[] frames
@@ -52,9 +58,9 @@ class Document extends View, AbstractDocument {
 }
 
 /**
- * A titled part of a document. Sections nest.
+ * A titled part of a document. Sections nest. The one to create is in the core model.
  */
-class Section extends Representation, Attributed {
+abstract class Section extends Representation, Attributed {
 
 	String title
 

@@ -13,14 +13,14 @@ import org.eclipse.emf.ecore.InternalEObject;
 
 import org.eclipse.emf.ecore.util.InternalEList;
 
+import org.nasdanika.sdk.runtime.models.core.base.impl.NamedElementImpl;
+
 import org.nasdanika.sdk.runtime.models.core.iam.AccessControlEntry;
 import org.nasdanika.sdk.runtime.models.core.iam.AccessControlled;
 import org.nasdanika.sdk.runtime.models.core.iam.Action;
 import org.nasdanika.sdk.runtime.models.core.iam.IamPackage;
 import org.nasdanika.sdk.runtime.models.core.iam.Realm;
 import org.nasdanika.sdk.runtime.models.core.iam.Subject;
-
-import org.nasdanika.sdk.runtime.models.core.impl.NamedElementImpl;
 
 import org.nasdanika.sdk.runtime.models.core.occupancy.Occupancy;
 import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyPackage;

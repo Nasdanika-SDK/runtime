@@ -21,7 +21,8 @@ Each rule names the chapter that explains it.
 . Contribute each package through an EPackage provider in the module's `services` package, declared in `module-info.java` (<<models>>).
 . Create resource sets with `NasdanikaResourceSet.createAndConfigure()`, so that every contributed package, factory and handler is there and every load and save is traced (<<models>>).
 . Choose the format with the extension: `xmi` to interchange, `yml` and `json` to read and review, `ebin` and `egz` for size (<<models>>).
-. Extend the core model's `NamedElement`, or `ModelElement` for elements without names, and get identity, documentation and provenance with it (<<core-model>>).
+. Extend the core model's `NamedElement`, in its package `base`, or `ModelElement` for elements without names, and get identity, documentation and provenance with it (<<core-model>>).
+. Create texts, documents, sections and stakeholders with `CoreFactory`, so that they can have owners (<<core-nano-models>>).
 . Prefer `getReferrers` to an opposite reference when the inverse is not part of the model's meaning (<<core-model>>).
 . Fill markers. A loader, an importer and an agent record where an element came from (<<core-model>>).
 . Keep a vocabulary in Meta when it has to be projected to more than one language (<<meta>>).

@@ -7,7 +7,7 @@ import org.eclipse.emf.common.notify.NotificationChain;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.InternalEObject;
 
-import org.nasdanika.sdk.runtime.models.core.impl.ModelElementImpl;
+import org.nasdanika.sdk.runtime.models.core.base.impl.ModelElementImpl;
 
 import org.nasdanika.sdk.runtime.models.core.seal.EncryptedFeature;
 import org.nasdanika.sdk.runtime.models.core.seal.EncryptedValue;

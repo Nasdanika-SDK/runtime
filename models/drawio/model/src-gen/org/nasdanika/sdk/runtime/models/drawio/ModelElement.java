@@ -71,7 +71,7 @@ public interface ModelElement extends LinkTarget {
 	 * <!-- end-model-doc -->
 	 * @return the value of the '<em>Style</em>' map.
 	 * @see org.nasdanika.sdk.runtime.models.drawio.DrawioPackage#getModelElement_Style()
-	 * @model mapType="org.nasdanika.sdk.runtime.models.core.StringToStringMapEntry&lt;org.eclipse.emf.ecore.EString, org.eclipse.emf.ecore.EString&gt;"
+	 * @model mapType="org.nasdanika.sdk.runtime.models.core.base.StringToStringMapEntry&lt;org.eclipse.emf.ecore.EString, org.eclipse.emf.ecore.EString&gt;"
 	 * @generated
 	 */
 	EMap<String, String> getStyle();

@@ -12,8 +12,8 @@ import org.eclipse.emf.ecore.InternalEObject;
 
 import org.eclipse.emf.ecore.util.InternalEList;
 
-import org.nasdanika.sdk.runtime.models.core.Attributed;
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.Attributed;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 import org.nasdanika.sdk.runtime.models.core.document.DocumentPackage;
 import org.nasdanika.sdk.runtime.models.core.document.Section;
@@ -34,7 +34,7 @@ import org.nasdanika.sdk.runtime.models.core.enterprise.impl.RepresentationImpl;
  *
  * @generated
  */
-public class SectionImpl extends RepresentationImpl implements Section {
+public abstract class SectionImpl extends RepresentationImpl implements Section {
 	/**
 	 * The default value of the '{@link #getTitle() <em>Title</em>}' attribute.
 	 * <!-- begin-user-doc -->
@@ -71,7 +71,7 @@ public class SectionImpl extends RepresentationImpl implements Section {
 	 */
 	@SuppressWarnings("unchecked")
 	public EMap<String, String> getAttributes() {
-		return (EMap<String, String>)eDynamicGet(DocumentPackage.SECTION__ATTRIBUTES, CorePackage.Literals.ATTRIBUTED__ATTRIBUTES, true, true);
+		return (EMap<String, String>)eDynamicGet(DocumentPackage.SECTION__ATTRIBUTES, BasePackage.Literals.ATTRIBUTED__ATTRIBUTES, true, true);
 	}
 
 	/**
@@ -184,7 +184,7 @@ public class SectionImpl extends RepresentationImpl implements Section {
 	public int eBaseStructuralFeatureID(int derivedFeatureID, Class<?> baseClass) {
 		if (baseClass == Attributed.class) {
 			switch (derivedFeatureID) {
-				case DocumentPackage.SECTION__ATTRIBUTES: return CorePackage.ATTRIBUTED__ATTRIBUTES;
+				case DocumentPackage.SECTION__ATTRIBUTES: return BasePackage.ATTRIBUTED__ATTRIBUTES;
 				default: return -1;
 			}
 		}
@@ -200,7 +200,7 @@ public class SectionImpl extends RepresentationImpl implements Section {
 	public int eDerivedStructuralFeatureID(int baseFeatureID, Class<?> baseClass) {
 		if (baseClass == Attributed.class) {
 			switch (baseFeatureID) {
-				case CorePackage.ATTRIBUTED__ATTRIBUTES: return DocumentPackage.SECTION__ATTRIBUTES;
+				case BasePackage.ATTRIBUTED__ATTRIBUTES: return DocumentPackage.SECTION__ATTRIBUTES;
 				default: return -1;
 			}
 		}

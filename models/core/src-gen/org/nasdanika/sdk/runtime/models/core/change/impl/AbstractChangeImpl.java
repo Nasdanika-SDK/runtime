@@ -4,10 +4,10 @@ package org.nasdanika.sdk.runtime.models.core.change.impl;
 
 import org.eclipse.emf.ecore.EClass;
 
+import org.nasdanika.sdk.runtime.models.core.base.impl.ModelElementImpl;
+
 import org.nasdanika.sdk.runtime.models.core.change.AbstractChange;
 import org.nasdanika.sdk.runtime.models.core.change.ChangePackage;
-
-import org.nasdanika.sdk.runtime.models.core.impl.ModelElementImpl;
 
 /**
  * <!-- begin-user-doc -->

@@ -2,7 +2,7 @@
  */
 package org.nasdanika.sdk.runtime.models.core.role;
 
-import org.nasdanika.sdk.runtime.models.core.StringIdentity;
+import org.nasdanika.sdk.runtime.models.core.base.StringIdentity;
 
 /**
  * <!-- begin-user-doc -->

@@ -7,7 +7,7 @@ import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 /**
  * <!-- begin-user-doc -->
@@ -129,7 +129,7 @@ public interface ExamplePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_EXAMPLE__ID = CorePackage.MODEL_ELEMENT__ID;
+	int ABSTRACT_EXAMPLE__ID = BasePackage.MODEL_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -138,7 +138,7 @@ public interface ExamplePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_EXAMPLE__DOCUMENTATION = CorePackage.MODEL_ELEMENT__DOCUMENTATION;
+	int ABSTRACT_EXAMPLE__DOCUMENTATION = BasePackage.MODEL_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -147,7 +147,7 @@ public interface ExamplePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_EXAMPLE__DOCUMENTS = CorePackage.MODEL_ELEMENT__DOCUMENTS;
+	int ABSTRACT_EXAMPLE__DOCUMENTS = BasePackage.MODEL_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -156,7 +156,7 @@ public interface ExamplePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_EXAMPLE__MARKERS = CorePackage.MODEL_ELEMENT__MARKERS;
+	int ABSTRACT_EXAMPLE__MARKERS = BasePackage.MODEL_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -165,7 +165,7 @@ public interface ExamplePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_EXAMPLE__ICON = CorePackage.MODEL_ELEMENT__ICON;
+	int ABSTRACT_EXAMPLE__ICON = BasePackage.MODEL_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -174,7 +174,7 @@ public interface ExamplePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_EXAMPLE__URIS = CorePackage.MODEL_ELEMENT__URIS;
+	int ABSTRACT_EXAMPLE__URIS = BasePackage.MODEL_ELEMENT__URIS;
 
 	/**
 	 * The number of structural features of the '<em>Abstract Example</em>' class.
@@ -183,7 +183,7 @@ public interface ExamplePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_EXAMPLE_FEATURE_COUNT = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
+	int ABSTRACT_EXAMPLE_FEATURE_COUNT = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -192,7 +192,7 @@ public interface ExamplePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_EXAMPLE___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int ABSTRACT_EXAMPLE___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -201,7 +201,7 @@ public interface ExamplePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_EXAMPLE___GET_REFERRERS__EREFERENCE = CorePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int ABSTRACT_EXAMPLE___GET_REFERRERS__EREFERENCE = BasePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -210,7 +210,7 @@ public interface ExamplePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_EXAMPLE___GET_DOCUMENTATION_TEXT = CorePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int ABSTRACT_EXAMPLE___GET_DOCUMENTATION_TEXT = BasePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -219,7 +219,7 @@ public interface ExamplePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_EXAMPLE___SET_DOCUMENTATION__STRING = CorePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+	int ABSTRACT_EXAMPLE___SET_DOCUMENTATION__STRING = BasePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Abstract Example</em>' class.
@@ -228,7 +228,7 @@ public interface ExamplePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_EXAMPLE_OPERATION_COUNT = CorePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
+	int ABSTRACT_EXAMPLE_OPERATION_COUNT = BasePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.example.impl.ExampleImpl <em>Example</em>}' class.
@@ -592,7 +592,7 @@ public interface ExamplePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EXAMPLE_CATALOG__ID = CorePackage.NAMED_ELEMENT__ID;
+	int EXAMPLE_CATALOG__ID = BasePackage.NAMED_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -601,7 +601,7 @@ public interface ExamplePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EXAMPLE_CATALOG__DOCUMENTATION = CorePackage.NAMED_ELEMENT__DOCUMENTATION;
+	int EXAMPLE_CATALOG__DOCUMENTATION = BasePackage.NAMED_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -610,7 +610,7 @@ public interface ExamplePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EXAMPLE_CATALOG__DOCUMENTS = CorePackage.NAMED_ELEMENT__DOCUMENTS;
+	int EXAMPLE_CATALOG__DOCUMENTS = BasePackage.NAMED_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -619,7 +619,7 @@ public interface ExamplePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EXAMPLE_CATALOG__MARKERS = CorePackage.NAMED_ELEMENT__MARKERS;
+	int EXAMPLE_CATALOG__MARKERS = BasePackage.NAMED_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -628,7 +628,7 @@ public interface ExamplePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EXAMPLE_CATALOG__ICON = CorePackage.NAMED_ELEMENT__ICON;
+	int EXAMPLE_CATALOG__ICON = BasePackage.NAMED_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -637,7 +637,7 @@ public interface ExamplePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EXAMPLE_CATALOG__URIS = CorePackage.NAMED_ELEMENT__URIS;
+	int EXAMPLE_CATALOG__URIS = BasePackage.NAMED_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -646,7 +646,7 @@ public interface ExamplePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EXAMPLE_CATALOG__NAME = CorePackage.NAMED_ELEMENT__NAME;
+	int EXAMPLE_CATALOG__NAME = BasePackage.NAMED_ELEMENT__NAME;
 
 	/**
 	 * The feature id for the '<em><b>Examples</b></em>' containment reference list.
@@ -655,7 +655,7 @@ public interface ExamplePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EXAMPLE_CATALOG__EXAMPLES = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
+	int EXAMPLE_CATALOG__EXAMPLES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The feature id for the '<em><b>Catalogs</b></em>' containment reference list.
@@ -664,7 +664,7 @@ public interface ExamplePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EXAMPLE_CATALOG__CATALOGS = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
+	int EXAMPLE_CATALOG__CATALOGS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The number of structural features of the '<em>Catalog</em>' class.
@@ -673,7 +673,7 @@ public interface ExamplePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EXAMPLE_CATALOG_FEATURE_COUNT = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 2;
+	int EXAMPLE_CATALOG_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 2;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -682,7 +682,7 @@ public interface ExamplePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EXAMPLE_CATALOG___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int EXAMPLE_CATALOG___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -691,7 +691,7 @@ public interface ExamplePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EXAMPLE_CATALOG___GET_REFERRERS__EREFERENCE = CorePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int EXAMPLE_CATALOG___GET_REFERRERS__EREFERENCE = BasePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -700,7 +700,7 @@ public interface ExamplePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EXAMPLE_CATALOG___GET_DOCUMENTATION_TEXT = CorePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int EXAMPLE_CATALOG___GET_DOCUMENTATION_TEXT = BasePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -709,7 +709,7 @@ public interface ExamplePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EXAMPLE_CATALOG___SET_DOCUMENTATION__STRING = CorePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
+	int EXAMPLE_CATALOG___SET_DOCUMENTATION__STRING = BasePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Catalog</em>' class.
@@ -718,7 +718,7 @@ public interface ExamplePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EXAMPLE_CATALOG_OPERATION_COUNT = CorePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
+	int EXAMPLE_CATALOG_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
 
 
 	/**

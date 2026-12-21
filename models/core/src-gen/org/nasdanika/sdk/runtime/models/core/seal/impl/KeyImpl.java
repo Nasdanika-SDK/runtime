@@ -6,9 +6,9 @@ import java.util.Date;
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.nasdanika.sdk.runtime.models.core.iam.Subject;
+import org.nasdanika.sdk.runtime.models.core.base.impl.ModelElementImpl;
 
-import org.nasdanika.sdk.runtime.models.core.impl.ModelElementImpl;
+import org.nasdanika.sdk.runtime.models.core.iam.Subject;
 
 import org.nasdanika.sdk.runtime.models.core.seal.Key;
 import org.nasdanika.sdk.runtime.models.core.seal.SealPackage;

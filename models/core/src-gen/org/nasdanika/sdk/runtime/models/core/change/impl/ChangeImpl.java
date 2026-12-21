@@ -7,7 +7,7 @@ import org.eclipse.emf.common.notify.NotificationChain;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.InternalEObject;
 
-import org.nasdanika.sdk.runtime.models.core.Evaluator;
+import org.nasdanika.sdk.runtime.models.core.base.Evaluator;
 
 import org.nasdanika.sdk.runtime.models.core.change.Change;
 import org.nasdanika.sdk.runtime.models.core.change.ChangeMode;

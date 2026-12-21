@@ -2,7 +2,7 @@
  */
 package org.nasdanika.sdk.runtime.models.jvm;
 
-import org.nasdanika.sdk.runtime.models.core.NamedElement;
+import org.nasdanika.sdk.runtime.models.core.base.NamedElement;
 
 /**
  * <!-- begin-user-doc -->

@@ -13,9 +13,9 @@
 package org.nasdanika.sdk.runtime.models.diagram
 
 import org.eclipse.emf.ecore.EObject
-import org.nasdanika.sdk.runtime.models.core.NamedElement
-import org.nasdanika.sdk.runtime.models.core.Attributed
-import org.nasdanika.sdk.runtime.models.core.StringIdentity
+import org.nasdanika.sdk.runtime.models.core.base.NamedElement
+import org.nasdanika.sdk.runtime.models.core.base.Attributed
+import org.nasdanika.sdk.runtime.models.core.base.StringIdentity
 
 annotation "http://www.eclipse.org/emf/2002/Ecore" as Ecore
 annotation "http://www.eclipse.org/emf/2002/GenModel" as GenModel
@@ -36,7 +36,7 @@ class Bounds extends Point {
 // ---- Core ----
 
 /*
- * Attributes, from core's Attributed mixin, are generic string key/value pairs: the carrier for
+ * Attributes, from the base model's Attributed mixin, are generic string key/value pairs: the carrier for
  * annotations, layout options and semantic mappings, and for what a source notation carries and
  * the model does not (same composability technique as the document model).
  */

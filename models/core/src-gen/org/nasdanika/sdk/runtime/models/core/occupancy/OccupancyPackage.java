@@ -8,7 +8,7 @@ import org.eclipse.emf.ecore.EEnum;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 import org.nasdanika.sdk.runtime.models.core.related.RelatedPackage;
 
@@ -96,7 +96,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_DIMENSION__ID = CorePackage.NAMED_ELEMENT__ID;
+	int ABSTRACT_DIMENSION__ID = BasePackage.NAMED_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -105,7 +105,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_DIMENSION__DOCUMENTATION = CorePackage.NAMED_ELEMENT__DOCUMENTATION;
+	int ABSTRACT_DIMENSION__DOCUMENTATION = BasePackage.NAMED_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -114,7 +114,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_DIMENSION__DOCUMENTS = CorePackage.NAMED_ELEMENT__DOCUMENTS;
+	int ABSTRACT_DIMENSION__DOCUMENTS = BasePackage.NAMED_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -123,7 +123,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_DIMENSION__MARKERS = CorePackage.NAMED_ELEMENT__MARKERS;
+	int ABSTRACT_DIMENSION__MARKERS = BasePackage.NAMED_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -132,7 +132,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_DIMENSION__ICON = CorePackage.NAMED_ELEMENT__ICON;
+	int ABSTRACT_DIMENSION__ICON = BasePackage.NAMED_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -141,7 +141,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_DIMENSION__URIS = CorePackage.NAMED_ELEMENT__URIS;
+	int ABSTRACT_DIMENSION__URIS = BasePackage.NAMED_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -150,7 +150,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_DIMENSION__NAME = CorePackage.NAMED_ELEMENT__NAME;
+	int ABSTRACT_DIMENSION__NAME = BasePackage.NAMED_ELEMENT__NAME;
 
 	/**
 	 * The number of structural features of the '<em>Abstract Dimension</em>' class.
@@ -159,7 +159,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_DIMENSION_FEATURE_COUNT = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
+	int ABSTRACT_DIMENSION_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -168,7 +168,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_DIMENSION___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int ABSTRACT_DIMENSION___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -177,7 +177,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_DIMENSION___GET_REFERRERS__EREFERENCE = CorePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int ABSTRACT_DIMENSION___GET_REFERRERS__EREFERENCE = BasePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -186,7 +186,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_DIMENSION___GET_DOCUMENTATION_TEXT = CorePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int ABSTRACT_DIMENSION___GET_DOCUMENTATION_TEXT = BasePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -195,7 +195,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_DIMENSION___SET_DOCUMENTATION__STRING = CorePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
+	int ABSTRACT_DIMENSION___SET_DOCUMENTATION__STRING = BasePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Abstract Dimension</em>' class.
@@ -204,7 +204,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_DIMENSION_OPERATION_COUNT = CorePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
+	int ABSTRACT_DIMENSION_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.occupancy.impl.DimensionImpl <em>Dimension</em>}' class.
@@ -386,7 +386,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POSITION__ID = CorePackage.NAMED_ELEMENT__ID;
+	int POSITION__ID = BasePackage.NAMED_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -395,7 +395,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POSITION__DOCUMENTATION = CorePackage.NAMED_ELEMENT__DOCUMENTATION;
+	int POSITION__DOCUMENTATION = BasePackage.NAMED_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -404,7 +404,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POSITION__DOCUMENTS = CorePackage.NAMED_ELEMENT__DOCUMENTS;
+	int POSITION__DOCUMENTS = BasePackage.NAMED_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -413,7 +413,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POSITION__MARKERS = CorePackage.NAMED_ELEMENT__MARKERS;
+	int POSITION__MARKERS = BasePackage.NAMED_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -422,7 +422,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POSITION__ICON = CorePackage.NAMED_ELEMENT__ICON;
+	int POSITION__ICON = BasePackage.NAMED_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -431,7 +431,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POSITION__URIS = CorePackage.NAMED_ELEMENT__URIS;
+	int POSITION__URIS = BasePackage.NAMED_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -440,7 +440,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POSITION__NAME = CorePackage.NAMED_ELEMENT__NAME;
+	int POSITION__NAME = BasePackage.NAMED_ELEMENT__NAME;
 
 	/**
 	 * The feature id for the '<em><b>Ordinal</b></em>' attribute.
@@ -449,7 +449,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POSITION__ORDINAL = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
+	int POSITION__ORDINAL = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The number of structural features of the '<em>Position</em>' class.
@@ -458,7 +458,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POSITION_FEATURE_COUNT = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
+	int POSITION_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -467,7 +467,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POSITION___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int POSITION___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -476,7 +476,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POSITION___GET_REFERRERS__EREFERENCE = CorePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int POSITION___GET_REFERRERS__EREFERENCE = BasePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -485,7 +485,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POSITION___GET_DOCUMENTATION_TEXT = CorePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int POSITION___GET_DOCUMENTATION_TEXT = BasePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -494,7 +494,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POSITION___SET_DOCUMENTATION__STRING = CorePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
+	int POSITION___SET_DOCUMENTATION__STRING = BasePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Position</em>' class.
@@ -503,7 +503,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int POSITION_OPERATION_COUNT = CorePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
+	int POSITION_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.occupancy.impl.DimensionReferenceImpl <em>Dimension Reference</em>}' class.
@@ -658,7 +658,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DIMENSION_CATALOG__ID = CorePackage.NAMED_ELEMENT__ID;
+	int DIMENSION_CATALOG__ID = BasePackage.NAMED_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -667,7 +667,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DIMENSION_CATALOG__DOCUMENTATION = CorePackage.NAMED_ELEMENT__DOCUMENTATION;
+	int DIMENSION_CATALOG__DOCUMENTATION = BasePackage.NAMED_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -676,7 +676,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DIMENSION_CATALOG__DOCUMENTS = CorePackage.NAMED_ELEMENT__DOCUMENTS;
+	int DIMENSION_CATALOG__DOCUMENTS = BasePackage.NAMED_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -685,7 +685,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DIMENSION_CATALOG__MARKERS = CorePackage.NAMED_ELEMENT__MARKERS;
+	int DIMENSION_CATALOG__MARKERS = BasePackage.NAMED_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -694,7 +694,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DIMENSION_CATALOG__ICON = CorePackage.NAMED_ELEMENT__ICON;
+	int DIMENSION_CATALOG__ICON = BasePackage.NAMED_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -703,7 +703,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DIMENSION_CATALOG__URIS = CorePackage.NAMED_ELEMENT__URIS;
+	int DIMENSION_CATALOG__URIS = BasePackage.NAMED_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -712,7 +712,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DIMENSION_CATALOG__NAME = CorePackage.NAMED_ELEMENT__NAME;
+	int DIMENSION_CATALOG__NAME = BasePackage.NAMED_ELEMENT__NAME;
 
 	/**
 	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
@@ -721,7 +721,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DIMENSION_CATALOG__DIMENSIONS = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
+	int DIMENSION_CATALOG__DIMENSIONS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The number of structural features of the '<em>Dimension Catalog</em>' class.
@@ -730,7 +730,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DIMENSION_CATALOG_FEATURE_COUNT = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
+	int DIMENSION_CATALOG_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -739,7 +739,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DIMENSION_CATALOG___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int DIMENSION_CATALOG___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -748,7 +748,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DIMENSION_CATALOG___GET_REFERRERS__EREFERENCE = CorePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int DIMENSION_CATALOG___GET_REFERRERS__EREFERENCE = BasePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -757,7 +757,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DIMENSION_CATALOG___GET_DOCUMENTATION_TEXT = CorePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int DIMENSION_CATALOG___GET_DOCUMENTATION_TEXT = BasePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -766,7 +766,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DIMENSION_CATALOG___SET_DOCUMENTATION__STRING = CorePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
+	int DIMENSION_CATALOG___SET_DOCUMENTATION__STRING = BasePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Dimension Catalog</em>' class.
@@ -775,7 +775,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DIMENSION_CATALOG_OPERATION_COUNT = CorePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
+	int DIMENSION_CATALOG_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.occupancy.impl.CoordinateImpl <em>Coordinate</em>}' class.
@@ -794,7 +794,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int COORDINATE__ID = CorePackage.MODEL_ELEMENT__ID;
+	int COORDINATE__ID = BasePackage.MODEL_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -803,7 +803,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int COORDINATE__DOCUMENTATION = CorePackage.MODEL_ELEMENT__DOCUMENTATION;
+	int COORDINATE__DOCUMENTATION = BasePackage.MODEL_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -812,7 +812,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int COORDINATE__DOCUMENTS = CorePackage.MODEL_ELEMENT__DOCUMENTS;
+	int COORDINATE__DOCUMENTS = BasePackage.MODEL_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -821,7 +821,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int COORDINATE__MARKERS = CorePackage.MODEL_ELEMENT__MARKERS;
+	int COORDINATE__MARKERS = BasePackage.MODEL_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -830,7 +830,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int COORDINATE__ICON = CorePackage.MODEL_ELEMENT__ICON;
+	int COORDINATE__ICON = BasePackage.MODEL_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -839,7 +839,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int COORDINATE__URIS = CorePackage.MODEL_ELEMENT__URIS;
+	int COORDINATE__URIS = BasePackage.MODEL_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Dimension</b></em>' reference.
@@ -848,7 +848,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int COORDINATE__DIMENSION = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
+	int COORDINATE__DIMENSION = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The feature id for the '<em><b>Value</b></em>' attribute.
@@ -857,7 +857,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int COORDINATE__VALUE = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
+	int COORDINATE__VALUE = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The feature id for the '<em><b>Position</b></em>' reference.
@@ -866,7 +866,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int COORDINATE__POSITION = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 2;
+	int COORDINATE__POSITION = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 2;
 
 	/**
 	 * The feature id for the '<em><b>Indeterminacy</b></em>' attribute.
@@ -875,7 +875,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int COORDINATE__INDETERMINACY = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 3;
+	int COORDINATE__INDETERMINACY = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 3;
 
 	/**
 	 * The number of structural features of the '<em>Coordinate</em>' class.
@@ -884,7 +884,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int COORDINATE_FEATURE_COUNT = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 4;
+	int COORDINATE_FEATURE_COUNT = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 4;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -893,7 +893,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int COORDINATE___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int COORDINATE___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -902,7 +902,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int COORDINATE___GET_REFERRERS__EREFERENCE = CorePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int COORDINATE___GET_REFERRERS__EREFERENCE = BasePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -911,7 +911,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int COORDINATE___GET_DOCUMENTATION_TEXT = CorePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int COORDINATE___GET_DOCUMENTATION_TEXT = BasePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -920,7 +920,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int COORDINATE___SET_DOCUMENTATION__STRING = CorePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+	int COORDINATE___SET_DOCUMENTATION__STRING = BasePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Coordinate</em>' class.
@@ -929,7 +929,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int COORDINATE_OPERATION_COUNT = CorePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
+	int COORDINATE_OPERATION_COUNT = BasePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.occupancy.impl.ExtentImpl <em>Extent</em>}' class.
@@ -948,7 +948,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EXTENT__ID = CorePackage.MODEL_ELEMENT__ID;
+	int EXTENT__ID = BasePackage.MODEL_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -957,7 +957,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EXTENT__DOCUMENTATION = CorePackage.MODEL_ELEMENT__DOCUMENTATION;
+	int EXTENT__DOCUMENTATION = BasePackage.MODEL_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -966,7 +966,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EXTENT__DOCUMENTS = CorePackage.MODEL_ELEMENT__DOCUMENTS;
+	int EXTENT__DOCUMENTS = BasePackage.MODEL_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -975,7 +975,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EXTENT__MARKERS = CorePackage.MODEL_ELEMENT__MARKERS;
+	int EXTENT__MARKERS = BasePackage.MODEL_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -984,7 +984,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EXTENT__ICON = CorePackage.MODEL_ELEMENT__ICON;
+	int EXTENT__ICON = BasePackage.MODEL_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -993,7 +993,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EXTENT__URIS = CorePackage.MODEL_ELEMENT__URIS;
+	int EXTENT__URIS = BasePackage.MODEL_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Dimension</b></em>' reference.
@@ -1002,7 +1002,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EXTENT__DIMENSION = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
+	int EXTENT__DIMENSION = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The feature id for the '<em><b>Start</b></em>' containment reference.
@@ -1011,7 +1011,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EXTENT__START = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
+	int EXTENT__START = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The feature id for the '<em><b>End</b></em>' containment reference.
@@ -1020,7 +1020,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EXTENT__END = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 2;
+	int EXTENT__END = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 2;
 
 	/**
 	 * The feature id for the '<em><b>Start Exclusive</b></em>' attribute.
@@ -1029,7 +1029,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EXTENT__START_EXCLUSIVE = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 3;
+	int EXTENT__START_EXCLUSIVE = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 3;
 
 	/**
 	 * The feature id for the '<em><b>End Exclusive</b></em>' attribute.
@@ -1038,7 +1038,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EXTENT__END_EXCLUSIVE = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 4;
+	int EXTENT__END_EXCLUSIVE = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 4;
 
 	/**
 	 * The number of structural features of the '<em>Extent</em>' class.
@@ -1047,7 +1047,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EXTENT_FEATURE_COUNT = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 5;
+	int EXTENT_FEATURE_COUNT = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 5;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -1056,7 +1056,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EXTENT___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int EXTENT___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -1065,7 +1065,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EXTENT___GET_REFERRERS__EREFERENCE = CorePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int EXTENT___GET_REFERRERS__EREFERENCE = BasePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -1074,7 +1074,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EXTENT___GET_DOCUMENTATION_TEXT = CorePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int EXTENT___GET_DOCUMENTATION_TEXT = BasePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -1083,7 +1083,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EXTENT___SET_DOCUMENTATION__STRING = CorePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+	int EXTENT___SET_DOCUMENTATION__STRING = BasePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Extent</em>' class.
@@ -1092,7 +1092,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int EXTENT_OPERATION_COUNT = CorePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
+	int EXTENT_OPERATION_COUNT = BasePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.occupancy.impl.RegionImpl <em>Region</em>}' class.
@@ -1111,7 +1111,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REGION__ID = CorePackage.MODEL_ELEMENT__ID;
+	int REGION__ID = BasePackage.MODEL_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -1120,7 +1120,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REGION__DOCUMENTATION = CorePackage.MODEL_ELEMENT__DOCUMENTATION;
+	int REGION__DOCUMENTATION = BasePackage.MODEL_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -1129,7 +1129,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REGION__DOCUMENTS = CorePackage.MODEL_ELEMENT__DOCUMENTS;
+	int REGION__DOCUMENTS = BasePackage.MODEL_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1138,7 +1138,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REGION__MARKERS = CorePackage.MODEL_ELEMENT__MARKERS;
+	int REGION__MARKERS = BasePackage.MODEL_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -1147,7 +1147,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REGION__ICON = CorePackage.MODEL_ELEMENT__ICON;
+	int REGION__ICON = BasePackage.MODEL_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -1156,7 +1156,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REGION__URIS = CorePackage.MODEL_ELEMENT__URIS;
+	int REGION__URIS = BasePackage.MODEL_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Extents</b></em>' containment reference list.
@@ -1165,7 +1165,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REGION__EXTENTS = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
+	int REGION__EXTENTS = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The number of structural features of the '<em>Region</em>' class.
@@ -1174,7 +1174,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REGION_FEATURE_COUNT = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
+	int REGION_FEATURE_COUNT = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -1183,7 +1183,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REGION___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int REGION___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -1192,7 +1192,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REGION___GET_REFERRERS__EREFERENCE = CorePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int REGION___GET_REFERRERS__EREFERENCE = BasePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -1201,7 +1201,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REGION___GET_DOCUMENTATION_TEXT = CorePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int REGION___GET_DOCUMENTATION_TEXT = BasePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -1210,7 +1210,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REGION___SET_DOCUMENTATION__STRING = CorePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+	int REGION___SET_DOCUMENTATION__STRING = BasePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Region</em>' class.
@@ -1219,7 +1219,7 @@ public interface OccupancyPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REGION_OPERATION_COUNT = CorePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
+	int REGION_OPERATION_COUNT = BasePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.occupancy.impl.OccupancyImpl <em>Occupancy</em>}' class.

@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.core.seal;
 
 import java.util.Date;
 
-import org.nasdanika.sdk.runtime.models.core.ModelElement;
+import org.nasdanika.sdk.runtime.models.core.base.ModelElement;
 
 import org.nasdanika.sdk.runtime.models.core.iam.Subject;
 

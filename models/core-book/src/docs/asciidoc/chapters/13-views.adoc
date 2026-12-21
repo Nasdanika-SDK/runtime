@@ -39,6 +39,8 @@ include::{booktests}/EnterpriseTests.java[tag=deliverable,indent=0]
 The assistant gets Markdown over MCP, and there is nothing on the intranet that it can take.
 Better to learn that here than from the assistant.
 
+A stakeholder can also have somebody who speaks for it: <<together>>.
+
 === Views and messages
 
 A *view* is what was made from a viewpoint for some elements: the retention schedule of this policy, today.

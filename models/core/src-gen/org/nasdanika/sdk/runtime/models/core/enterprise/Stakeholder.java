@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.core.enterprise;
 
 import org.eclipse.emf.common.util.EList;
 
-import org.nasdanika.sdk.runtime.models.core.NamedElement;
+import org.nasdanika.sdk.runtime.models.core.base.NamedElement;
 
 /**
  * <!-- begin-user-doc -->
@@ -14,6 +14,7 @@ import org.nasdanika.sdk.runtime.models.core.NamedElement;
  * <!-- begin-model-doc -->
  * *
  * Someone, or something, with an interest: a customer, an auditor, an operator, an AI agent.
+ * The one to create is in the core model, with those who speak for it.
  * <!-- end-model-doc -->
  *
  * <p>
@@ -26,7 +27,7 @@ import org.nasdanika.sdk.runtime.models.core.NamedElement;
  * </ul>
  *
  * @see org.nasdanika.sdk.runtime.models.core.enterprise.EnterprisePackage#getStakeholder()
- * @model
+ * @model abstract="true"
  * @generated
  */
 public interface Stakeholder extends NamedElement {

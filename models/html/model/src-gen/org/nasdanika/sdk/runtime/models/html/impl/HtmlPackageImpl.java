@@ -11,7 +11,7 @@ import org.eclipse.emf.ecore.EcorePackage;
 
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 import org.nasdanika.sdk.runtime.models.html.Anchor;
 import org.nasdanika.sdk.runtime.models.html.Article;
@@ -661,7 +661,7 @@ public class HtmlPackageImpl extends EPackageImpl implements HtmlPackage {
 		isInited = true;
 
 		// Initialize simple dependencies
-		CorePackage.eINSTANCE.eClass();
+		BasePackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();
 
 		// Create package meta-data objects
@@ -3535,7 +3535,7 @@ public class HtmlPackageImpl extends EPackageImpl implements HtmlPackage {
 		setNsURI(eNS_URI);
 
 		// Obtain other dependent packages
-		CorePackage theCorePackage = (CorePackage)EPackage.Registry.INSTANCE.getEPackage(CorePackage.eNS_URI);
+		BasePackage theBasePackage = (BasePackage)EPackage.Registry.INSTANCE.getEPackage(BasePackage.eNS_URI);
 		EcorePackage theEcorePackage = (EcorePackage)EPackage.Registry.INSTANCE.getEPackage(EcorePackage.eNS_URI);
 
 		// Create type parameters
@@ -3543,7 +3543,7 @@ public class HtmlPackageImpl extends EPackageImpl implements HtmlPackage {
 		// Set bounds for type parameters
 
 		// Add supertypes to classes
-		nodeEClass.getESuperTypes().add(theCorePackage.getMarked());
+		nodeEClass.getESuperTypes().add(theBasePackage.getMarked());
 		textEClass.getESuperTypes().add(this.getNode());
 		markupEClass.getESuperTypes().add(this.getNode());
 		commentEClass.getESuperTypes().add(this.getNode());
@@ -3675,8 +3675,8 @@ public class HtmlPackageImpl extends EPackageImpl implements HtmlPackage {
 		initEClass(elementEClass, Element.class, "Element", IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEAttribute(getElement_Id(), theEcorePackage.getEString(), "id", null, 0, 1, Element.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEAttribute(getElement_Classes(), theEcorePackage.getEString(), "classes", null, 0, -1, Element.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEReference(getElement_Style(), theCorePackage.getStringToStringMapEntry(), null, "style", null, 0, -1, Element.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEReference(getElement_Attributes(), theCorePackage.getStringToStringMapEntry(), null, "attributes", null, 0, -1, Element.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getElement_Style(), theBasePackage.getStringToStringMapEntry(), null, "style", null, 0, -1, Element.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getElement_Attributes(), theBasePackage.getStringToStringMapEntry(), null, "attributes", null, 0, -1, Element.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		initEOperation(getElement__TagName(), theEcorePackage.getEString(), "tagName", 0, 1, !IS_UNIQUE, IS_ORDERED);
 
@@ -3762,14 +3762,14 @@ public class HtmlPackageImpl extends EPackageImpl implements HtmlPackage {
 		initEOperation(getScript__TagName(), theEcorePackage.getEString(), "tagName", 0, 1, !IS_UNIQUE, IS_ORDERED);
 
 		initEClass(importMapEClass, ImportMap.class, "ImportMap", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-		initEReference(getImportMap_Imports(), theCorePackage.getStringToStringMapEntry(), null, "imports", null, 0, -1, ImportMap.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getImportMap_Imports(), theBasePackage.getStringToStringMapEntry(), null, "imports", null, 0, -1, ImportMap.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEReference(getImportMap_Scopes(), this.getImportMapScope(), null, "scopes", null, 0, -1, ImportMap.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		initEOperation(getImportMap__TagName(), theEcorePackage.getEString(), "tagName", 0, 1, !IS_UNIQUE, IS_ORDERED);
 
 		initEClass(importMapScopeEClass, ImportMapScope.class, "ImportMapScope", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEAttribute(getImportMapScope_Prefix(), theEcorePackage.getEString(), "prefix", null, 0, 1, ImportMapScope.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEReference(getImportMapScope_Imports(), theCorePackage.getStringToStringMapEntry(), null, "imports", null, 0, -1, ImportMapScope.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getImportMapScope_Imports(), theBasePackage.getStringToStringMapEntry(), null, "imports", null, 0, -1, ImportMapScope.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		initEClass(divEClass, Div.class, "Div", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 

@@ -22,24 +22,6 @@ public interface CoreFactory extends EFactory {
 	CoreFactory eINSTANCE = org.nasdanika.sdk.runtime.models.core.impl.CoreFactoryImpl.init();
 
 	/**
-	 * Returns a new object of class '<em>Marker</em>'.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @return a new object of class '<em>Marker</em>'.
-	 * @generated
-	 */
-	Marker createMarker();
-
-	/**
-	 * Returns a new object of class '<em>Git Marker</em>'.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @return a new object of class '<em>Git Marker</em>'.
-	 * @generated
-	 */
-	GitMarker createGitMarker();
-
-	/**
 	 * Returns a new object of class '<em>Text Document</em>'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -47,15 +29,6 @@ public interface CoreFactory extends EFactory {
 	 * @generated
 	 */
 	TextDocument createTextDocument();
-
-	/**
-	 * Returns a new object of class '<em>Document Reference</em>'.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @return a new object of class '<em>Document Reference</em>'.
-	 * @generated
-	 */
-	DocumentReference createDocumentReference();
 
 	/**
 	 * Returns a new object of class '<em>Document Catalog</em>'.
@@ -67,49 +40,31 @@ public interface CoreFactory extends EFactory {
 	DocumentCatalog createDocumentCatalog();
 
 	/**
-	 * Returns a new object of class '<em>Expression Evaluator</em>'.
+	 * Returns a new object of class '<em>Document</em>'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return a new object of class '<em>Expression Evaluator</em>'.
+	 * @return a new object of class '<em>Document</em>'.
 	 * @generated
 	 */
-	ExpressionEvaluator createExpressionEvaluator();
+	Document createDocument();
 
 	/**
-	 * Returns a new object of class '<em>Spel Evaluator</em>'.
+	 * Returns a new object of class '<em>Section</em>'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return a new object of class '<em>Spel Evaluator</em>'.
+	 * @return a new object of class '<em>Section</em>'.
 	 * @generated
 	 */
-	SpelEvaluator createSpelEvaluator();
+	Section createSection();
 
 	/**
-	 * Returns a new object of class '<em>XPath Evaluator</em>'.
+	 * Returns a new object of class '<em>Stakeholder</em>'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return a new object of class '<em>XPath Evaluator</em>'.
+	 * @return a new object of class '<em>Stakeholder</em>'.
 	 * @generated
 	 */
-	XPathEvaluator createXPathEvaluator();
-
-	/**
-	 * Returns a new object of class '<em>Script Evaluator</em>'.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @return a new object of class '<em>Script Evaluator</em>'.
-	 * @generated
-	 */
-	ScriptEvaluator createScriptEvaluator();
-
-	/**
-	 * Returns a new object of class '<em>Groovy Evaluator</em>'.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @return a new object of class '<em>Groovy Evaluator</em>'.
-	 * @generated
-	 */
-	GroovyEvaluator createGroovyEvaluator();
+	Stakeholder createStakeholder();
 
 	/**
 	 * Returns the package supported by this factory.

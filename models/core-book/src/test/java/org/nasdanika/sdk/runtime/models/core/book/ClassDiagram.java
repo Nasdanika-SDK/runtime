@@ -14,7 +14,7 @@ import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
 import org.eclipse.emf.ecore.EStructuralFeature;
 import org.eclipse.emf.ecore.EcorePackage;
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 import org.nasdanika.sdk.runtime.models.diagram.Bounds;
 import org.nasdanika.sdk.runtime.models.diagram.Connectable;
 import org.nasdanika.sdk.runtime.models.diagram.Connection;
@@ -44,7 +44,8 @@ import org.nasdanika.sdk.runtime.models.svg.Text;
  *
  * <p>
  * What a class has from a class that is not on the figure is in its box as text, so a figure shows a few
- * classes and still says what they are made of. Supertypes from the core package are left out: nearly every class has one.
+ * classes and still says what they are made of. Supertypes from the base package are left out,
+ * since nearly every class has one, unless the class specializes one under the same name.
  */
 final class ClassDiagram {
 
@@ -144,7 +145,7 @@ final class ClassDiagram {
 		List<String> text = new ArrayList<>();
 		for (EClass superType: eClass.getESuperTypes()) {
 			EPackage ePackage = superType.getEPackage();
-			if (ePackage != eClass.getEPackage() && ePackage != CorePackage.eINSTANCE) {
+			if (ePackage != eClass.getEPackage() && (ePackage != BasePackage.eINSTANCE || superType.getName().equals(eClass.getName()))) {
 				text.add("extends " + ePackage.getName() + "." + superType.getName());
 			}
 		}

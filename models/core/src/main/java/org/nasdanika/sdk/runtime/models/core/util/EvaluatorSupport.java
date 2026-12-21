@@ -15,11 +15,11 @@ import javax.script.ScriptException;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.resource.URIConverter;
-import org.nasdanika.sdk.runtime.models.core.ScriptEvaluator;
-import org.nasdanika.sdk.runtime.models.core.SourceEvaluator;
-import org.nasdanika.sdk.runtime.models.core.GroovyEvaluator;
-import org.nasdanika.sdk.runtime.models.core.SpelEvaluator;
-import org.nasdanika.sdk.runtime.models.core.XPathEvaluator;
+import org.nasdanika.sdk.runtime.models.core.base.GroovyEvaluator;
+import org.nasdanika.sdk.runtime.models.core.base.ScriptEvaluator;
+import org.nasdanika.sdk.runtime.models.core.base.SourceEvaluator;
+import org.nasdanika.sdk.runtime.models.core.base.SpelEvaluator;
+import org.nasdanika.sdk.runtime.models.core.base.XPathEvaluator;
 
 public class EvaluatorSupport {
 	

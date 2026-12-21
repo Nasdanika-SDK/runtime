@@ -17,6 +17,10 @@ import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.example.policy.Policy;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.nasdanika.sdk.runtime.models.core.CoreFactory;
+import org.nasdanika.sdk.runtime.models.core.Document;
+import org.nasdanika.sdk.runtime.models.core.Section;
+import org.nasdanika.sdk.runtime.models.core.Stakeholder;
 import org.nasdanika.sdk.runtime.models.core.chart.Bar;
 import org.nasdanika.sdk.runtime.models.core.chart.BarChart;
 import org.nasdanika.sdk.runtime.models.core.chart.ChartFactory;
@@ -24,12 +28,10 @@ import org.nasdanika.sdk.runtime.models.core.chart.Layout;
 import org.nasdanika.sdk.runtime.models.core.chart.ReferenceLine;
 import org.nasdanika.sdk.runtime.models.core.document.Column;
 import org.nasdanika.sdk.runtime.models.core.document.DataType;
-import org.nasdanika.sdk.runtime.models.core.document.Document;
 import org.nasdanika.sdk.runtime.models.core.document.DocumentFactory;
 import org.nasdanika.sdk.runtime.models.core.document.DocumentPackage;
 import org.nasdanika.sdk.runtime.models.core.document.Frame;
 import org.nasdanika.sdk.runtime.models.core.document.FrameReference;
-import org.nasdanika.sdk.runtime.models.core.document.Section;
 import org.nasdanika.sdk.runtime.models.core.document.Table;
 import org.nasdanika.sdk.runtime.models.core.document.Text;
 import org.nasdanika.sdk.runtime.models.core.enterprise.AbstractView;
@@ -40,7 +42,6 @@ import org.nasdanika.sdk.runtime.models.core.enterprise.EnterpriseFactory;
 import org.nasdanika.sdk.runtime.models.core.enterprise.Format;
 import org.nasdanika.sdk.runtime.models.core.enterprise.Message;
 import org.nasdanika.sdk.runtime.models.core.enterprise.Part;
-import org.nasdanika.sdk.runtime.models.core.enterprise.Stakeholder;
 import org.nasdanika.sdk.runtime.models.core.enterprise.ViewReference;
 import org.nasdanika.sdk.runtime.models.core.enterprise.Viewpoint;
 import org.nasdanika.sdk.runtime.models.document.asciidoc.AsciiDocWriter;
@@ -81,14 +82,14 @@ class EnterpriseTests {
 		Channel intranet = channel("Intranet", html, pdf); // <1>
 		Channel mcp = channel("MCP", markdown);
 
-		Stakeholder employee = EnterpriseFactory.eINSTANCE.createStakeholder();
+		Stakeholder employee = CoreFactory.eINSTANCE.createStakeholder();
 		employee.setName("Employee");
 		employee.getFormats().addAll(List.of(html, pdf)); // <2>
 		Concern keep = EnterpriseFactory.eINSTANCE.createConcern();
 		keep.setName("How long do I have to keep this?");
 		employee.getConcerns().add(keep);
 
-		Stakeholder assistant = EnterpriseFactory.eINSTANCE.createStakeholder();
+		Stakeholder assistant = CoreFactory.eINSTANCE.createStakeholder();
 		assistant.setName("Records assistant");
 		assistant.getFormats().add(markdown);
 
@@ -135,13 +136,13 @@ class EnterpriseTests {
 		Table table = DocumentFactory.eINSTANCE.createTable();
 		table.setData(schedule(policy)); // <2>
 
-		Section section = DocumentFactory.eINSTANCE.createSection();
+		Section section = CoreFactory.eINSTANCE.createSection();
 		section.setId("schedule");
 		section.setTitle("Schedule");
 		section.getRepresents().add(policy); // <3>
 		section.getElements().addAll(List.of(introduction, table));
 
-		Document document = DocumentFactory.eINSTANCE.createDocument();
+		Document document = CoreFactory.eINSTANCE.createDocument();
 		document.setName(policy.getName());
 		document.getRepresentations().add(section);
 		return document;
@@ -176,7 +177,7 @@ class EnterpriseTests {
 		Document schedule = document(Retention.policy());
 		Format html = format("html");
 		Format pdf = format("pdf");
-		Stakeholder employee = EnterpriseFactory.eINSTANCE.createStakeholder();
+		Stakeholder employee = CoreFactory.eINSTANCE.createStakeholder();
 		// tag::messages[]
 		Message page = EnterpriseFactory.eINSTANCE.createMessage(); // <1>
 		page.setChannel(channel("Intranet", html, pdf));
@@ -207,7 +208,7 @@ class EnterpriseTests {
 		boxes.getColumns().add(column("boxes", "Boxes", DataType.NUMBER,
 				List.of("310", "270", "420", "190")));
 
-		Document report = DocumentFactory.eINSTANCE.createDocument();
+		Document report = CoreFactory.eINSTANCE.createDocument();
 		report.setName("What is due for destruction");
 		report.getFrames().add(boxes); // <1>
 
@@ -227,7 +228,7 @@ class EnterpriseTests {
 		Table table = DocumentFactory.eINSTANCE.createTable();
 		table.setData(reference(boxes)); // <4>
 
-		Section section = DocumentFactory.eINSTANCE.createSection();
+		Section section = CoreFactory.eINSTANCE.createSection();
 		section.getElements().addAll(List.of(chart, table));
 		report.getRepresentations().add(section);
 		// end::chart[]
@@ -260,10 +261,10 @@ class EnterpriseTests {
 	@Test
 	void aChartIsNotWrittenYet() {
 		// What the chapters on documents and charts say. Fails when the writer learns to write a chart
-		Section section = DocumentFactory.eINSTANCE.createSection();
+		Section section = CoreFactory.eINSTANCE.createSection();
 		section.setTitle("A chart");
 		section.getElements().add(ChartFactory.eINSTANCE.createBarChart());
-		Document document = DocumentFactory.eINSTANCE.createDocument();
+		Document document = CoreFactory.eINSTANCE.createDocument();
 		document.setName("Report");
 		document.getRepresentations().add(section);
 		assertThatThrownBy(() -> new AsciiDocWriter().write(document)).isInstanceOf(UnsupportedOperationException.class);

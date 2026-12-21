@@ -8,7 +8,7 @@ import org.eclipse.emf.ecore.EOperation;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 /**
  * <!-- begin-user-doc -->
@@ -78,7 +78,7 @@ public interface HtmlPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int NODE__MARKERS = CorePackage.MARKED__MARKERS;
+	int NODE__MARKERS = BasePackage.MARKED__MARKERS;
 
 	/**
 	 * The number of structural features of the '<em>Node</em>' class.
@@ -87,7 +87,7 @@ public interface HtmlPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int NODE_FEATURE_COUNT = CorePackage.MARKED_FEATURE_COUNT + 0;
+	int NODE_FEATURE_COUNT = BasePackage.MARKED_FEATURE_COUNT + 0;
 
 	/**
 	 * The number of operations of the '<em>Node</em>' class.
@@ -96,7 +96,7 @@ public interface HtmlPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int NODE_OPERATION_COUNT = CorePackage.MARKED_OPERATION_COUNT + 0;
+	int NODE_OPERATION_COUNT = BasePackage.MARKED_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.html.impl.TextImpl <em>Text</em>}' class.

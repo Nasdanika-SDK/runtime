@@ -102,7 +102,7 @@ The models follow the identity rule of <<principles>>: the nsURI is `https://run
 `models/core`::
 Maven `org.nasdanika.sdk.runtime.models:core` +
 Module `org.nasdanika.sdk.runtime.models.core` +
-Package `models/core`: identity, documentation, provenance, attributes and evaluators. Twelve nano-models on it, each a package below it: `related`, `change`, `occupancy`, `kind`, `role`, `iam`, `seal`, `lifecycle`, `enterprise`, `document`, `chart` and `example` (<<core-model>>). Its Zephyr Book is _Core Model_, built by the module `models/core-book`.
+Package `models/core/base`: identity, documentation, provenance, attributes and evaluators. Twelve nano-models on it, each a package next to it: `related`, `change`, `occupancy`, `kind`, `role`, `iam`, `seal`, `lifecycle`, `enterprise`, `document`, `chart` and `example`. And on top, package `models/core`: the texts, folders, documents, sections and stakeholders to create, with owners and a place in time (<<core-model>>). Its Zephyr Book is _Core Model_, built by the module `models/core-book`.
 
 `models/telemetry/model`::
 Maven `org.nasdanika.sdk.runtime.models.telemetry:model` +

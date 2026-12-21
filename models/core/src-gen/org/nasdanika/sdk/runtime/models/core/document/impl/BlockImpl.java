@@ -12,8 +12,8 @@ import org.eclipse.emf.ecore.InternalEObject;
 
 import org.eclipse.emf.ecore.util.InternalEList;
 
-import org.nasdanika.sdk.runtime.models.core.Attributed;
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.Attributed;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 import org.nasdanika.sdk.runtime.models.core.document.Block;
 import org.nasdanika.sdk.runtime.models.core.document.DocumentPackage;
@@ -60,7 +60,7 @@ public abstract class BlockImpl extends RepresentationElementImpl implements Blo
 	 */
 	@SuppressWarnings("unchecked")
 	public EMap<String, String> getAttributes() {
-		return (EMap<String, String>)eDynamicGet(DocumentPackage.BLOCK__ATTRIBUTES, CorePackage.Literals.ATTRIBUTED__ATTRIBUTES, true, true);
+		return (EMap<String, String>)eDynamicGet(DocumentPackage.BLOCK__ATTRIBUTES, BasePackage.Literals.ATTRIBUTED__ATTRIBUTES, true, true);
 	}
 
 	/**
@@ -145,7 +145,7 @@ public abstract class BlockImpl extends RepresentationElementImpl implements Blo
 	public int eBaseStructuralFeatureID(int derivedFeatureID, Class<?> baseClass) {
 		if (baseClass == Attributed.class) {
 			switch (derivedFeatureID) {
-				case DocumentPackage.BLOCK__ATTRIBUTES: return CorePackage.ATTRIBUTED__ATTRIBUTES;
+				case DocumentPackage.BLOCK__ATTRIBUTES: return BasePackage.ATTRIBUTED__ATTRIBUTES;
 				default: return -1;
 			}
 		}
@@ -161,7 +161,7 @@ public abstract class BlockImpl extends RepresentationElementImpl implements Blo
 	public int eDerivedStructuralFeatureID(int baseFeatureID, Class<?> baseClass) {
 		if (baseClass == Attributed.class) {
 			switch (baseFeatureID) {
-				case CorePackage.ATTRIBUTED__ATTRIBUTES: return DocumentPackage.BLOCK__ATTRIBUTES;
+				case BasePackage.ATTRIBUTED__ATTRIBUTES: return DocumentPackage.BLOCK__ATTRIBUTES;
 				default: return -1;
 			}
 		}

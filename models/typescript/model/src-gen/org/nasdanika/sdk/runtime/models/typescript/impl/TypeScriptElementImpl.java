@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.typescript.impl;
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.nasdanika.sdk.runtime.models.core.impl.NamedElementImpl;
+import org.nasdanika.sdk.runtime.models.core.base.impl.NamedElementImpl;
 
 import org.nasdanika.sdk.runtime.models.typescript.TypeScriptElement;
 import org.nasdanika.sdk.runtime.models.typescript.TypescriptPackage;

@@ -10,8 +10,8 @@
  * What maps where:
  *   - label        -> ModelElement.label as written (HTML if the style says html=1), and its text
  *                     in DiagramElement.name
- *   - tooltip      -> documentation, from core's Documented
- *   - properties   -> attributes, from core's Attributed (the <object> wrapper's attributes)
+ *   - tooltip      -> documentation, from the base model's Documented
+ *   - properties   -> attributes, from the base model's Attributed (the <object> wrapper's attributes)
  *   - style        -> ModelElement.style, an ordered map
  *   - tags         -> Page.tags and ModelElement.tags
  *   - link         -> ModelElement.link
@@ -33,7 +33,7 @@ package org.nasdanika.sdk.runtime.models.drawio
 
 import org.eclipse.emf.ecore.InternalEObject
 import org.nasdanika.sdk.runtime.common.DerivedSubsetEList
-import org.nasdanika.sdk.runtime.models.core.StringToStringMapEntry
+import org.nasdanika.sdk.runtime.models.core.base.StringToStringMapEntry
 import org.nasdanika.sdk.runtime.models.diagram.DiagramPackage
 import org.nasdanika.sdk.runtime.models.presentation.Presentation
 import org.nasdanika.sdk.runtime.models.presentation.Slide
@@ -171,7 +171,7 @@ class Connection extends org.nasdanika.sdk.runtime.models.diagram.Connection, Mo
  * with no server involved, and custom actions can target them, so a tag is the
  * cheapest way to say "this group of shapes moves together".
  */
-class Tag extends org.nasdanika.sdk.runtime.models.core.StringIdentity {
+class Tag extends org.nasdanika.sdk.runtime.models.core.base.StringIdentity {
 
     /* Elements on the page carrying this tag - the inverse of ModelElement.tags. */
     refers ModelElement[] elements opposite tags

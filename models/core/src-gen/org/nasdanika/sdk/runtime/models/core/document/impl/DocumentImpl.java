@@ -13,8 +13,8 @@ import org.eclipse.emf.ecore.InternalEObject;
 
 import org.eclipse.emf.ecore.util.InternalEList;
 
-import org.nasdanika.sdk.runtime.models.core.AbstractDocument;
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.AbstractDocument;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 import org.nasdanika.sdk.runtime.models.core.document.Document;
 import org.nasdanika.sdk.runtime.models.core.document.DocumentPackage;
@@ -36,7 +36,7 @@ import org.nasdanika.sdk.runtime.models.core.enterprise.impl.ViewImpl;
  *
  * @generated
  */
-public class DocumentImpl extends ViewImpl implements Document {
+public abstract class DocumentImpl extends ViewImpl implements Document {
 	/**
 	 * The default value of the '{@link #getSummary() <em>Summary</em>}' attribute.
 	 * <!-- begin-user-doc -->
@@ -72,7 +72,7 @@ public class DocumentImpl extends ViewImpl implements Document {
 	 * @generated
 	 */
 	public String getSummary() {
-		return (String)eDynamicGet(DocumentPackage.DOCUMENT__SUMMARY, CorePackage.Literals.ABSTRACT_DOCUMENT__SUMMARY, true, true);
+		return (String)eDynamicGet(DocumentPackage.DOCUMENT__SUMMARY, BasePackage.Literals.ABSTRACT_DOCUMENT__SUMMARY, true, true);
 	}
 
 	/**
@@ -81,7 +81,7 @@ public class DocumentImpl extends ViewImpl implements Document {
 	 * @generated
 	 */
 	public void setSummary(String newSummary) {
-		eDynamicSet(DocumentPackage.DOCUMENT__SUMMARY, CorePackage.Literals.ABSTRACT_DOCUMENT__SUMMARY, newSummary);
+		eDynamicSet(DocumentPackage.DOCUMENT__SUMMARY, BasePackage.Literals.ABSTRACT_DOCUMENT__SUMMARY, newSummary);
 	}
 
 	/**
@@ -187,7 +187,7 @@ public class DocumentImpl extends ViewImpl implements Document {
 	public int eBaseStructuralFeatureID(int derivedFeatureID, Class<?> baseClass) {
 		if (baseClass == AbstractDocument.class) {
 			switch (derivedFeatureID) {
-				case DocumentPackage.DOCUMENT__SUMMARY: return CorePackage.ABSTRACT_DOCUMENT__SUMMARY;
+				case DocumentPackage.DOCUMENT__SUMMARY: return BasePackage.ABSTRACT_DOCUMENT__SUMMARY;
 				default: return -1;
 			}
 		}
@@ -203,7 +203,7 @@ public class DocumentImpl extends ViewImpl implements Document {
 	public int eDerivedStructuralFeatureID(int baseFeatureID, Class<?> baseClass) {
 		if (baseClass == AbstractDocument.class) {
 			switch (baseFeatureID) {
-				case CorePackage.ABSTRACT_DOCUMENT__SUMMARY: return DocumentPackage.DOCUMENT__SUMMARY;
+				case BasePackage.ABSTRACT_DOCUMENT__SUMMARY: return DocumentPackage.DOCUMENT__SUMMARY;
 				default: return -1;
 			}
 		}

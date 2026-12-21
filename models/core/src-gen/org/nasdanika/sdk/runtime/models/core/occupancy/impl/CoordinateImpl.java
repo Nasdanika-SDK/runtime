@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.core.occupancy.impl;
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.nasdanika.sdk.runtime.models.core.impl.ModelElementImpl;
+import org.nasdanika.sdk.runtime.models.core.base.impl.ModelElementImpl;
 
 import org.nasdanika.sdk.runtime.models.core.occupancy.AbstractDimension;
 import org.nasdanika.sdk.runtime.models.core.occupancy.Coordinate;

@@ -10,14 +10,15 @@ import java.util.Set;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.resource.URIConverter;
-import org.nasdanika.sdk.runtime.models.core.AbstractDocument;
 import org.nasdanika.sdk.runtime.models.core.CoreFactory;
-import org.nasdanika.sdk.runtime.models.core.DocumentReference;
-import org.nasdanika.sdk.runtime.models.core.Documented;
-import org.nasdanika.sdk.runtime.models.core.TextDocument;
+import org.nasdanika.sdk.runtime.models.core.base.AbstractDocument;
+import org.nasdanika.sdk.runtime.models.core.base.DocumentReference;
+import org.nasdanika.sdk.runtime.models.core.base.Documented;
+import org.nasdanika.sdk.runtime.models.core.base.TextDocument;
 
 /**
- * Operations of the documentation classes of the core model.
+ * Operations of the documentation classes of the base model. They read any text, and the text that they
+ * make is the one of the core model, which can have an author and readers.
  */
 public class DocumentSupport {
 

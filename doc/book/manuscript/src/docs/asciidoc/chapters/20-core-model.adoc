@@ -8,6 +8,7 @@ Every model needs the same few things: elements that can be identified, named an
 Written once, these are a foundation; written in every model, they are a source of small, incompatible differences.
 
 The runtime's core model, in `models/core`, is that foundation.
+It is a module with several small models, and the classes of this chapter are in the one at the bottom, the package `base`.
 The library of this book extends it, and so do the runtime's own models and the models of the tower to come (<<vision>>).
 In one sentence: model elements that are named, documented, identifiable, referrable, and that know where they came from.
 
@@ -61,7 +62,7 @@ NamedElement <|-- Book
 
 `ModelElement` combines identity, documentation and provenance, and adds an icon and alias URIs.
 `NamedElement` adds a name.
-A model extends `NamedElement`, or `ModelElement` for elements without a name, and its elements get the rest by inheritance, along with everything built on top: documentation generation, sites, the polymorphic UI.
+A model extends `NamedElement` of the package `base`, or `ModelElement` for elements without a name, and its elements get the rest by inheritance, along with everything built on top: documentation generation, sites, the polymorphic UI.
 
 === Identity and references
 
@@ -100,6 +101,7 @@ include::{examplesdir}/library/src/test/java/org/example/library/TestCoreFeature
 
 There are three kinds of documents: a `TextDocument`, inline or by reference; a `DocumentCatalog`, which is a folder of documents with documentation of its own; and a `DocumentReference`, for a document that belongs in several places.
 A document of the document model, with sections, tables and figures, goes wherever these go.
+The text and the folder to create are in the package `core`, and can have an author, a place in time and readers (<<core-nano-models>>).
 Documentation can be written where it belongs, a sentence inline, a chapter in a Markdown file next to the model, and still be assembled into one site.
 
 ==== Micro-wikis
@@ -197,6 +199,11 @@ The core module has a nano-model for each of these, in a package of its own (<<p
 | `chart` | And in its charts?
 | `example` | What does it look like when it is right, and when it is wrong?
 |===
+
+One more model is built on these, and is the package `core` itself.
+A text, a folder of texts, a document, a section and a stakeholder are created by programs, and nobody extends them to add an owner.
+So `core` has a class for each, with roles and occupancies, and access rules for texts and folders.
+These are the ones to create, with `CoreFactory`; the classes that they specialize are abstract.
 
 They are structure: elements that can be created, saved, loaded and documented.
 Little in the runtime acts on them yet.

@@ -17,7 +17,7 @@ The word undergoer comes from linguistics, where it is what an action is done to
 It is not a pretty word, and it has one advantage: the pretty ones, such as object, resource and subject, each mean something else already.
 
 .The role model
-image::role.svg["Undergoer contains roles, a role contains assignments, and an assignment contains actors. AbstractActor is extended by Actor, by ActorDomain, which contains actors, and by ActorReference, which refers to one. Section and Content extend Undergoer.",pdfwidth=93%]
+image::role.svg["Undergoer contains roles, a role contains assignments, and an assignment contains actors. AbstractActor is extended by Actor, by ActorDomain, which contains actors, and by ActorReference, which refers to one.",pdfwidth=93%]
 
 === A team
 
@@ -41,7 +41,7 @@ include::{booktests}/RoleTests.java[tag=roles,indent=0]
 <1> A role is a part of the element that it is about. Its name says what kind of responsibility it is.
 <2> An assignment has a time, from the occupancy model. When Nadia leaves, it gets an end and the next one a start, and who owned the policy last year remains known.
 <3> A team is in a role as one person can be.
-<4> A text of the role model is a text of the core model with roles, so it goes wherever a document goes. This one has two authors.
+<4> A text can have roles too, and goes wherever a document goes. This one has two authors.
 
 The method in the listing makes a role with actors in it:
 
@@ -74,8 +74,8 @@ The method does not know what a policy is, so systems and contracts are in the a
 === Documents have owners, in parts
 
 A page with one owner and twelve authors has, in practice, no owner.
-`TextDocument` and `DocumentCatalog` of this model extend those of the core model, and are undergoers, so responsibility goes to where it is taken.
-Each document of an element, and each folder of them, can answer "whose is this?", and a reader of a published page can see whom to ask.
+The texts, folders, documents and sections that a program creates are undergoers (<<together>>), so responsibility goes to where it is taken.
+Each of them can answer "whose is this?", and a reader of a published page can see whom to ask.
 
 === Actors
 

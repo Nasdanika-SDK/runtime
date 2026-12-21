@@ -7,11 +7,11 @@ import org.eclipse.emf.common.notify.NotificationChain;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.InternalEObject;
 
+import org.nasdanika.sdk.runtime.models.core.base.impl.NamedElementImpl;
+
 import org.nasdanika.sdk.runtime.models.core.enterprise.Concern;
 import org.nasdanika.sdk.runtime.models.core.enterprise.EnterprisePackage;
 import org.nasdanika.sdk.runtime.models.core.enterprise.Stakeholder;
-
-import org.nasdanika.sdk.runtime.models.core.impl.NamedElementImpl;
 
 /**
  * <!-- begin-user-doc -->

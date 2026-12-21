@@ -60,7 +60,7 @@ public interface Annotation extends ModelElement {
 	 * <!-- end-user-doc -->
 	 * @return the value of the '<em>Details</em>' map.
 	 * @see org.nasdanika.sdk.runtime.models.meta.MetaPackage#getAnnotation_Details()
-	 * @model mapType="org.nasdanika.sdk.runtime.models.core.StringToStringMapEntry&lt;org.eclipse.emf.ecore.EString, org.eclipse.emf.ecore.EString&gt;"
+	 * @model mapType="org.nasdanika.sdk.runtime.models.core.base.StringToStringMapEntry&lt;org.eclipse.emf.ecore.EString, org.eclipse.emf.ecore.EString&gt;"
 	 * @generated
 	 */
 	EMap<String, String> getDetails();

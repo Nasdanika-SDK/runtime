@@ -24,8 +24,8 @@ import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.resource.ResourceSet;
-import org.nasdanika.sdk.runtime.models.core.CoreFactory;
-import org.nasdanika.sdk.runtime.models.core.Marker;
+import org.nasdanika.sdk.runtime.models.core.base.BaseFactory;
+import org.nasdanika.sdk.runtime.models.core.base.Marker;
 import org.nasdanika.sdk.runtime.models.meta.Annotation;
 import org.nasdanika.sdk.runtime.models.meta.Attribute;
 import org.nasdanika.sdk.runtime.models.meta.Class;            // Shadows java.lang.Class in this file
@@ -83,7 +83,7 @@ import org.nasdanika.sdk.runtime.models.meta.parser.MetaParser.*;
  * <h2>Provenance</h2>
  *
  * When the reader has a location, every package, classifier, feature, operation, parameter, type
- * parameter and enum literal gets a core model {@link Marker} with the location and the
+ * parameter and enum literal gets a base model {@link Marker} with the location and the
  * {@code line:column} of its first token.
  */
 public class MetaReader {
@@ -981,7 +981,7 @@ public class MetaReader {
 	private <T extends ModelElement> T element(T element, ParserRuleContext ctx) {
 		element.setDocumentation(documentation(ctx));
 		if (location != null) {
-			Marker marker = CoreFactory.eINSTANCE.createMarker();
+			Marker marker = BaseFactory.eINSTANCE.createMarker();
 			marker.setLocation(location);
 			marker.setPosition(ctx.getStart().getLine() + ":" + (ctx.getStart().getCharPositionInLine() + 1));
 			element.getMarkers().add(marker);

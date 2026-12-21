@@ -8,9 +8,7 @@ import org.eclipse.emf.ecore.EEnum;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
-
-import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 /**
  * <!-- begin-user-doc -->
@@ -80,7 +78,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTION__ID = CorePackage.MODEL_ELEMENT__ID;
+	int ACTION__ID = BasePackage.MODEL_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -89,7 +87,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTION__DOCUMENTATION = CorePackage.MODEL_ELEMENT__DOCUMENTATION;
+	int ACTION__DOCUMENTATION = BasePackage.MODEL_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -98,7 +96,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTION__DOCUMENTS = CorePackage.MODEL_ELEMENT__DOCUMENTS;
+	int ACTION__DOCUMENTS = BasePackage.MODEL_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -107,7 +105,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTION__MARKERS = CorePackage.MODEL_ELEMENT__MARKERS;
+	int ACTION__MARKERS = BasePackage.MODEL_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -116,7 +114,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTION__ICON = CorePackage.MODEL_ELEMENT__ICON;
+	int ACTION__ICON = BasePackage.MODEL_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -125,7 +123,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTION__URIS = CorePackage.MODEL_ELEMENT__URIS;
+	int ACTION__URIS = BasePackage.MODEL_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
@@ -134,7 +132,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTION__OCCUPANCIES = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
+	int ACTION__OCCUPANCIES = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The feature id for the '<em><b>Children</b></em>' containment reference list.
@@ -143,7 +141,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTION__CHILDREN = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
+	int ACTION__CHILDREN = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The number of structural features of the '<em>Action</em>' class.
@@ -152,7 +150,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTION_FEATURE_COUNT = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 2;
+	int ACTION_FEATURE_COUNT = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 2;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -161,7 +159,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTION___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int ACTION___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -170,7 +168,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTION___GET_REFERRERS__EREFERENCE = CorePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int ACTION___GET_REFERRERS__EREFERENCE = BasePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -179,7 +177,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTION___GET_DOCUMENTATION_TEXT = CorePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int ACTION___GET_DOCUMENTATION_TEXT = BasePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -188,7 +186,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTION___SET_DOCUMENTATION__STRING = CorePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+	int ACTION___SET_DOCUMENTATION__STRING = BasePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Action</em>' class.
@@ -197,7 +195,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACTION_OPERATION_COUNT = CorePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
+	int ACTION_OPERATION_COUNT = BasePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.iam.impl.SubjectImpl <em>Subject</em>}' class.
@@ -216,7 +214,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SUBJECT__ID = CorePackage.MODEL_ELEMENT__ID;
+	int SUBJECT__ID = BasePackage.MODEL_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -225,7 +223,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SUBJECT__DOCUMENTATION = CorePackage.MODEL_ELEMENT__DOCUMENTATION;
+	int SUBJECT__DOCUMENTATION = BasePackage.MODEL_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -234,7 +232,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SUBJECT__DOCUMENTS = CorePackage.MODEL_ELEMENT__DOCUMENTS;
+	int SUBJECT__DOCUMENTS = BasePackage.MODEL_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -243,7 +241,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SUBJECT__MARKERS = CorePackage.MODEL_ELEMENT__MARKERS;
+	int SUBJECT__MARKERS = BasePackage.MODEL_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -252,7 +250,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SUBJECT__ICON = CorePackage.MODEL_ELEMENT__ICON;
+	int SUBJECT__ICON = BasePackage.MODEL_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -261,7 +259,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SUBJECT__URIS = CorePackage.MODEL_ELEMENT__URIS;
+	int SUBJECT__URIS = BasePackage.MODEL_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
@@ -270,7 +268,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SUBJECT__OCCUPANCIES = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
+	int SUBJECT__OCCUPANCIES = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The feature id for the '<em><b>Roles</b></em>' reference list.
@@ -279,7 +277,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SUBJECT__ROLES = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
+	int SUBJECT__ROLES = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The feature id for the '<em><b>Permissions</b></em>' containment reference list.
@@ -288,7 +286,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SUBJECT__PERMISSIONS = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 2;
+	int SUBJECT__PERMISSIONS = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 2;
 
 	/**
 	 * The number of structural features of the '<em>Subject</em>' class.
@@ -297,7 +295,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SUBJECT_FEATURE_COUNT = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 3;
+	int SUBJECT_FEATURE_COUNT = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 3;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -306,7 +304,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SUBJECT___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int SUBJECT___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -315,7 +313,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SUBJECT___GET_REFERRERS__EREFERENCE = CorePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int SUBJECT___GET_REFERRERS__EREFERENCE = BasePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -324,7 +322,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SUBJECT___GET_DOCUMENTATION_TEXT = CorePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int SUBJECT___GET_DOCUMENTATION_TEXT = BasePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -333,7 +331,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SUBJECT___SET_DOCUMENTATION__STRING = CorePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+	int SUBJECT___SET_DOCUMENTATION__STRING = BasePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Subject</em>' class.
@@ -342,7 +340,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int SUBJECT_OPERATION_COUNT = CorePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
+	int SUBJECT_OPERATION_COUNT = BasePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.iam.impl.PrincipalImpl <em>Principal</em>}' class.
@@ -1131,7 +1129,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REALM__ID = CorePackage.NAMED_ELEMENT__ID;
+	int REALM__ID = BasePackage.NAMED_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -1140,7 +1138,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REALM__DOCUMENTATION = CorePackage.NAMED_ELEMENT__DOCUMENTATION;
+	int REALM__DOCUMENTATION = BasePackage.NAMED_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -1149,7 +1147,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REALM__DOCUMENTS = CorePackage.NAMED_ELEMENT__DOCUMENTS;
+	int REALM__DOCUMENTS = BasePackage.NAMED_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1158,7 +1156,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REALM__MARKERS = CorePackage.NAMED_ELEMENT__MARKERS;
+	int REALM__MARKERS = BasePackage.NAMED_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -1167,7 +1165,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REALM__ICON = CorePackage.NAMED_ELEMENT__ICON;
+	int REALM__ICON = BasePackage.NAMED_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -1176,7 +1174,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REALM__URIS = CorePackage.NAMED_ELEMENT__URIS;
+	int REALM__URIS = BasePackage.NAMED_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -1185,7 +1183,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REALM__NAME = CorePackage.NAMED_ELEMENT__NAME;
+	int REALM__NAME = BasePackage.NAMED_ELEMENT__NAME;
 
 	/**
 	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
@@ -1194,7 +1192,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REALM__OCCUPANCIES = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
+	int REALM__OCCUPANCIES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
@@ -1203,7 +1201,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REALM__ACCESS_CONTROL = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
+	int REALM__ACCESS_CONTROL = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The feature id for the '<em><b>Realms</b></em>' containment reference list.
@@ -1212,7 +1210,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REALM__REALMS = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 2;
+	int REALM__REALMS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 2;
 
 	/**
 	 * The feature id for the '<em><b>Subjects</b></em>' containment reference list.
@@ -1221,7 +1219,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REALM__SUBJECTS = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 3;
+	int REALM__SUBJECTS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 3;
 
 	/**
 	 * The feature id for the '<em><b>Actions</b></em>' containment reference list.
@@ -1230,7 +1228,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REALM__ACTIONS = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 4;
+	int REALM__ACTIONS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 4;
 
 	/**
 	 * The number of structural features of the '<em>Realm</em>' class.
@@ -1239,7 +1237,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REALM_FEATURE_COUNT = CorePackage.NAMED_ELEMENT_FEATURE_COUNT + 5;
+	int REALM_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 5;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -1248,7 +1246,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REALM___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int REALM___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -1257,7 +1255,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REALM___GET_REFERRERS__EREFERENCE = CorePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int REALM___GET_REFERRERS__EREFERENCE = BasePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -1266,7 +1264,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REALM___GET_DOCUMENTATION_TEXT = CorePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int REALM___GET_DOCUMENTATION_TEXT = BasePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -1275,7 +1273,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REALM___SET_DOCUMENTATION__STRING = CorePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
+	int REALM___SET_DOCUMENTATION__STRING = BasePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Realm</em>' class.
@@ -1284,7 +1282,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int REALM_OPERATION_COUNT = CorePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
+	int REALM_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.iam.impl.AccessControlEntryImpl <em>Access Control Entry</em>}' class.
@@ -1303,7 +1301,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACCESS_CONTROL_ENTRY__ID = CorePackage.MODEL_ELEMENT__ID;
+	int ACCESS_CONTROL_ENTRY__ID = BasePackage.MODEL_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -1312,7 +1310,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACCESS_CONTROL_ENTRY__DOCUMENTATION = CorePackage.MODEL_ELEMENT__DOCUMENTATION;
+	int ACCESS_CONTROL_ENTRY__DOCUMENTATION = BasePackage.MODEL_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -1321,7 +1319,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACCESS_CONTROL_ENTRY__DOCUMENTS = CorePackage.MODEL_ELEMENT__DOCUMENTS;
+	int ACCESS_CONTROL_ENTRY__DOCUMENTS = BasePackage.MODEL_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1330,7 +1328,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACCESS_CONTROL_ENTRY__MARKERS = CorePackage.MODEL_ELEMENT__MARKERS;
+	int ACCESS_CONTROL_ENTRY__MARKERS = BasePackage.MODEL_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -1339,7 +1337,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACCESS_CONTROL_ENTRY__ICON = CorePackage.MODEL_ELEMENT__ICON;
+	int ACCESS_CONTROL_ENTRY__ICON = BasePackage.MODEL_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -1348,7 +1346,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACCESS_CONTROL_ENTRY__URIS = CorePackage.MODEL_ELEMENT__URIS;
+	int ACCESS_CONTROL_ENTRY__URIS = BasePackage.MODEL_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
@@ -1357,7 +1355,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACCESS_CONTROL_ENTRY__OCCUPANCIES = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
+	int ACCESS_CONTROL_ENTRY__OCCUPANCIES = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The feature id for the '<em><b>Effect</b></em>' attribute.
@@ -1366,7 +1364,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACCESS_CONTROL_ENTRY__EFFECT = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
+	int ACCESS_CONTROL_ENTRY__EFFECT = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The feature id for the '<em><b>Subjects</b></em>' reference list.
@@ -1375,7 +1373,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACCESS_CONTROL_ENTRY__SUBJECTS = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 2;
+	int ACCESS_CONTROL_ENTRY__SUBJECTS = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 2;
 
 	/**
 	 * The feature id for the '<em><b>Except</b></em>' reference list.
@@ -1384,7 +1382,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACCESS_CONTROL_ENTRY__EXCEPT = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 3;
+	int ACCESS_CONTROL_ENTRY__EXCEPT = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 3;
 
 	/**
 	 * The feature id for the '<em><b>Subject Evaluator</b></em>' containment reference.
@@ -1393,7 +1391,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACCESS_CONTROL_ENTRY__SUBJECT_EVALUATOR = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 4;
+	int ACCESS_CONTROL_ENTRY__SUBJECT_EVALUATOR = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 4;
 
 	/**
 	 * The feature id for the '<em><b>Actions</b></em>' reference list.
@@ -1402,7 +1400,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACCESS_CONTROL_ENTRY__ACTIONS = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 5;
+	int ACCESS_CONTROL_ENTRY__ACTIONS = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 5;
 
 	/**
 	 * The feature id for the '<em><b>Action Evaluator</b></em>' containment reference.
@@ -1411,7 +1409,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACCESS_CONTROL_ENTRY__ACTION_EVALUATOR = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 6;
+	int ACCESS_CONTROL_ENTRY__ACTION_EVALUATOR = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 6;
 
 	/**
 	 * The feature id for the '<em><b>Target Evaluator</b></em>' containment reference.
@@ -1420,7 +1418,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACCESS_CONTROL_ENTRY__TARGET_EVALUATOR = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 7;
+	int ACCESS_CONTROL_ENTRY__TARGET_EVALUATOR = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 7;
 
 	/**
 	 * The feature id for the '<em><b>Features</b></em>' attribute list.
@@ -1429,7 +1427,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACCESS_CONTROL_ENTRY__FEATURES = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 8;
+	int ACCESS_CONTROL_ENTRY__FEATURES = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 8;
 
 	/**
 	 * The feature id for the '<em><b>Operations</b></em>' attribute list.
@@ -1438,7 +1436,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACCESS_CONTROL_ENTRY__OPERATIONS = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 9;
+	int ACCESS_CONTROL_ENTRY__OPERATIONS = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 9;
 
 	/**
 	 * The feature id for the '<em><b>Condition</b></em>' containment reference.
@@ -1447,7 +1445,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACCESS_CONTROL_ENTRY__CONDITION = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 10;
+	int ACCESS_CONTROL_ENTRY__CONDITION = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 10;
 
 	/**
 	 * The number of structural features of the '<em>Access Control Entry</em>' class.
@@ -1456,7 +1454,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACCESS_CONTROL_ENTRY_FEATURE_COUNT = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 11;
+	int ACCESS_CONTROL_ENTRY_FEATURE_COUNT = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 11;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -1465,7 +1463,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACCESS_CONTROL_ENTRY___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int ACCESS_CONTROL_ENTRY___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -1474,7 +1472,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACCESS_CONTROL_ENTRY___GET_REFERRERS__EREFERENCE = CorePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int ACCESS_CONTROL_ENTRY___GET_REFERRERS__EREFERENCE = BasePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -1483,7 +1481,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACCESS_CONTROL_ENTRY___GET_DOCUMENTATION_TEXT = CorePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int ACCESS_CONTROL_ENTRY___GET_DOCUMENTATION_TEXT = BasePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -1492,7 +1490,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACCESS_CONTROL_ENTRY___SET_DOCUMENTATION__STRING = CorePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+	int ACCESS_CONTROL_ENTRY___SET_DOCUMENTATION__STRING = BasePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Access Control Entry</em>' class.
@@ -1501,7 +1499,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACCESS_CONTROL_ENTRY_OPERATION_COUNT = CorePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
+	int ACCESS_CONTROL_ENTRY_OPERATION_COUNT = BasePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.iam.impl.PermissionImpl <em>Permission</em>}' class.
@@ -1520,7 +1518,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PERMISSION__ID = CorePackage.MODEL_ELEMENT__ID;
+	int PERMISSION__ID = BasePackage.MODEL_ELEMENT__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -1529,7 +1527,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PERMISSION__DOCUMENTATION = CorePackage.MODEL_ELEMENT__DOCUMENTATION;
+	int PERMISSION__DOCUMENTATION = BasePackage.MODEL_ELEMENT__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -1538,7 +1536,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PERMISSION__DOCUMENTS = CorePackage.MODEL_ELEMENT__DOCUMENTS;
+	int PERMISSION__DOCUMENTS = BasePackage.MODEL_ELEMENT__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -1547,7 +1545,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PERMISSION__MARKERS = CorePackage.MODEL_ELEMENT__MARKERS;
+	int PERMISSION__MARKERS = BasePackage.MODEL_ELEMENT__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -1556,7 +1554,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PERMISSION__ICON = CorePackage.MODEL_ELEMENT__ICON;
+	int PERMISSION__ICON = BasePackage.MODEL_ELEMENT__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -1565,7 +1563,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PERMISSION__URIS = CorePackage.MODEL_ELEMENT__URIS;
+	int PERMISSION__URIS = BasePackage.MODEL_ELEMENT__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
@@ -1574,7 +1572,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PERMISSION__OCCUPANCIES = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
+	int PERMISSION__OCCUPANCIES = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The feature id for the '<em><b>Effect</b></em>' attribute.
@@ -1583,7 +1581,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PERMISSION__EFFECT = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
+	int PERMISSION__EFFECT = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The feature id for the '<em><b>Actions</b></em>' reference list.
@@ -1592,7 +1590,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PERMISSION__ACTIONS = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 2;
+	int PERMISSION__ACTIONS = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 2;
 
 	/**
 	 * The feature id for the '<em><b>Resources</b></em>' containment reference.
@@ -1601,7 +1599,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PERMISSION__RESOURCES = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 3;
+	int PERMISSION__RESOURCES = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 3;
 
 	/**
 	 * The feature id for the '<em><b>Features</b></em>' attribute list.
@@ -1610,7 +1608,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PERMISSION__FEATURES = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 4;
+	int PERMISSION__FEATURES = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 4;
 
 	/**
 	 * The feature id for the '<em><b>Operations</b></em>' attribute list.
@@ -1619,7 +1617,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PERMISSION__OPERATIONS = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 5;
+	int PERMISSION__OPERATIONS = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 5;
 
 	/**
 	 * The feature id for the '<em><b>Condition</b></em>' containment reference.
@@ -1628,7 +1626,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PERMISSION__CONDITION = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 6;
+	int PERMISSION__CONDITION = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 6;
 
 	/**
 	 * The number of structural features of the '<em>Permission</em>' class.
@@ -1637,7 +1635,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PERMISSION_FEATURE_COUNT = CorePackage.MODEL_ELEMENT_FEATURE_COUNT + 7;
+	int PERMISSION_FEATURE_COUNT = BasePackage.MODEL_ELEMENT_FEATURE_COUNT + 7;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -1646,7 +1644,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PERMISSION___COLLECT__OBJECT_EREFERENCE_ELIST = CorePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int PERMISSION___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -1655,7 +1653,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PERMISSION___GET_REFERRERS__EREFERENCE = CorePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int PERMISSION___GET_REFERRERS__EREFERENCE = BasePackage.MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -1664,7 +1662,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PERMISSION___GET_DOCUMENTATION_TEXT = CorePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int PERMISSION___GET_DOCUMENTATION_TEXT = BasePackage.MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -1673,7 +1671,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PERMISSION___SET_DOCUMENTATION__STRING = CorePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+	int PERMISSION___SET_DOCUMENTATION__STRING = BasePackage.MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Permission</em>' class.
@@ -1682,7 +1680,7 @@ public interface IamPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PERMISSION_OPERATION_COUNT = CorePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
+	int PERMISSION_OPERATION_COUNT = BasePackage.MODEL_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.iam.AccessControlled <em>Access Controlled</em>}' class.
@@ -1722,287 +1720,6 @@ public interface IamPackage extends EPackage {
 	int ACCESS_CONTROLLED_OPERATION_COUNT = 0;
 
 	/**
-	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.iam.impl.TextDocumentImpl <em>Text Document</em>}' class.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @see org.nasdanika.sdk.runtime.models.core.iam.impl.TextDocumentImpl
-	 * @see org.nasdanika.sdk.runtime.models.core.iam.impl.IamPackageImpl#getTextDocument()
-	 * @generated
-	 */
-	int TEXT_DOCUMENT = 11;
-
-	/**
-	 * The feature id for the '<em><b>Id</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT_DOCUMENT__ID = RolePackage.TEXT_DOCUMENT__ID;
-
-	/**
-	 * The feature id for the '<em><b>Name</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT_DOCUMENT__NAME = RolePackage.TEXT_DOCUMENT__NAME;
-
-	/**
-	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT_DOCUMENT__MARKERS = RolePackage.TEXT_DOCUMENT__MARKERS;
-
-	/**
-	 * The feature id for the '<em><b>Summary</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT_DOCUMENT__SUMMARY = RolePackage.TEXT_DOCUMENT__SUMMARY;
-
-	/**
-	 * The feature id for the '<em><b>Content</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT_DOCUMENT__CONTENT = RolePackage.TEXT_DOCUMENT__CONTENT;
-
-	/**
-	 * The feature id for the '<em><b>Content Ref</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT_DOCUMENT__CONTENT_REF = RolePackage.TEXT_DOCUMENT__CONTENT_REF;
-
-	/**
-	 * The feature id for the '<em><b>Format</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT_DOCUMENT__FORMAT = RolePackage.TEXT_DOCUMENT__FORMAT;
-
-	/**
-	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT_DOCUMENT__ROLES = RolePackage.TEXT_DOCUMENT__ROLES;
-
-	/**
-	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT_DOCUMENT__ACCESS_CONTROL = RolePackage.TEXT_DOCUMENT_FEATURE_COUNT + 0;
-
-	/**
-	 * The number of structural features of the '<em>Text Document</em>' class.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT_DOCUMENT_FEATURE_COUNT = RolePackage.TEXT_DOCUMENT_FEATURE_COUNT + 1;
-
-	/**
-	 * The operation id for the '<em>Collect</em>' operation.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT_DOCUMENT___COLLECT__OBJECT_EREFERENCE_ELIST = RolePackage.TEXT_DOCUMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
-
-	/**
-	 * The operation id for the '<em>Get Referrers</em>' operation.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT_DOCUMENT___GET_REFERRERS__EREFERENCE = RolePackage.TEXT_DOCUMENT___GET_REFERRERS__EREFERENCE;
-
-	/**
-	 * The operation id for the '<em>Get Text</em>' operation.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT_DOCUMENT___GET_TEXT = RolePackage.TEXT_DOCUMENT___GET_TEXT;
-
-	/**
-	 * The operation id for the '<em>Get Text Format</em>' operation.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT_DOCUMENT___GET_TEXT_FORMAT = RolePackage.TEXT_DOCUMENT___GET_TEXT_FORMAT;
-
-	/**
-	 * The number of operations of the '<em>Text Document</em>' class.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int TEXT_DOCUMENT_OPERATION_COUNT = RolePackage.TEXT_DOCUMENT_OPERATION_COUNT + 0;
-
-	/**
-	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.iam.impl.DocumentCatalogImpl <em>Document Catalog</em>}' class.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @see org.nasdanika.sdk.runtime.models.core.iam.impl.DocumentCatalogImpl
-	 * @see org.nasdanika.sdk.runtime.models.core.iam.impl.IamPackageImpl#getDocumentCatalog()
-	 * @generated
-	 */
-	int DOCUMENT_CATALOG = 12;
-
-	/**
-	 * The feature id for the '<em><b>Id</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DOCUMENT_CATALOG__ID = RolePackage.DOCUMENT_CATALOG__ID;
-
-	/**
-	 * The feature id for the '<em><b>Name</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DOCUMENT_CATALOG__NAME = RolePackage.DOCUMENT_CATALOG__NAME;
-
-	/**
-	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DOCUMENT_CATALOG__MARKERS = RolePackage.DOCUMENT_CATALOG__MARKERS;
-
-	/**
-	 * The feature id for the '<em><b>Summary</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DOCUMENT_CATALOG__SUMMARY = RolePackage.DOCUMENT_CATALOG__SUMMARY;
-
-	/**
-	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DOCUMENT_CATALOG__DOCUMENTATION = RolePackage.DOCUMENT_CATALOG__DOCUMENTATION;
-
-	/**
-	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DOCUMENT_CATALOG__DOCUMENTS = RolePackage.DOCUMENT_CATALOG__DOCUMENTS;
-
-	/**
-	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DOCUMENT_CATALOG__ROLES = RolePackage.DOCUMENT_CATALOG__ROLES;
-
-	/**
-	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DOCUMENT_CATALOG__ACCESS_CONTROL = RolePackage.DOCUMENT_CATALOG_FEATURE_COUNT + 0;
-
-	/**
-	 * The number of structural features of the '<em>Document Catalog</em>' class.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DOCUMENT_CATALOG_FEATURE_COUNT = RolePackage.DOCUMENT_CATALOG_FEATURE_COUNT + 1;
-
-	/**
-	 * The operation id for the '<em>Collect</em>' operation.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DOCUMENT_CATALOG___COLLECT__OBJECT_EREFERENCE_ELIST = RolePackage.DOCUMENT_CATALOG___COLLECT__OBJECT_EREFERENCE_ELIST;
-
-	/**
-	 * The operation id for the '<em>Get Referrers</em>' operation.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DOCUMENT_CATALOG___GET_REFERRERS__EREFERENCE = RolePackage.DOCUMENT_CATALOG___GET_REFERRERS__EREFERENCE;
-
-	/**
-	 * The operation id for the '<em>Get Documentation Text</em>' operation.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DOCUMENT_CATALOG___GET_DOCUMENTATION_TEXT = RolePackage.DOCUMENT_CATALOG___GET_DOCUMENTATION_TEXT;
-
-	/**
-	 * The operation id for the '<em>Set Documentation</em>' operation.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DOCUMENT_CATALOG___SET_DOCUMENTATION__STRING = RolePackage.DOCUMENT_CATALOG___SET_DOCUMENTATION__STRING;
-
-	/**
-	 * The number of operations of the '<em>Document Catalog</em>' class.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int DOCUMENT_CATALOG_OPERATION_COUNT = RolePackage.DOCUMENT_CATALOG_OPERATION_COUNT + 0;
-
-	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.iam.Effect <em>Effect</em>}' enum.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2010,7 +1727,7 @@ public interface IamPackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.core.iam.impl.IamPackageImpl#getEffect()
 	 * @generated
 	 */
-	int EFFECT = 13;
+	int EFFECT = 11;
 
 
 	/**
@@ -2432,26 +2149,6 @@ public interface IamPackage extends EPackage {
 	EReference getAccessControlled_AccessControl();
 
 	/**
-	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.core.iam.TextDocument <em>Text Document</em>}'.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @return the meta object for class '<em>Text Document</em>'.
-	 * @see org.nasdanika.sdk.runtime.models.core.iam.TextDocument
-	 * @generated
-	 */
-	EClass getTextDocument();
-
-	/**
-	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.core.iam.DocumentCatalog <em>Document Catalog</em>}'.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @return the meta object for class '<em>Document Catalog</em>'.
-	 * @see org.nasdanika.sdk.runtime.models.core.iam.DocumentCatalog
-	 * @generated
-	 */
-	EClass getDocumentCatalog();
-
-	/**
 	 * Returns the meta object for enum '{@link org.nasdanika.sdk.runtime.models.core.iam.Effect <em>Effect</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2817,26 +2514,6 @@ public interface IamPackage extends EPackage {
 		 * @generated
 		 */
 		EReference ACCESS_CONTROLLED__ACCESS_CONTROL = eINSTANCE.getAccessControlled_AccessControl();
-
-		/**
-		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.core.iam.impl.TextDocumentImpl <em>Text Document</em>}' class.
-		 * <!-- begin-user-doc -->
-		 * <!-- end-user-doc -->
-		 * @see org.nasdanika.sdk.runtime.models.core.iam.impl.TextDocumentImpl
-		 * @see org.nasdanika.sdk.runtime.models.core.iam.impl.IamPackageImpl#getTextDocument()
-		 * @generated
-		 */
-		EClass TEXT_DOCUMENT = eINSTANCE.getTextDocument();
-
-		/**
-		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.core.iam.impl.DocumentCatalogImpl <em>Document Catalog</em>}' class.
-		 * <!-- begin-user-doc -->
-		 * <!-- end-user-doc -->
-		 * @see org.nasdanika.sdk.runtime.models.core.iam.impl.DocumentCatalogImpl
-		 * @see org.nasdanika.sdk.runtime.models.core.iam.impl.IamPackageImpl#getDocumentCatalog()
-		 * @generated
-		 */
-		EClass DOCUMENT_CATALOG = eINSTANCE.getDocumentCatalog();
 
 		/**
 		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.core.iam.Effect <em>Effect</em>}' enum.

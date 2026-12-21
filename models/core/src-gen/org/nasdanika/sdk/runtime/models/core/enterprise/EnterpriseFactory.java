@@ -22,15 +22,6 @@ public interface EnterpriseFactory extends EFactory {
 	EnterpriseFactory eINSTANCE = org.nasdanika.sdk.runtime.models.core.enterprise.impl.EnterpriseFactoryImpl.init();
 
 	/**
-	 * Returns a new object of class '<em>Stakeholder</em>'.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @return a new object of class '<em>Stakeholder</em>'.
-	 * @generated
-	 */
-	Stakeholder createStakeholder();
-
-	/**
 	 * Returns a new object of class '<em>Concern</em>'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->

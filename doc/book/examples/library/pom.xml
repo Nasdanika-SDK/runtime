@@ -33,7 +33,7 @@
 
 	<!-- tag::dependencies[] -->
 	<dependencies>
-		<!-- NamedElement and the rest of the core model, which this model extends -->
+		<!-- The core module, for NamedElement of its base model, which this model extends -->
 		<dependency>
 			<groupId>org.nasdanika.sdk.runtime.models</groupId>
 			<artifactId>core</artifactId>

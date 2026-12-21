@@ -10,7 +10,7 @@ import org.eclipse.emf.ecore.EcorePackage;
 
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 
-import org.nasdanika.sdk.runtime.models.core.CorePackage;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 import org.nasdanika.sdk.runtime.models.diagram.Bounds;
 import org.nasdanika.sdk.runtime.models.diagram.Connectable;
@@ -150,7 +150,7 @@ public class DiagramPackageImpl extends EPackageImpl implements DiagramPackage {
 
 		// Initialize simple dependencies
 		EcorePackage.eINSTANCE.eClass();
-		CorePackage.eINSTANCE.eClass();
+		BasePackage.eINSTANCE.eClass();
 
 		// Create package meta-data objects
 		theDiagramPackage.createPackageContents();
@@ -500,7 +500,7 @@ public class DiagramPackageImpl extends EPackageImpl implements DiagramPackage {
 
 		// Obtain other dependent packages
 		EcorePackage theEcorePackage = (EcorePackage)EPackage.Registry.INSTANCE.getEPackage(EcorePackage.eNS_URI);
-		CorePackage theCorePackage = (CorePackage)EPackage.Registry.INSTANCE.getEPackage(CorePackage.eNS_URI);
+		BasePackage theBasePackage = (BasePackage)EPackage.Registry.INSTANCE.getEPackage(BasePackage.eNS_URI);
 
 		// Create type parameters
 
@@ -508,9 +508,9 @@ public class DiagramPackageImpl extends EPackageImpl implements DiagramPackage {
 
 		// Add supertypes to classes
 		boundsEClass.getESuperTypes().add(this.getPoint());
-		diagramElementEClass.getESuperTypes().add(theCorePackage.getNamedElement());
-		diagramElementEClass.getESuperTypes().add(theCorePackage.getStringIdentity());
-		diagramElementEClass.getESuperTypes().add(theCorePackage.getAttributed());
+		diagramElementEClass.getESuperTypes().add(theBasePackage.getNamedElement());
+		diagramElementEClass.getESuperTypes().add(theBasePackage.getStringIdentity());
+		diagramElementEClass.getESuperTypes().add(theBasePackage.getAttributed());
 		diagramEClass.getESuperTypes().add(this.getDiagramElement());
 		layerEClass.getESuperTypes().add(this.getDiagramElement());
 		connectableEClass.getESuperTypes().add(this.getDiagramElement());
@@ -592,7 +592,7 @@ public class DiagramPackageImpl extends EPackageImpl implements DiagramPackage {
 		  (diagramElementEClass,
 		   source,
 		   new String[] {
-			   "documentation", "Attributes, from core\'s Attributed mixin, are generic string key/value pairs: the carrier for\nannotations, layout options and semantic mappings, and for what a source notation carries and\nthe model does not (same composability technique as the document model)."
+			   "documentation", "Attributes, from the base model\'s Attributed mixin, are generic string key/value pairs: the carrier for\nannotations, layout options and semantic mappings, and for what a source notation carries and\nthe model does not (same composability technique as the document model)."
 		   });
 		addAnnotation
 		  (getDiagramElement_SemanticElements(),

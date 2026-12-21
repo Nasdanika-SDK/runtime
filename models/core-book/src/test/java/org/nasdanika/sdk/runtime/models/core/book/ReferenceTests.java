@@ -15,7 +15,7 @@ import org.eclipse.emf.ecore.EPackage;
 import org.example.policy.PolicyPackage;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.nasdanika.sdk.runtime.models.core.document.Document;
+import org.nasdanika.sdk.runtime.models.core.Document;
 import org.nasdanika.sdk.runtime.models.document.asciidoc.AsciiDocWriter;
 import org.nasdanika.sdk.runtime.models.document.ecore.EcoreReference;
 
