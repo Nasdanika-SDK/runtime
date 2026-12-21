@@ -1,6 +1,17 @@
 import org.eclipse.emf.ecore.EPackage;
 import org.nasdanika.sdk.runtime.models.core.util.CoreEPackageProvider;
 import org.nasdanika.sdk.runtime.models.core.util.KindEPackageProvider;
+import org.nasdanika.sdk.runtime.models.core.util.ChangeEPackageProvider;
+import org.nasdanika.sdk.runtime.models.core.util.ChartEPackageProvider;
+import org.nasdanika.sdk.runtime.models.core.util.DocumentEPackageProvider;
+import org.nasdanika.sdk.runtime.models.core.util.EnterpriseEPackageProvider;
+import org.nasdanika.sdk.runtime.models.core.util.ExampleEPackageProvider;
+import org.nasdanika.sdk.runtime.models.core.util.IamEPackageProvider;
+import org.nasdanika.sdk.runtime.models.core.util.LifecycleEPackageProvider;
+import org.nasdanika.sdk.runtime.models.core.util.OccupancyEPackageProvider;
+import org.nasdanika.sdk.runtime.models.core.util.RelatedEPackageProvider;
+import org.nasdanika.sdk.runtime.models.core.util.RoleEPackageProvider;
+import org.nasdanika.sdk.runtime.models.core.util.SealEPackageProvider;
 
 module org.nasdanika.sdk.runtime.models.core {
 	
@@ -12,12 +23,67 @@ module org.nasdanika.sdk.runtime.models.core {
 	exports org.nasdanika.sdk.runtime.models.core.kind.impl;
 	exports org.nasdanika.sdk.runtime.models.core.kind.util;
 	
+	exports org.nasdanika.sdk.runtime.models.core.change;
+	exports org.nasdanika.sdk.runtime.models.core.change.impl;
+	exports org.nasdanika.sdk.runtime.models.core.change.util;
+	
+	exports org.nasdanika.sdk.runtime.models.core.chart;
+	exports org.nasdanika.sdk.runtime.models.core.chart.impl;
+	exports org.nasdanika.sdk.runtime.models.core.chart.util;
+	
+	exports org.nasdanika.sdk.runtime.models.core.document;
+	exports org.nasdanika.sdk.runtime.models.core.document.impl;
+	exports org.nasdanika.sdk.runtime.models.core.document.util;
+	
+	exports org.nasdanika.sdk.runtime.models.core.enterprise;
+	exports org.nasdanika.sdk.runtime.models.core.enterprise.impl;
+	exports org.nasdanika.sdk.runtime.models.core.enterprise.util;
+	
+	exports org.nasdanika.sdk.runtime.models.core.example;
+	exports org.nasdanika.sdk.runtime.models.core.example.impl;
+	exports org.nasdanika.sdk.runtime.models.core.example.util;
+	
+	exports org.nasdanika.sdk.runtime.models.core.iam;
+	exports org.nasdanika.sdk.runtime.models.core.iam.impl;
+	exports org.nasdanika.sdk.runtime.models.core.iam.util;
+	
+	exports org.nasdanika.sdk.runtime.models.core.lifecycle;
+	exports org.nasdanika.sdk.runtime.models.core.lifecycle.impl;
+	exports org.nasdanika.sdk.runtime.models.core.lifecycle.util;
+	
+	exports org.nasdanika.sdk.runtime.models.core.occupancy;
+	exports org.nasdanika.sdk.runtime.models.core.occupancy.impl;
+	exports org.nasdanika.sdk.runtime.models.core.occupancy.util;
+	
+	exports org.nasdanika.sdk.runtime.models.core.related;
+	exports org.nasdanika.sdk.runtime.models.core.related.impl;
+	exports org.nasdanika.sdk.runtime.models.core.related.util;
+	
+	exports org.nasdanika.sdk.runtime.models.core.role;
+	exports org.nasdanika.sdk.runtime.models.core.role.impl;
+	exports org.nasdanika.sdk.runtime.models.core.role.util;
+	
+	exports org.nasdanika.sdk.runtime.models.core.seal;
+	exports org.nasdanika.sdk.runtime.models.core.seal.impl;
+	exports org.nasdanika.sdk.runtime.models.core.seal.util;
+	
 	requires transitive org.eclipse.emf.common;
 	requires transitive org.eclipse.emf.ecore;
 	requires java.scripting;
 	
 	provides EPackage with 
 		CoreEPackageProvider, 
+		ChangeEPackageProvider, 
+		ChartEPackageProvider, 
+		DocumentEPackageProvider, 
+		EnterpriseEPackageProvider, 
+		ExampleEPackageProvider, 
+		IamEPackageProvider, 
+		LifecycleEPackageProvider, 
+		OccupancyEPackageProvider, 
+		RelatedEPackageProvider, 
+		RoleEPackageProvider, 
+		SealEPackageProvider, 
 		KindEPackageProvider;
 	
 }

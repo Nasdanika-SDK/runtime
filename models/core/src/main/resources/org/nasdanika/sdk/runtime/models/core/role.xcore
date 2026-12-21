@@ -1,0 +1,74 @@
+@Ecore(nsURI="https://runtime.sdk.nasdanika.org/models/core/role", nsPrefix="org.nasdanika.sdk.runtime.models.core.role")
+@GenModel(
+    modelDirectory="/org.nasdanika.sdk.runtime.models.core/src-gen",
+    featureDelegation="Dynamic",
+    complianceLevel="25",
+    suppressGenModelAnnotations="false",
+    copyrightFields="false",
+    operationReflection="true",
+    importOrganizing="true"
+)
+package org.nasdanika.sdk.runtime.models.core.role
+
+import org.nasdanika.sdk.runtime.models.core.NamedPeriod
+import org.nasdanika.sdk.runtime.models.core.Period
+import org.nasdanika.sdk.runtime.models.core.StringIdentity
+import org.nasdanika.sdk.runtime.models.core.NamedElement
+
+annotation "http://www.eclipse.org/emf/2002/Ecore" as Ecore
+annotation "http://www.eclipse.org/emf/2002/GenModel" as GenModel
+annotation "urn:org.nasdanika" as Nasdanika
+
+/**
+ * 
+ */
+interface Undergoer {
+    
+    contains Role[] roles
+    
+}
+
+class Role extends NamedPeriod {
+    
+    contains RoleAssignment[] assignments 
+    
+}
+
+class RoleAssignment extends Period {
+    
+    String comment
+    
+    contains AbstractActor actors
+    
+}
+
+interface AbstractActor extends StringIdentity {
+    
+}
+
+class Actor extends NamedPeriod, AbstractActor {
+    
+}
+
+class ActorDomain extends NamedElement, AbstractActor {
+    
+    contains AbstractActor[] actors
+    
+}
+
+// NxCore specializations
+
+/**
+ * Content with roles. For example: author, editor
+ */
+class Content extends org.nasdanika.models.nxcore.Content, Undergoer {
+	
+}
+
+/**
+ * Section with roles. For example: author, editor
+ */
+class Section extends org.nasdanika.models.nxcore.Section, Undergoer {
+	
+}
+
