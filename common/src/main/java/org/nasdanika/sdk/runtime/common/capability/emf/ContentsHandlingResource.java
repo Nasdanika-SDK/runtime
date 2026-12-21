@@ -10,6 +10,7 @@ import java.util.Map;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.resource.impl.ResourceImpl;
+import org.nasdanika.sdk.runtime.common.TypeToken;
 import org.nasdanika.sdk.runtime.common.capability.CapabilityLoader;
 import org.nasdanika.sdk.runtime.common.capability.Requirement;
 import org.nasdanika.sdk.runtime.common.telemetry.ResourceTelemetry;
@@ -22,11 +23,17 @@ import org.nasdanika.sdk.runtime.common.telemetry.ResourceTelemetry;
  * the handlers for a qualifier the one with the smallest {@link ResourceContentsHandler.Order}.
  *
  * <p>
+ * What is required is {@code ResourceContentsHandler<EObject[]>}, so a handler of other contents, such
+ * as a source handler that another handler builds on, does not answer.
+ *
+ * <p>
  * The handler is resolved on the first load or save, inside the {@code Resource.load} or
  * {@code Resource.save} span, and kept for the lifetime of the resource, so a handler can carry
  * state from load to save.
  */
 public class ContentsHandlingResource extends ResourceImpl {
+
+	private static final TypeToken<ResourceContentsHandler<EObject[]>> HANDLER_TYPE = new TypeToken<ResourceContentsHandler<EObject[]>>() {};
 
 	private final CapabilityLoader capabilityLoader;
 	private ResourceContentsHandler<EObject[]> resourceContentsHandler;
@@ -56,7 +63,7 @@ public class ContentsHandlingResource extends ResourceImpl {
 		String[] qualifiers = List.of(lastSegment.split("\\.")).reversed().toArray(String[]::new);
 		for (int i = qualifiers.length - 1; i >= 0; --i) {
 			ResourceContentsHandler.Requirement handlerRequirement = ResourceContentsHandler.createRequirement(this, EObject[].class, qualifiers, i);
-			Requirement serviceRequirement = Requirement.of(ResourceContentsHandler.class, handlerRequirement);
+			Requirement serviceRequirement = Requirement.of(HANDLER_TYPE, handlerRequirement);
 			List<ResourceContentsHandler<EObject[]>> handlers = capabilityLoader.loadAll(serviceRequirement);
 			ResourceContentsHandler<EObject[]> handler = handlers
 					.stream()

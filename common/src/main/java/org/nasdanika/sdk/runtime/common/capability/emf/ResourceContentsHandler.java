@@ -22,12 +22,24 @@ import org.nasdanika.sdk.runtime.common.capability.CapabilityLoader;
 public interface ResourceContentsHandler<T> {
 	
 	/**
-	 * {@link CapabilityLoader} service requirement for resource contents handler.
+	 * The payload of a {@link CapabilityLoader} requirement for a resource contents handler. Require
+	 * the handler by its generic type, so that handlers are matched by the contents they declare:
+	 *
+	 * <pre>
+	 * org.nasdanika.sdk.runtime.common.capability.Requirement.of(
+	 *     new TypeToken&lt;ResourceContentsHandler&lt;EObject[]&gt;&gt;() {},
+	 *     ResourceContentsHandler.createRequirement(resource, EObject[].class, qualifiers, qualifierIndex));
+	 * </pre>
 	 */
 	interface Requirement {
 		
 		Resource getResource();
 		
+		/**
+		 * The contents required, the type argument of the required handler. Any type, not only a
+		 * class: {@code List<Document>} is one. Compare with {@code equals}, because the same type
+		 * may be described by different objects.
+		 */
 		Type getContentsType();
 		
 		String[] getQualifiers();

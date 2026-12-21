@@ -79,9 +79,10 @@ Only registered objects are global: an object resolved through a resource stays 
 The last segment of the URI is read as qualifiers, right to left: `family.ecore.groovy` has the qualifiers `groovy` and `ecore`, and handlers are requested for the most specific first.
 A resource format is then a capability that any module can provide, matched by the resource's name.
 
-ifdef::editor-notes[]
-[IMPORTANT,caption="Editor's note"]
-====
-`ContentsHandlingResource` requires handlers with `Requirement.of(ResourceContentsHandler.class, handlerRequirement)`: the raw type, with the contents type, `EObject[].class`, carried in the payload. With the module's own matching it could require `ResourceContentsHandler<EObject[]>`, and handlers would be matched by their declared type arguments, as this book recommends everywhere else.
-====
-endif::[]
+What a resource requires is a `ResourceContentsHandler<EObject[]>`, so a handler is found by the contents its capability method declares, as any capability is (<<capabilities>>).
+A handler of other contents is one for other handlers to build on.
+For `family.ecore.groovy`, the handler of `ecore` requires a `ResourceContentsHandler<CompiledScript>` for the qualifier to its right, `groovy`, and makes a package of the script it gets.
+
+The payload of both requirements, a `ResourceContentsHandler.Requirement`, says for which resource and which of its qualifiers.
+It also has the contents type, as a `Type` and not a `Class`, because contents may be generic, a `List<Document>` for example.
+A capability method returns null for the names that are not its own.

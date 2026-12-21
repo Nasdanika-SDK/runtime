@@ -22,7 +22,7 @@ public class SvgCapabilityFactory extends ReflectiveCapabilityFactory {
 
 	@Capability
 	public ResourceContentsHandler<EObject[]> svg(ResourceContentsHandler.Requirement requirement) {
-		boolean mine = requirement.getContentsType() == EObject[].class
+		boolean mine = EObject[].class.equals(requirement.getContentsType())
 				&& requirement.getQualifierIndex() == 0
 				&& QUALIFIER.equalsIgnoreCase(requirement.getQualifiers()[0]);
 		return mine ? new SvgResourceContentsHandler(requirement.getResource().getURI()) : null;

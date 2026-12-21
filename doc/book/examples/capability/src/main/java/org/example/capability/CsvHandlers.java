@@ -21,7 +21,7 @@ public class CsvHandlers extends ReflectiveCapabilityFactory {
 	@Capability
 	public ResourceContentsHandler<EObject[]> csv(ResourceContentsHandler.Requirement r) {
 		String qualifier = r.getQualifiers()[r.getQualifierIndex()];
-		boolean mine = r.getContentsType() == EObject[].class
+		boolean mine = EObject[].class.equals(r.getContentsType())
 				&& "csv".equalsIgnoreCase(qualifier);
 		return mine ? new CsvLibraryHandler() : null;
 	}

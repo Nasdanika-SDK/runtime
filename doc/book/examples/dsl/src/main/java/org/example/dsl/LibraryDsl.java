@@ -9,6 +9,7 @@ import javax.script.CompiledScript;
 
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.resource.Resource;
+import org.nasdanika.sdk.runtime.common.TypeToken;
 import org.nasdanika.sdk.runtime.common.capability.ReflectiveCapabilityFactory;
 import org.nasdanika.sdk.runtime.common.capability.Requirement;
 import org.nasdanika.sdk.runtime.common.capability.emf.ResourceContentsHandler;
@@ -43,7 +44,8 @@ public class LibraryDsl extends ReflectiveCapabilityFactory {
 				requirement.getQualifiers(),
 				index - 1);
 		CompletableFuture<List<ResourceContentsHandler<CompiledScript>>> sources =
-				loader.loadAll(Requirement.of(ResourceContentsHandler.class, source));
+				loader.loadAll(Requirement.of(
+						new TypeToken<ResourceContentsHandler<CompiledScript>>() {}, source));
 
 		CompletableFuture<List<ResourceContentsHandler<EObject[]>>> handlers = sources
 				.thenApply(list -> list.stream().map(s -> dsl(resource, s)).toList()); // <3>

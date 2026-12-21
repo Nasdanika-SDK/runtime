@@ -26,7 +26,7 @@ public class DrawioCapabilityFactory extends ReflectiveCapabilityFactory {
 	public ResourceContentsHandler<EObject[]> drawio(ResourceContentsHandler.Requirement requirement) {
 		String[] qualifiers = requirement.getQualifiers(); // Right to left
 		int index = requirement.getQualifierIndex();
-		if (requirement.getContentsType() != EObject[].class || !QUALIFIER.equalsIgnoreCase(qualifiers[index])) {
+		if (!EObject[].class.equals(requirement.getContentsType()) || !QUALIFIER.equalsIgnoreCase(qualifiers[index])) {
 			return null;
 		}
 		Format format = index == 0 ? Format.XML : switch (qualifiers[index - 1].toLowerCase()) {

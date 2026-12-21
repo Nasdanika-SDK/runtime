@@ -261,8 +261,8 @@ The runtime uses capabilities for one job that shows the framework at its best: 
 
 A `ContentsHandlingResource` splits the last segment of its URI on dots and reads the parts as qualifiers, right to left.
 `reading-group.library.groovy` has the qualifiers `groovy` and `library`.
-The resource asks the capability loader for a `ResourceContentsHandler` with a requirement that carries the resource, the expected contents type and the qualifiers, starting with the leftmost qualifier, so that the most specific handler wins.
-The handler for `library` needs a compiled script, so it asks for a handler of the `groovy` qualifier to its right, and the two together turn a Groovy script into library objects (<<groovy-dsl>>).
+The resource asks the capability loader for a `ResourceContentsHandler<EObject[]>` with a requirement that carries the resource, the expected contents type and the qualifiers, starting with the leftmost qualifier, so that the most specific handler wins.
+The handler for `library` needs a compiled script, so it asks for a `ResourceContentsHandler<CompiledScript>` of the `groovy` qualifier to its right, and the two together turn a Groovy script into library objects (<<groovy-dsl>>).
 
 Adding a file format is therefore three small pieces.
 The example adds CSV for libraries.

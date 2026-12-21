@@ -10,6 +10,7 @@ import javax.script.CompiledScript;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.resource.Resource;
+import org.nasdanika.sdk.runtime.common.TypeToken;
 import org.nasdanika.sdk.runtime.common.capability.Requirement;
 import org.nasdanika.sdk.runtime.common.capability.ReflectiveCapabilityFactory;
 import org.nasdanika.sdk.runtime.common.capability.emf.ResourceContentsHandler;
@@ -47,7 +48,7 @@ public class RulesCapabilityFactory extends ReflectiveCapabilityFactory {
 				requirement.getQualifiers(),
 				index - 1); // <3>
 		CompletableFuture<List<ResourceContentsHandler<CompiledScript>>> sources =
-				loader.loadAll(Requirement.of(ResourceContentsHandler.class, script));
+				loader.loadAll(Requirement.of(new TypeToken<ResourceContentsHandler<CompiledScript>>() {}, script));
 
 		CompletableFuture<List<ResourceContentsHandler<EObject[]>>> handlers = sources
 				.thenApply(list -> list

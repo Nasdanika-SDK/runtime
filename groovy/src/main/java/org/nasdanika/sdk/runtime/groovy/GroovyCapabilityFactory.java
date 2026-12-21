@@ -11,6 +11,7 @@ import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.EReference;
 import org.eclipse.emf.ecore.EStructuralFeature;
 import org.eclipse.emf.ecore.resource.Resource;
+import org.nasdanika.sdk.runtime.common.TypeToken;
 import org.nasdanika.sdk.runtime.common.capability.ReflectiveCapabilityFactory;
 import org.nasdanika.sdk.runtime.common.capability.Requirement;
 import org.nasdanika.sdk.runtime.common.capability.emf.ResourceContentsHandler;
@@ -99,7 +100,7 @@ public class GroovyCapabilityFactory extends ReflectiveCapabilityFactory {
 	 */
 	protected Requirement sourceRequirement(ResourceContentsHandler.Requirement requirement, int qualifierIndex) {
 		return Requirement.of(
-				ResourceContentsHandler.class,
+				new TypeToken<ResourceContentsHandler<CompiledScript>>() {},
 				ResourceContentsHandler.createRequirement(
 						requirement.getResource(),
 						CompiledScript.class,

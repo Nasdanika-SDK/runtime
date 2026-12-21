@@ -164,7 +164,7 @@ public class MarkdownVisitor {
 	}
 	
 	private FencedDiv matchOpeningFencedDiv(int fencedDivLevel) {
-		for (Block containerBlock = currentContainerBlock; containerBlock != null || containerBlock != root; containerBlock = (org.nasdanika.sdk.runtime.models.markdown.Block) containerBlock.eContainer()) {
+		for (Block containerBlock = currentContainerBlock; containerBlock != null && containerBlock != root; containerBlock = (org.nasdanika.sdk.runtime.models.markdown.Block) containerBlock.eContainer()) {
 			if (containerBlock instanceof FencedDiv currentFencedDiv && currentFencedDiv.getLevel() <= fencedDivLevel) {
 				return currentFencedDiv;
 			}
@@ -269,9 +269,9 @@ public class MarkdownVisitor {
     }
 
     private void visitBulletListItem(BulletListItem node) {
-    	org.nasdanika.sdk.runtime.models.markdown.DefinitionList definitionList = getFactory().createDefinitionList();
-    	populateContentNode(node, definitionList);
-    	addToParent(node, definitionList);
+    	org.nasdanika.sdk.runtime.models.markdown.BulletListItem bulletListItem = getFactory().createBulletListItem();
+    	populateContentNode(node, bulletListItem);
+    	addToParent(node, bulletListItem);
         visitor.visitChildren(node);
     }
 
