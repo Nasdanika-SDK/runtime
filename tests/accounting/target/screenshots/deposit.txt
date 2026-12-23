@@ -1,0 +1,36 @@
+╔ Household ════════════════════════════════════╗┌ Household: Assets/My Bank/Checking/2026/June/2026-06-05 Direct deposit ─────────────────┐
+║ - Household                                   ║│ 2026-06-05 Direct deposit                                                               │
+║ ├─+ Income                                    ║│   - Account: Assets / My Bank / Checking                                                │
+║ ├─+ Investments                               ║│   - Amount: $2,900.44, a debit                                                          │
+║ ├─- Assets                                    ║│   - Formula, groovy: 0.85 * -others.findAll { it.account.name != 'Savings'              │
+║ │ ├─- My Bank                                 ║│     }*.effectiveAmount.sum()                                                            │
+║ │ │ ├─- Checking                              ║│   - Date: 2026-06-05                                                                    │
+║ │ │ │ ├─+ 2024                                ║│   - Stage: Reconciled since 2026-07-07                                                  │
+║ │ │ │ ├─+ 2025                                ║│   - Counterparty: My Employer                                                           │
+║ │ │ │ ├─- 2026                                ║│   - Source: Checking statement CHK-2026-06                                              │
+║ │ │ │ │ ├─+ January                           ║│   Legs                                                                                  │
+║ │ │ │ │ ├─+ February                          ║│           Account                            Leg                        Amount          │
+║ │ │ │ │ ├─+ March                             ║│     ----- ---------------------------------- ---------------------- ------------------- │
+║ │ │ │ │ ├─+ April                             ║│     >     Assets / My Bank / Checking        Direct deposit =        $2,900.44          │
+║ │ │ │ │ ├─+ May                               ║│           Income / My Employer               Gross pay              -$5,356.12          │
+║ │ │ │ │ ├─- June                              ║│           Expenses / Taxes                   Withholding             $1,285.47          │
+║ │ │ │ │ │ ├─  2026-05-31 Opening balance      ║│           Investments / Retirement (401K)    401(k) contribution =     $321.37          │
+║ │ │ │ │ │ ├─  2026-06-01 Rent                 ║│           Investments / Retirement (401K)    Employer match =          $214.24          │
+║ │ │ │ │ │ ├─  2026-06-05 Direct deposit       ║│           Income / My Employer               Employer match =         -$214.24          │
+║ │ │ │ │ │ ├─  2026-06-15 Credit card payment  ║│           Expenses / Health / Insurance      Health insurance          $212.00          │
+║ │ │ │ │ │ ├─  2026-06-18 City Power           ║│           Assets / HSA                       HSA contribution          $125.00          │
+║ │ │ │ │ │ ├─  2026-06-19 Direct deposit       ║│           Assets / My Bank / Savings         Direct deposit =          $511.84          │
+║ │ │ │ │ │ ├─  2026-06-22 City Water           ║│   Balanced: the legs add up to zero in each commodity                                   │
+║ │ │ │ │ │ └─  2026-06-28 Transfer to savings  ║│                                                                                         │
+║ │ │ │ │ ├─+ July                              ║│                                                                                         │
+║ │ │ │ │ ├─+ August                            ║│                                                                                         │
+║ │ │ │ │ ├─+ September                         ║│                                                                                         │
+║ │ │ │ │ ├─+ October                           ║│                                                                                         │
+║ │ │ │ │ └─+ November                          ║│                                                                                         │
+║ │ │ │ ├─+ Forecast                            ║│                                                                                         │
+║ │ │ │ ├─  2026-12-01 Rent                     ║│                                                                                         │
+║ │ │ │ ├─  2026-12-04 Direct deposit           ║│                                                                                         │
+║ │ │ │ ├─  2026-12-15 Credit card payment      ║│                                                                                         │
+╚═══════════════════════════════════════════════╝└─────────────────────────────────────────────────────────────────────────────────────────┘
+ F1 or h for the keys                                                                                                                       
+1Help         2             3View         4Edit         5             6             7             8             9             10Quit        

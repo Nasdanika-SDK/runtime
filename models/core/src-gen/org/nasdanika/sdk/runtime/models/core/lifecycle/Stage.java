@@ -4,6 +4,8 @@ package org.nasdanika.sdk.runtime.models.core.lifecycle;
 
 import org.eclipse.emf.common.util.EList;
 
+import org.nasdanika.sdk.runtime.models.core.base.NamedElement;
+
 import org.nasdanika.sdk.runtime.models.core.seal.SealedElement;
 
 /**
@@ -29,7 +31,7 @@ import org.nasdanika.sdk.runtime.models.core.seal.SealedElement;
  * @model
  * @generated
  */
-public interface Stage extends SealedElement {
+public interface Stage extends NamedElement, SealedElement {
 	/**
 	 * Returns the value of the '<em><b>Children</b></em>' containment reference list.
 	 * The list contents are of type {@link org.nasdanika.sdk.runtime.models.core.lifecycle.Stage}.

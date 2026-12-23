@@ -119,10 +119,10 @@ public class LifecyclePackageImpl extends EPackageImpl implements LifecyclePacka
 		isInited = true;
 
 		// Initialize simple dependencies
+		BasePackage.eINSTANCE.eClass();
 		SealPackage.eINSTANCE.eClass();
 		IamPackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();
-		BasePackage.eINSTANCE.eClass();
 		OccupancyPackage.eINSTANCE.eClass();
 		RelatedPackage.eINSTANCE.eClass();
 		ChangePackage.eINSTANCE.eClass();
@@ -399,6 +399,7 @@ public class LifecyclePackageImpl extends EPackageImpl implements LifecyclePacka
 		setNsURI(eNS_URI);
 
 		// Obtain other dependent packages
+		BasePackage theBasePackage = (BasePackage)EPackage.Registry.INSTANCE.getEPackage(BasePackage.eNS_URI);
 		SealPackage theSealPackage = (SealPackage)EPackage.Registry.INSTANCE.getEPackage(SealPackage.eNS_URI);
 		EcorePackage theEcorePackage = (EcorePackage)EPackage.Registry.INSTANCE.getEPackage(EcorePackage.eNS_URI);
 		IamPackage theIamPackage = (IamPackage)EPackage.Registry.INSTANCE.getEPackage(IamPackage.eNS_URI);
@@ -408,8 +409,11 @@ public class LifecyclePackageImpl extends EPackageImpl implements LifecyclePacka
 		// Set bounds for type parameters
 
 		// Add supertypes to classes
+		lifecycleEClass.getESuperTypes().add(theBasePackage.getNamedElement());
 		lifecycleEClass.getESuperTypes().add(theSealPackage.getSealedElement());
+		stageEClass.getESuperTypes().add(theBasePackage.getNamedElement());
 		stageEClass.getESuperTypes().add(theSealPackage.getSealedElement());
+		transitionEClass.getESuperTypes().add(theBasePackage.getNamedElement());
 		transitionEClass.getESuperTypes().add(theSealPackage.getSealedElement());
 		sojournEClass.getESuperTypes().add(theSealPackage.getSealedElement());
 		stagedEClass.getESuperTypes().add(theSealPackage.getSealedElement());

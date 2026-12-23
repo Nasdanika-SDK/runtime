@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<org.nasdanika.sdk.runtime.models.core.accounting:CompositeAssertion xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:org.nasdanika.sdk.runtime.models.core.accounting="https://runtime.sdk.nasdanika.org/models/core/accounting"
+    xmlns:org.nasdanika.sdk.runtime.models.core.occupancy="https://runtime.sdk.nasdanika.org/models/core/occupancy" xmlns:org.nasdanika.sdk.runtime.models.core.role="https://runtime.sdk.nasdanika.org/models/core/role"
+    id="november" name="November" date="2026-11-30">
+  <container xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:CompositeAssertion" href="period.xmi#/"/>
+  <occupancies>
+    <extents>
+      <dimension xsi:type="org.nasdanika.sdk.runtime.models.core.occupancy:Dimension" href="../../../../../../ledger.xmi#//@dimensions[id='calendar']"/>
+      <start value="2026-11-01"/>
+    </extents>
+  </occupancies>
+  <sojourns start="2026-12-06T19:00:00.000-0500">
+    <stage href="../../../../../../ledger.xmi#//@lifecycles[id='period']/@stages[id='closed']"/>
+  </sojourns>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2026-11-22-city-water" name="City Water"
+      date="2026-11-22" amount="42.97">
+    <sojourns start="2026-12-03T19:00:00.000-0500">
+      <stage href="../../../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reviewed']"/>
+    </sojourns>
+    <source href="../../../../../../sources/my-bank.xmi#//@sources[id='chk-2026-11']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../../../ledger.xmi#//@actors[id='city-water']"/>
+    <correspondents href="../../../../../../assets/my-bank/checking/statements/2026/2026-11.xmi#//@entries[id='2026-11-22-city-water']"/>
+  </entries>
+</org.nasdanika.sdk.runtime.models.core.accounting:CompositeAssertion>

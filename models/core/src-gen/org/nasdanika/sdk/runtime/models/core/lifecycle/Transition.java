@@ -4,6 +4,8 @@ package org.nasdanika.sdk.runtime.models.core.lifecycle;
 
 import org.eclipse.emf.common.util.EList;
 
+import org.nasdanika.sdk.runtime.models.core.base.NamedElement;
+
 import org.nasdanika.sdk.runtime.models.core.seal.SealedElement;
 
 /**
@@ -33,7 +35,7 @@ import org.nasdanika.sdk.runtime.models.core.seal.SealedElement;
  * @model
  * @generated
  */
-public interface Transition extends SealedElement {
+public interface Transition extends NamedElement, SealedElement {
 	/**
 	 * Returns the value of the '<em><b>From</b></em>' reference list.
 	 * The list contents are of type {@link org.nasdanika.sdk.runtime.models.core.lifecycle.Stage}.

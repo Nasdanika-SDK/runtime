@@ -11,6 +11,7 @@
 package org.nasdanika.sdk.runtime.models.core.lifecycle
 
 import org.nasdanika.sdk.runtime.models.core.seal.SealedElement
+import org.nasdanika.sdk.runtime.models.core.base.NamedElement
 import org.nasdanika.sdk.runtime.models.core.iam.Subject
 import java.util.LinkedHashSet
 import org.eclipse.emf.ecore.InternalEObject
@@ -30,9 +31,9 @@ annotation "urn:org.nasdanika" as Nasdanika
  * deprecation lifecycle). Reclaims and generalizes the Product
  * Management model's Lifecycle enumeration.
  */
-class Lifecycle extends SealedElement {
-    contains Stage[] stages
-    contains Transition[] transitions
+class Lifecycle extends NamedElement, SealedElement {
+    contains Stage[] stages keys ^id
+    contains Transition[] transitions keys ^id
     /* Stages a new participant may enter directly (the Jira "create" transition targets). */
     refers Stage[] initial
 }
@@ -43,8 +44,8 @@ class Lifecycle extends SealedElement {
  * conditions, and reports can bind at category level while sojourns
  * record the leaf.
  */
-class Stage extends SealedElement {
-    contains Stage[] children
+class Stage extends NamedElement, SealedElement {
+    contains Stage[] children keys ^id
 }
 
 /*
@@ -55,7 +56,7 @@ class Stage extends SealedElement {
  * subject engaged as approver"), which is the typed seam between this
  * model and seal.
  */
-class Transition extends SealedElement {
+class Transition extends NamedElement, SealedElement {
     /* Source stages; empty means any stage (global transition). */
     refers Stage[] from
     refers Stage to

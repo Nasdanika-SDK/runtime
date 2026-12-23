@@ -2137,26 +2137,6 @@ public interface BasePackage extends EPackage {
 	int GROOVY_EVALUATOR_OPERATION_COUNT = SOURCE_EVALUATOR_OPERATION_COUNT + 1;
 
 	/**
-	 * The meta object id for the '<em>Instant</em>' data type.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @see java.time.Instant
-	 * @see org.nasdanika.sdk.runtime.models.core.base.impl.BasePackageImpl#getInstant()
-	 * @generated
-	 */
-	int INSTANT = 22;
-
-	/**
-	 * The meta object id for the '<em>Duration</em>' data type.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @see java.time.Duration
-	 * @see org.nasdanika.sdk.runtime.models.core.base.impl.BasePackageImpl#getDuration()
-	 * @generated
-	 */
-	int DURATION = 23;
-
-	/**
 	 * The meta object id for the '<em>Class</em>' data type.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2164,7 +2144,7 @@ public interface BasePackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.core.base.impl.BasePackageImpl#getClass_()
 	 * @generated
 	 */
-	int CLASS = 24;
+	int CLASS = 22;
 
 	/**
 	 * The meta object id for the '<em>Map</em>' data type.
@@ -2174,7 +2154,7 @@ public interface BasePackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.core.base.impl.BasePackageImpl#getMap()
 	 * @generated
 	 */
-	int MAP = 25;
+	int MAP = 23;
 
 	/**
 	 * The meta object id for the '<em>Object</em>' data type.
@@ -2184,7 +2164,7 @@ public interface BasePackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.core.base.impl.BasePackageImpl#getObject()
 	 * @generated
 	 */
-	int OBJECT = 26;
+	int OBJECT = 24;
 
 
 	/**
@@ -2891,28 +2871,6 @@ public interface BasePackage extends EPackage {
 	EOperation getGroovyEvaluator__Evaluate__Class_Map();
 
 	/**
-	 * Returns the meta object for data type '{@link java.time.Instant <em>Instant</em>}'.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @return the meta object for data type '<em>Instant</em>'.
-	 * @see java.time.Instant
-	 * @model instanceClass="java.time.Instant"
-	 * @generated
-	 */
-	EDataType getInstant();
-
-	/**
-	 * Returns the meta object for data type '{@link java.time.Duration <em>Duration</em>}'.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @return the meta object for data type '<em>Duration</em>'.
-	 * @see java.time.Duration
-	 * @model instanceClass="java.time.Duration"
-	 * @generated
-	 */
-	EDataType getDuration();
-
-	/**
 	 * Returns the meta object for data type '{@link java.lang.Class <em>Class</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3547,26 +3505,6 @@ public interface BasePackage extends EPackage {
 		 * @generated
 		 */
 		EOperation GROOVY_EVALUATOR___EVALUATE__CLASS_MAP = eINSTANCE.getGroovyEvaluator__Evaluate__Class_Map();
-
-		/**
-		 * The meta object literal for the '<em>Instant</em>' data type.
-		 * <!-- begin-user-doc -->
-		 * <!-- end-user-doc -->
-		 * @see java.time.Instant
-		 * @see org.nasdanika.sdk.runtime.models.core.base.impl.BasePackageImpl#getInstant()
-		 * @generated
-		 */
-		EDataType INSTANT = eINSTANCE.getInstant();
-
-		/**
-		 * The meta object literal for the '<em>Duration</em>' data type.
-		 * <!-- begin-user-doc -->
-		 * <!-- end-user-doc -->
-		 * @see java.time.Duration
-		 * @see org.nasdanika.sdk.runtime.models.core.base.impl.BasePackageImpl#getDuration()
-		 * @generated
-		 */
-		EDataType DURATION = eINSTANCE.getDuration();
 
 		/**
 		 * The meta object literal for the '<em>Class</em>' data type.

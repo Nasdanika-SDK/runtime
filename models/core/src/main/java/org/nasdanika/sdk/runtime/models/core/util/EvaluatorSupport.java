@@ -6,6 +6,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 import java.util.Map;
 import java.util.WeakHashMap;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
 
 import javax.script.Bindings;
 import javax.script.ScriptEngine;
@@ -22,6 +24,26 @@ import org.nasdanika.sdk.runtime.models.core.base.SpelEvaluator;
 import org.nasdanika.sdk.runtime.models.core.base.XPathEvaluator;
 
 public class EvaluatorSupport {
+
+	/**
+	 * Engines by class loader, and by language or extension. An engine is reused only where its
+	 * factory says it may be used from several threads. A Groovy engine then keeps the classes it
+	 * has compiled, so a formula that is read many times, such as the amount of a transaction, is
+	 * compiled once and not at each read.
+	 */
+	private static final Map<ClassLoader, Map<String, ScriptEngine>> ENGINES = Collections.synchronizedMap(new WeakHashMap<>());
+
+	private static ScriptEngine engine(ClassLoader loader, String key, Function<ScriptEngineManager, ScriptEngine> lookup) {
+		Map<String, ScriptEngine> engines = ENGINES.computeIfAbsent(loader, l -> new ConcurrentHashMap<>());
+		ScriptEngine engine = engines.get(key);
+		if (engine == null) {
+			engine = lookup.apply(new ScriptEngineManager(loader));
+			if (engine != null && engine.getFactory().getParameter("THREADING") != null) {
+				engines.put(key, engine);
+			}
+		}
+		return engine;
+	}
 	
 	public static String loadSource(SourceEvaluator sourceEvaluator) {
 		String script = sourceEvaluator.getScript();
@@ -70,7 +92,7 @@ public class EvaluatorSupport {
 				"Exactly one of script and scriptRef must be set: " + scriptEvaluator);
 		}
 
-		ScriptEngineManager engineManager = new ScriptEngineManager(scriptEvaluator.getClass().getClassLoader());
+		ClassLoader loader = scriptEvaluator.getClass().getClassLoader();
 		ScriptEngine engine;
 		String source;
 
@@ -79,7 +101,7 @@ public class EvaluatorSupport {
 			if (language == null || language.isBlank()) {
 				throw new IllegalStateException("language is required for inline script: " + scriptEvaluator);
 			}
-			engine = engineManager.getEngineByName(language);
+			engine = engine(loader, "name:" + language, manager -> manager.getEngineByName(language));
 			if (engine == null) {
 				throw new IllegalStateException("No script engine for language: " + language);
 			}
@@ -94,7 +116,7 @@ public class EvaluatorSupport {
 
 			String language = scriptEvaluator.getLanguage();
 			if (language != null && !language.isBlank()) {
-				engine = engineManager.getEngineByName(language);
+				engine = engine(loader, "name:" + language, manager -> manager.getEngineByName(language));
 				if (engine == null) {
 					throw new IllegalStateException("No script engine for language: " + language);
 				}
@@ -104,7 +126,7 @@ public class EvaluatorSupport {
 					throw new IllegalStateException(
 						"language is not set and scriptRef has no extension: " + refURI);
 				}
-				engine = engineManager.getEngineByExtension(extension);
+				engine = engine(loader, "extension:" + extension, manager -> manager.getEngineByExtension(extension));
 				if (engine == null) {
 					throw new IllegalStateException("No script engine for extension: " + extension);
 				}

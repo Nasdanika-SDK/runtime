@@ -7,6 +7,8 @@ import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
 
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
+
 import org.nasdanika.sdk.runtime.models.core.seal.SealPackage;
 
 /**
@@ -71,13 +73,76 @@ public interface LifecyclePackage extends EPackage {
 	int LIFECYCLE = 0;
 
 	/**
+	 * The feature id for the '<em><b>Id</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LIFECYCLE__ID = BasePackage.NAMED_ELEMENT__ID;
+
+	/**
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LIFECYCLE__DOCUMENTATION = BasePackage.NAMED_ELEMENT__DOCUMENTATION;
+
+	/**
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LIFECYCLE__DOCUMENTS = BasePackage.NAMED_ELEMENT__DOCUMENTS;
+
+	/**
+	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LIFECYCLE__MARKERS = BasePackage.NAMED_ELEMENT__MARKERS;
+
+	/**
+	 * The feature id for the '<em><b>Icon</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LIFECYCLE__ICON = BasePackage.NAMED_ELEMENT__ICON;
+
+	/**
+	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LIFECYCLE__URIS = BasePackage.NAMED_ELEMENT__URIS;
+
+	/**
+	 * The feature id for the '<em><b>Name</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LIFECYCLE__NAME = BasePackage.NAMED_ELEMENT__NAME;
+
+	/**
 	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int LIFECYCLE__ACCESS_CONTROL = SealPackage.SEALED_ELEMENT__ACCESS_CONTROL;
+	int LIFECYCLE__ACCESS_CONTROL = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
@@ -86,7 +151,7 @@ public interface LifecyclePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int LIFECYCLE__ENCRYPTED_FEATURES = SealPackage.SEALED_ELEMENT__ENCRYPTED_FEATURES;
+	int LIFECYCLE__ENCRYPTED_FEATURES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
@@ -95,7 +160,7 @@ public interface LifecyclePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int LIFECYCLE__VARIANT_FEATURES = SealPackage.SEALED_ELEMENT__VARIANT_FEATURES;
+	int LIFECYCLE__VARIANT_FEATURES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 2;
 
 	/**
 	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
@@ -104,7 +169,7 @@ public interface LifecyclePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int LIFECYCLE__SIGNATURES = SealPackage.SEALED_ELEMENT__SIGNATURES;
+	int LIFECYCLE__SIGNATURES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 3;
 
 	/**
 	 * The feature id for the '<em><b>Stages</b></em>' containment reference list.
@@ -113,7 +178,7 @@ public interface LifecyclePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int LIFECYCLE__STAGES = SealPackage.SEALED_ELEMENT_FEATURE_COUNT + 0;
+	int LIFECYCLE__STAGES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 4;
 
 	/**
 	 * The feature id for the '<em><b>Transitions</b></em>' containment reference list.
@@ -122,7 +187,7 @@ public interface LifecyclePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int LIFECYCLE__TRANSITIONS = SealPackage.SEALED_ELEMENT_FEATURE_COUNT + 1;
+	int LIFECYCLE__TRANSITIONS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 5;
 
 	/**
 	 * The feature id for the '<em><b>Initial</b></em>' reference list.
@@ -131,7 +196,7 @@ public interface LifecyclePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int LIFECYCLE__INITIAL = SealPackage.SEALED_ELEMENT_FEATURE_COUNT + 2;
+	int LIFECYCLE__INITIAL = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 6;
 
 	/**
 	 * The number of structural features of the '<em>Lifecycle</em>' class.
@@ -140,7 +205,43 @@ public interface LifecyclePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int LIFECYCLE_FEATURE_COUNT = SealPackage.SEALED_ELEMENT_FEATURE_COUNT + 3;
+	int LIFECYCLE_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 7;
+
+	/**
+	 * The operation id for the '<em>Collect</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LIFECYCLE___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+
+	/**
+	 * The operation id for the '<em>Get Referrers</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LIFECYCLE___GET_REFERRERS__EREFERENCE = BasePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LIFECYCLE___GET_DOCUMENTATION_TEXT = BasePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LIFECYCLE___SET_DOCUMENTATION__STRING = BasePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Lifecycle</em>' class.
@@ -149,7 +250,7 @@ public interface LifecyclePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int LIFECYCLE_OPERATION_COUNT = SealPackage.SEALED_ELEMENT_OPERATION_COUNT + 0;
+	int LIFECYCLE_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.lifecycle.impl.StageImpl <em>Stage</em>}' class.
@@ -162,13 +263,76 @@ public interface LifecyclePackage extends EPackage {
 	int STAGE = 1;
 
 	/**
+	 * The feature id for the '<em><b>Id</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int STAGE__ID = BasePackage.NAMED_ELEMENT__ID;
+
+	/**
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int STAGE__DOCUMENTATION = BasePackage.NAMED_ELEMENT__DOCUMENTATION;
+
+	/**
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int STAGE__DOCUMENTS = BasePackage.NAMED_ELEMENT__DOCUMENTS;
+
+	/**
+	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int STAGE__MARKERS = BasePackage.NAMED_ELEMENT__MARKERS;
+
+	/**
+	 * The feature id for the '<em><b>Icon</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int STAGE__ICON = BasePackage.NAMED_ELEMENT__ICON;
+
+	/**
+	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int STAGE__URIS = BasePackage.NAMED_ELEMENT__URIS;
+
+	/**
+	 * The feature id for the '<em><b>Name</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int STAGE__NAME = BasePackage.NAMED_ELEMENT__NAME;
+
+	/**
 	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int STAGE__ACCESS_CONTROL = SealPackage.SEALED_ELEMENT__ACCESS_CONTROL;
+	int STAGE__ACCESS_CONTROL = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
@@ -177,7 +341,7 @@ public interface LifecyclePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int STAGE__ENCRYPTED_FEATURES = SealPackage.SEALED_ELEMENT__ENCRYPTED_FEATURES;
+	int STAGE__ENCRYPTED_FEATURES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
@@ -186,7 +350,7 @@ public interface LifecyclePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int STAGE__VARIANT_FEATURES = SealPackage.SEALED_ELEMENT__VARIANT_FEATURES;
+	int STAGE__VARIANT_FEATURES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 2;
 
 	/**
 	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
@@ -195,7 +359,7 @@ public interface LifecyclePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int STAGE__SIGNATURES = SealPackage.SEALED_ELEMENT__SIGNATURES;
+	int STAGE__SIGNATURES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 3;
 
 	/**
 	 * The feature id for the '<em><b>Children</b></em>' containment reference list.
@@ -204,7 +368,7 @@ public interface LifecyclePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int STAGE__CHILDREN = SealPackage.SEALED_ELEMENT_FEATURE_COUNT + 0;
+	int STAGE__CHILDREN = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 4;
 
 	/**
 	 * The number of structural features of the '<em>Stage</em>' class.
@@ -213,7 +377,43 @@ public interface LifecyclePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int STAGE_FEATURE_COUNT = SealPackage.SEALED_ELEMENT_FEATURE_COUNT + 1;
+	int STAGE_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 5;
+
+	/**
+	 * The operation id for the '<em>Collect</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int STAGE___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+
+	/**
+	 * The operation id for the '<em>Get Referrers</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int STAGE___GET_REFERRERS__EREFERENCE = BasePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int STAGE___GET_DOCUMENTATION_TEXT = BasePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int STAGE___SET_DOCUMENTATION__STRING = BasePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Stage</em>' class.
@@ -222,7 +422,7 @@ public interface LifecyclePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int STAGE_OPERATION_COUNT = SealPackage.SEALED_ELEMENT_OPERATION_COUNT + 0;
+	int STAGE_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.lifecycle.impl.TransitionImpl <em>Transition</em>}' class.
@@ -235,13 +435,76 @@ public interface LifecyclePackage extends EPackage {
 	int TRANSITION = 2;
 
 	/**
+	 * The feature id for the '<em><b>Id</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TRANSITION__ID = BasePackage.NAMED_ELEMENT__ID;
+
+	/**
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TRANSITION__DOCUMENTATION = BasePackage.NAMED_ELEMENT__DOCUMENTATION;
+
+	/**
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TRANSITION__DOCUMENTS = BasePackage.NAMED_ELEMENT__DOCUMENTS;
+
+	/**
+	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TRANSITION__MARKERS = BasePackage.NAMED_ELEMENT__MARKERS;
+
+	/**
+	 * The feature id for the '<em><b>Icon</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TRANSITION__ICON = BasePackage.NAMED_ELEMENT__ICON;
+
+	/**
+	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TRANSITION__URIS = BasePackage.NAMED_ELEMENT__URIS;
+
+	/**
+	 * The feature id for the '<em><b>Name</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TRANSITION__NAME = BasePackage.NAMED_ELEMENT__NAME;
+
+	/**
 	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int TRANSITION__ACCESS_CONTROL = SealPackage.SEALED_ELEMENT__ACCESS_CONTROL;
+	int TRANSITION__ACCESS_CONTROL = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
 	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
@@ -250,7 +513,7 @@ public interface LifecyclePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int TRANSITION__ENCRYPTED_FEATURES = SealPackage.SEALED_ELEMENT__ENCRYPTED_FEATURES;
+	int TRANSITION__ENCRYPTED_FEATURES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
@@ -259,7 +522,7 @@ public interface LifecyclePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int TRANSITION__VARIANT_FEATURES = SealPackage.SEALED_ELEMENT__VARIANT_FEATURES;
+	int TRANSITION__VARIANT_FEATURES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 2;
 
 	/**
 	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
@@ -268,7 +531,7 @@ public interface LifecyclePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int TRANSITION__SIGNATURES = SealPackage.SEALED_ELEMENT__SIGNATURES;
+	int TRANSITION__SIGNATURES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 3;
 
 	/**
 	 * The feature id for the '<em><b>From</b></em>' reference list.
@@ -277,7 +540,7 @@ public interface LifecyclePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int TRANSITION__FROM = SealPackage.SEALED_ELEMENT_FEATURE_COUNT + 0;
+	int TRANSITION__FROM = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 4;
 
 	/**
 	 * The feature id for the '<em><b>To</b></em>' reference.
@@ -286,7 +549,7 @@ public interface LifecyclePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int TRANSITION__TO = SealPackage.SEALED_ELEMENT_FEATURE_COUNT + 1;
+	int TRANSITION__TO = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 5;
 
 	/**
 	 * The feature id for the '<em><b>Guard</b></em>' attribute.
@@ -295,7 +558,7 @@ public interface LifecyclePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int TRANSITION__GUARD = SealPackage.SEALED_ELEMENT_FEATURE_COUNT + 2;
+	int TRANSITION__GUARD = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 6;
 
 	/**
 	 * The number of structural features of the '<em>Transition</em>' class.
@@ -304,7 +567,43 @@ public interface LifecyclePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int TRANSITION_FEATURE_COUNT = SealPackage.SEALED_ELEMENT_FEATURE_COUNT + 3;
+	int TRANSITION_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 7;
+
+	/**
+	 * The operation id for the '<em>Collect</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TRANSITION___COLLECT__OBJECT_EREFERENCE_ELIST = BasePackage.NAMED_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+
+	/**
+	 * The operation id for the '<em>Get Referrers</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TRANSITION___GET_REFERRERS__EREFERENCE = BasePackage.NAMED_ELEMENT___GET_REFERRERS__EREFERENCE;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TRANSITION___GET_DOCUMENTATION_TEXT = BasePackage.NAMED_ELEMENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TRANSITION___SET_DOCUMENTATION__STRING = BasePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
 	 * The number of operations of the '<em>Transition</em>' class.
@@ -313,7 +612,7 @@ public interface LifecyclePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int TRANSITION_OPERATION_COUNT = SealPackage.SEALED_ELEMENT_OPERATION_COUNT + 0;
+	int TRANSITION_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.lifecycle.impl.SojournImpl <em>Sojourn</em>}' class.

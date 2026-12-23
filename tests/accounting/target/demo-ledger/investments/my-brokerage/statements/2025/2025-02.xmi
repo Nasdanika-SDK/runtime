@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<org.nasdanika.sdk.runtime.models.core.accounting:Statement xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:org.nasdanika.sdk.runtime.models.core.accounting="https://runtime.sdk.nasdanika.org/models/core/accounting" id="february" name="February" date="2025-02-28" balance="650.31"
+    number="BRK-2025-02">
+  <container xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:CompositeAssertion" href="period.xmi#/"/>
+  <sojourns start="2025-03-06T19:00:00.000-0500">
+    <stage href="../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+  </sojourns>
+  <source href="../../../../sources/my-brokerage.xmi#//@sources[id='brk-2025-02']"/>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Assertion" id="2025-01-31-opening-balance" name="Opening balance"
+      date="2025-01-31" balance="650.31">
+    <sojourns start="2025-03-06T19:00:00.000-0500">
+      <stage href="../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../sources/my-brokerage.xmi#//@sources[id='brk-2025-02']"/>
+  </entries>
+</org.nasdanika.sdk.runtime.models.core.accounting:Statement>

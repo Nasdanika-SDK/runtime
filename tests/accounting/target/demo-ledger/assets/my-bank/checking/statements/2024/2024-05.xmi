@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<org.nasdanika.sdk.runtime.models.core.accounting:Statement xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:org.nasdanika.sdk.runtime.models.core.accounting="https://runtime.sdk.nasdanika.org/models/core/accounting" xmlns:org.nasdanika.sdk.runtime.models.core.base="https://runtime.sdk.nasdanika.org/models/core/base"
+    xmlns:org.nasdanika.sdk.runtime.models.core.role="https://runtime.sdk.nasdanika.org/models/core/role" id="may" name="May" date="2024-05-31" balance="6079.97" number="CHK-2024-05">
+  <container xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:CompositeAssertion" href="period.xmi#/"/>
+  <sojourns start="2024-06-06T20:00:00.000-0400">
+    <stage href="../../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+  </sojourns>
+  <source href="../../../../../sources/my-bank.xmi#//@sources[id='chk-2024-05']"/>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Assertion" id="2024-04-30-opening-balance" name="Opening balance"
+      date="2024-04-30" balance="8642.86">
+    <sojourns start="2024-06-06T20:00:00.000-0400">
+      <stage href="../../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../../sources/my-bank.xmi#//@sources[id='chk-2024-05']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2024-05-01-rent" name="Rent" date="2024-05-01"
+      amount="-2350.00">
+    <sojourns start="2024-06-06T20:00:00.000-0400">
+      <stage href="../../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../../sources/my-bank.xmi#//@sources[id='chk-2024-05']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../../ledger.xmi#//@actors[id='landlord']"/>
+    <correspondents href="../../../../../expenses/housing/rent/periods/2024/q2/2024-05.xmi#//@entries[id='2024-05-01-rent']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2024-05-10-direct-deposit" name="Direct deposit"
+      date="2024-05-10">
+    <sojourns start="2024-06-06T20:00:00.000-0400">
+      <stage href="../../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../../sources/my-bank.xmi#//@sources[id='chk-2024-05']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../../ledger.xmi#//@actors[id='my-employer']"/>
+    <amountEvaluator xsi:type="org.nasdanika.sdk.runtime.models.core.base:ScriptEvaluator" script="0.85 * -others.findAll { it.account.name != 'Savings' }*.effectiveAmount.sum()"
+        language="groovy"/>
+    <correspondents href="../../../../../income/my-employer/periods/2024/q2/2024-05.xmi#//@entries[id='2024-05-10-gross-pay']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2024-05-15-credit-card-payment" name="Credit card payment"
+      date="2024-05-15" amount="-1127.07">
+    <sojourns start="2024-06-06T20:00:00.000-0400">
+      <stage href="../../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../../sources/my-bank.xmi#//@sources[id='chk-2024-05']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../../ledger.xmi#//@actors[id='my-bank']"/>
+    <correspondents href="../../../credit-card/statements/2024/2024-05.xmi#//@entries[id='2024-05-15-credit-card-payment']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2024-05-18-city-power" name="City Power"
+      date="2024-05-18" amount="-123.41">
+    <sojourns start="2024-06-06T20:00:00.000-0400">
+      <stage href="../../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../../sources/my-bank.xmi#//@sources[id='chk-2024-05']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../../ledger.xmi#//@actors[id='city-power']"/>
+    <correspondents href="../../../../../expenses/utilities/power/periods/2024/q2/2024-05.xmi#//@entries[id='2024-05-18-city-power']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2024-05-22-city-water" name="City Water"
+      date="2024-05-22" amount="-85.41">
+    <sojourns start="2024-06-06T20:00:00.000-0400">
+      <stage href="../../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../../sources/my-bank.xmi#//@sources[id='chk-2024-05']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../../ledger.xmi#//@actors[id='city-water']"/>
+    <correspondents href="../../../../../expenses/utilities/water/periods/2024/q2/2024-05.xmi#//@entries[id='2024-05-22-city-water']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2024-05-24-direct-deposit" name="Direct deposit"
+      date="2024-05-24">
+    <sojourns start="2024-06-06T20:00:00.000-0400">
+      <stage href="../../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../../sources/my-bank.xmi#//@sources[id='chk-2024-05']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../../ledger.xmi#//@actors[id='my-employer']"/>
+    <amountEvaluator xsi:type="org.nasdanika.sdk.runtime.models.core.base:ScriptEvaluator" script="0.85 * -others.findAll { it.account.name != 'Savings' }*.effectiveAmount.sum()"
+        language="groovy"/>
+    <correspondents href="../../../../../income/my-employer/periods/2024/q2/2024-05.xmi#//@entries[id='2024-05-24-gross-pay']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2024-05-28-transfer-to-savings" name="Transfer to savings"
+      date="2024-05-28" amount="-4300.00">
+    <sojourns start="2024-06-06T20:00:00.000-0400">
+      <stage href="../../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../../sources/my-bank.xmi#//@sources[id='chk-2024-05']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../../ledger.xmi#//@actors[id='my-bank']"/>
+    <correspondents href="../../../savings/statements/2024/2024-05.xmi#//@entries[id='2024-05-28-transfer-to-savings']"/>
+  </entries>
+</org.nasdanika.sdk.runtime.models.core.accounting:Statement>

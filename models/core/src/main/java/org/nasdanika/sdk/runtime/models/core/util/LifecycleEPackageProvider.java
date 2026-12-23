@@ -9,6 +9,7 @@ import org.nasdanika.sdk.runtime.models.core.lifecycle.LifecyclePackage;
 public class LifecycleEPackageProvider {
 
 	public static EPackage provider() {
+		CoreKeys.install(); // Keys that Xcore does not generate
 		return LifecyclePackage.eINSTANCE;
 	}
 

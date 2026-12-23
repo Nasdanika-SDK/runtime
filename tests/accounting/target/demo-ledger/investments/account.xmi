@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<org.nasdanika.sdk.runtime.models.core.accounting:Account xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:org.nasdanika.sdk.runtime.models.core.accounting="https://runtime.sdk.nasdanika.org/models/core/accounting" xmlns:org.nasdanika.sdk.runtime.models.core.kind="https://runtime.sdk.nasdanika.org/models/core/kind"
+    id="investments" name="Investments">
+  <catalog xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Ledger" href="../ledger.xmi#/"/>
+  <accounts xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Account" href="retirement-401k/account.xmi#/"/>
+  <accounts xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Account" href="my-brokerage/account.xmi#/"/>
+  <kinds xsi:type="org.nasdanika.sdk.runtime.models.core.kind:KindReference" id="kindreference">
+    <target href="../assets/account.xmi#//@kinds[id='kind']"/>
+  </kinds>
+</org.nasdanika.sdk.runtime.models.core.accounting:Account>

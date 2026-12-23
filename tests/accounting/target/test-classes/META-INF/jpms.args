@@ -1,0 +1,4 @@
+--patch-module
+org.nasdanika.sdk.runtime.tests.accounting=_
+--add-reads
+org.nasdanika.sdk.runtime.tests.accounting=ALL-UNNAMED

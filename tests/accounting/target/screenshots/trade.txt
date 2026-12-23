@@ -1,0 +1,30 @@
+╔ Household ════════════════════════════════════╗┌ Household: Investments/My Brokerage/2026/October/2026-10-14 Buy VOO [VOO] ──────────────┐
+║ - Household                                   ║│ 2026-10-14 Buy VOO                                                                      │
+║ ├─+ Income                                    ║│   7.5209 shares at $638.22                                                              │
+║ ├─- Investments                               ║│   - Account: Investments / My Brokerage                                                 │
+║ │ ├─+ Retirement (401K)                       ║│   - Amount: 7.5209 VOO, a debit                                                         │
+║ │ └─- My Brokerage                            ║│   - Date: 2026-10-14                                                                    │
+║ │   ├─+ 2024                                  ║│   - Stage: Reconciled since 2026-11-07                                                  │
+║ │   ├─+ 2025                                  ║│   - Counterparty: My Brokerage                                                          │
+║ │   └─- 2026                                  ║│   - Source: My Brokerage statement BRK-2026-10                                          │
+║ │     ├─+ January                             ║│   Legs                                                                                  │
+║ │     ├─+ February                            ║│           Account                            Leg                         Amount         │
+║ │     ├─+ March                               ║│     ----- ---------------------------------- ---------------------- ------------------- │
+║ │     ├─+ April                               ║│     >     Investments / My Brokerage         Buy VOO                 7.5209 VOO         │
+║ │     ├─+ May                                 ║│           Investments / My Brokerage         Buy VOO                 -$4,799.99         │
+║ │     ├─+ June                                ║│           Equity / Trading                   Buy VOO                  $4,799.99         │
+║ │     ├─+ July                                ║│           Equity / Trading                   Buy VOO                -7.5209 VOO         │
+║ │     ├─+ August                              ║│   Balanced: the legs add up to zero in each commodity                                   │
+║ │     ├─+ September                           ║│                                                                                         │
+║ │     ├─- October                             ║│                                                                                         │
+║ │     │ ├─  2026-09-30 Opening balance        ║│                                                                                         │
+║ │     │ ├─  2026-10-12 Transfer from savings  ║│                                                                                         │
+║ │     │ ├─  2026-10-14 Buy VOO                ║│                                                                                         │
+║ │     │ ├─  2026-10-14 Buy VOO [VOO]          ║│                                                                                         │
+║ │     │ ├─  2026-10-14 Buy COST               ║│                                                                                         │
+║ │     │ └─  2026-10-14 Buy COST [COST]        ║│                                                                                         │
+║ │     └─+ November                            ║│                                                                                         │
+║ ├─+ Assets                                    ║│                                                                                         │
+╚═══════════════════════════════════════════════╝└─────────────────────────────────────────────────────────────────────────────────────────┘
+ F1 or h for the keys                                                                                                                       
+1Help         2             3View         4Edit         5             6             7             8             9             10Quit        

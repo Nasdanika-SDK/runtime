@@ -9,6 +9,7 @@ import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyPackage;
 public class OccupancyEPackageProvider {
 
 	public static EPackage provider() {
+		CoreKeys.install(); // Keys that Xcore does not generate
 		return OccupancyPackage.eINSTANCE;
 	}
 

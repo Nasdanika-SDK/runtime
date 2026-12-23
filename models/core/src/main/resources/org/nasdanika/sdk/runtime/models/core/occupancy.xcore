@@ -53,7 +53,7 @@ class Dimension extends AbstractDimension {
 	String comparator
 
 	/** Named positions in order, for a dimension that is not measured: public, internal, restricted. */
-	contains Position[] positions
+	contains Position[] positions keys ^id
 
 	/** Orders two coordinates, where neither a comparator nor positions do. */
 	contains Evaluator comparison
@@ -75,7 +75,7 @@ class DimensionReference extends AbstractDimension {
 
 class DimensionCatalog extends NamedElement {
 
-	contains AbstractDimension[] dimensions
+	contains AbstractDimension[] dimensions keys ^id
 
 }
 

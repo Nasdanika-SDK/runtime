@@ -1,12 +1,12 @@
 [#nano-models]
 == Thirteen small models
 
-The core module has thirteen models, each in a file of its own and in a package of its own, and one that puts them together.
+The core module has thirteen models, each in a file of its own and in a package of its own, one that puts them together, and one built on them: accounting.
 I call them nano-models: one concern, small enough to read at once, needed by nearly every other model, and needing nothing that the module does not have.
 A model with other dependencies or fewer users is a module of its own.
 
 .The models of the core module, and what each builds on
-image::models.svg["Fourteen packages. base is at the bottom. related, change, example and enterprise are on base. occupancy is on related and change. role and kind are on occupancy, iam on role, seal on iam and lifecycle on seal. document is on enterprise and chart on document. core is on iam and document.",pdfwidth=66%]
+image::models.svg["Fifteen packages. base is at the bottom. related, change, example and enterprise are on base. occupancy is on related and change. role and kind are on occupancy, iam on role, seal on iam and lifecycle on seal. document is on enterprise and chart on document. core is on iam and document. accounting is on lifecycle and kind.",pdfwidth=66%]
 
 They depend on each other in one direction, so there is an order to read them in and no cycle to untangle.
 It is also the order of the chapters.
@@ -70,6 +70,10 @@ It is also the order of the chapters.
 | `core`
 | Which text, which section and which stakeholder do I create?
 | <<together>>
+
+| `accounting`
+| What does it add up to, and does it?
+| <<accounting>>
 |===
 
 === How a class takes a model
@@ -163,6 +167,9 @@ What acts on the structure is another matter, and it is uneven.
 
 | `chart`
 | Nothing in the runtime draws a chart yet [.planned]#PLANNED#.
+
+| `accounting`
+| Dates, balances, roll-ups, conversions, reconciliation of statements, and amounts computed by evaluators.
 |===
 
 That is less of a gap than it looks, for a reason that has to do with how such models are used.

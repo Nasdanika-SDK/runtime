@@ -38,7 +38,7 @@ import org.nasdanika.sdk.runtime.models.core.base.NamedElement
  */
 interface Kinded {
 
-	contains AbstractKind[] kinds
+	contains AbstractKind[] kinds keys ^id
 
 }
 
@@ -66,9 +66,9 @@ class KindReference extends AbstractKind {
 
 class KindCatalog extends NamedElement {
 
-	contains Kind[] kinds
+	contains Kind[] kinds keys ^id
 
-	contains KindCatalog[] catalogs
+	contains KindCatalog[] catalogs keys ^id
 
 }
 // end::pattern[]

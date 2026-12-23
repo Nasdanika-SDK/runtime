@@ -1,0 +1,226 @@
+// Defaults for previewing this file on its own; index.adoc and the Maven build set these
+ifndef::booktests[:booktests: ../../../test/java/org/nasdanika/sdk/runtime/models/core/book]
+ifndef::imagesdir[:imagesdir: ../../../../target/figures]
+ifndef::runtime-root[:runtime-root: ../../../../../..]
+
+[#accounting]
+== Accounting: what adds up
+
+Money is counted, and so are tokens, retries, milliseconds, credits of a membership and hours of work.
+Accounting has a way to keep counts that check themselves, and it is centuries old: every movement is written twice, once where it comes from and once where it goes, and the two add up to zero.
+A count that does not add up says where to look.
+
+The accounting model is a model of its own, built on the nano-models as yours would be.
+Where an entry is, on the calendar and on other dimensions, is occupancy (<<occupancy>>), where it is in its life is a stage (<<stages>>), who answers for an account is a role (<<roles>>), whether an account is an asset or an expense is a kind (<<kinds>>), and an amount can be computed by an evaluator (<<elements>>).
+What the model adds is ledgers, accounts, commodities and entries.
+
+.Ledgers and accounts
+image::ledgers.svg["Ledger extends occupancy.DimensionCatalog and role.Undergoer, refers to its currency, a commodity, and contains lifecycles and actors. Ledger and Account are account catalogs, which contain abstract accounts. Account extends occupancy.Situated, role.Undergoer and kind.Kinded, refers to the commodities it may hold, and has a normal balance. AccountReference refers to an account.",pdfwidth=90%]
+
+=== A ledger
+
+.A household (`AccountingTests.java`)
+[source,java]
+----
+include::{booktests}/AccountingTests.java[tag=ledger,indent=0]
+----
+<1> The calendar is a dimension whose values are ISO-8601 dates (<<occupancy>>).
+<2> Balances are reported in this commodity.
+<3> How the balances of income are shown, below.
+
+A commodity is anything countable: a currency, a share of a fund, a credit of a membership, a token of a model.
+A commodity can have conversions to others, with a date: the price of a share at the close, or what a million tokens cost.
+
+.Commodities
+image::commodities.svg["CommodityCatalog contains abstract commodities: a commodity, a group of them, which is a catalog too, or a reference to a commodity. Commodity has a code, a symbol and the digits after the point, and contains conversions. A conversion refers to its target commodity and has a buy rate, a sell rate and the number of units they are for.",pdfwidth=80%]
+
+Accounts nest, and balances roll up: the balance of Assets is that of Checking and of everything else under it.
+An account can be counted in a second place of the hierarchy, where an `AccountReference` refers to it.
+
+=== Two legs
+
+.A movement (`AccountingTests.java`)
+[source,java]
+----
+include::{booktests}/AccountingTests.java[tag=move,indent=0]
+----
+<1> The legs refer to each other, on both sides. EMF does not let a reference be its own opposite, so `correspond` sets both.
+<2> A date is a value. There is more to dates below.
+
+.Balances (`AccountingTests.java`)
+[source,java]
+----
+include::{booktests}/AccountingTests.java[tag=balances,indent=0]
+----
+<1> Amounts are signed: a debit is positive and a credit negative. Income is a credit, so its balance is negative.
+<2> Nobody wants to read their salary as a negative number. The normal balance of an account says how to show its balance, and income, liabilities and equity are shown with the sign reversed.
+<3> The ledger adds up to zero, because every movement does.
+
+A transaction can have one leg.
+The other side is added when it is known, which is how a download from a bank gets reconciled: first the line from the bank, then the account it was for.
+
+A paycheck is one movement with many legs: gross pay, withholding, a retirement contribution, insurance, and deposits to checking and savings.
+A trade is one with legs in two commodities, dollars out and shares in, and it balances in each commodity through an account for the other side of exchanges, as GnuCash does with trading accounts.
+
+=== Entries
+
+.Entries
+image::entries.svg["Dated extends occupancy.Situated and has a date. Entry is dated, extends lifecycle.Staged, and refers to a source, a commodity and a counterparty. Assertion has a balance and a balance evaluator. Transaction has an amount and an amount evaluator, and refers to its correspondents, other transactions. TransactionAssertion is both. EntryContainer contains entries. CompositeAssertion is an assertion and an entry container, and Statement, which has a number, is a composite assertion. CompositeTransaction is a transaction and an entry container.",pdfwidth=100%]
+
+An entry is a record in an account.
+A *transaction* moves an amount, and an *assertion* states a balance at the end of a day.
+A *composite* entry contains entries: a statement is a composite assertion, a receipt made of line items is a composite transaction.
+
+An entry is a record, so it is not edited away.
+A correction is a new entry, and the old one moves to another stage.
+
+=== Dates, and what a date does not say
+
+Most entries need a day and nothing else, so an entry has a `date`.
+It also has occupancies, for what a date does not say: a date relative to the start of the period it is in, a date that is not exactly known, and dimensions other than the calendar.
+
+.The date and the occupancies, combined (`AccountingTests.java`)
+[source,java]
+----
+include::{booktests}/AccountingTests.java[tag=dates,indent=0]
+----
+<1> A date and nothing else.
+<2> The effective occupancy is computed, and not contained anywhere: the current occupancy with its extent on the calendar replaced by the date, or the date alone.
+
+The date wins.
+An entry that its occupancy schedules for the first of February, and that is dated the 30th of January, was paid early, and the date is what happened.
+
+=== A statement
+
+A statement from a bank states a balance at the end of a period, and lists the movements since the one before.
+In the model it is a composite assertion: it states the closing balance itself, and contains the opening balance and the transactions.
+
+.November (`AccountingTests.java`)
+[source,java]
+----
+include::{booktests}/AccountingTests.java[tag=statement,indent=0]
+----
+<1> The date of a composite assertion is its last day.
+<2> An assertion states the balance at the end of its day, so the opening balance of November is the balance of the 31st of October. The first day of the statement is the day after.
+<3> Filing moves the transactions from the account into the statement. They stay in the account, one level down.
+<4> The statement reconciles: the opening balance and the transactions add up to the closing balance.
+
+.A fee nobody wrote down (`AccountingTests.java`)
+[source,java]
+----
+include::{booktests}/AccountingTests.java[tag=discrepancy,indent=0]
+----
+<1> The bank says less than the ledger does, and the discrepancy is how much less.
+
+A year is a composite assertion too.
+It contains the statements of the year, and states nothing, so it neither reconciles nor fails to.
+A month of groceries is one that the owner closes.
+
+=== Amounts that are computed
+
+An amount can be a value, or what an evaluator computes, as a cell of a spreadsheet is computed by its formula.
+
+.A contribution and a deposit (`AccountingTests.java`)
+[source,java]
+----
+include::{booktests}/AccountingTests.java[tag=evaluators,indent=0]
+----
+<1> Six percent of the gross pay. The evaluator sees the other legs as `others`, and the transaction, its account, the ledger and the date.
+<2> What is left, whatever the other legs are.
+<3> Computed when read, and rounded to the digits of the commodity.
+
+An evaluator also sees the value as `amount`, or `balance` for an assertion, so it can compute from it: a value in another currency, or a value with a correction.
+An evaluator that reads its own result, through other legs, is an error that names the entries in the circle, and not a stack overflow.
+
+=== The future: scheduled and estimated
+
+A forecast and a budget are entries at future dates, in stages of their own: *scheduled* for what is known, such as the rent, and *estimated* for what is not, such as the power bill.
+
+.A forecast (`AccountingTests.java`)
+[source,java]
+----
+include::{booktests}/AccountingTests.java[tag=forecast,indent=0]
+----
+<1> A composite assertion that states nothing. Its occupancy says when it starts, and its date when it ends.
+<2> No date, but an occupancy: eight days after the start of the forecast. Moving the forecast moves its entries.
+<3> The rent is scheduled, and the power bill estimated.
+<4> The balance at the end of the forecast is a projection.
+
+When a scheduled payment happens, the entry from the bank is imported, and the scheduled one moves to a stage of its own or goes, as the owner prefers.
+
+=== An evaluation
+
+An evaluation of an AI system counts tokens in and out, retries and milliseconds, at points of a design space: this model or that one, this prompt or that one.
+These are amounts in commodities, at coordinates on dimensions other than the calendar.
+
+.A call at a point of the design space (`AccountingTests.java`)
+[source,java]
+----
+include::{booktests}/AccountingTests.java[tag=call,indent=0]
+----
+<1> An occupancy on the model dimension, and no date: a call is as of the date of the run it is a part of.
+
+.Two runs, two models (`AccountingTests.java`)
+[source,java]
+----
+include::{booktests}/AccountingTests.java[tag=evaluation,indent=0]
+----
+<1> A dimension of the design space. Its values are the names of the models; they could be positions in a list.
+<2> A run is a composite transaction. Its calls are booked, and the run is their sum.
+<3> The run of the large model took two calls, one of them a retry.
+<4> The tokens by model.
+
+The numbers are made up, and the shape is the point.
+Retries and latency are commodities of their own, booked in the same way, and a price per million tokens is a conversion to dollars.
+The account hierarchy is the system: an agent, its tools and the models it calls, with balances that roll up.
+
+=== In many files
+
+Containment is resolving in the accounting model, and each contained element has a resolving container reference, so a ledger can be kept in many files (<<nano-models>>).
+An account can be a file of its own, and so can each statement in it.
+
+.A statement in a file of its own (`AccountingTests.java`)
+[source,java]
+----
+include::{booktests}/AccountingTests.java[tag=files,indent=0]
+----
+<1> Ids for the elements that have none, such as `2026-11-06-paycheck` for an entry, since references are by id.
+<2> Adding an element to another resource puts it in a file of its own, and it stays in its container.
+<3> The statement's file alone, as when a leg of a paycheck in another account leads to it.
+<4> The file names the file of its container, so the statement knows its account, and loads its file to say so.
+
+.The statement's file, without the line that declares the accounting namespace, `\https://runtime.sdk.nasdanika.org/models/core/accounting`, which is wider than the page
+[source,xml]
+----
+include::{runtime-root}/models/core-book/target/accounting/checking/2026-11.xmi[lines=1..3;5..]
+----
+
+The `container` element is what a file loaded alone needs to know where it belongs.
+Without a container reference, a statement reached first through a leg in another account would not know its account until somebody opened the account.
+
+References are by id, because every list in the accounting model is keyed by id: the leg of the paycheck is `@accounts[id='income']/@accounts[id='salary']/@entries[id='2026-11-06-paycheck']`, and not the third entry of the first account of the second account.
+A file is text that a person can edit, and an entry added, removed or moved by hand leaves the references to the others where they were.
+A reference by position would lead to whatever entry is in that position now, which is the wrong one and no error.
+
+An id must be there, and unique among the elements of its list.
+EMF resolves a reference whose id is missing or shared to the first element that matches, which is the same failure.
+`AccountingSupport.identify` sets the ids that are missing, and `KeySupport.check` reports the missing and the shared ones, which is worth doing before a ledger is saved.
+
+=== A household, for three years
+
+The module `tests/accounting` of the runtime repository generates a ledger of a made-up household for three years.
+It has a salary with raises and bonuses, groceries that go up in the summer and at the holidays, a credit card paid in full, a brokerage account that buys two securities, quarterly retirement statements, a massage membership whose credits are a commodity of their own, and a forecast to the end of March.
+One statement does not reconcile, on purpose.
+
+It saves the ledger in about a thousand files, laid out as a person would lay out folders, and opens it in Nasdanika Explorer: the accounts as folders, the statements and years in them, the transactions as files, each with a view of its balances, its legs or its formula.
+The ledger is a folder on your own disk, read by a program that needs a JDK and nothing else.
+
+=== What is not in it
+
+* *Gradations of estimates* [.planned]#PLANNED#. Pessimistic, most likely and optimistic amounts of one estimated entry, with a projection for each.
+* *Distributions* [.planned]#PLANNED#. An amount that is a distribution and not a number, computed by running the evaluators many times with random inputs and collecting the results.
+* *Recomputing* [.planned]#PLANNED#. An evaluated amount is computed each time it is read. Recomputing only what changed, as a spreadsheet does, needs to know what each evaluator read.
+* *Occupancy from the container* [.planned]#PLANNED#. A call takes the date of its run, and nothing else. Taking the rest of the occupancy of the container, refined, belongs to the occupancy model (<<looking-ahead>>), and not to accounting.
+* *Work* [.planned]#PLANNED#. Painting a house is work with accounts for materials and labor, and a budget for each.
+
+The reference of the package is <<accounting-reference>>.

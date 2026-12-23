@@ -1,8 +1,8 @@
 = Core Model: A Nasdanika Zephyr Book
 Pavel Vlasov
 :doctype: book
-:description: Thirteen small EMF models that others extend, and one that puts them together: identity, documentation and provenance, relationships, changes, time, kinds, responsibility, access, signatures, stages, stakeholders, documents, charts and examples. Each with an overview, a class diagram and a reference generated from the model.
-:keywords: EMF, Ecore, Xcore, core model, nano-models, access control, roles, lifecycle, signatures, provenance, documentation, Nasdanika
+:description: Thirteen small EMF models that others extend, one that puts them together, and accounting, built on them: identity, documentation and provenance, relationships, changes, time, kinds, responsibility, access, signatures, stages, stakeholders, documents, charts, examples, and ledgers. Each with an overview, a class diagram and a reference generated from the model.
+:keywords: EMF, Ecore, Xcore, core model, nano-models, access control, roles, lifecycle, signatures, provenance, documentation, accounting, ledger, Nasdanika
 :lang: en
 :sectnums:
 :sectnumlevels: 2
@@ -85,15 +85,23 @@ include::chapters/16-examples.adoc[]
 
 include::chapters/17-together.adoc[]
 
+[#built-on-them]
+= Built on Them
+
+[partintro]
+A model of its own on top of the nano-models, as yours would be: accounting, for the money of a household and for the tokens of an AI system.
+
+include::chapters/18-accounting.adoc[]
+
 [#beyond]
 = Your Models
 
 [partintro]
 A reference such as the one in this book, for a model of your own, and what comes next for these.
 
-include::chapters/18-references.adoc[]
+include::chapters/19-references.adoc[]
 
-include::chapters/19-looking-ahead.adoc[]
+include::chapters/20-looking-ahead.adoc[]
 
 [#reference,toclevels=1]
 = Reference
@@ -128,6 +136,8 @@ include::{reference}/chart.adoc[leveloffset=+1]
 include::{reference}/example.adoc[leveloffset=+1]
 
 include::{reference}/core.adoc[leveloffset=+1]
+
+include::{reference}/accounting.adoc[leveloffset=+1]
 
 include::appendices/a-building.adoc[]
 

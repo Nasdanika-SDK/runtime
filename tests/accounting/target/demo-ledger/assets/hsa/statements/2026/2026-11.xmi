@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<org.nasdanika.sdk.runtime.models.core.accounting:Statement xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:org.nasdanika.sdk.runtime.models.core.accounting="https://runtime.sdk.nasdanika.org/models/core/accounting" xmlns:org.nasdanika.sdk.runtime.models.core.role="https://runtime.sdk.nasdanika.org/models/core/role"
+    id="november" name="November" date="2026-11-30" balance="10306.00"
+    number="HSA-2026-11">
+  <container xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:CompositeAssertion" href="period.xmi#/"/>
+  <sojourns start="2026-12-03T19:00:00.000-0500">
+    <stage href="../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reviewed']"/>
+  </sojourns>
+  <source href="../../../../sources/hsa-provider.xmi#//@sources[id='hsa-2026-11']"/>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Assertion" id="2026-10-31-opening-balance" name="Opening balance"
+      date="2026-10-31" balance="10056.00">
+    <sojourns start="2026-12-03T19:00:00.000-0500">
+      <stage href="../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reviewed']"/>
+    </sojourns>
+    <source href="../../../../sources/hsa-provider.xmi#//@sources[id='hsa-2026-11']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2026-11-06-hsa-contribution" name="HSA contribution"
+      date="2026-11-06" amount="125.00">
+    <sojourns start="2026-12-03T19:00:00.000-0500">
+      <stage href="../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reviewed']"/>
+    </sojourns>
+    <source href="../../../../sources/hsa-provider.xmi#//@sources[id='hsa-2026-11']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../ledger.xmi#//@actors[id='hsa-provider']"/>
+    <correspondents href="../../../../income/my-employer/periods/2026/q4/2026-11.xmi#//@entries[id='2026-11-06-gross-pay']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2026-11-20-hsa-contribution" name="HSA contribution"
+      date="2026-11-20" amount="125.00">
+    <sojourns start="2026-12-03T19:00:00.000-0500">
+      <stage href="../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reviewed']"/>
+    </sojourns>
+    <source href="../../../../sources/hsa-provider.xmi#//@sources[id='hsa-2026-11']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../ledger.xmi#//@actors[id='hsa-provider']"/>
+    <correspondents href="../../../../income/my-employer/periods/2026/q4/2026-11.xmi#//@entries[id='2026-11-20-gross-pay']"/>
+  </entries>
+</org.nasdanika.sdk.runtime.models.core.accounting:Statement>

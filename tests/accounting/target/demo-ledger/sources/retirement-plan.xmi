@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<org.nasdanika.sdk.runtime.models.core.accounting:SourceGroup xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:org.nasdanika.sdk.runtime.models.core.accounting="https://runtime.sdk.nasdanika.org/models/core/accounting" id="retirement-plan" name="Retirement plan">
+  <catalog xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Ledger" href="../ledger.xmi#/"/>
+  <sources xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Source" id="401k-2024-q1" name="Retirement (401K) statement 401K-2024-Q1"
+      location="retirement-plan/retirement-401k/401K-2024-Q1.pdf" format="PDF" importedAt="2024-04-02T20:00:00.000-0400"/>
+  <sources xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Source" id="401k-2024-q2" name="Retirement (401K) statement 401K-2024-Q2"
+      location="retirement-plan/retirement-401k/401K-2024-Q2.pdf" format="PDF" importedAt="2024-07-02T20:00:00.000-0400"/>
+  <sources xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Source" id="401k-2024-q3" name="Retirement (401K) statement 401K-2024-Q3"
+      location="retirement-plan/retirement-401k/401K-2024-Q3.pdf" format="PDF" importedAt="2024-10-02T20:00:00.000-0400"/>
+  <sources xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Source" id="401k-2024-q4" name="Retirement (401K) statement 401K-2024-Q4"
+      location="retirement-plan/retirement-401k/401K-2024-Q4.pdf" format="PDF" importedAt="2025-01-02T19:00:00.000-0500"/>
+  <sources xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Source" id="401k-2025-q1" name="Retirement (401K) statement 401K-2025-Q1"
+      location="retirement-plan/retirement-401k/401K-2025-Q1.pdf" format="PDF" importedAt="2025-04-02T20:00:00.000-0400"/>
+  <sources xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Source" id="401k-2025-q2" name="Retirement (401K) statement 401K-2025-Q2"
+      location="retirement-plan/retirement-401k/401K-2025-Q2.pdf" format="PDF" importedAt="2025-07-02T20:00:00.000-0400"/>
+  <sources xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Source" id="401k-2025-q3" name="Retirement (401K) statement 401K-2025-Q3"
+      location="retirement-plan/retirement-401k/401K-2025-Q3.pdf" format="PDF" importedAt="2025-10-02T20:00:00.000-0400"/>
+  <sources xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Source" id="401k-2025-q4" name="Retirement (401K) statement 401K-2025-Q4"
+      location="retirement-plan/retirement-401k/401K-2025-Q4.pdf" format="PDF" importedAt="2026-01-02T19:00:00.000-0500"/>
+  <sources xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Source" id="401k-2026-q1" name="Retirement (401K) statement 401K-2026-Q1"
+      location="retirement-plan/retirement-401k/401K-2026-Q1.pdf" format="PDF" importedAt="2026-04-02T20:00:00.000-0400"/>
+  <sources xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Source" id="401k-2026-q2" name="Retirement (401K) statement 401K-2026-Q2"
+      location="retirement-plan/retirement-401k/401K-2026-Q2.pdf" format="PDF" importedAt="2026-07-02T20:00:00.000-0400"/>
+  <sources xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Source" id="401k-2026-q3" name="Retirement (401K) statement 401K-2026-Q3"
+      location="retirement-plan/retirement-401k/401K-2026-Q3.pdf" format="PDF" importedAt="2026-10-02T20:00:00.000-0400"/>
+  <sources xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Source" id="retirement-plan-download-2026-12-23" name="Retirement plan download 2026-12-23"
+      location="retirement-plan/download-2026-12-23.ofx" format="OFX" importedAt="2026-12-22T19:00:00.000-0500"/>
+</org.nasdanika.sdk.runtime.models.core.accounting:SourceGroup>

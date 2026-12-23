@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<org.nasdanika.sdk.runtime.models.core.accounting:Commodity xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:org.nasdanika.sdk.runtime.models.core="https://runtime.sdk.nasdanika.org/models/core" xmlns:org.nasdanika.sdk.runtime.models.core.accounting="https://runtime.sdk.nasdanika.org/models/core/accounting"
+    id="massage-60" name="Massage credit" code="MASSAGE-60">
+  <catalog xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:CommodityGroup" href="../ledger.xmi#//@commodities[id='memberships']"/>
+  <documentation xsi:type="org.nasdanika.sdk.runtime.models.core:TextDocument" content="A 60-minute massage. The membership buys one a month; unused credits roll over."/>
+  <conversions id="2024-01-01-usd" date="2024-01-01" buy="79.00">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+</org.nasdanika.sdk.runtime.models.core.accounting:Commodity>

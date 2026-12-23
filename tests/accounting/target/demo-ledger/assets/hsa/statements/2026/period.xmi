@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<org.nasdanika.sdk.runtime.models.core.accounting:CompositeAssertion xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:org.nasdanika.sdk.runtime.models.core.accounting="https://runtime.sdk.nasdanika.org/models/core/accounting"
+    xmlns:org.nasdanika.sdk.runtime.models.core.occupancy="https://runtime.sdk.nasdanika.org/models/core/occupancy" id="2026" name="2026" date="2026-12-31">
+  <container xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Account" href="../../account.xmi#/"/>
+  <occupancies>
+    <extents>
+      <dimension xsi:type="org.nasdanika.sdk.runtime.models.core.occupancy:Dimension" href="../../../../ledger.xmi#//@dimensions[id='calendar']"/>
+      <start value="2026-01-01"/>
+    </extents>
+  </occupancies>
+  <sojourns start="2025-12-31T19:00:00.000-0500">
+    <stage href="../../../../ledger.xmi#//@lifecycles[id='period']/@stages[id='open']"/>
+  </sojourns>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Statement" href="2026-01.xmi#/"/>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Statement" href="2026-02.xmi#/"/>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Statement" href="2026-03.xmi#/"/>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Statement" href="2026-04.xmi#/"/>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Statement" href="2026-05.xmi#/"/>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Statement" href="2026-06.xmi#/"/>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Statement" href="2026-07.xmi#/"/>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Statement" href="2026-08.xmi#/"/>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Statement" href="2026-09.xmi#/"/>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Statement" href="2026-10.xmi#/"/>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Statement" href="2026-11.xmi#/"/>
+</org.nasdanika.sdk.runtime.models.core.accounting:CompositeAssertion>

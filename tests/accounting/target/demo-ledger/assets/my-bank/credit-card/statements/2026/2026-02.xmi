@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<org.nasdanika.sdk.runtime.models.core.accounting:Statement xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:org.nasdanika.sdk.runtime.models.core.accounting="https://runtime.sdk.nasdanika.org/models/core/accounting" xmlns:org.nasdanika.sdk.runtime.models.core.role="https://runtime.sdk.nasdanika.org/models/core/role"
+    id="february" name="February" date="2026-02-28" balance="-1153.35"
+    number="CC-2026-02">
+  <container xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:CompositeAssertion" href="period.xmi#/"/>
+  <sojourns start="2026-03-06T19:00:00.000-0500">
+    <stage href="../../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+  </sojourns>
+  <source href="../../../../../sources/my-bank.xmi#//@sources[id='cc-2026-02']"/>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Assertion" id="2026-01-31-opening-balance" name="Opening balance"
+      date="2026-01-31" balance="-2375.74">
+    <sojourns start="2026-03-06T19:00:00.000-0500">
+      <stage href="../../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../../sources/my-bank.xmi#//@sources[id='cc-2026-02']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2026-02-01-costco-gas" name="Costco Gas"
+      date="2026-02-01" amount="-48.55">
+    <sojourns start="2026-03-06T19:00:00.000-0500">
+      <stage href="../../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../../sources/my-bank.xmi#//@sources[id='cc-2026-02']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../../ledger.xmi#//@actors[id='costco-gas']"/>
+    <correspondents href="../../../../../expenses/gas/periods/2026/q1/2026-02.xmi#//@entries[id='2026-02-01-costco-gas']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2026-02-01-the-gym" name="The Gym"
+      date="2026-02-01" amount="-49.00">
+    <sojourns start="2026-03-06T19:00:00.000-0500">
+      <stage href="../../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../../sources/my-bank.xmi#//@sources[id='cc-2026-02']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../../ledger.xmi#//@actors[id='the-gym']"/>
+    <correspondents href="../../../../../expenses/gym-membership/periods/2026/q1/2026-02.xmi#//@entries[id='2026-02-01-the-gym']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2026-02-03-walmart" name="Walmart"
+      date="2026-02-03" amount="-46.52">
+    <sojourns start="2026-03-06T19:00:00.000-0500">
+      <stage href="../../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../../sources/my-bank.xmi#//@sources[id='cc-2026-02']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../../ledger.xmi#//@actors[id='walmart']"/>
+    <correspondents href="../../../../../expenses/groceries/periods/2026/q1/2026-02.xmi#//@entries[id='2026-02-03-walmart']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2026-02-05-massage-studio" name="Massage studio"
+      date="2026-02-05" amount="-79.00">
+    <sojourns start="2026-03-06T19:00:00.000-0500">
+      <stage href="../../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../../sources/my-bank.xmi#//@sources[id='cc-2026-02']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../../ledger.xmi#//@actors[id='massage-studio']"/>
+    <correspondents href="../../../../../expenses/massage-membership/periods/2026/q1/2026-02.xmi#//@entries[id='2026-02-05-massage-studio']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2026-02-06-costco" name="Costco" date="2026-02-06"
+      amount="-125.42">
+    <sojourns start="2026-03-06T19:00:00.000-0500">
+      <stage href="../../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../../sources/my-bank.xmi#//@sources[id='cc-2026-02']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../../ledger.xmi#//@actors[id='costco']"/>
+    <correspondents href="../../../../../expenses/groceries/periods/2026/q1/2026-02.xmi#//@entries[id='2026-02-06-costco']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2026-02-09-costco-gas" name="Costco Gas"
+      date="2026-02-09" amount="-39.25">
+    <sojourns start="2026-03-06T19:00:00.000-0500">
+      <stage href="../../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../../sources/my-bank.xmi#//@sources[id='cc-2026-02']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../../ledger.xmi#//@actors[id='costco-gas']"/>
+    <correspondents href="../../../../../expenses/gas/periods/2026/q1/2026-02.xmi#//@entries[id='2026-02-09-costco-gas']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2026-02-10-walmart" name="Walmart"
+      date="2026-02-10" amount="-83.48">
+    <sojourns start="2026-03-06T19:00:00.000-0500">
+      <stage href="../../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../../sources/my-bank.xmi#//@sources[id='cc-2026-02']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../../ledger.xmi#//@actors[id='walmart']"/>
+    <correspondents href="../../../../../expenses/groceries/periods/2026/q1/2026-02.xmi#//@entries[id='2026-02-10-walmart']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2026-02-12-costco" name="Costco" date="2026-02-12"
+      amount="-150.53">
+    <sojourns start="2026-03-06T19:00:00.000-0500">
+      <stage href="../../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../../sources/my-bank.xmi#//@sources[id='cc-2026-02']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../../ledger.xmi#//@actors[id='costco']"/>
+    <correspondents href="../../../../../expenses/groceries/periods/2026/q1/2026-02.xmi#//@entries[id='2026-02-12-costco']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2026-02-15-credit-card-payment" name="Credit card payment"
+      date="2026-02-15" amount="2375.74">
+    <sojourns start="2026-03-06T19:00:00.000-0500">
+      <stage href="../../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../../sources/my-bank.xmi#//@sources[id='cc-2026-02']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../../ledger.xmi#//@actors[id='my-bank']"/>
+    <correspondents href="../../../checking/statements/2026/2026-02.xmi#//@entries[id='2026-02-15-credit-card-payment']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2026-02-17-walmart" name="Walmart"
+      date="2026-02-17" amount="-45.01">
+    <sojourns start="2026-03-06T19:00:00.000-0500">
+      <stage href="../../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../../sources/my-bank.xmi#//@sources[id='cc-2026-02']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../../ledger.xmi#//@actors[id='walmart']"/>
+    <correspondents href="../../../../../expenses/groceries/periods/2026/q1/2026-02.xmi#//@entries[id='2026-02-17-walmart']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2026-02-17-costco-gas" name="Costco Gas"
+      date="2026-02-17" amount="-43.40">
+    <sojourns start="2026-03-06T19:00:00.000-0500">
+      <stage href="../../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../../sources/my-bank.xmi#//@sources[id='cc-2026-02']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../../ledger.xmi#//@actors[id='costco-gas']"/>
+    <correspondents href="../../../../../expenses/gas/periods/2026/q1/2026-02.xmi#//@entries[id='2026-02-17-costco-gas']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2026-02-20-costco" name="Costco" date="2026-02-20"
+      amount="-146.19">
+    <sojourns start="2026-03-06T19:00:00.000-0500">
+      <stage href="../../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../../sources/my-bank.xmi#//@sources[id='cc-2026-02']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../../ledger.xmi#//@actors[id='costco']"/>
+    <correspondents href="../../../../../expenses/groceries/periods/2026/q1/2026-02.xmi#//@entries[id='2026-02-20-costco']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2026-02-24-walmart" name="Walmart"
+      date="2026-02-24" amount="-65.37">
+    <sojourns start="2026-03-06T19:00:00.000-0500">
+      <stage href="../../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../../sources/my-bank.xmi#//@sources[id='cc-2026-02']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../../ledger.xmi#//@actors[id='walmart']"/>
+    <correspondents href="../../../../../expenses/groceries/periods/2026/q1/2026-02.xmi#//@entries[id='2026-02-24-walmart']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2026-02-26-costco" name="Costco" date="2026-02-26"
+      amount="-184.18">
+    <sojourns start="2026-03-06T19:00:00.000-0500">
+      <stage href="../../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../../sources/my-bank.xmi#//@sources[id='cc-2026-02']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../../ledger.xmi#//@actors[id='costco']"/>
+    <correspondents href="../../../../../expenses/groceries/periods/2026/q1/2026-02.xmi#//@entries[id='2026-02-26-costco']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2026-02-27-costco-gas" name="Costco Gas"
+      date="2026-02-27" amount="-47.45">
+    <sojourns start="2026-03-06T19:00:00.000-0500">
+      <stage href="../../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../../sources/my-bank.xmi#//@sources[id='cc-2026-02']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../../ledger.xmi#//@actors[id='costco-gas']"/>
+    <correspondents href="../../../../../expenses/gas/periods/2026/q1/2026-02.xmi#//@entries[id='2026-02-27-costco-gas']"/>
+  </entries>
+</org.nasdanika.sdk.runtime.models.core.accounting:Statement>

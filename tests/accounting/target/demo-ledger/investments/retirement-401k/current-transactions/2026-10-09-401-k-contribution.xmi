@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<org.nasdanika.sdk.runtime.models.core.accounting:Transaction xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:org.nasdanika.sdk.runtime.models.core.accounting="https://runtime.sdk.nasdanika.org/models/core/accounting" xmlns:org.nasdanika.sdk.runtime.models.core.base="https://runtime.sdk.nasdanika.org/models/core/base"
+    xmlns:org.nasdanika.sdk.runtime.models.core.role="https://runtime.sdk.nasdanika.org/models/core/role" id="2026-10-09-401-k-contribution" name="401(k) contribution"
+    date="2026-10-09">
+  <container xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Account" href="../account.xmi#/"/>
+  <sojourns start="2026-11-06T19:00:00.000-0500">
+    <stage href="../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+  </sojourns>
+  <source href="../../../sources/retirement-plan.xmi#//@sources[id='retirement-plan-download-2026-12-23']"/>
+  <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../ledger.xmi#//@actors[id='retirement-plan']"/>
+  <amountEvaluator xsi:type="org.nasdanika.sdk.runtime.models.core.base:ScriptEvaluator" script="0.06 * -others.find { it.name in ['Gross pay', 'Bonus'] }.effectiveAmount"
+      language="groovy"/>
+  <correspondents href="../../../income/my-employer/periods/2026/q4/2026-10.xmi#//@entries[id='2026-10-09-gross-pay']"/>
+</org.nasdanika.sdk.runtime.models.core.accounting:Transaction>

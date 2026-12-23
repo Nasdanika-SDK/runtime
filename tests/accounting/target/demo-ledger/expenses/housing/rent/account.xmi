@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<org.nasdanika.sdk.runtime.models.core.accounting:Account xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:org.nasdanika.sdk.runtime.models.core.accounting="https://runtime.sdk.nasdanika.org/models/core/accounting" id="rent" name="Rent">
+  <catalog xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Account" href="../account.xmi#/"/>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" href="current-transactions/2026-12-01-rent.xmi#/"/>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:CompositeAssertion" href="periods/2024/period.xmi#/"/>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:CompositeAssertion" href="periods/2025/period.xmi#/"/>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:CompositeAssertion" href="periods/2026/period.xmi#/"/>
+</org.nasdanika.sdk.runtime.models.core.accounting:Account>

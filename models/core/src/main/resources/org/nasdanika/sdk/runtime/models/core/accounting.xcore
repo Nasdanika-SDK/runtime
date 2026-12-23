@@ -1,0 +1,551 @@
+/*
+ * Accounting: ledgers of accounts, and entries in commodities that add up to balances.
+ *
+ * Accounting is a foundational model. Metrics are accounting: time spent at a step, tokens burned,
+ * storage used, errors and retries are amounts booked to the components that spent them. An
+ * evaluation of an AI system is accounting too: retries, tokens in and out, and latency are booked
+ * at the points of a design space where they were measured, such as a large model and a small
+ * one, and the balances at those points are what is compared. An architecture element is a ledger
+ * with roll-ups: its build cost and running cost are the balances of its accounts, and the
+ * balances of its parts roll up to it. Personal finances are the same model at the size of a
+ * household, which is easy to check.
+ *
+ * A ledger contains commodities, accounts and sources. An account contains entries: transactions,
+ * which move amounts, and assertions, which state balances. Composite entries contain entries. A
+ * statement is a composite assertion: it states the closing balance, and contains the opening
+ * balance and the transactions. A year is a composite assertion that contains statements and
+ * states nothing. A composite transaction is one amount made of parts, such as a receipt made of
+ * line items, or a request made of calls.
+ *
+ * The other nano-models do the rest:
+ *   - Occupancy: an entry has a date, and can have occupancies too, for what a date does not say:
+ *     the point of a design space it was measured at, or a date relative to the start of the
+ *     composite entry that contains it, such as P14D. The date wins over the occupancies on the
+ *     calendar.
+ *   - Lifecycle: an entry is staged - scheduled, estimated, imported, reviewed, reconciled - with
+ *     the history of how it got there. Entries at future dates in the scheduled and estimated
+ *     stages are a forecast, and a budget.
+ *   - Role: who answers for an account, such as its owners.
+ *   - Kind: what an account is classified as, such as an asset or a liability.
+ *   - Base: an amount or a balance can be computed by an evaluator, as a cell of a spreadsheet is
+ *     computed by its formula.
+ *
+ * Contained elements are resolving and know their containers, so that a ledger can be kept in many
+ * files: an account in a file of its own, each statement in a file of its own, and so on down to
+ * one file per transaction. A file loaded alone, such as the statement that a leg of a paycheck
+ * is in, names its container, so its entries know their account. A statement is loaded when it is
+ * read.
+ *
+ * References are by id. Every list of contained elements is keyed by id, so a reference in a file
+ * reads @accounts[id='checking'] and not @accounts.0, and survives elements added, removed and
+ * reordered by hand. An id is required, and unique among the elements of its list: EMF resolves a
+ * fragment whose id is missing or shared to the first element that matches, which is the wrong
+ * element and no error. AccountingSupport.identify sets the missing ids, and KeySupport.check
+ * reports the missing and the shared ones.
+ *
+ * Rules:
+ *   - Amounts are signed. Debits are positive and credits are negative, so the legs of a balanced
+ *     transaction add up to zero in each commodity. Assets and expenses have positive balances,
+ *     income and liabilities negative ones. The normal balance of an account says how to show it.
+ *   - An entry is a record. A correction is a new entry, and the old one moves to another stage.
+ *   - A transaction can have one leg. The legs on other accounts can be added later, which is how
+ *     staged reconciliation works.
+ *   - What is booked is the transactions that contain no transactions: the parts of a composite
+ *     transaction are booked, and the composite is what they are checked against.
+ *   - An assertion states the balance at the end of its day. The opening balance of November is
+ *     stated on the 31st of October.
+ */
+@Ecore(nsURI="https://runtime.sdk.nasdanika.org/models/core/accounting", nsPrefix="org.nasdanika.sdk.runtime.models.core.accounting")
+@GenModel(
+    modelDirectory="/org.nasdanika.sdk.runtime.models.core/src-gen",
+    featureDelegation="Dynamic",
+    complianceLevel="25",
+    suppressGenModelAnnotations="false",
+    copyrightFields="false",
+    operationReflection="true",
+    importOrganizing="true"
+)
+package org.nasdanika.sdk.runtime.models.core.accounting
+
+import java.math.BigDecimal
+import java.util.Date
+import org.nasdanika.sdk.runtime.models.core.base.Evaluator
+import org.nasdanika.sdk.runtime.models.core.base.ModelElement
+import org.nasdanika.sdk.runtime.models.core.base.NamedElement
+import org.nasdanika.sdk.runtime.models.core.base.StringIdentity
+import org.nasdanika.sdk.runtime.models.core.kind.Kinded
+import org.nasdanika.sdk.runtime.models.core.lifecycle.Lifecycle
+import org.nasdanika.sdk.runtime.models.core.lifecycle.Stage
+import org.nasdanika.sdk.runtime.models.core.lifecycle.Staged
+import org.nasdanika.sdk.runtime.models.core.occupancy.DimensionCatalog
+import org.nasdanika.sdk.runtime.models.core.occupancy.Occupancy
+import org.nasdanika.sdk.runtime.models.core.occupancy.Situated
+import org.nasdanika.sdk.runtime.models.core.role.AbstractActor
+import org.nasdanika.sdk.runtime.models.core.role.Undergoer
+
+annotation "http://www.eclipse.org/emf/2002/Ecore" as Ecore
+annotation "http://www.eclipse.org/emf/2002/GenModel" as GenModel
+annotation "urn:org.nasdanika" as Nasdanika
+
+/** A day, written as an ISO-8601 date such as 2026-11-30. */
+type LocalDate wraps java.time.LocalDate
+create {
+	if (it === null) null else java.time.LocalDate.parse(it.trim)
+}
+convert {
+	if (it === null) null else it.toString
+}
+
+// --- Ledger ---
+
+/**
+ * The root: one per household, per concern, or per architecture. Its dimensions include the
+ * calendar that dates entries, its lifecycles stage entries, and its actors are the people and
+ * organizations that entries name as counterparties.
+ */
+class Ledger extends DimensionCatalog, CommodityCatalog, AccountCatalog, SourceCatalog, Undergoer {
+
+	/** The commodity balances are reported in, such as US dollars. */
+	refers Commodity currency
+
+	/** The lifecycles of entries. */
+	contains resolving Lifecycle[] lifecycles keys ^id
+
+	/** Counterparties and owners: an employer, a store, a bank, the members of the household. */
+	contains resolving AbstractActor[] actors keys ^id
+
+}
+
+// --- Dates ---
+
+/**
+ * Something that is as of a day: an entry, a conversion. The date is a value, and it is what most
+ * entries need. Occupancies are for the rest: a date relative to the start of the composite entry
+ * that contains this one, a date that is not exactly known, and dimensions other than the
+ * calendar, such as the point of a design space an amount was measured at. The two are combined,
+ * and the date wins over the occupancies on the calendar.
+ */
+interface Dated extends Situated {
+
+	/** The day. If it is set, it wins over the occupancies on the calendar. */
+	LocalDate date
+
+	/**
+	 * The date, or what the occupancies say on the calendar, with a relative date resolved. For a
+	 * composite assertion it is the last day; for an entry with neither, the date of the composite
+	 * transaction it is a part of. Null if there is nothing to go by.
+	 */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.AccountingSupport.getEffectiveDate(this);")
+	op LocalDate getEffectiveDate()
+
+	/**
+	 * The date and the occupancies combined, as an occupancy that is not contained anywhere: the
+	 * current occupancy with its extent on the calendar replaced by the effective date, or an
+	 * occupancy of that date alone. For a composite assertion the extent on the calendar runs from
+	 * its start to its date. Null if there is neither a date nor an occupancy.
+	 */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.AccountingSupport.getEffectiveOccupancy(this);")
+	op Occupancy getEffectiveOccupancy()
+
+}
+
+// --- Commodities ---
+
+/**
+ * Commodities kept together: a ledger, or a group such as currencies or securities.
+ */
+interface CommodityCatalog extends StringIdentity {
+
+	contains resolving AbstractCommodity[] commodities opposite catalog keys ^id
+
+}
+
+/**
+ * What a list of commodities holds: a commodity, a group of them, or a reference to one that is
+ * defined somewhere else, for example in a shared catalog of currencies.
+ */
+abstract class AbstractCommodity extends NamedElement {
+
+	/** The catalog that holds this commodity. A commodity in a file of its own names it there. */
+	container resolving CommodityCatalog catalog opposite commodities
+
+}
+
+/**
+ * Anything countable: currencies, securities, points, miles, credits of a membership, tokens of a
+ * model, retries, milliseconds, page visits.
+ */
+class Commodity extends AbstractCommodity {
+
+	/** ISO 4217 code of a currency, ticker of a security, or a code of one's own. */
+	String code
+
+	/** What amounts are shown with, such as $. */
+	String symbol
+
+	/** Digits after the decimal point: 2 for US dollars, 4 for fractional shares. */
+	int fractionDigits
+
+	/** What a unit is worth in other commodities, where and when. */
+	contains resolving Conversion[] conversions keys ^id
+
+	/**
+	 * The conversion to a target that holds on a date: the latest one at or before the date, or
+	 * the earliest one if there is none before it. Null if there is no conversion to the target.
+	 */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.AccountingSupport.getConversion(this, target, date);")
+	op Conversion getConversion(Commodity target, LocalDate date)
+
+	/**
+	 * A quantity of this commodity in a target commodity, on a date. The quantity itself if the
+	 * target is this commodity, and null if there is no conversion.
+	 */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.AccountingSupport.convert(this, quantity, target, date);")
+	op BigDecimal ^convert(BigDecimal quantity, Commodity target, LocalDate date)
+
+}
+
+/**
+ * Commodities that belong together, such as currencies or the securities of an exchange.
+ */
+class CommodityGroup extends AbstractCommodity, CommodityCatalog {
+
+}
+
+/**
+ * A commodity defined somewhere else.
+ */
+class CommodityReference extends AbstractCommodity {
+
+	refers Commodity target
+
+}
+
+/**
+ * What a unit of a commodity is worth in a target commodity, as of a day: a share of an ETF in US
+ * dollars at the close, a credit of a membership in US dollars, a million tokens of a model in US
+ * dollars. Occupancies say where else it holds, such as on which exchange.
+ */
+class Conversion extends ModelElement, Dated {
+
+	refers Commodity target
+
+	/** What a unit costs in the target. */
+	BigDecimal buy
+
+	/** What a unit fetches in the target. Unset where only one rate is known. */
+	BigDecimal sell
+
+	/** How many units the rates are for, such as a million tokens. One if unset. */
+	BigDecimal per
+
+}
+
+// --- Accounts ---
+
+/**
+ * Accounts kept together: a ledger, or an account with its sub-accounts.
+ */
+interface AccountCatalog extends StringIdentity {
+
+	contains resolving AbstractAccount[] accounts opposite catalog keys ^id
+
+}
+
+/**
+ * What a list of accounts holds: an account, or a reference to one that is in another place of
+ * the hierarchy or in another ledger. A reference rolls up into the catalog that holds it, so an
+ * account can be counted in two views; counting it twice in one is the modeler's call.
+ */
+abstract class AbstractAccount extends NamedElement {
+
+	/** The catalog that holds this account. An account in a file of its own names it there. */
+	container resolving AccountCatalog catalog opposite accounts
+
+}
+
+/** How the balance of an account is shown. */
+enum NormalBalance {
+
+	/** Assets and expenses: a positive balance is shown as it is. */
+	DEBIT
+
+	/** Income, liabilities and equity: a negative balance is shown as a positive one. */
+	CREDIT
+
+}
+
+/**
+ * A node of the account hierarchy. An account can hold balances in several commodities, such as
+ * a brokerage account with cash and shares. Its entries are its current entries and the composite
+ * entries, such as years and statements, that contain the rest. Its occupancies say when it is
+ * open, and its roles who answers for it.
+ */
+class Account extends AbstractAccount, AccountCatalog, EntryContainer, Situated, Undergoer, Kinded {
+
+	/** The commodities the account may hold. Empty means unrestricted. The first is the default. */
+	refers Commodity[] commodities
+
+	/** How the balance is shown. Unset means as the parent account shows it, and debit at the top. */
+	unsettable NormalBalance normalBalance
+
+	/** The ledger the account is in, through its catalogs. */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.AccountingSupport.getLedger(this);")
+	op Ledger getLedger()
+
+	/** The commodity of entries that do not name one: the first commodity of this account or of the one above, or the currency of the ledger. */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.AccountingSupport.getDefaultCommodity(this);")
+	op Commodity getDefaultCommodity()
+
+	/** The normal balance of this account, or of the nearest one above that has one, or debit. */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.AccountingSupport.getEffectiveNormalBalance(this);")
+	op NormalBalance getEffectiveNormalBalance()
+
+	/**
+	 * The balance in a commodity on a date, with the sub-accounts and the accounts referenced from
+	 * here rolled up. Transactions dated after the date are left out; a null date takes all of them.
+	 */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.AccountingSupport.balance(this, commodity, date);")
+	op BigDecimal balance(Commodity commodity, LocalDate date)
+
+}
+
+/**
+ * An account used in another place of the hierarchy, or from another ledger.
+ */
+class AccountReference extends AbstractAccount {
+
+	refers Account target
+
+}
+
+// --- Sources ---
+
+/**
+ * Sources kept together: a ledger, or a group such as the downloads of one institution.
+ */
+interface SourceCatalog extends StringIdentity {
+
+	contains resolving AbstractSource[] sources opposite catalog keys ^id
+
+}
+
+/**
+ * What a list of sources holds: a source, a group of them, or a reference to one.
+ */
+abstract class AbstractSource extends NamedElement {
+
+	/** The catalog that holds this source. A source in a file of its own names it there. */
+	container resolving SourceCatalog catalog opposite sources
+
+}
+
+/**
+ * Where entries came from: a statement file, a download from an institution, manual entry. For
+ * staged reconciliation and for audit.
+ */
+class Source extends AbstractSource {
+
+	/** Where the artifact is, such as the URI of a QFX, OFX or CSV file, or of an endpoint. */
+	String location
+
+	/** The format of the artifact, such as QFX, OFX, CSV or manual. */
+	String format
+
+	Date importedAt
+
+}
+
+class SourceGroup extends AbstractSource, SourceCatalog {
+
+}
+
+class SourceReference extends AbstractSource {
+
+	refers Source target
+
+}
+
+// --- Entries ---
+
+/**
+ * Something that contains entries: an account, and a composite entry.
+ */
+interface EntryContainer extends StringIdentity {
+
+	contains resolving Entry[] entries opposite ^container keys ^id
+
+	/** The entries in this container and in the composite entries among them, at any depth, by date, the composite entries included. */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.AccountingSupport.getAllEntries(this);")
+	op Entry[] getAllEntries()
+
+}
+
+/**
+ * A record in an account: an assertion, a statement of fact about the account at a date, or a
+ * transaction, a movement. A transaction can also be an assertion.
+ *
+ * The stage is a sojourn in a stage of a lifecycle, such as scheduled, estimated, imported,
+ * reviewed or reconciled, with the history of how the entry got there.
+ */
+abstract class Entry extends NamedElement, Dated, Staged {
+
+	/** The account or the composite entry that contains this one. An entry in a file of its own names it there. */
+	container resolving EntryContainer ^container opposite entries
+
+	/** Which import, statement or observation produced this entry. */
+	refers Source source
+
+	/** The commodity. Unset means the default commodity of the account. */
+	refers Commodity commodity
+
+	/** Who is on the other side: a store, an employer, a bank. */
+	refers AbstractActor counterparty
+
+	/** The account of the entry, through the composite entries that contain it. */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.AccountingSupport.getAccount(this);")
+	op Account getAccount()
+
+	/** The current stage, or the first of them if the entry is in several lifecycles. Null before the first sojourn. */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.AccountingSupport.getStage(this);")
+	op Stage getStage()
+
+	/** The commodity, or the default commodity of the account. */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.AccountingSupport.getEffectiveCommodity(this);")
+	op Commodity getEffectiveCommodity()
+
+}
+
+/**
+ * A statement of fact about the account: its balance at the end of a day, such as the balance on
+ * a statement.
+ */
+class Assertion extends Entry {
+
+	/** The balance as a value. */
+	BigDecimal balance
+
+	/**
+	 * The balance as a formula. If it is set, it is what counts, and it can compute the balance
+	 * from the value, which it sees as balance. It also sees the assertion as entry, its account as
+	 * account, the ledger as ledger, and the effective date as date.
+	 */
+	contains Evaluator balanceEvaluator
+
+	/** The balance: what the evaluator computes, or the value, rounded to the digits of the commodity. */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.AccountingSupport.getEffectiveBalance(this);")
+	op BigDecimal getEffectiveBalance()
+
+}
+
+/**
+ * A movement on the account, with the legs on other accounts that it corresponds to, where they
+ * are known. A paycheck is one leg on the employer's income account, with legs for taxes,
+ * retirement contributions, and the deposits to checking and savings.
+ */
+class Transaction extends Entry {
+
+	/** The amount as a value. Positive is a debit, negative a credit. */
+	BigDecimal amount
+
+	/**
+	 * The amount as a formula. If it is set, it is what counts, and it can compute the amount from
+	 * the value, which it sees as amount. It also sees the transaction as entry, its account as
+	 * account, the ledger as ledger, the effective date as date, and the other legs as others, so
+	 * a leg can be a share of another one, or what balances them.
+	 */
+	contains Evaluator amountEvaluator
+
+	/**
+	 * The other legs of the movement. Symmetric by convention, since a reference cannot be its own
+	 * opposite: link legs with AccountingSupport.correspond, which sets both sides. A leg reached
+	 * from either side is a leg.
+	 */
+	refers Transaction[] correspondents
+
+	/**
+	 * The amount: what the evaluator computes, or the value, rounded to the digits of the
+	 * commodity. For a composite transaction with neither, the sum of its parts.
+	 */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.AccountingSupport.getEffectiveAmount(this);")
+	op BigDecimal getEffectiveAmount()
+
+	/** All legs of the movement: this one and those it corresponds to, directly or through other legs. */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.AccountingSupport.getLegs(this);")
+	op Transaction[] getLegs()
+
+}
+
+/**
+ * A transaction that is also an assertion: both the movement and the resulting balance are known
+ * facts, such as a line of a statement with the running balance.
+ */
+class TransactionAssertion extends Transaction, Assertion {
+
+}
+
+/**
+ * An assertion that contains entries: a period. A statement states the closing balance, and
+ * contains the opening balance, as an assertion dated the day before its first day, and the
+ * transactions; it reconciles if they add up. A year contains statements or months and states
+ * nothing. A forecast or a budget contains entries at future dates.
+ *
+ * Its date is its last day. Its first day is the day after the opening balance, or the start of
+ * its occupancy on the calendar, or the earliest of its entries.
+ */
+class CompositeAssertion extends Assertion, EntryContainer {
+
+	/** The opening balance: the earliest of the assertions among the entries that are neither composite nor transactions. Null if there is none. */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.AccountingSupport.getOpening(this);")
+	op Assertion getOpening()
+
+	/** The first day. */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.AccountingSupport.getStart(this);")
+	op LocalDate getStart()
+
+	/**
+	 * The closing balance less the opening balance and the booked transactions in it, in the
+	 * commodity of the opening balance: zero for a period that reconciles. Null if there is no
+	 * closing or no opening balance.
+	 */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.AccountingSupport.getDiscrepancy(this);")
+	op BigDecimal getDiscrepancy()
+
+}
+
+/**
+ * A period as an institution reports it: a bank statement, a quarterly report of a retirement
+ * plan. Its source is the file it came from.
+ */
+class Statement extends CompositeAssertion {
+
+	/** The number the institution gives the statement. */
+	String number
+
+}
+
+/**
+ * A transaction made of parts: a receipt made of line items, a request made of calls, a run of an
+ * evaluation made of retries. The parts are booked, and the composite is not. Its amount, if it
+ * has one, is what the parts are checked against; without one, its amount is their sum. A part
+ * without a date is as of the date of the composite.
+ */
+class CompositeTransaction extends Transaction, EntryContainer {
+
+	/**
+	 * The amount less the sum of the parts in its commodity: zero if they add up. Null if the
+	 * composite has no amount of its own, or no parts.
+	 */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.AccountingSupport.getDiscrepancy(this);")
+	op BigDecimal getDiscrepancy()
+
+}
+
+// TODO:
+//   - Work with accounts: "Paint the house" is work with accounts for materials and labor.
+//   - Gradations of estimates - pessimistic, most likely, optimistic - as a scenario that amount
+//     evaluators see, one entry per bill; and amounts as distributions, computed by running
+//     evaluators many times with seeded random draws (Monte Carlo).
+//   - Recomputing evaluated amounts when what they read changes, as a spreadsheet does.
+//   - The occupancy of an entry as a specialization of the occupancy of its account, by the
+//     algebra of the occupancy model.

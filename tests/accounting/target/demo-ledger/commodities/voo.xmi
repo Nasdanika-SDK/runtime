@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<org.nasdanika.sdk.runtime.models.core.accounting:Commodity xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:org.nasdanika.sdk.runtime.models.core.accounting="https://runtime.sdk.nasdanika.org/models/core/accounting" id="voo" name="S&amp;P 500 ETF" code="VOO" fractionDigits="4">
+  <catalog xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:CommodityGroup" href="../ledger.xmi#//@commodities[id='securities']"/>
+  <conversions id="2023-12-31-usd" date="2023-12-31" buy="436.80" sell="436.78">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2024-01-31-usd" date="2024-01-31" buy="446.70" sell="446.68">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2024-02-29-usd" date="2024-02-29" buy="467.99" sell="467.97">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2024-03-31-usd" date="2024-03-31" buy="497.47" sell="497.45">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2024-04-30-usd" date="2024-04-30" buy="505.09" sell="505.07">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2024-05-31-usd" date="2024-05-31" buy="513.65" sell="513.63">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2024-06-30-usd" date="2024-06-30" buy="515.19" sell="515.17">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2024-07-31-usd" date="2024-07-31" buy="541.56" sell="541.54">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2024-08-31-usd" date="2024-08-31" buy="552.41" sell="552.39">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2024-09-30-usd" date="2024-09-30" buy="542.44" sell="542.42">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2024-10-31-usd" date="2024-10-31" buy="557.99" sell="557.97">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2024-11-30-usd" date="2024-11-30" buy="569.83" sell="569.81">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2024-12-31-usd" date="2024-12-31" buy="541.09" sell="541.07">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2025-01-31-usd" date="2025-01-31" buy="532.64" sell="532.62">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2025-02-28-usd" date="2025-02-28" buy="562.90" sell="562.88">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2025-03-31-usd" date="2025-03-31" buy="578.37" sell="578.35">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2025-04-30-usd" date="2025-04-30" buy="553.50" sell="553.48">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2025-05-31-usd" date="2025-05-31" buy="598.31" sell="598.29">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2025-06-30-usd" date="2025-06-30" buy="653.05" sell="653.03">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2025-07-31-usd" date="2025-07-31" buy="651.56" sell="651.54">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2025-08-31-usd" date="2025-08-31" buy="653.26" sell="653.24">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2025-09-30-usd" date="2025-09-30" buy="628.73" sell="628.71">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2025-10-31-usd" date="2025-10-31" buy="618.83" sell="618.81">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2025-11-30-usd" date="2025-11-30" buy="682.21" sell="682.19">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2025-12-31-usd" date="2025-12-31" buy="704.38" sell="704.36">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2026-01-31-usd" date="2026-01-31" buy="651.85" sell="651.83">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2026-02-28-usd" date="2026-02-28" buy="644.50" sell="644.48">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2026-03-31-usd" date="2026-03-31" buy="660.50" sell="660.48">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2026-04-30-usd" date="2026-04-30" buy="638.32" sell="638.30">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2026-05-31-usd" date="2026-05-31" buy="639.02" sell="639.00">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2026-06-30-usd" date="2026-06-30" buy="636.27" sell="636.25">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2026-07-31-usd" date="2026-07-31" buy="606.42" sell="606.40">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2026-08-31-usd" date="2026-08-31" buy="644.42" sell="644.40">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2026-09-30-usd" date="2026-09-30" buy="639.21" sell="639.19">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2026-10-31-usd" date="2026-10-31" buy="674.88" sell="674.86">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2026-11-30-usd" date="2026-11-30" buy="679.48" sell="679.46">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+  <conversions id="2026-12-22-usd" date="2026-12-22" buy="689.68" sell="689.66">
+    <target href="../ledger.xmi#//@commodities[id='currencies']/@commodities[id='usd']"/>
+  </conversions>
+</org.nasdanika.sdk.runtime.models.core.accounting:Commodity>

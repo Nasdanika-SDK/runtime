@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<org.nasdanika.sdk.runtime.models.core.accounting:Transaction xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:org.nasdanika.sdk.runtime.models.core.accounting="https://runtime.sdk.nasdanika.org/models/core/accounting" xmlns:org.nasdanika.sdk.runtime.models.core.role="https://runtime.sdk.nasdanika.org/models/core/role"
+    id="2026-12-18-costco" name="Costco" date="2026-12-18" amount="-328.01">
+  <container xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Account" href="../account.xmi#/"/>
+  <sojourns start="2026-12-19T19:00:00.000-0500">
+    <stage href="../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='imported']"/>
+  </sojourns>
+  <source href="../../../../sources/my-bank.xmi#//@sources[id='my-bank-download-2026-12-23']"/>
+  <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../ledger.xmi#//@actors[id='costco']"/>
+  <correspondents href="../../../../expenses/groceries/current-transactions/2026-12-18-costco.xmi#/"/>
+</org.nasdanika.sdk.runtime.models.core.accounting:Transaction>

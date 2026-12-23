@@ -70,7 +70,7 @@ public interface RoleAssignment extends Situated {
 	 * <!-- end-model-doc -->
 	 * @return the value of the '<em>Actors</em>' containment reference list.
 	 * @see org.nasdanika.sdk.runtime.models.core.role.RolePackage#getRoleAssignment_Actors()
-	 * @model containment="true"
+	 * @model containment="true" resolveProxies="true"
 	 * @generated
 	 */
 	EList<AbstractActor> getActors();

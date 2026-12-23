@@ -2,9 +2,6 @@
  */
 package org.nasdanika.sdk.runtime.models.core.base.impl;
 
-import java.time.Duration;
-import java.time.Instant;
-
 import java.util.Map;
 
 import org.eclipse.emf.ecore.EClass;
@@ -84,10 +81,6 @@ public class BaseFactoryImpl extends EFactoryImpl implements BaseFactory {
 	@Override
 	public Object createFromString(EDataType eDataType, String initialValue) {
 		switch (eDataType.getClassifierID()) {
-			case BasePackage.INSTANT:
-				return createInstantFromString(eDataType, initialValue);
-			case BasePackage.DURATION:
-				return createDurationFromString(eDataType, initialValue);
 			case BasePackage.CLASS:
 				return createClassFromString(eDataType, initialValue);
 			case BasePackage.MAP:
@@ -107,10 +100,6 @@ public class BaseFactoryImpl extends EFactoryImpl implements BaseFactory {
 	@Override
 	public String convertToString(EDataType eDataType, Object instanceValue) {
 		switch (eDataType.getClassifierID()) {
-			case BasePackage.INSTANT:
-				return convertInstantToString(eDataType, instanceValue);
-			case BasePackage.DURATION:
-				return convertDurationToString(eDataType, instanceValue);
 			case BasePackage.CLASS:
 				return convertClassToString(eDataType, instanceValue);
 			case BasePackage.MAP:
@@ -210,42 +199,6 @@ public class BaseFactoryImpl extends EFactoryImpl implements BaseFactory {
 	public GroovyEvaluator createGroovyEvaluator() {
 		GroovyEvaluatorImpl groovyEvaluator = new GroovyEvaluatorImpl();
 		return groovyEvaluator;
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public Instant createInstantFromString(EDataType eDataType, String initialValue) {
-		return (Instant)super.createFromString(eDataType, initialValue);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public String convertInstantToString(EDataType eDataType, Object instanceValue) {
-		return super.convertToString(eDataType, instanceValue);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public Duration createDurationFromString(EDataType eDataType, String initialValue) {
-		return (Duration)super.createFromString(eDataType, initialValue);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public String convertDurationToString(EDataType eDataType, Object instanceValue) {
-		return super.convertToString(eDataType, instanceValue);
 	}
 
 	/**

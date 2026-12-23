@@ -45,7 +45,7 @@ public interface Role extends NamedElement, Situated {
 	 * <!-- end-model-doc -->
 	 * @return the value of the '<em>Assignments</em>' containment reference list.
 	 * @see org.nasdanika.sdk.runtime.models.core.role.RolePackage#getRole_Assignments()
-	 * @model containment="true"
+	 * @model containment="true" resolveProxies="true"
 	 * @generated
 	 */
 	EList<RoleAssignment> getAssignments();

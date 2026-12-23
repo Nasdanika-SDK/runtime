@@ -7,6 +7,14 @@ import org.eclipse.emf.ecore.EPackage;
 
 import org.eclipse.emf.ecore.util.Switch;
 
+import org.nasdanika.sdk.runtime.models.core.base.Documented;
+import org.nasdanika.sdk.runtime.models.core.base.Marked;
+import org.nasdanika.sdk.runtime.models.core.base.ModelElement;
+import org.nasdanika.sdk.runtime.models.core.base.Named;
+import org.nasdanika.sdk.runtime.models.core.base.NamedElement;
+import org.nasdanika.sdk.runtime.models.core.base.Referrable;
+import org.nasdanika.sdk.runtime.models.core.base.StringIdentity;
+
 import org.nasdanika.sdk.runtime.models.core.iam.AccessControlled;
 
 import org.nasdanika.sdk.runtime.models.core.lifecycle.*;
@@ -73,24 +81,45 @@ public class LifecycleSwitch<T> extends Switch<T> {
 			case LifecyclePackage.LIFECYCLE: {
 				Lifecycle lifecycle = (Lifecycle)theEObject;
 				T result = caseLifecycle(lifecycle);
+				if (result == null) result = caseNamedElement(lifecycle);
 				if (result == null) result = caseSealedElement(lifecycle);
+				if (result == null) result = caseModelElement(lifecycle);
+				if (result == null) result = caseNamed(lifecycle);
 				if (result == null) result = caseAccessControlled(lifecycle);
+				if (result == null) result = caseStringIdentity(lifecycle);
+				if (result == null) result = caseDocumented(lifecycle);
+				if (result == null) result = caseMarked(lifecycle);
+				if (result == null) result = caseReferrable(lifecycle);
 				if (result == null) result = defaultCase(theEObject);
 				return result;
 			}
 			case LifecyclePackage.STAGE: {
 				Stage stage = (Stage)theEObject;
 				T result = caseStage(stage);
+				if (result == null) result = caseNamedElement(stage);
 				if (result == null) result = caseSealedElement(stage);
+				if (result == null) result = caseModelElement(stage);
+				if (result == null) result = caseNamed(stage);
 				if (result == null) result = caseAccessControlled(stage);
+				if (result == null) result = caseStringIdentity(stage);
+				if (result == null) result = caseDocumented(stage);
+				if (result == null) result = caseMarked(stage);
+				if (result == null) result = caseReferrable(stage);
 				if (result == null) result = defaultCase(theEObject);
 				return result;
 			}
 			case LifecyclePackage.TRANSITION: {
 				Transition transition = (Transition)theEObject;
 				T result = caseTransition(transition);
+				if (result == null) result = caseNamedElement(transition);
 				if (result == null) result = caseSealedElement(transition);
+				if (result == null) result = caseModelElement(transition);
+				if (result == null) result = caseNamed(transition);
 				if (result == null) result = caseAccessControlled(transition);
+				if (result == null) result = caseStringIdentity(transition);
+				if (result == null) result = caseDocumented(transition);
+				if (result == null) result = caseMarked(transition);
+				if (result == null) result = caseReferrable(transition);
 				if (result == null) result = defaultCase(theEObject);
 				return result;
 			}
@@ -186,6 +215,111 @@ public class LifecycleSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseStaged(Staged object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Referrable</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Referrable</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseReferrable(Referrable object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>String Identity</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>String Identity</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseStringIdentity(StringIdentity object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Documented</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Documented</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseDocumented(Documented object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Marked</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Marked</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseMarked(Marked object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Model Element</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Model Element</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseModelElement(ModelElement object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Named</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Named</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseNamed(Named object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Named Element</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Named Element</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseNamedElement(NamedElement object) {
 		return null;
 	}
 

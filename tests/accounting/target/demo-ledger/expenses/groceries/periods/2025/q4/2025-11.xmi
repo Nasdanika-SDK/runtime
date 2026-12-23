@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<org.nasdanika.sdk.runtime.models.core.accounting:CompositeAssertion xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:org.nasdanika.sdk.runtime.models.core.accounting="https://runtime.sdk.nasdanika.org/models/core/accounting"
+    xmlns:org.nasdanika.sdk.runtime.models.core.occupancy="https://runtime.sdk.nasdanika.org/models/core/occupancy" xmlns:org.nasdanika.sdk.runtime.models.core.role="https://runtime.sdk.nasdanika.org/models/core/role"
+    id="november" name="November" date="2025-11-30">
+  <container xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:CompositeAssertion" href="period.xmi#/"/>
+  <occupancies>
+    <extents>
+      <dimension xsi:type="org.nasdanika.sdk.runtime.models.core.occupancy:Dimension" href="../../../../../ledger.xmi#//@dimensions[id='calendar']"/>
+      <start value="2025-11-01"/>
+    </extents>
+  </occupancies>
+  <sojourns start="2025-12-06T19:00:00.000-0500">
+    <stage href="../../../../../ledger.xmi#//@lifecycles[id='period']/@stages[id='closed']"/>
+  </sojourns>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2025-11-04-walmart" name="Walmart"
+      date="2025-11-04" amount="22.70">
+    <sojourns start="2025-12-06T19:00:00.000-0500">
+      <stage href="../../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../../sources/my-bank.xmi#//@sources[id='cc-2025-11']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../../ledger.xmi#//@actors[id='walmart']"/>
+    <correspondents href="../../../../../assets/my-bank/credit-card/statements/2025/2025-11.xmi#//@entries[id='2025-11-04-walmart']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2025-11-08-costco" name="Costco" date="2025-11-08"
+      amount="150.41">
+    <sojourns start="2025-12-06T19:00:00.000-0500">
+      <stage href="../../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../../sources/my-bank.xmi#//@sources[id='cc-2025-11']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../../ledger.xmi#//@actors[id='costco']"/>
+    <correspondents href="../../../../../assets/my-bank/credit-card/statements/2025/2025-11.xmi#//@entries[id='2025-11-08-costco']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2025-11-14-costco" name="Costco" date="2025-11-14"
+      amount="237.46">
+    <sojourns start="2025-12-06T19:00:00.000-0500">
+      <stage href="../../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../../sources/my-bank.xmi#//@sources[id='cc-2025-11']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../../ledger.xmi#//@actors[id='costco']"/>
+    <correspondents href="../../../../../assets/my-bank/credit-card/statements/2025/2025-11.xmi#//@entries[id='2025-11-14-costco']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2025-11-18-walmart" name="Walmart"
+      date="2025-11-18" amount="87.18">
+    <sojourns start="2025-12-06T19:00:00.000-0500">
+      <stage href="../../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../../sources/my-bank.xmi#//@sources[id='cc-2025-11']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../../ledger.xmi#//@actors[id='walmart']"/>
+    <correspondents href="../../../../../assets/my-bank/credit-card/statements/2025/2025-11.xmi#//@entries[id='2025-11-18-walmart']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2025-11-20-costco" name="Costco" date="2025-11-20"
+      amount="132.31">
+    <sojourns start="2025-12-06T19:00:00.000-0500">
+      <stage href="../../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../../sources/my-bank.xmi#//@sources[id='cc-2025-11']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../../ledger.xmi#//@actors[id='costco']"/>
+    <correspondents href="../../../../../assets/my-bank/credit-card/statements/2025/2025-11.xmi#//@entries[id='2025-11-20-costco']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2025-11-25-walmart" name="Walmart"
+      date="2025-11-25" amount="96.10">
+    <sojourns start="2025-12-06T19:00:00.000-0500">
+      <stage href="../../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../../sources/my-bank.xmi#//@sources[id='cc-2025-11']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../../ledger.xmi#//@actors[id='walmart']"/>
+    <correspondents href="../../../../../assets/my-bank/credit-card/statements/2025/2025-11.xmi#//@entries[id='2025-11-25-walmart']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2025-11-29-costco" name="Costco" date="2025-11-29"
+      amount="215.70">
+    <sojourns start="2025-12-06T19:00:00.000-0500">
+      <stage href="../../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../../sources/my-bank.xmi#//@sources[id='cc-2025-11']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../../ledger.xmi#//@actors[id='costco']"/>
+    <correspondents href="../../../../../assets/my-bank/credit-card/statements/2025/2025-11.xmi#//@entries[id='2025-11-29-costco']"/>
+  </entries>
+</org.nasdanika.sdk.runtime.models.core.accounting:CompositeAssertion>

@@ -9,6 +9,7 @@ import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
 public class RoleEPackageProvider {
 
 	public static EPackage provider() {
+		CoreKeys.install(); // Keys that Xcore does not generate
 		return RolePackage.eINSTANCE;
 	}
 

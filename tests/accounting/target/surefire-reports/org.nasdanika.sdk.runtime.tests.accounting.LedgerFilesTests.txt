@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: org.nasdanika.sdk.runtime.tests.accounting.LedgerFilesTests
+-------------------------------------------------------------------------------
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.747 s -- in org.nasdanika.sdk.runtime.tests.accounting.LedgerFilesTests

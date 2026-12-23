@@ -1,0 +1,40 @@
+╔ Household ════════════════════════════════════╗┌ Household: Assets/My Bank/Checking/Forecast ────────────────────────────────────────────┐
+║ - Household                                   ║│ Assets / My Bank / Checking / Forecast                                                  │
+║ ├─+ Income                                    ║│   What checking expects until the end of March 2027: paychecks as the last one and the  │
+║ ├─+ Investments                               ║│   rent are scheduled; card payments as the average of the last six, and utilities as a  │
+║ ├─- Assets                                    ║│   year ago, are estimated.                                                              │
+║ │ ├─- My Bank                                 ║│   - 2026-12-24 to 2027-03-31                                                            │
+║ │ │ ├─- Checking                              ║│   - Stage: Open since 2026-12-23                                                        │
+║ │ │ │ ├─+ 2024                                ║│   Entries                                                                               │
+║ │ │ │ ├─+ 2025                                ║│     Date        Entry                  Counterparty         Amount       Stage          │
+║ │ │ │ ├─+ 2026                                ║│     ----------- ---------------------- ---------------- ---------------- -------------- │
+║ │ │ │ ├─+ Forecast                            ║│     2027-01-01  Direct deposit         My Employer       $2,900.44       Scheduled      │
+║ │ │ │ ├─  2026-12-01 Rent                     ║│     2027-01-01  Rent                   Landlord         -$2,575.00       Scheduled      │
+║ │ │ │ ├─  2026-12-04 Direct deposit           ║│     2027-01-15  Direct deposit         My Employer       $2,900.44       Scheduled      │
+║ │ │ │ ├─  2026-12-15 Credit card payment      ║│     2027-01-15  Credit card payment    My Bank          -$2,199.58       Estimated      │
+║ │ │ │ ├─  2026-12-18 Direct deposit           ║│     2027-01-18  City Power             City Power         -$171.65       Estimated      │
+║ │ │ │ ├─  2026-12-18 City Power               ║│     2027-01-22  City Water             City Water          -$28.50       Estimated      │
+║ │ │ │ └─  2026-12-22 City Water               ║│     2027-01-29  Direct deposit         My Employer       $2,900.44       Scheduled      │
+║ │ │ ├─+ Savings                               ║│     2027-02-01  Rent                   Landlord         -$2,575.00       Scheduled      │
+║ │ │ └─+ Credit card                           ║│     2027-02-12  Direct deposit         My Employer       $2,900.44       Scheduled      │
+║ │ └─+ HSA                                     ║│     2027-02-15  Credit card payment    My Bank          -$2,199.58       Estimated      │
+║ ├─+ Expenses                                  ║│     2027-02-18  City Power             City Power         -$149.19       Estimated      │
+║ ├─+ Equity                                    ║│     2027-02-22  City Water             City Water          -$38.80       Estimated      │
+║ └─+ Commodities                               ║│     2027-02-26  Direct deposit         My Employer       $2,900.44       Scheduled      │
+║                                               ║│     2027-03-01  Rent                   Landlord         -$2,575.00       Scheduled      │
+║                                               ║│     2027-03-12  Direct deposit         My Employer       $2,900.44       Scheduled      │
+║                                               ║│     2027-03-15  Credit card payment    My Bank          -$2,199.58       Estimated      │
+║                                               ║│     2027-03-18  City Power             City Power         -$132.38       Estimated      │
+║                                               ║│     2027-03-22  City Water             City Water          -$37.12       Estimated      │
+║                                               ║│     2027-03-26  Direct deposit         My Employer       $2,900.44       Scheduled      │
+║                                               ║│                                                                                         │
+║                                               ║│                                                                                         │
+║                                               ║│                                                                                         │
+║                                               ║│                                                                                         │
+║                                               ║│                                                                                         │
+║                                               ║│                                                                                         │
+║                                               ║│                                                                                         │
+║                                               ║│                                                                                         │
+╚═══════════════════════════════════════════════╝└─────────────────────────────────────────────────────────────────────────────────────────┘
+ F1 or h for the keys                                                                                                                       
+1Help         2             3View         4Edit         5             6             7             8             9             10Quit        

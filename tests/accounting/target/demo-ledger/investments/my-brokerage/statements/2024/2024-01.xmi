@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<org.nasdanika.sdk.runtime.models.core.accounting:Statement xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:org.nasdanika.sdk.runtime.models.core="https://runtime.sdk.nasdanika.org/models/core" xmlns:org.nasdanika.sdk.runtime.models.core.accounting="https://runtime.sdk.nasdanika.org/models/core/accounting"
+    xmlns:org.nasdanika.sdk.runtime.models.core.role="https://runtime.sdk.nasdanika.org/models/core/role" id="january" name="January" date="2024-01-31" balance="650.08"
+    number="BRK-2024-01">
+  <container xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:CompositeAssertion" href="period.xmi#/"/>
+  <sojourns start="2024-02-06T19:00:00.000-0500">
+    <stage href="../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+  </sojourns>
+  <source href="../../../../sources/my-brokerage.xmi#//@sources[id='brk-2024-01']"/>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Assertion" id="2023-12-31-opening-balance" name="Opening balance"
+      date="2023-12-31" balance="0">
+    <sojourns start="2024-02-06T19:00:00.000-0500">
+      <stage href="../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../sources/my-brokerage.xmi#//@sources[id='brk-2024-01']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2024-01-01-opening-balance" name="Opening balance"
+      date="2024-01-01" amount="650.00">
+    <sojourns start="2024-02-06T19:00:00.000-0500">
+      <stage href="../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../sources/my-brokerage.xmi#//@sources[id='brk-2024-01']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../ledger.xmi#//@actors[id='me']"/>
+    <correspondents href="../../../../equity/opening-balances/periods/2024/q1/2024-01.xmi#//@entries[id='2024-01-01-opening-balance-4']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2024-01-01-opening-balance-2" name="Opening balance"
+      date="2024-01-01" amount="21.0000">
+    <sojourns start="2024-02-06T19:00:00.000-0500">
+      <stage href="../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../sources/my-brokerage.xmi#//@sources[id='brk-2024-01']"/>
+    <commodity href="../../../../commodities/voo.xmi#/"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../ledger.xmi#//@actors[id='me']"/>
+    <correspondents href="../../../../equity/opening-balances/periods/2024/q1/2024-01.xmi#//@entries[id='2024-01-01-opening-voo']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2024-01-01-opening-balance-3" name="Opening balance"
+      date="2024-01-01" amount="7.0000">
+    <sojourns start="2024-02-06T19:00:00.000-0500">
+      <stage href="../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../sources/my-brokerage.xmi#//@sources[id='brk-2024-01']"/>
+    <commodity href="../../../../commodities/cost.xmi#/"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../ledger.xmi#//@actors[id='me']"/>
+    <correspondents href="../../../../equity/opening-balances/periods/2024/q1/2024-01.xmi#//@entries[id='2024-01-01-opening-cost']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2024-01-10-transfer-from-savings" name="Transfer from savings"
+      date="2024-01-10" amount="6000.00">
+    <sojourns start="2024-02-06T19:00:00.000-0500">
+      <stage href="../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../sources/my-brokerage.xmi#//@sources[id='brk-2024-01']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../ledger.xmi#//@actors[id='my-brokerage']"/>
+    <correspondents href="../../../../assets/my-bank/savings/statements/2024/2024-01.xmi#//@entries[id='2024-01-10-transfer-from-savings']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2024-01-12-buy-voo" name="Buy VOO"
+      date="2024-01-12" amount="-3599.97">
+    <sojourns start="2024-02-06T19:00:00.000-0500">
+      <stage href="../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../sources/my-brokerage.xmi#//@sources[id='brk-2024-01']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../ledger.xmi#//@actors[id='my-brokerage']"/>
+    <correspondents href="#//@entries[id='2024-01-12-buy-voo-2']"/>
+    <correspondents href="../../../../equity/trading/periods/2024/q1/2024-01.xmi#//@entries[id='2024-01-12-buy-voo']"/>
+    <correspondents href="../../../../equity/trading/periods/2024/q1/2024-01.xmi#//@entries[id='2024-01-12-buy-voo-2']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2024-01-12-buy-voo-2" name="Buy VOO"
+      date="2024-01-12" amount="8.2918" correspondents="//@entries[id='2024-01-12-buy-voo']">
+    <documentation xsi:type="org.nasdanika.sdk.runtime.models.core:TextDocument" content="8.2918 shares at $434.16"/>
+    <sojourns start="2024-02-06T19:00:00.000-0500">
+      <stage href="../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../sources/my-brokerage.xmi#//@sources[id='brk-2024-01']"/>
+    <commodity href="../../../../commodities/voo.xmi#/"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../ledger.xmi#//@actors[id='my-brokerage']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2024-01-12-buy-cost" name="Buy COST"
+      date="2024-01-12" amount="-2399.95">
+    <sojourns start="2024-02-06T19:00:00.000-0500">
+      <stage href="../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../sources/my-brokerage.xmi#//@sources[id='brk-2024-01']"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../ledger.xmi#//@actors[id='my-brokerage']"/>
+    <correspondents href="#//@entries[id='2024-01-12-buy-cost-2']"/>
+    <correspondents href="../../../../equity/trading/periods/2024/q1/2024-01.xmi#//@entries[id='2024-01-12-buy-cost']"/>
+    <correspondents href="../../../../equity/trading/periods/2024/q1/2024-01.xmi#//@entries[id='2024-01-12-buy-cost-2']"/>
+  </entries>
+  <entries xsi:type="org.nasdanika.sdk.runtime.models.core.accounting:Transaction" id="2024-01-12-buy-cost-2" name="Buy COST"
+      date="2024-01-12" amount="3.6064" correspondents="//@entries[id='2024-01-12-buy-cost']">
+    <documentation xsi:type="org.nasdanika.sdk.runtime.models.core:TextDocument" content="3.6064 shares at $665.47"/>
+    <sojourns start="2024-02-06T19:00:00.000-0500">
+      <stage href="../../../../ledger.xmi#//@lifecycles[id='entry']/@stages[id='reconciled']"/>
+    </sojourns>
+    <source href="../../../../sources/my-brokerage.xmi#//@sources[id='brk-2024-01']"/>
+    <commodity href="../../../../commodities/cost.xmi#/"/>
+    <counterparty xsi:type="org.nasdanika.sdk.runtime.models.core.role:Actor" href="../../../../ledger.xmi#//@actors[id='my-brokerage']"/>
+  </entries>
+</org.nasdanika.sdk.runtime.models.core.accounting:Statement>

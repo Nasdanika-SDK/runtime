@@ -1,0 +1,398 @@
+/**
+ */
+package org.nasdanika.sdk.runtime.models.core.accounting.impl;
+
+import java.util.Collection;
+
+import org.eclipse.emf.common.notify.NotificationChain;
+
+import org.eclipse.emf.common.util.EList;
+
+import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.InternalEObject;
+
+import org.eclipse.emf.ecore.util.InternalEList;
+
+import org.nasdanika.sdk.runtime.models.core.accounting.AbstractAccount;
+import org.nasdanika.sdk.runtime.models.core.accounting.AbstractCommodity;
+import org.nasdanika.sdk.runtime.models.core.accounting.AbstractSource;
+import org.nasdanika.sdk.runtime.models.core.accounting.AccountCatalog;
+import org.nasdanika.sdk.runtime.models.core.accounting.AccountingPackage;
+import org.nasdanika.sdk.runtime.models.core.accounting.Commodity;
+import org.nasdanika.sdk.runtime.models.core.accounting.CommodityCatalog;
+import org.nasdanika.sdk.runtime.models.core.accounting.Ledger;
+import org.nasdanika.sdk.runtime.models.core.accounting.SourceCatalog;
+
+import org.nasdanika.sdk.runtime.models.core.lifecycle.Lifecycle;
+
+import org.nasdanika.sdk.runtime.models.core.occupancy.impl.DimensionCatalogImpl;
+
+import org.nasdanika.sdk.runtime.models.core.role.AbstractActor;
+import org.nasdanika.sdk.runtime.models.core.role.Role;
+import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
+import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
+
+/**
+ * <!-- begin-user-doc -->
+ * An implementation of the model object '<em><b>Ledger</b></em>'.
+ * <!-- end-user-doc -->
+ * <p>
+ * The following features are implemented:
+ * </p>
+ * <ul>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.LedgerImpl#getCommodities <em>Commodities</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.LedgerImpl#getAccounts <em>Accounts</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.LedgerImpl#getSources <em>Sources</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.LedgerImpl#getRoles <em>Roles</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.LedgerImpl#getCurrency <em>Currency</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.LedgerImpl#getLifecycles <em>Lifecycles</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.LedgerImpl#getActors <em>Actors</em>}</li>
+ * </ul>
+ *
+ * @generated
+ */
+public class LedgerImpl extends DimensionCatalogImpl implements Ledger {
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	protected LedgerImpl() {
+		super();
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	protected EClass eStaticClass() {
+		return AccountingPackage.Literals.LEDGER;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@SuppressWarnings("unchecked")
+	public EList<AbstractCommodity> getCommodities() {
+		return (EList<AbstractCommodity>)eDynamicGet(AccountingPackage.LEDGER__COMMODITIES, AccountingPackage.Literals.COMMODITY_CATALOG__COMMODITIES, true, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@SuppressWarnings("unchecked")
+	public EList<AbstractAccount> getAccounts() {
+		return (EList<AbstractAccount>)eDynamicGet(AccountingPackage.LEDGER__ACCOUNTS, AccountingPackage.Literals.ACCOUNT_CATALOG__ACCOUNTS, true, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@SuppressWarnings("unchecked")
+	public EList<AbstractSource> getSources() {
+		return (EList<AbstractSource>)eDynamicGet(AccountingPackage.LEDGER__SOURCES, AccountingPackage.Literals.SOURCE_CATALOG__SOURCES, true, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@SuppressWarnings("unchecked")
+	public EList<Role> getRoles() {
+		return (EList<Role>)eDynamicGet(AccountingPackage.LEDGER__ROLES, RolePackage.Literals.UNDERGOER__ROLES, true, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public Commodity getCurrency() {
+		return (Commodity)eDynamicGet(AccountingPackage.LEDGER__CURRENCY, AccountingPackage.Literals.LEDGER__CURRENCY, true, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public Commodity basicGetCurrency() {
+		return (Commodity)eDynamicGet(AccountingPackage.LEDGER__CURRENCY, AccountingPackage.Literals.LEDGER__CURRENCY, false, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public void setCurrency(Commodity newCurrency) {
+		eDynamicSet(AccountingPackage.LEDGER__CURRENCY, AccountingPackage.Literals.LEDGER__CURRENCY, newCurrency);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@SuppressWarnings("unchecked")
+	public EList<Lifecycle> getLifecycles() {
+		return (EList<Lifecycle>)eDynamicGet(AccountingPackage.LEDGER__LIFECYCLES, AccountingPackage.Literals.LEDGER__LIFECYCLES, true, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@SuppressWarnings("unchecked")
+	public EList<AbstractActor> getActors() {
+		return (EList<AbstractActor>)eDynamicGet(AccountingPackage.LEDGER__ACTORS, AccountingPackage.Literals.LEDGER__ACTORS, true, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@SuppressWarnings("unchecked")
+	@Override
+	public NotificationChain eInverseAdd(InternalEObject otherEnd, int featureID, NotificationChain msgs) {
+		switch (featureID) {
+			case AccountingPackage.LEDGER__COMMODITIES:
+				return ((InternalEList<InternalEObject>)(InternalEList<?>)getCommodities()).basicAdd(otherEnd, msgs);
+			case AccountingPackage.LEDGER__ACCOUNTS:
+				return ((InternalEList<InternalEObject>)(InternalEList<?>)getAccounts()).basicAdd(otherEnd, msgs);
+			case AccountingPackage.LEDGER__SOURCES:
+				return ((InternalEList<InternalEObject>)(InternalEList<?>)getSources()).basicAdd(otherEnd, msgs);
+		}
+		return super.eInverseAdd(otherEnd, featureID, msgs);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs) {
+		switch (featureID) {
+			case AccountingPackage.LEDGER__COMMODITIES:
+				return ((InternalEList<?>)getCommodities()).basicRemove(otherEnd, msgs);
+			case AccountingPackage.LEDGER__ACCOUNTS:
+				return ((InternalEList<?>)getAccounts()).basicRemove(otherEnd, msgs);
+			case AccountingPackage.LEDGER__SOURCES:
+				return ((InternalEList<?>)getSources()).basicRemove(otherEnd, msgs);
+			case AccountingPackage.LEDGER__ROLES:
+				return ((InternalEList<?>)getRoles()).basicRemove(otherEnd, msgs);
+			case AccountingPackage.LEDGER__LIFECYCLES:
+				return ((InternalEList<?>)getLifecycles()).basicRemove(otherEnd, msgs);
+			case AccountingPackage.LEDGER__ACTORS:
+				return ((InternalEList<?>)getActors()).basicRemove(otherEnd, msgs);
+		}
+		return super.eInverseRemove(otherEnd, featureID, msgs);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public Object eGet(int featureID, boolean resolve, boolean coreType) {
+		switch (featureID) {
+			case AccountingPackage.LEDGER__COMMODITIES:
+				return getCommodities();
+			case AccountingPackage.LEDGER__ACCOUNTS:
+				return getAccounts();
+			case AccountingPackage.LEDGER__SOURCES:
+				return getSources();
+			case AccountingPackage.LEDGER__ROLES:
+				return getRoles();
+			case AccountingPackage.LEDGER__CURRENCY:
+				if (resolve) return getCurrency();
+				return basicGetCurrency();
+			case AccountingPackage.LEDGER__LIFECYCLES:
+				return getLifecycles();
+			case AccountingPackage.LEDGER__ACTORS:
+				return getActors();
+		}
+		return super.eGet(featureID, resolve, coreType);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@SuppressWarnings("unchecked")
+	@Override
+	public void eSet(int featureID, Object newValue) {
+		switch (featureID) {
+			case AccountingPackage.LEDGER__COMMODITIES:
+				getCommodities().clear();
+				getCommodities().addAll((Collection<? extends AbstractCommodity>)newValue);
+				return;
+			case AccountingPackage.LEDGER__ACCOUNTS:
+				getAccounts().clear();
+				getAccounts().addAll((Collection<? extends AbstractAccount>)newValue);
+				return;
+			case AccountingPackage.LEDGER__SOURCES:
+				getSources().clear();
+				getSources().addAll((Collection<? extends AbstractSource>)newValue);
+				return;
+			case AccountingPackage.LEDGER__ROLES:
+				getRoles().clear();
+				getRoles().addAll((Collection<? extends Role>)newValue);
+				return;
+			case AccountingPackage.LEDGER__CURRENCY:
+				setCurrency((Commodity)newValue);
+				return;
+			case AccountingPackage.LEDGER__LIFECYCLES:
+				getLifecycles().clear();
+				getLifecycles().addAll((Collection<? extends Lifecycle>)newValue);
+				return;
+			case AccountingPackage.LEDGER__ACTORS:
+				getActors().clear();
+				getActors().addAll((Collection<? extends AbstractActor>)newValue);
+				return;
+		}
+		super.eSet(featureID, newValue);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public void eUnset(int featureID) {
+		switch (featureID) {
+			case AccountingPackage.LEDGER__COMMODITIES:
+				getCommodities().clear();
+				return;
+			case AccountingPackage.LEDGER__ACCOUNTS:
+				getAccounts().clear();
+				return;
+			case AccountingPackage.LEDGER__SOURCES:
+				getSources().clear();
+				return;
+			case AccountingPackage.LEDGER__ROLES:
+				getRoles().clear();
+				return;
+			case AccountingPackage.LEDGER__CURRENCY:
+				setCurrency((Commodity)null);
+				return;
+			case AccountingPackage.LEDGER__LIFECYCLES:
+				getLifecycles().clear();
+				return;
+			case AccountingPackage.LEDGER__ACTORS:
+				getActors().clear();
+				return;
+		}
+		super.eUnset(featureID);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public boolean eIsSet(int featureID) {
+		switch (featureID) {
+			case AccountingPackage.LEDGER__COMMODITIES:
+				return !getCommodities().isEmpty();
+			case AccountingPackage.LEDGER__ACCOUNTS:
+				return !getAccounts().isEmpty();
+			case AccountingPackage.LEDGER__SOURCES:
+				return !getSources().isEmpty();
+			case AccountingPackage.LEDGER__ROLES:
+				return !getRoles().isEmpty();
+			case AccountingPackage.LEDGER__CURRENCY:
+				return basicGetCurrency() != null;
+			case AccountingPackage.LEDGER__LIFECYCLES:
+				return !getLifecycles().isEmpty();
+			case AccountingPackage.LEDGER__ACTORS:
+				return !getActors().isEmpty();
+		}
+		return super.eIsSet(featureID);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public int eBaseStructuralFeatureID(int derivedFeatureID, Class<?> baseClass) {
+		if (baseClass == CommodityCatalog.class) {
+			switch (derivedFeatureID) {
+				case AccountingPackage.LEDGER__COMMODITIES: return AccountingPackage.COMMODITY_CATALOG__COMMODITIES;
+				default: return -1;
+			}
+		}
+		if (baseClass == AccountCatalog.class) {
+			switch (derivedFeatureID) {
+				case AccountingPackage.LEDGER__ACCOUNTS: return AccountingPackage.ACCOUNT_CATALOG__ACCOUNTS;
+				default: return -1;
+			}
+		}
+		if (baseClass == SourceCatalog.class) {
+			switch (derivedFeatureID) {
+				case AccountingPackage.LEDGER__SOURCES: return AccountingPackage.SOURCE_CATALOG__SOURCES;
+				default: return -1;
+			}
+		}
+		if (baseClass == Undergoer.class) {
+			switch (derivedFeatureID) {
+				case AccountingPackage.LEDGER__ROLES: return RolePackage.UNDERGOER__ROLES;
+				default: return -1;
+			}
+		}
+		return super.eBaseStructuralFeatureID(derivedFeatureID, baseClass);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public int eDerivedStructuralFeatureID(int baseFeatureID, Class<?> baseClass) {
+		if (baseClass == CommodityCatalog.class) {
+			switch (baseFeatureID) {
+				case AccountingPackage.COMMODITY_CATALOG__COMMODITIES: return AccountingPackage.LEDGER__COMMODITIES;
+				default: return -1;
+			}
+		}
+		if (baseClass == AccountCatalog.class) {
+			switch (baseFeatureID) {
+				case AccountingPackage.ACCOUNT_CATALOG__ACCOUNTS: return AccountingPackage.LEDGER__ACCOUNTS;
+				default: return -1;
+			}
+		}
+		if (baseClass == SourceCatalog.class) {
+			switch (baseFeatureID) {
+				case AccountingPackage.SOURCE_CATALOG__SOURCES: return AccountingPackage.LEDGER__SOURCES;
+				default: return -1;
+			}
+		}
+		if (baseClass == Undergoer.class) {
+			switch (baseFeatureID) {
+				case RolePackage.UNDERGOER__ROLES: return AccountingPackage.LEDGER__ROLES;
+				default: return -1;
+			}
+		}
+		return super.eDerivedStructuralFeatureID(baseFeatureID, baseClass);
+	}
+
+} //LedgerImpl

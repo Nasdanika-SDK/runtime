@@ -21,5 +21,6 @@
 		<module>general</module>
 		<module>telemetry</module>
 		<module>cli</module>
+		<module>accounting</module>
 	</modules>	
 </project>

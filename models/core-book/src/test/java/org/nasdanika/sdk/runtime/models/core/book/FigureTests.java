@@ -48,7 +48,13 @@ class FigureTests {
 					"messages", Set.of("RepresentationElement", "Representation", "AbstractView", "View", "ViewReference", "Message", "Part", "Delivery")),
 			"document", Map.of(
 					"blocks", Set.of("Document", "Section", "Block", "Text", "Include", "Link", "Listing", "Figure"),
-					"data", Set.of("ItemList", "Table", "Row", "AbstractFrame", "Frame", "FrameReference", "Column")));
+					"data", Set.of("ItemList", "Table", "Row", "AbstractFrame", "Frame", "FrameReference", "Column")),
+			"accounting", Map.of(
+					"ledgers", Set.of("Ledger", "AccountCatalog", "AbstractAccount", "Account", "AccountReference"),
+					"sources", Set.of("SourceCatalog", "AbstractSource", "Source", "SourceGroup", "SourceReference"),
+					"commodities", Set.of("CommodityCatalog", "AbstractCommodity", "Commodity", "CommodityGroup", "CommodityReference", "Conversion"),
+					"entries", Set.of("Dated", "EntryContainer", "Entry", "Assertion", "Transaction", "TransactionAssertion",
+							"CompositeAssertion", "Statement", "CompositeTransaction")));
 
 	@Test
 	void everyClassIsOnAFigure() throws IOException {

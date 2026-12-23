@@ -1,0 +1,24 @@
+╔ Household ════════════════════════════════════╗┌ Household: Assets/My Bank/Checking/Forecast/2027-02-15 Credit card payment ─────────────┐
+║ - Household                                   ║│ 2027-02-15 Credit card payment                                                          │
+║ ├─+ Income                                    ║│   - Account: Assets / My Bank / Checking                                                │
+║ ├─+ Investments                               ║│   - Amount: -$2,199.58, a credit                                                        │
+║ ├─- Assets                                    ║│   - Date: 2027-02-15, written as P1M22D from the start of forecast                      │
+║ │ ├─- My Bank                                 ║│   - Stage: Estimated since 2026-12-23                                                   │
+║ │ │ ├─- Checking                              ║│   - Counterparty: My Bank                                                               │
+║ │ │ │ ├─+ 2024                                ║│   A single leg: the other side is not assigned yet                                      │
+║ │ │ │ ├─+ 2025                                ║│                                                                                         │
+║ │ │ │ ├─+ 2026                                ║│                                                                                         │
+║ │ │ │ ├─- Forecast                            ║│                                                                                         │
+║ │ │ │ │ ├─  2027-01-01 Direct deposit         ║│                                                                                         │
+║ │ │ │ │ ├─  2027-01-01 Rent                   ║│                                                                                         │
+║ │ │ │ │ ├─  2027-01-15 Direct deposit         ║│                                                                                         │
+║ │ │ │ │ ├─  2027-01-15 Credit card payment    ║│                                                                                         │
+║ │ │ │ │ ├─  2027-01-18 City Power             ║│                                                                                         │
+║ │ │ │ │ ├─  2027-01-22 City Water             ║│                                                                                         │
+║ │ │ │ │ ├─  2027-01-29 Direct deposit         ║│                                                                                         │
+║ │ │ │ │ ├─  2027-02-01 Rent                   ║│                                                                                         │
+║ │ │ │ │ ├─  2027-02-12 Direct deposit         ║│                                                                                         │
+║ │ │ │ │ ├─  2027-02-15 Credit card payment    ║│                                                                                         │
+╚═══════════════════════════════════════════════╝└─────────────────────────────────────────────────────────────────────────────────────────┘
+ F1 or h for the keys                                                                                                                       
+1Help         2             3View         4Edit         5             6             7             8             9             10Quit        

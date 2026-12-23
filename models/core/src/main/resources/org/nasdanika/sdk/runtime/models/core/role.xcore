@@ -57,7 +57,7 @@ interface Undergoer {
 class Role extends NamedElement, Situated {
     
     /** Who is in the role, and who was. An assignment that is over stays, as the history of the role. */
-    contains RoleAssignment[] assignments 
+    contains resolving RoleAssignment[] assignments 
     
 }
 
@@ -77,7 +77,7 @@ class RoleAssignment extends Situated {
      * Who is in the role. As a rule these are references, since an actor is defined once and has
      * roles with many elements.
      */
-    contains AbstractActor[] actors
+    contains resolving AbstractActor[] actors keys ^id
     
 }
 
@@ -110,7 +110,7 @@ class ActorDomain extends NamedElement, AbstractActor {
      * The actors of the domain, defined here, or referred to if they are defined somewhere else: a
      * person in two teams is defined in one of them.
      */
-    contains AbstractActor[] actors
+    contains resolving AbstractActor[] actors keys ^id
     
 }
 

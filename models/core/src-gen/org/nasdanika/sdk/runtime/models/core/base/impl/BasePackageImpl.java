@@ -2,9 +2,6 @@
  */
 package org.nasdanika.sdk.runtime.models.core.base.impl;
 
-import java.time.Duration;
-import java.time.Instant;
-
 import java.util.Map;
 
 import org.eclipse.emf.ecore.EAttribute;
@@ -203,20 +200,6 @@ public class BasePackageImpl extends EPackageImpl implements BasePackage {
 	 * @generated
 	 */
 	private EClass groovyEvaluatorEClass = null;
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	private EDataType instantEDataType = null;
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	private EDataType durationEDataType = null;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -910,24 +893,6 @@ public class BasePackageImpl extends EPackageImpl implements BasePackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public EDataType getInstant() {
-		return instantEDataType;
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	public EDataType getDuration() {
-		return durationEDataType;
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
 	public EDataType getClass_() {
 		return classEDataType;
 	}
@@ -1068,8 +1033,6 @@ public class BasePackageImpl extends EPackageImpl implements BasePackage {
 		createEOperation(groovyEvaluatorEClass, GROOVY_EVALUATOR___EVALUATE__CLASS_MAP);
 
 		// Create data types
-		instantEDataType = createEDataType(INSTANT);
-		durationEDataType = createEDataType(DURATION);
 		classEDataType = createEDataType(CLASS);
 		mapEDataType = createEDataType(MAP);
 		objectEDataType = createEDataType(OBJECT);
@@ -1320,8 +1283,6 @@ public class BasePackageImpl extends EPackageImpl implements BasePackage {
 		initEOperation(op, g1);
 
 		// Initialize data types
-		initEDataType(instantEDataType, Instant.class, "Instant", IS_SERIALIZABLE, !IS_GENERATED_INSTANCE_CLASS);
-		initEDataType(durationEDataType, Duration.class, "Duration", IS_SERIALIZABLE, !IS_GENERATED_INSTANCE_CLASS);
 		initEDataType(classEDataType, Class.class, "Class", IS_SERIALIZABLE, !IS_GENERATED_INSTANCE_CLASS);
 		initEDataType(mapEDataType, Map.class, "Map", IS_SERIALIZABLE, !IS_GENERATED_INSTANCE_CLASS);
 		initEDataType(objectEDataType, Object.class, "Object", IS_SERIALIZABLE, !IS_GENERATED_INSTANCE_CLASS);
