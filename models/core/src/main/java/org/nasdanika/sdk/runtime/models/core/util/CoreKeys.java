@@ -12,9 +12,10 @@ import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyPackage;
 import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
 
 /**
- * The keys that the Xcore files of this module declare with {@code keys ^id}, and that Xcore 1.36
- * leaves out of the generated packages, without an error, because the key attribute is in another
- * package: {@code id} is declared by base's {@code StringIdentity}. A key declared in the package
+ * The keys that the Xcore files of this module declare with {@code keys ^id}, and that Xcore leaves
+ * out of the generated packages, without an error, because the key attribute is in another package:
+ * {@code id} is declared by base's {@code StringIdentity}. Seen with Xcore 1.38, and with 1.39 on
+ * EMF codegen 2.48 and Xtext 2.45. A key declared in the package
  * of the reference, as in the telemetry model, is generated. Reading a keyed fragment, such as
  * {@code @accounts[id='checking']}, works without keys; writing one needs them.
  *

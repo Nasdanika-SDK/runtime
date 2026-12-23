@@ -39,9 +39,9 @@
 		<zephyr.book.name>${project.artifactId}-${project.version}-book</zephyr.book.name>
 		<zephyr.epub.skip>true</zephyr.epub.skip>
 		<asciidoctor.skip>false</asciidoctor.skip>
-		<zephyr.asciidoctor.maven.plugin.version>3.2.0</zephyr.asciidoctor.maven.plugin.version>
-		<zephyr.asciidoctorj.version>3.0.1</zephyr.asciidoctorj.version>
-		<zephyr.asciidoctorj.pdf.version>2.3.27</zephyr.asciidoctorj.pdf.version>
+		<zephyr.asciidoctor.maven.plugin.version>3.3.0</zephyr.asciidoctor.maven.plugin.version>
+		<zephyr.asciidoctorj.version>3.1.0</zephyr.asciidoctorj.version>
+		<zephyr.asciidoctorj.pdf.version>2.3.28</zephyr.asciidoctorj.pdf.version>
 		<zephyr.asciidoctorj.epub3.version>2.2.0</zephyr.asciidoctorj.epub3.version>
 		<!--
 			TamboUI 0.7.0 ships its exporters, dev.tamboui.export, in the tamboui-core jar and does not
@@ -154,7 +154,7 @@
 				<plugin>
 					<groupId>org.eclipse.xtext</groupId>
 					<artifactId>xtext-maven-plugin</artifactId>
-					<version>2.44.0</version>
+					<version>2.45.0</version>
 					<executions>
 						<execution>
 							<id>generate-xcore</id>
@@ -180,18 +180,85 @@
 							<root>${project.basedir}/src/main/resources</root>
 						</sourceRoots>
 					</configuration>
+					<!--
+					Xcore declares Xtext as a range, [2.13.0,3.0.0), which resolves to the newest
+					version in any repository a pom in the chain declares, snapshots included
+					(2.46.0-SNAPSHOT in December 2026). The plugin's own dependencies bring an old
+					EMF (codegen.ecore 2.37, ecore 2.36), which wins over what Xcore asks for. So
+					the versions are pinned here, to the releases that go together.
+					-->
 					<dependencies>
 						<dependency>
 							<groupId>org.eclipse.emf</groupId>
 							<artifactId>org.eclipse.emf.ecore.xcore</artifactId>
-							<version>1.38.0</version>
+							<version>1.39.0</version>
+						</dependency>
+						<dependency>
+							<groupId>org.eclipse.emf</groupId>
+							<artifactId>org.eclipse.emf.codegen.ecore</artifactId>
+							<version>2.48.0</version>
+						</dependency>
+						<dependency>
+							<groupId>org.eclipse.emf</groupId>
+							<artifactId>org.eclipse.emf.codegen</artifactId>
+							<version>2.30.0</version>
+						</dependency>
+						<dependency>
+							<groupId>org.eclipse.emf</groupId>
+							<artifactId>org.eclipse.emf.ecore</artifactId>
+							<version>2.44.0</version>
+						</dependency>
+						<dependency>
+							<groupId>org.eclipse.emf</groupId>
+							<artifactId>org.eclipse.emf.ecore.xmi</artifactId>
+							<version>2.41.0</version>
+						</dependency>
+						<dependency>
+							<groupId>org.eclipse.emf</groupId>
+							<artifactId>org.eclipse.emf.common</artifactId>
+							<version>2.47.0</version>
+						</dependency>
+						<dependency>
+							<groupId>org.eclipse.xtext</groupId>
+							<artifactId>org.eclipse.xtext</artifactId>
+							<version>2.45.0</version>
+						</dependency>
+						<dependency>
+							<groupId>org.eclipse.xtext</groupId>
+							<artifactId>org.eclipse.xtext.xbase</artifactId>
+							<version>2.45.0</version>
+						</dependency>
+						<dependency>
+							<groupId>org.eclipse.xtext</groupId>
+							<artifactId>org.eclipse.xtext.xbase.lib</artifactId>
+							<version>2.45.0</version>
+						</dependency>
+						<dependency>
+							<groupId>org.eclipse.xtext</groupId>
+							<artifactId>org.eclipse.xtext.util</artifactId>
+							<version>2.45.0</version>
+						</dependency>
+						<dependency>
+							<groupId>org.eclipse.xtext</groupId>
+							<artifactId>org.eclipse.xtext.common.types</artifactId>
+							<version>2.45.0</version>
+						</dependency>
+						<dependency>
+							<groupId>org.eclipse.xtext</groupId>
+							<artifactId>org.eclipse.xtend.lib</artifactId>
+							<version>2.45.0</version>
+						</dependency>
+						<dependency>
+							<groupId>org.eclipse.xtext</groupId>
+							<artifactId>org.eclipse.xtend.lib.macro</artifactId>
+							<version>2.45.0</version>
 						</dependency>
 					</dependencies>
 				</plugin>
 				<plugin>
 					<groupId>org.codehaus.mojo</groupId>
 					<artifactId>build-helper-maven-plugin</artifactId>
-					<version>3.6.2</version>
+					<version>3.9.0</version>
 					<executions>
 						<execution>
 							<id>add-source</id>
@@ -220,7 +287,7 @@
 				<plugin>
 					<groupId>org.apache.maven.plugins</groupId>
 					<artifactId>maven-failsafe-plugin</artifactId>
-					<version>3.6.0</version>
+					<version>3.7.0</version>
 				</plugin>	
 				<plugin>
 					<groupId>org.codehaus.gmavenplus</groupId>
@@ -233,7 +300,7 @@
 				<plugin>
 					<groupId>org.apache.maven.plugins</groupId>
 					<artifactId>maven-enforcer-plugin</artifactId>
-					<version>3.6.3</version>
+					<version>3.7.0</version>
 					<executions>
 						<execution>
 							<id>enforce-maven</id>
@@ -260,7 +327,7 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-enforcer-plugin</artifactId>
-				<version>3.6.3</version>
+				<version>3.7.0</version>
 				<executions>
 					<execution>
 						<id>enforce-maven</id>
@@ -301,7 +368,7 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-source-plugin</artifactId>
-				<version>3.4.0</version>
+				<version>3.5.0</version>
 				<executions>
 					<execution>
 						<id>attach-sources</id>
@@ -314,7 +381,7 @@
 		        <plugin>
 		            <groupId>org.apache.maven.plugins</groupId>
 		            <artifactId>maven-surefire-plugin</artifactId>
-		            <version>3.6.0</version>
+		            <version>3.7.0</version>
 		        </plugin>
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
@@ -385,7 +452,7 @@
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
-                <version>0.8.15</version>
+                <version>0.8.16</version>
                 <executions>
                     <execution>
                         <id>default-prepare-agent</id>
@@ -475,7 +542,7 @@
 						<!-- Bootswatch Zephyr and the bridge in one stylesheet, for Asciidoctor to embed -->
 						<groupId>org.apache.maven.plugins</groupId>
 						<artifactId>maven-antrun-plugin</artifactId>
-						<version>3.1.0</version>
+						<version>3.2.0</version>
 						<executions>
 							<execution>
 								<id>zephyr-stylesheet</id>
@@ -602,7 +669,7 @@
 					<plugin>
 						<groupId>org.codehaus.mojo</groupId>
 						<artifactId>build-helper-maven-plugin</artifactId>
-						<version>3.6.2</version>
+						<version>3.9.0</version>
 						<executions>
 							<execution>
 								<id>attach-zephyr-book</id>
@@ -631,7 +698,7 @@
 					<plugin>
 						<groupId>org.apache.maven.plugins</groupId>
 						<artifactId>maven-source-plugin</artifactId>
-						<version>3.4.0</version>
+						<version>3.5.0</version>
 						<executions>
 							<execution>
 								<id>attach-test-sources</id>

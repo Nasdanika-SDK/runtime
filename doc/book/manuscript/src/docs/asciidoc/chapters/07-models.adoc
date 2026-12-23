@@ -112,7 +112,7 @@ Its source root is `src/main/resources`, where the `.xcore` files live:
 <plugin>
   <groupId>org.eclipse.xtext</groupId>
   <artifactId>xtext-maven-plugin</artifactId>
-  <version>2.44.0</version>
+  <version>2.45.0</version>
   <executions>
     <execution>
       <id>generate-xcore</id>
@@ -132,6 +132,9 @@ Its source root is `src/main/resources`, where the `.xcore` files live:
   </configuration>
 </plugin>
 ----
+
+The plugin's dependencies, left out of the excerpt, pin Xcore, EMF and Xtext to releases that go together.
+Xcore asks for Xtext with an open version range, which would otherwise resolve to the newest version in any repository that a pom in the chain names, snapshots included.
 
 The build helper plugin adds `src-gen` as a source root, so `mvn compile` generates and compiles in one step.
 The model's dependencies are the model it extends, the runtime's `common` module for the services the module contributes, and two small libraries that generated code and Xbase operation bodies use:

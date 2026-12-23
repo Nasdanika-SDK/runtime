@@ -45,9 +45,9 @@ The split is computed once, at build time, from the launcher's module layer, by 
 
 [source,text]
 ----
--p "lib/.../jackson-core-2.22.3.jar;lib/.../opentelemetry-api-1.67.0.jar;..."
+-p "lib/.../jackson-core-2.23.1.jar;lib/.../opentelemetry-api-1.69.1.jar;..."
 --add-modules ALL-SYSTEM
--classpath "lib/.../guava-33.6.0-jre.jar;..."
+-classpath "lib/.../guava-33.8.0-jre.jar;..."
 -m org.nasdanika.sdk.runtime.cli.launcher/org.nasdanika.sdk.runtime.cli.launcher.Launcher
 ----
 

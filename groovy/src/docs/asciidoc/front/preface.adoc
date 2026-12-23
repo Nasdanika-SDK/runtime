@@ -28,7 +28,7 @@ The series is named after the Bootswatch theme it is styled with, Zephyr, and ha
 === What you need
 
 * *A JDK for Java 25* and *Maven 3.9.16 or later*.
-* The module is `org.nasdanika.sdk.runtime.groovy`, Maven coordinates `{group-id}:{artifact-id}:{runtime-version}`. It brings Apache Groovy 5.
+* The module is `org.nasdanika.sdk.runtime.groovy`, Maven coordinates `{group-id}:{artifact-id}:{runtime-version}`. It brings Apache Groovy 6.
 * Some familiarity with EMF helps: a model is a tree of `EObject`s contained in a resource, typed by the `EClass`es of a metamodel.
 
 === Conventions

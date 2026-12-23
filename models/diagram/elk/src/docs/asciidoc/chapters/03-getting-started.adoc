@@ -8,7 +8,7 @@ ifndef::bookmain[:bookmain: ../../../main/java]
 
 Depend on `{group-id}:{artifact-id}` with the version managed by the runtime's bill of materials, `org.nasdanika.sdk.runtime:bom`.
 The module brings the diagram model, ELK's core and graph, and four algorithms: layered, tree (mrtree), force and radial.
-The BOM pins them all to ELK 0.12.0, and pins Guava, which ELK asks for with an open version range that would otherwise resolve to whatever is newest.
+The BOM pins them all to ELK 0.12.2, and pins Guava, which ELK asks for with an open version range that would otherwise resolve to whatever is newest.
 
 .The module declaration
 [source,java]

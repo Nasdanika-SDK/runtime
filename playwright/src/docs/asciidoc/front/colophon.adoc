@@ -5,7 +5,7 @@
 
 Edition {revnumber}, built on {revdate}.
 
-This edition describes the Playwright module of the Nasdanika SDK Runtime {runtime-version}, Maven coordinates `{group-id}:{artifact-id}:{runtime-version}`, Java module `org.nasdanika.sdk.runtime.playwright`, built on Playwright for Java 1.63.
+This edition describes the Playwright module of the Nasdanika SDK Runtime {runtime-version}, Maven coordinates `{group-id}:{artifact-id}:{runtime-version}`, Java module `org.nasdanika.sdk.runtime.playwright`, built on Playwright for Java 1.66.
 Every listing in it is included from the module's sources and tests, or from the runtime's React model tests, which are compiled and run when the book is built.
 Its figures are screenshots taken by those tests.
 
