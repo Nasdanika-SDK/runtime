@@ -1,9 +1,0 @@
-org\nasdanika\sdk\runtime\tests\accounting\LedgerViews$Column.class
-org\nasdanika\sdk\runtime\tests\accounting\LedgerVolume$Folder.class
-org\nasdanika\sdk\runtime\tests\accounting\LedgerFiles.class
-org\nasdanika\sdk\runtime\tests\accounting\LedgerViews.class
-module-info.class
-org\nasdanika\sdk\runtime\tests\accounting\LedgerViews$Amounts.class
-org\nasdanika\sdk\runtime\tests\accounting\DemoLedger.class
-org\nasdanika\sdk\runtime\tests\accounting\LedgerExplorerMain.class
-org\nasdanika\sdk\runtime\tests\accounting\LedgerVolume.class
