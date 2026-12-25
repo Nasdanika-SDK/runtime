@@ -253,13 +253,175 @@ public interface DiagramPackage extends EPackage {
 	int DIAGRAM_ELEMENT__ATTRIBUTES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM_ELEMENT__ROLES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM_ELEMENT__OCCUPANCIES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 2;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM_ELEMENT__ACCESS_CONTROL = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 3;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM_ELEMENT__ENCRYPTED_FEATURES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 4;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM_ELEMENT__VARIANT_FEATURES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 5;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM_ELEMENT__SIGNATURES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 6;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM_ELEMENT__LIFECYCLES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 7;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM_ELEMENT__SOJOURNS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 8;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM_ELEMENT__CURRENT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 9;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM_ELEMENT__KINDS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 10;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM_ELEMENT__RELATIONSHIPS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 11;
+
+	/**
+	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM_ELEMENT__DIMENSIONS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 12;
+
+	/**
+	 * The feature id for the '<em><b>Commodities</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM_ELEMENT__COMMODITIES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 13;
+
+	/**
+	 * The feature id for the '<em><b>Accounts</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM_ELEMENT__ACCOUNTS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 14;
+
+	/**
+	 * The feature id for the '<em><b>Sources</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM_ELEMENT__SOURCES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 15;
+
+	/**
+	 * The feature id for the '<em><b>Currency</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM_ELEMENT__CURRENCY = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 16;
+
+	/**
+	 * The feature id for the '<em><b>Entry Lifecycles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM_ELEMENT__ENTRY_LIFECYCLES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 17;
+
+	/**
+	 * The feature id for the '<em><b>Actors</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM_ELEMENT__ACTORS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 18;
+
+	/**
 	 * The feature id for the '<em><b>Semantic Elements</b></em>' reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int DIAGRAM_ELEMENT__SEMANTIC_ELEMENTS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
+	int DIAGRAM_ELEMENT__SEMANTIC_ELEMENTS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 19;
 
 	/**
 	 * The feature id for the '<em><b>Children</b></em>' containment reference list.
@@ -268,7 +430,7 @@ public interface DiagramPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DIAGRAM_ELEMENT__CHILDREN = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 2;
+	int DIAGRAM_ELEMENT__CHILDREN = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 20;
 
 	/**
 	 * The number of structural features of the '<em>Element</em>' class.
@@ -277,7 +439,7 @@ public interface DiagramPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DIAGRAM_ELEMENT_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 3;
+	int DIAGRAM_ELEMENT_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 21;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -316,13 +478,22 @@ public interface DiagramPackage extends EPackage {
 	int DIAGRAM_ELEMENT___SET_DOCUMENTATION__STRING = BasePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Balance</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM_ELEMENT___BALANCE__STRING_COMMODITY_LOCALDATE = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
+
+	/**
 	 * The number of operations of the '<em>Element</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int DIAGRAM_ELEMENT_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
+	int DIAGRAM_ELEMENT_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 1;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.diagram.impl.DiagramImpl <em>Diagram</em>}' class.
@@ -407,6 +578,168 @@ public interface DiagramPackage extends EPackage {
 	int DIAGRAM__ATTRIBUTES = DIAGRAM_ELEMENT__ATTRIBUTES;
 
 	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM__ROLES = DIAGRAM_ELEMENT__ROLES;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM__OCCUPANCIES = DIAGRAM_ELEMENT__OCCUPANCIES;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM__ACCESS_CONTROL = DIAGRAM_ELEMENT__ACCESS_CONTROL;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM__ENCRYPTED_FEATURES = DIAGRAM_ELEMENT__ENCRYPTED_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM__VARIANT_FEATURES = DIAGRAM_ELEMENT__VARIANT_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM__SIGNATURES = DIAGRAM_ELEMENT__SIGNATURES;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM__LIFECYCLES = DIAGRAM_ELEMENT__LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM__SOJOURNS = DIAGRAM_ELEMENT__SOJOURNS;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM__CURRENT = DIAGRAM_ELEMENT__CURRENT;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM__KINDS = DIAGRAM_ELEMENT__KINDS;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM__RELATIONSHIPS = DIAGRAM_ELEMENT__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM__DIMENSIONS = DIAGRAM_ELEMENT__DIMENSIONS;
+
+	/**
+	 * The feature id for the '<em><b>Commodities</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM__COMMODITIES = DIAGRAM_ELEMENT__COMMODITIES;
+
+	/**
+	 * The feature id for the '<em><b>Accounts</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM__ACCOUNTS = DIAGRAM_ELEMENT__ACCOUNTS;
+
+	/**
+	 * The feature id for the '<em><b>Sources</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM__SOURCES = DIAGRAM_ELEMENT__SOURCES;
+
+	/**
+	 * The feature id for the '<em><b>Currency</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM__CURRENCY = DIAGRAM_ELEMENT__CURRENCY;
+
+	/**
+	 * The feature id for the '<em><b>Entry Lifecycles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM__ENTRY_LIFECYCLES = DIAGRAM_ELEMENT__ENTRY_LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Actors</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM__ACTORS = DIAGRAM_ELEMENT__ACTORS;
+
+	/**
 	 * The feature id for the '<em><b>Semantic Elements</b></em>' reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -468,6 +801,15 @@ public interface DiagramPackage extends EPackage {
 	 * @ordered
 	 */
 	int DIAGRAM___SET_DOCUMENTATION__STRING = DIAGRAM_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Balance</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM___BALANCE__STRING_COMMODITY_LOCALDATE = DIAGRAM_ELEMENT___BALANCE__STRING_COMMODITY_LOCALDATE;
 
 	/**
 	 * The number of operations of the '<em>Diagram</em>' class.
@@ -561,6 +903,168 @@ public interface DiagramPackage extends EPackage {
 	int LAYER__ATTRIBUTES = DIAGRAM_ELEMENT__ATTRIBUTES;
 
 	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LAYER__ROLES = DIAGRAM_ELEMENT__ROLES;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LAYER__OCCUPANCIES = DIAGRAM_ELEMENT__OCCUPANCIES;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LAYER__ACCESS_CONTROL = DIAGRAM_ELEMENT__ACCESS_CONTROL;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LAYER__ENCRYPTED_FEATURES = DIAGRAM_ELEMENT__ENCRYPTED_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LAYER__VARIANT_FEATURES = DIAGRAM_ELEMENT__VARIANT_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LAYER__SIGNATURES = DIAGRAM_ELEMENT__SIGNATURES;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LAYER__LIFECYCLES = DIAGRAM_ELEMENT__LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LAYER__SOJOURNS = DIAGRAM_ELEMENT__SOJOURNS;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LAYER__CURRENT = DIAGRAM_ELEMENT__CURRENT;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LAYER__KINDS = DIAGRAM_ELEMENT__KINDS;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LAYER__RELATIONSHIPS = DIAGRAM_ELEMENT__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LAYER__DIMENSIONS = DIAGRAM_ELEMENT__DIMENSIONS;
+
+	/**
+	 * The feature id for the '<em><b>Commodities</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LAYER__COMMODITIES = DIAGRAM_ELEMENT__COMMODITIES;
+
+	/**
+	 * The feature id for the '<em><b>Accounts</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LAYER__ACCOUNTS = DIAGRAM_ELEMENT__ACCOUNTS;
+
+	/**
+	 * The feature id for the '<em><b>Sources</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LAYER__SOURCES = DIAGRAM_ELEMENT__SOURCES;
+
+	/**
+	 * The feature id for the '<em><b>Currency</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LAYER__CURRENCY = DIAGRAM_ELEMENT__CURRENCY;
+
+	/**
+	 * The feature id for the '<em><b>Entry Lifecycles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LAYER__ENTRY_LIFECYCLES = DIAGRAM_ELEMENT__ENTRY_LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Actors</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LAYER__ACTORS = DIAGRAM_ELEMENT__ACTORS;
+
+	/**
 	 * The feature id for the '<em><b>Semantic Elements</b></em>' reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -640,6 +1144,15 @@ public interface DiagramPackage extends EPackage {
 	 * @ordered
 	 */
 	int LAYER___SET_DOCUMENTATION__STRING = DIAGRAM_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Balance</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LAYER___BALANCE__STRING_COMMODITY_LOCALDATE = DIAGRAM_ELEMENT___BALANCE__STRING_COMMODITY_LOCALDATE;
 
 	/**
 	 * The number of operations of the '<em>Layer</em>' class.
@@ -733,6 +1246,168 @@ public interface DiagramPackage extends EPackage {
 	int CONNECTABLE__ATTRIBUTES = DIAGRAM_ELEMENT__ATTRIBUTES;
 
 	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTABLE__ROLES = DIAGRAM_ELEMENT__ROLES;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTABLE__OCCUPANCIES = DIAGRAM_ELEMENT__OCCUPANCIES;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTABLE__ACCESS_CONTROL = DIAGRAM_ELEMENT__ACCESS_CONTROL;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTABLE__ENCRYPTED_FEATURES = DIAGRAM_ELEMENT__ENCRYPTED_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTABLE__VARIANT_FEATURES = DIAGRAM_ELEMENT__VARIANT_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTABLE__SIGNATURES = DIAGRAM_ELEMENT__SIGNATURES;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTABLE__LIFECYCLES = DIAGRAM_ELEMENT__LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTABLE__SOJOURNS = DIAGRAM_ELEMENT__SOJOURNS;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTABLE__CURRENT = DIAGRAM_ELEMENT__CURRENT;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTABLE__KINDS = DIAGRAM_ELEMENT__KINDS;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTABLE__RELATIONSHIPS = DIAGRAM_ELEMENT__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTABLE__DIMENSIONS = DIAGRAM_ELEMENT__DIMENSIONS;
+
+	/**
+	 * The feature id for the '<em><b>Commodities</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTABLE__COMMODITIES = DIAGRAM_ELEMENT__COMMODITIES;
+
+	/**
+	 * The feature id for the '<em><b>Accounts</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTABLE__ACCOUNTS = DIAGRAM_ELEMENT__ACCOUNTS;
+
+	/**
+	 * The feature id for the '<em><b>Sources</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTABLE__SOURCES = DIAGRAM_ELEMENT__SOURCES;
+
+	/**
+	 * The feature id for the '<em><b>Currency</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTABLE__CURRENCY = DIAGRAM_ELEMENT__CURRENCY;
+
+	/**
+	 * The feature id for the '<em><b>Entry Lifecycles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTABLE__ENTRY_LIFECYCLES = DIAGRAM_ELEMENT__ENTRY_LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Actors</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTABLE__ACTORS = DIAGRAM_ELEMENT__ACTORS;
+
+	/**
 	 * The feature id for the '<em><b>Semantic Elements</b></em>' reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -812,6 +1487,15 @@ public interface DiagramPackage extends EPackage {
 	 * @ordered
 	 */
 	int CONNECTABLE___SET_DOCUMENTATION__STRING = DIAGRAM_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Balance</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTABLE___BALANCE__STRING_COMMODITY_LOCALDATE = DIAGRAM_ELEMENT___BALANCE__STRING_COMMODITY_LOCALDATE;
 
 	/**
 	 * The number of operations of the '<em>Connectable</em>' class.
@@ -903,6 +1587,168 @@ public interface DiagramPackage extends EPackage {
 	 * @ordered
 	 */
 	int NODE__ATTRIBUTES = CONNECTABLE__ATTRIBUTES;
+
+	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NODE__ROLES = CONNECTABLE__ROLES;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NODE__OCCUPANCIES = CONNECTABLE__OCCUPANCIES;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NODE__ACCESS_CONTROL = CONNECTABLE__ACCESS_CONTROL;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NODE__ENCRYPTED_FEATURES = CONNECTABLE__ENCRYPTED_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NODE__VARIANT_FEATURES = CONNECTABLE__VARIANT_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NODE__SIGNATURES = CONNECTABLE__SIGNATURES;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NODE__LIFECYCLES = CONNECTABLE__LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NODE__SOJOURNS = CONNECTABLE__SOJOURNS;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NODE__CURRENT = CONNECTABLE__CURRENT;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NODE__KINDS = CONNECTABLE__KINDS;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NODE__RELATIONSHIPS = CONNECTABLE__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NODE__DIMENSIONS = CONNECTABLE__DIMENSIONS;
+
+	/**
+	 * The feature id for the '<em><b>Commodities</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NODE__COMMODITIES = CONNECTABLE__COMMODITIES;
+
+	/**
+	 * The feature id for the '<em><b>Accounts</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NODE__ACCOUNTS = CONNECTABLE__ACCOUNTS;
+
+	/**
+	 * The feature id for the '<em><b>Sources</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NODE__SOURCES = CONNECTABLE__SOURCES;
+
+	/**
+	 * The feature id for the '<em><b>Currency</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NODE__CURRENCY = CONNECTABLE__CURRENCY;
+
+	/**
+	 * The feature id for the '<em><b>Entry Lifecycles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NODE__ENTRY_LIFECYCLES = CONNECTABLE__ENTRY_LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Actors</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NODE__ACTORS = CONNECTABLE__ACTORS;
 
 	/**
 	 * The feature id for the '<em><b>Semantic Elements</b></em>' reference list.
@@ -1004,6 +1850,15 @@ public interface DiagramPackage extends EPackage {
 	int NODE___SET_DOCUMENTATION__STRING = CONNECTABLE___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Balance</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NODE___BALANCE__STRING_COMMODITY_LOCALDATE = CONNECTABLE___BALANCE__STRING_COMMODITY_LOCALDATE;
+
+	/**
 	 * The number of operations of the '<em>Node</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1095,6 +1950,168 @@ public interface DiagramPackage extends EPackage {
 	int PORT__ATTRIBUTES = CONNECTABLE__ATTRIBUTES;
 
 	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PORT__ROLES = CONNECTABLE__ROLES;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PORT__OCCUPANCIES = CONNECTABLE__OCCUPANCIES;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PORT__ACCESS_CONTROL = CONNECTABLE__ACCESS_CONTROL;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PORT__ENCRYPTED_FEATURES = CONNECTABLE__ENCRYPTED_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PORT__VARIANT_FEATURES = CONNECTABLE__VARIANT_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PORT__SIGNATURES = CONNECTABLE__SIGNATURES;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PORT__LIFECYCLES = CONNECTABLE__LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PORT__SOJOURNS = CONNECTABLE__SOJOURNS;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PORT__CURRENT = CONNECTABLE__CURRENT;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PORT__KINDS = CONNECTABLE__KINDS;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PORT__RELATIONSHIPS = CONNECTABLE__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PORT__DIMENSIONS = CONNECTABLE__DIMENSIONS;
+
+	/**
+	 * The feature id for the '<em><b>Commodities</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PORT__COMMODITIES = CONNECTABLE__COMMODITIES;
+
+	/**
+	 * The feature id for the '<em><b>Accounts</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PORT__ACCOUNTS = CONNECTABLE__ACCOUNTS;
+
+	/**
+	 * The feature id for the '<em><b>Sources</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PORT__SOURCES = CONNECTABLE__SOURCES;
+
+	/**
+	 * The feature id for the '<em><b>Currency</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PORT__CURRENCY = CONNECTABLE__CURRENCY;
+
+	/**
+	 * The feature id for the '<em><b>Entry Lifecycles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PORT__ENTRY_LIFECYCLES = CONNECTABLE__ENTRY_LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Actors</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PORT__ACTORS = CONNECTABLE__ACTORS;
+
+	/**
 	 * The feature id for the '<em><b>Semantic Elements</b></em>' reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1183,6 +2200,15 @@ public interface DiagramPackage extends EPackage {
 	 * @ordered
 	 */
 	int PORT___SET_DOCUMENTATION__STRING = CONNECTABLE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Balance</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PORT___BALANCE__STRING_COMMODITY_LOCALDATE = CONNECTABLE___BALANCE__STRING_COMMODITY_LOCALDATE;
 
 	/**
 	 * The number of operations of the '<em>Port</em>' class.
@@ -1276,6 +2302,168 @@ public interface DiagramPackage extends EPackage {
 	int CONNECTION__ATTRIBUTES = DIAGRAM_ELEMENT__ATTRIBUTES;
 
 	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTION__ROLES = DIAGRAM_ELEMENT__ROLES;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTION__OCCUPANCIES = DIAGRAM_ELEMENT__OCCUPANCIES;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTION__ACCESS_CONTROL = DIAGRAM_ELEMENT__ACCESS_CONTROL;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTION__ENCRYPTED_FEATURES = DIAGRAM_ELEMENT__ENCRYPTED_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTION__VARIANT_FEATURES = DIAGRAM_ELEMENT__VARIANT_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTION__SIGNATURES = DIAGRAM_ELEMENT__SIGNATURES;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTION__LIFECYCLES = DIAGRAM_ELEMENT__LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTION__SOJOURNS = DIAGRAM_ELEMENT__SOJOURNS;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTION__CURRENT = DIAGRAM_ELEMENT__CURRENT;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTION__KINDS = DIAGRAM_ELEMENT__KINDS;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTION__RELATIONSHIPS = DIAGRAM_ELEMENT__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTION__DIMENSIONS = DIAGRAM_ELEMENT__DIMENSIONS;
+
+	/**
+	 * The feature id for the '<em><b>Commodities</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTION__COMMODITIES = DIAGRAM_ELEMENT__COMMODITIES;
+
+	/**
+	 * The feature id for the '<em><b>Accounts</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTION__ACCOUNTS = DIAGRAM_ELEMENT__ACCOUNTS;
+
+	/**
+	 * The feature id for the '<em><b>Sources</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTION__SOURCES = DIAGRAM_ELEMENT__SOURCES;
+
+	/**
+	 * The feature id for the '<em><b>Currency</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTION__CURRENCY = DIAGRAM_ELEMENT__CURRENCY;
+
+	/**
+	 * The feature id for the '<em><b>Entry Lifecycles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTION__ENTRY_LIFECYCLES = DIAGRAM_ELEMENT__ENTRY_LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Actors</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTION__ACTORS = DIAGRAM_ELEMENT__ACTORS;
+
+	/**
 	 * The feature id for the '<em><b>Semantic Elements</b></em>' reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1364,6 +2552,15 @@ public interface DiagramPackage extends EPackage {
 	 * @ordered
 	 */
 	int CONNECTION___SET_DOCUMENTATION__STRING = DIAGRAM_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Balance</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTION___BALANCE__STRING_COMMODITY_LOCALDATE = DIAGRAM_ELEMENT___BALANCE__STRING_COMMODITY_LOCALDATE;
 
 	/**
 	 * The number of operations of the '<em>Connection</em>' class.
@@ -1455,6 +2652,168 @@ public interface DiagramPackage extends EPackage {
 	 * @ordered
 	 */
 	int LABEL__ATTRIBUTES = NODE__ATTRIBUTES;
+
+	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LABEL__ROLES = NODE__ROLES;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LABEL__OCCUPANCIES = NODE__OCCUPANCIES;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LABEL__ACCESS_CONTROL = NODE__ACCESS_CONTROL;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LABEL__ENCRYPTED_FEATURES = NODE__ENCRYPTED_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LABEL__VARIANT_FEATURES = NODE__VARIANT_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LABEL__SIGNATURES = NODE__SIGNATURES;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LABEL__LIFECYCLES = NODE__LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LABEL__SOJOURNS = NODE__SOJOURNS;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LABEL__CURRENT = NODE__CURRENT;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LABEL__KINDS = NODE__KINDS;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LABEL__RELATIONSHIPS = NODE__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LABEL__DIMENSIONS = NODE__DIMENSIONS;
+
+	/**
+	 * The feature id for the '<em><b>Commodities</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LABEL__COMMODITIES = NODE__COMMODITIES;
+
+	/**
+	 * The feature id for the '<em><b>Accounts</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LABEL__ACCOUNTS = NODE__ACCOUNTS;
+
+	/**
+	 * The feature id for the '<em><b>Sources</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LABEL__SOURCES = NODE__SOURCES;
+
+	/**
+	 * The feature id for the '<em><b>Currency</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LABEL__CURRENCY = NODE__CURRENCY;
+
+	/**
+	 * The feature id for the '<em><b>Entry Lifecycles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LABEL__ENTRY_LIFECYCLES = NODE__ENTRY_LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Actors</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LABEL__ACTORS = NODE__ACTORS;
 
 	/**
 	 * The feature id for the '<em><b>Semantic Elements</b></em>' reference list.
@@ -1563,6 +2922,15 @@ public interface DiagramPackage extends EPackage {
 	 * @ordered
 	 */
 	int LABEL___SET_DOCUMENTATION__STRING = NODE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Balance</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LABEL___BALANCE__STRING_COMMODITY_LOCALDATE = NODE___BALANCE__STRING_COMMODITY_LOCALDATE;
 
 	/**
 	 * The number of operations of the '<em>Label</em>' class.

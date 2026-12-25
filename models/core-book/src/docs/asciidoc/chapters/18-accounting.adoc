@@ -15,7 +15,7 @@ Where an entry is, on the calendar and on other dimensions, is occupancy (<<occu
 What the model adds is ledgers, accounts, commodities and entries.
 
 .Ledgers and accounts
-image::ledgers.svg["Ledger extends occupancy.DimensionCatalog and role.Undergoer, refers to its currency, a commodity, and contains lifecycles and actors. Ledger and Account are account catalogs, which contain abstract accounts. Account extends occupancy.Situated, role.Undergoer and kind.Kinded, refers to the commodities it may hold, and has a normal balance. AccountReference refers to an account.",pdfwidth=90%]
+image::ledgers.svg["Ledger extends occupancy.DimensionCatalog and role.Undergoer, refers to its currency, a commodity, and contains entry lifecycles and actors. Ledger and Account are account catalogs, which contain abstract accounts. Account extends occupancy.Situated, role.Undergoer and kind.Kinded, refers to the commodities it may hold, and has a normal balance. AccountReference refers to an account.",pdfwidth=90%]
 
 === A ledger
 
@@ -36,6 +36,11 @@ image::commodities.svg["CommodityCatalog contains abstract commodities: a commod
 
 Accounts nest, and balances roll up: the balance of Assets is that of Checking and of everything else under it.
 An account can be counted in a second place of the hierarchy, where an `AccountReference` refers to it.
+
+Ledgers can be inside each other too.
+An element of the diagram model is a ledger, and so are the elements in it.
+`Ledger.balance` takes the id of an account, and adds up the accounts with that id in the ledger and in all that are inside it, so the running cost of a system includes that of its parts.
+`AccountingSupport.value` does the same across commodities, with tokens and hours as dollars.
 
 === Two legs
 

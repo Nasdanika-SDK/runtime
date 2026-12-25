@@ -10,7 +10,25 @@ import org.eclipse.emf.ecore.EcorePackage;
 
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 
+import org.nasdanika.sdk.runtime.models.core.accounting.AccountingPackage;
+
 import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
+
+import org.nasdanika.sdk.runtime.models.core.change.ChangePackage;
+
+import org.nasdanika.sdk.runtime.models.core.iam.IamPackage;
+
+import org.nasdanika.sdk.runtime.models.core.kind.KindPackage;
+
+import org.nasdanika.sdk.runtime.models.core.lifecycle.LifecyclePackage;
+
+import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyPackage;
+
+import org.nasdanika.sdk.runtime.models.core.related.RelatedPackage;
+
+import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
+
+import org.nasdanika.sdk.runtime.models.core.seal.SealPackage;
 
 import org.nasdanika.sdk.runtime.models.diagram.DiagramPackage;
 
@@ -193,7 +211,16 @@ public class PresentationPackageImpl extends EPackageImpl implements Presentatio
 		// Initialize simple dependencies
 		DiagramPackage.eINSTANCE.eClass();
 		BasePackage.eINSTANCE.eClass();
+		RolePackage.eINSTANCE.eClass();
+		OccupancyPackage.eINSTANCE.eClass();
+		IamPackage.eINSTANCE.eClass();
+		SealPackage.eINSTANCE.eClass();
+		LifecyclePackage.eINSTANCE.eClass();
+		KindPackage.eINSTANCE.eClass();
+		RelatedPackage.eINSTANCE.eClass();
+		AccountingPackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();
+		ChangePackage.eINSTANCE.eClass();
 
 		// Create package meta-data objects
 		thePresentationPackage.createPackageContents();

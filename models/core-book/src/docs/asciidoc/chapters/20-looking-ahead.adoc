@@ -41,7 +41,7 @@ Role, access, seal and lifecycle are older than occupancy and kinds, and came to
 An assignment of a role and a stay in a stage are both a subject in a region, with one more reference.
 Written that way, the models get smaller, which is the test that what is below them is right.
 That comes after relationships, occupancy and kinds are reworked themselves.
-Documents and sections get stages with it, or earlier if somebody needs them (<<together>>).
+Documents and sections have stages already (<<together>>), and what they have changes with it.
 
 === Writers and readers
 

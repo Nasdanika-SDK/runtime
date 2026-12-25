@@ -308,8 +308,8 @@ public class AccountingPackageImpl extends EPackageImpl implements AccountingPac
 		OccupancyPackage.eINSTANCE.eClass();
 		RolePackage.eINSTANCE.eClass();
 		BasePackage.eINSTANCE.eClass();
-		LifecyclePackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();
+		LifecyclePackage.eINSTANCE.eClass();
 		KindPackage.eINSTANCE.eClass();
 		IamPackage.eINSTANCE.eClass();
 		SealPackage.eINSTANCE.eClass();
@@ -353,7 +353,7 @@ public class AccountingPackageImpl extends EPackageImpl implements AccountingPac
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public EReference getLedger_Lifecycles() {
+	public EReference getLedger_EntryLifecycles() {
 		return (EReference)ledgerEClass.getEStructuralFeatures().get(1);
 	}
 
@@ -364,6 +364,15 @@ public class AccountingPackageImpl extends EPackageImpl implements AccountingPac
 	 */
 	public EReference getLedger_Actors() {
 		return (EReference)ledgerEClass.getEStructuralFeatures().get(2);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EOperation getLedger__Balance__String_Commodity_LocalDate() {
+		return ledgerEClass.getEOperations().get(0);
 	}
 
 	/**
@@ -1107,8 +1116,9 @@ public class AccountingPackageImpl extends EPackageImpl implements AccountingPac
 		// Create classes and their features
 		ledgerEClass = createEClass(LEDGER);
 		createEReference(ledgerEClass, LEDGER__CURRENCY);
-		createEReference(ledgerEClass, LEDGER__LIFECYCLES);
+		createEReference(ledgerEClass, LEDGER__ENTRY_LIFECYCLES);
 		createEReference(ledgerEClass, LEDGER__ACTORS);
+		createEOperation(ledgerEClass, LEDGER___BALANCE__STRING_COMMODITY_LOCALDATE);
 
 		datedEClass = createEClass(DATED);
 		createEAttribute(datedEClass, DATED__DATE);
@@ -1245,8 +1255,8 @@ public class AccountingPackageImpl extends EPackageImpl implements AccountingPac
 		OccupancyPackage theOccupancyPackage = (OccupancyPackage)EPackage.Registry.INSTANCE.getEPackage(OccupancyPackage.eNS_URI);
 		RolePackage theRolePackage = (RolePackage)EPackage.Registry.INSTANCE.getEPackage(RolePackage.eNS_URI);
 		LifecyclePackage theLifecyclePackage = (LifecyclePackage)EPackage.Registry.INSTANCE.getEPackage(LifecyclePackage.eNS_URI);
-		BasePackage theBasePackage = (BasePackage)EPackage.Registry.INSTANCE.getEPackage(BasePackage.eNS_URI);
 		EcorePackage theEcorePackage = (EcorePackage)EPackage.Registry.INSTANCE.getEPackage(EcorePackage.eNS_URI);
+		BasePackage theBasePackage = (BasePackage)EPackage.Registry.INSTANCE.getEPackage(BasePackage.eNS_URI);
 		KindPackage theKindPackage = (KindPackage)EPackage.Registry.INSTANCE.getEPackage(KindPackage.eNS_URI);
 
 		// Create type parameters
@@ -1300,8 +1310,13 @@ public class AccountingPackageImpl extends EPackageImpl implements AccountingPac
 		// Initialize classes, features, and operations; add parameters
 		initEClass(ledgerEClass, Ledger.class, "Ledger", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getLedger_Currency(), this.getCommodity(), null, "currency", null, 0, 1, Ledger.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEReference(getLedger_Lifecycles(), theLifecyclePackage.getLifecycle(), null, "lifecycles", null, 0, -1, Ledger.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getLedger_EntryLifecycles(), theLifecyclePackage.getLifecycle(), null, "entryLifecycles", null, 0, -1, Ledger.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEReference(getLedger_Actors(), theRolePackage.getAbstractActor(), null, "actors", null, 0, -1, Ledger.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+
+		EOperation op = initEOperation(getLedger__Balance__String_Commodity_LocalDate(), theEcorePackage.getEBigDecimal(), "balance", 0, 1, !IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, theEcorePackage.getEString(), "accountId", 0, 1, !IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, this.getCommodity(), "commodity", 0, 1, !IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, this.getLocalDate(), "date", 0, 1, !IS_UNIQUE, IS_ORDERED);
 
 		initEClass(datedEClass, Dated.class, "Dated", IS_ABSTRACT, IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEAttribute(getDated_Date(), this.getLocalDate(), "date", null, 0, 1, Dated.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
@@ -1322,7 +1337,7 @@ public class AccountingPackageImpl extends EPackageImpl implements AccountingPac
 		initEAttribute(getCommodity_FractionDigits(), theEcorePackage.getEInt(), "fractionDigits", null, 0, 1, Commodity.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEReference(getCommodity_Conversions(), this.getConversion(), null, "conversions", null, 0, -1, Commodity.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
-		EOperation op = initEOperation(getCommodity__GetConversion__Commodity_LocalDate(), this.getConversion(), "getConversion", 0, 1, !IS_UNIQUE, IS_ORDERED);
+		op = initEOperation(getCommodity__GetConversion__Commodity_LocalDate(), this.getConversion(), "getConversion", 0, 1, !IS_UNIQUE, IS_ORDERED);
 		addEParameter(op, this.getCommodity(), "target", 0, 1, !IS_UNIQUE, IS_ORDERED);
 		addEParameter(op, this.getLocalDate(), "date", 0, 1, !IS_UNIQUE, IS_ORDERED);
 
@@ -1485,16 +1500,23 @@ public class AccountingPackageImpl extends EPackageImpl implements AccountingPac
 			   "documentation", "*\nThe root: one per household, per concern, or per architecture. Its dimensions include the\ncalendar that dates entries, its lifecycles stage entries, and its actors are the people and\norganizations that entries name as counterparties."
 		   });
 		addAnnotation
+		  (getLedger__Balance__String_Commodity_LocalDate(),
+		   source,
+		   new String[] {
+			   "documentation", "*\nThe balance in a commodity on a date of the accounts with an id, in this ledger and in the\nledgers inside it at any depth, such as the elements of a diagram, with their sub-accounts and\nthe accounts referenced from them. So the running cost of a system includes that of its\nparts, if both have an account with the same id. An account that is reached twice is counted\nonce, and the balance is zero if there is no such account.\n\nWithout an id it is the balance of all accounts, which is zero for a ledger where every\nmovement has both legs. Without a commodity it is in the currency of this ledger, or of the\nnearest one around it that has one, and null if none has. Transactions dated after the date\nare left out; a null date takes all of them. Other commodities are not converted: for that,\nthere is AccountingSupport.value.",
+			   "body", "return org.nasdanika.sdk.runtime.models.core.util.AccountingSupport.balance(this, accountId, commodity, date);"
+		   });
+		addAnnotation
 		  (getLedger_Currency(),
 		   source,
 		   new String[] {
-			   "documentation", "* The commodity balances are reported in, such as US dollars."
+			   "documentation", "*\nThe commodity balances are reported in, such as US dollars. If it is not set, the accounts of a\nledger inside another one, such as an element of a diagram, use the currency of the outer one."
 		   });
 		addAnnotation
-		  (getLedger_Lifecycles(),
+		  (getLedger_EntryLifecycles(),
 		   source,
 		   new String[] {
-			   "documentation", "* The lifecycles of entries."
+			   "documentation", "*\nThe lifecycles of entries. Not those of the ledger itself: a ledger that is Staged, such as a\ndiagram element, refers to its own in lifecycles."
 		   });
 		addAnnotation
 		  (getLedger_Actors(),
@@ -1679,7 +1701,7 @@ public class AccountingPackageImpl extends EPackageImpl implements AccountingPac
 		  (getAccount__GetDefaultCommodity(),
 		   source,
 		   new String[] {
-			   "documentation", "* The commodity of entries that do not name one: the first commodity of this account or of the one above, or the currency of the ledger.",
+			   "documentation", "* The commodity of entries that do not name one: the first commodity of this account or of the one above, or the currency of the nearest ledger that has one.",
 			   "body", "return org.nasdanika.sdk.runtime.models.core.util.AccountingSupport.getDefaultCommodity(this);"
 		   });
 		addAnnotation

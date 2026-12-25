@@ -515,11 +515,20 @@ public final class AccountingSupport {
 	}
 
 	public static Commodity getDefaultCommodity(Account account) {
-		for (EObject element = account; element != null; element = element.eContainer()) {
+		return getDefaultCommodity((EObject) account);
+	}
+
+	/** The currency of a ledger, or of the nearest one around it that has one. */
+	public static Commodity getEffectiveCurrency(Ledger ledger) {
+		return getDefaultCommodity((EObject) ledger);
+	}
+
+	private static Commodity getDefaultCommodity(EObject start) {
+		for (EObject element = start; element != null; element = element.eContainer()) {
 			if (element instanceof Account a && !a.getCommodities().isEmpty()) {
 				return a.getCommodities().getFirst();
 			}
-			if (element instanceof Ledger ledger) {
+			if (element instanceof Ledger ledger && ledger.getCurrency() != null) {
 				return ledger.getCurrency();
 			}
 		}
@@ -564,10 +573,55 @@ public final class AccountingSupport {
 		}
 	}
 
+	/**
+	 * The booked transactions of the accounts with an id, or of all accounts if the id is null, in a
+	 * ledger and in the ledgers inside it at any depth, rolled up, each once.
+	 */
+	public static List<Transaction> transactions(Ledger ledger, String accountId) {
+		List<Transaction> ret = new ArrayList<>();
+		collect(ledger, accountId, ret, Collections.newSetFromMap(new IdentityHashMap<>()), Collections.newSetFromMap(new IdentityHashMap<>()));
+		return ret;
+	}
+
+	private static void collect(EObject element, String accountId, List<Transaction> accumulator, Set<Account> visited, Set<Account> searched) {
+		if (element instanceof Ledger ledger) {
+			for (AbstractAccount account: ledger.getAccounts()) {
+				find(account, accountId, accumulator, visited, searched);
+			}
+		}
+		for (EObject child: element.eContents()) {
+			if (!(child instanceof AbstractAccount)) {
+				collect(child, accountId, accumulator, visited, searched);
+			}
+		}
+	}
+
+	private static void find(AbstractAccount element, String accountId, List<Transaction> accumulator, Set<Account> visited, Set<Account> searched) {
+		Account account = resolve(element);
+		if (account == null) {
+			return;
+		}
+		if (accountId == null || accountId.equals(element.getId()) || accountId.equals(account.getId())) {
+			collect(account, true, accumulator, visited);
+		} else if (searched.add(account)) {
+			for (AbstractAccount child: account.getAccounts()) {
+				find(child, accountId, accumulator, visited, searched);
+			}
+		}
+	}
+
 	public static BigDecimal balance(Account account, Commodity commodity, LocalDate date) {
-		Commodity target = commodity == null ? account.getDefaultCommodity() : commodity;
+		return balance(transactions(account, true), commodity == null ? account.getDefaultCommodity() : commodity, date);
+	}
+
+	public static BigDecimal balance(Ledger ledger, String accountId, Commodity commodity, LocalDate date) {
+		Commodity target = commodity == null ? getEffectiveCurrency(ledger) : commodity;
+		return target == null ? null : balance(transactions(ledger, accountId), target, date);
+	}
+
+	private static BigDecimal balance(List<Transaction> transactions, Commodity target, LocalDate date) {
 		BigDecimal sum = BigDecimal.ZERO;
-		for (Transaction transaction: transactions(account, true)) {
+		for (Transaction transaction: transactions) {
 			if (target != null && target.equals(transaction.getEffectiveCommodity()) && within(transaction, date)) {
 				BigDecimal amount = transaction.getEffectiveAmount();
 				if (amount != null) {
@@ -588,8 +642,20 @@ public final class AccountingSupport {
 
 	/** The balances of an account by commodity on a date, rolled up, in the order the commodities are first met. */
 	public static Map<Commodity, BigDecimal> balances(Account account, LocalDate date) {
+		return balances(transactions(account, true), date);
+	}
+
+	/**
+	 * The balances by commodity on a date of the accounts with an id, or of all accounts if the id is
+	 * null, in a ledger and in the ledgers inside it, rolled up.
+	 */
+	public static Map<Commodity, BigDecimal> balances(Ledger ledger, String accountId, LocalDate date) {
+		return balances(transactions(ledger, accountId), date);
+	}
+
+	private static Map<Commodity, BigDecimal> balances(List<Transaction> transactions, LocalDate date) {
 		Map<Commodity, BigDecimal> ret = new LinkedHashMap<>();
-		for (Transaction transaction: transactions(account, true)) {
+		for (Transaction transaction: transactions) {
 			BigDecimal amount = transaction.getEffectiveAmount();
 			if (amount != null && within(transaction, date)) {
 				ret.merge(transaction.getEffectiveCommodity(), amount, BigDecimal::add);
@@ -620,8 +686,21 @@ public final class AccountingSupport {
 	 * if a balance cannot be converted.
 	 */
 	public static BigDecimal value(Account account, Commodity target, LocalDate date) {
+		return value(balances(account, date), target, date);
+	}
+
+	/**
+	 * What the accounts with an id, or all accounts if the id is null, come to on a date in one
+	 * commodity, in a ledger and in the ledgers inside it: tokens and hours as dollars. Each balance
+	 * is converted on that date. Null if a balance cannot be converted.
+	 */
+	public static BigDecimal value(Ledger ledger, String accountId, Commodity target, LocalDate date) {
+		return value(balances(ledger, accountId, date), target, date);
+	}
+
+	private static BigDecimal value(Map<Commodity, BigDecimal> balances, Commodity target, LocalDate date) {
 		BigDecimal sum = BigDecimal.ZERO;
-		for (Map.Entry<Commodity, BigDecimal> balance: balances(account, date).entrySet()) {
+		for (Map.Entry<Commodity, BigDecimal> balance: balances.entrySet()) {
 			BigDecimal converted = balance.getKey() == null ? null : balance.getKey().convert(balance.getValue(), target, date);
 			if (converted == null) {
 				return null;

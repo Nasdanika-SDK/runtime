@@ -105,14 +105,36 @@ convert {
  */
 class Ledger extends DimensionCatalog, CommodityCatalog, AccountCatalog, SourceCatalog, Undergoer {
 
-	/** The commodity balances are reported in, such as US dollars. */
+	/**
+	 * The commodity balances are reported in, such as US dollars. If it is not set, the accounts of a
+	 * ledger inside another one, such as an element of a diagram, use the currency of the outer one.
+	 */
 	refers Commodity currency
 
-	/** The lifecycles of entries. */
-	contains resolving Lifecycle[] lifecycles keys ^id
+	/**
+	 * The lifecycles of entries. Not those of the ledger itself: a ledger that is Staged, such as a
+	 * diagram element, refers to its own in lifecycles.
+	 */
+	contains resolving Lifecycle[] entryLifecycles keys ^id
 
 	/** Counterparties and owners: an employer, a store, a bank, the members of the household. */
 	contains resolving AbstractActor[] actors keys ^id
+
+	/**
+	 * The balance in a commodity on a date of the accounts with an id, in this ledger and in the
+	 * ledgers inside it at any depth, such as the elements of a diagram, with their sub-accounts and
+	 * the accounts referenced from them. So the running cost of a system includes that of its
+	 * parts, if both have an account with the same id. An account that is reached twice is counted
+	 * once, and the balance is zero if there is no such account.
+	 *
+	 * Without an id it is the balance of all accounts, which is zero for a ledger where every
+	 * movement has both legs. Without a commodity it is in the currency of this ledger, or of the
+	 * nearest one around it that has one, and null if none has. Transactions dated after the date
+	 * are left out; a null date takes all of them. Other commodities are not converted: for that,
+	 * there is AccountingSupport.value.
+	 */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.AccountingSupport.balance(this, accountId, commodity, date);")
+	op BigDecimal balance(String accountId, Commodity commodity, LocalDate date)
 
 }
 
@@ -293,7 +315,7 @@ class Account extends AbstractAccount, AccountCatalog, EntryContainer, Situated,
 	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.AccountingSupport.getLedger(this);")
 	op Ledger getLedger()
 
-	/** The commodity of entries that do not name one: the first commodity of this account or of the one above, or the currency of the ledger. */
+	/** The commodity of entries that do not name one: the first commodity of this account or of the one above, or the currency of the nearest ledger that has one. */
 	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.AccountingSupport.getDefaultCommodity(this);")
 	op Commodity getDefaultCommodity()
 

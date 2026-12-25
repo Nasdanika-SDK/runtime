@@ -8,7 +8,7 @@ ifndef::imagesdir[:imagesdir: ../../../test/resources/org/nasdanika/sdk/runtime/
 The demos generate two kinds of class diagram from Ecore models, in the diagram model, and lay them out:
 
 * a *package diagram*: the classes of a package, and the classes of other packages that they extend or refer to;
-* a *class context diagram*: a class, all its supertypes, its direct subtypes, the classes its references lead to, and the classes whose references lead to it.
+* a *class context diagram*: a class, all its supertypes, its direct subtypes, the classes its references lead to, and the classes whose references lead to it. It can be limited to some packages.
 
 The model they are drawn from is the diagram model itself.
 
@@ -77,7 +77,8 @@ include::{booktests}/EcoreDiagrams.java[tag=package,indent=0]
 .The diagram package, generated, laid out by ELK, and rendered by Draw.io's viewer
 image::diagram-package.png[The diagram package,pdfwidth=100%,width=860]
 
-The ten classes of the package are in the _diagram_ container; the three classes of the runtime's core model it uses, in _base_; and `EObject`, the type of `semanticElements`, in _ecore_.
+The ten classes of the package are in the _diagram_ container; the three classes of the runtime's `base` model that it uses, in _base_; and `EObject`, the type of `semanticElements`, in _ecore_.
+The other containers have one class each: the aspects of the core model that a diagram element has, such as `Undergoer` for those who answer for it, and `Ledger` for what it costs.
 Generalizations rise from the subclasses into shared ports, and the two pairs of opposites, `source` and `outgoingConnections`, `target` and `incomingConnections`, are one connection each, labeled at both ends.
 
 === The class context diagram
@@ -91,7 +92,8 @@ include::{booktests}/EcoreDiagrams.java[tag=context,indent=0]
 .The context of the class Node
 image::node-context.png[The context of Node,pdfwidth=100%,width=860]
 
-The context of `Node` follows its supertypes up through `Connectable` and `DiagramElement` into the core model, where `ModelElement` merges three supertypes into one line.
+The context of `Node` follows its supertypes up through `Connectable` and `DiagramElement` into the `base` model.
+The context is limited to these two models and Ecore: with every aspect of `DiagramElement`, and what each of them refers to, it would have more than twice as many classes, and be too large for a page.
 Its own references lead to `Bounds` and `Port`; references it inherits are drawn from the class that declares them, so `children` loops on `DiagramElement`, and `Connectable`'s connections lead to `Connection`.
 
 === Checking the layout
@@ -131,3 +133,4 @@ include::{booktests}/EcoreDiagramTests.java[tag=references,indent=0]
 include::{booktests}/EcoreDiagramTests.java[tag=context,indent=0]
 ----
 <1> Siblings that the context does not need, `Diagram` and `Layer`, are left out.
+<2> So are the aspects, whose packages the context is not given.

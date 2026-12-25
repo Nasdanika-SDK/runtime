@@ -18,9 +18,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.EcorePackage;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.nasdanika.sdk.runtime.drawio.Document;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 import org.nasdanika.sdk.runtime.models.diagram.Bounds;
 import org.nasdanika.sdk.runtime.models.diagram.Connection;
 import org.nasdanika.sdk.runtime.models.diagram.Diagram;
@@ -47,7 +49,8 @@ public class EcoreDiagramTests {
 		packageDiagram = EcoreDiagrams.packageDiagram(DiagramPackage.eINSTANCE);
 		new ElkLayout().layout(packageDiagram);
 
-		nodeContext = EcoreDiagrams.classContext(DiagramPackage.Literals.NODE);
+		nodeContext = EcoreDiagrams.classContext(DiagramPackage.Literals.NODE,
+				DiagramPackage.eINSTANCE, BasePackage.eINSTANCE, EcorePackage.eINSTANCE);
 		new ElkLayout().layout(nodeContext);
 
 		DiagramSite.write(packageDiagram, "diagram-package"); // <1>
@@ -67,7 +70,8 @@ public class EcoreDiagramTests {
 			.filter(Node.class::isInstance)
 			.map(Node.class::cast)
 			.toList();
-		assertThat(packages).extracting(Node::getName).containsExactly("diagram", "base", "ecore");
+		assertThat(packages).extracting(Node::getName).containsExactly(
+				"diagram", "base", "role", "occupancy", "iam", "lifecycle", "kind", "related", "accounting", "ecore");
 		Node diagram = packages.getFirst();
 		assertThat(diagram.getChildren()).filteredOn(Node.class::isInstance).hasSize(10); // <1>
 		assertThat(packages.get(1).getChildren()).extracting(e -> e.getName())
@@ -152,6 +156,7 @@ public class EcoreDiagramTests {
 				"Bounds", "Port", // what its references lead to
 				"Connection"); // what an inherited reference leads to, and refers back
 		assertThat(classes).doesNotContain("Diagram", "Layer"); // <1>
+		assertThat(classes).doesNotContain("Ledger", "Staged", "Undergoer"); // <2>
 		// end::context[]
 		assertNoOverlaps(nodeContext);
 	}

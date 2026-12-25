@@ -2,6 +2,12 @@
  */
 package org.nasdanika.sdk.runtime.models.core.accounting.impl;
 
+import java.lang.reflect.InvocationTargetException;
+
+import java.math.BigDecimal;
+
+import java.time.LocalDate;
+
 import java.util.Collection;
 
 import org.eclipse.emf.common.notify.NotificationChain;
@@ -45,7 +51,7 @@ import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.LedgerImpl#getSources <em>Sources</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.LedgerImpl#getRoles <em>Roles</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.LedgerImpl#getCurrency <em>Currency</em>}</li>
- *   <li>{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.LedgerImpl#getLifecycles <em>Lifecycles</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.LedgerImpl#getEntryLifecycles <em>Entry Lifecycles</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.LedgerImpl#getActors <em>Actors</em>}</li>
  * </ul>
  *
@@ -144,8 +150,8 @@ public class LedgerImpl extends DimensionCatalogImpl implements Ledger {
 	 * @generated
 	 */
 	@SuppressWarnings("unchecked")
-	public EList<Lifecycle> getLifecycles() {
-		return (EList<Lifecycle>)eDynamicGet(AccountingPackage.LEDGER__LIFECYCLES, AccountingPackage.Literals.LEDGER__LIFECYCLES, true, true);
+	public EList<Lifecycle> getEntryLifecycles() {
+		return (EList<Lifecycle>)eDynamicGet(AccountingPackage.LEDGER__ENTRY_LIFECYCLES, AccountingPackage.Literals.LEDGER__ENTRY_LIFECYCLES, true, true);
 	}
 
 	/**
@@ -156,6 +162,15 @@ public class LedgerImpl extends DimensionCatalogImpl implements Ledger {
 	@SuppressWarnings("unchecked")
 	public EList<AbstractActor> getActors() {
 		return (EList<AbstractActor>)eDynamicGet(AccountingPackage.LEDGER__ACTORS, AccountingPackage.Literals.LEDGER__ACTORS, true, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public BigDecimal balance(final String accountId, final Commodity commodity, final LocalDate date) {
+		return org.nasdanika.sdk.runtime.models.core.util.AccountingSupport.balance(this, accountId, commodity, date);
 	}
 
 	/**
@@ -193,8 +208,8 @@ public class LedgerImpl extends DimensionCatalogImpl implements Ledger {
 				return ((InternalEList<?>)getSources()).basicRemove(otherEnd, msgs);
 			case AccountingPackage.LEDGER__ROLES:
 				return ((InternalEList<?>)getRoles()).basicRemove(otherEnd, msgs);
-			case AccountingPackage.LEDGER__LIFECYCLES:
-				return ((InternalEList<?>)getLifecycles()).basicRemove(otherEnd, msgs);
+			case AccountingPackage.LEDGER__ENTRY_LIFECYCLES:
+				return ((InternalEList<?>)getEntryLifecycles()).basicRemove(otherEnd, msgs);
 			case AccountingPackage.LEDGER__ACTORS:
 				return ((InternalEList<?>)getActors()).basicRemove(otherEnd, msgs);
 		}
@@ -220,8 +235,8 @@ public class LedgerImpl extends DimensionCatalogImpl implements Ledger {
 			case AccountingPackage.LEDGER__CURRENCY:
 				if (resolve) return getCurrency();
 				return basicGetCurrency();
-			case AccountingPackage.LEDGER__LIFECYCLES:
-				return getLifecycles();
+			case AccountingPackage.LEDGER__ENTRY_LIFECYCLES:
+				return getEntryLifecycles();
 			case AccountingPackage.LEDGER__ACTORS:
 				return getActors();
 		}
@@ -256,9 +271,9 @@ public class LedgerImpl extends DimensionCatalogImpl implements Ledger {
 			case AccountingPackage.LEDGER__CURRENCY:
 				setCurrency((Commodity)newValue);
 				return;
-			case AccountingPackage.LEDGER__LIFECYCLES:
-				getLifecycles().clear();
-				getLifecycles().addAll((Collection<? extends Lifecycle>)newValue);
+			case AccountingPackage.LEDGER__ENTRY_LIFECYCLES:
+				getEntryLifecycles().clear();
+				getEntryLifecycles().addAll((Collection<? extends Lifecycle>)newValue);
 				return;
 			case AccountingPackage.LEDGER__ACTORS:
 				getActors().clear();
@@ -291,8 +306,8 @@ public class LedgerImpl extends DimensionCatalogImpl implements Ledger {
 			case AccountingPackage.LEDGER__CURRENCY:
 				setCurrency((Commodity)null);
 				return;
-			case AccountingPackage.LEDGER__LIFECYCLES:
-				getLifecycles().clear();
+			case AccountingPackage.LEDGER__ENTRY_LIFECYCLES:
+				getEntryLifecycles().clear();
 				return;
 			case AccountingPackage.LEDGER__ACTORS:
 				getActors().clear();
@@ -319,8 +334,8 @@ public class LedgerImpl extends DimensionCatalogImpl implements Ledger {
 				return !getRoles().isEmpty();
 			case AccountingPackage.LEDGER__CURRENCY:
 				return basicGetCurrency() != null;
-			case AccountingPackage.LEDGER__LIFECYCLES:
-				return !getLifecycles().isEmpty();
+			case AccountingPackage.LEDGER__ENTRY_LIFECYCLES:
+				return !getEntryLifecycles().isEmpty();
 			case AccountingPackage.LEDGER__ACTORS:
 				return !getActors().isEmpty();
 		}
@@ -393,6 +408,20 @@ public class LedgerImpl extends DimensionCatalogImpl implements Ledger {
 			}
 		}
 		return super.eDerivedStructuralFeatureID(baseFeatureID, baseClass);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public Object eInvoke(int operationID, EList<?> arguments) throws InvocationTargetException {
+		switch (operationID) {
+			case AccountingPackage.LEDGER___BALANCE__STRING_COMMODITY_LOCALDATE:
+				return balance((String)arguments.get(0), (Commodity)arguments.get(1), (LocalDate)arguments.get(2));
+		}
+		return super.eInvoke(operationID, arguments);
 	}
 
 } //LedgerImpl

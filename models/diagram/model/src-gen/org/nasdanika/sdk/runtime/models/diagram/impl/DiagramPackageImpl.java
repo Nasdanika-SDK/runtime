@@ -10,7 +10,25 @@ import org.eclipse.emf.ecore.EcorePackage;
 
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 
+import org.nasdanika.sdk.runtime.models.core.accounting.AccountingPackage;
+
 import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
+
+import org.nasdanika.sdk.runtime.models.core.change.ChangePackage;
+
+import org.nasdanika.sdk.runtime.models.core.iam.IamPackage;
+
+import org.nasdanika.sdk.runtime.models.core.kind.KindPackage;
+
+import org.nasdanika.sdk.runtime.models.core.lifecycle.LifecyclePackage;
+
+import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyPackage;
+
+import org.nasdanika.sdk.runtime.models.core.related.RelatedPackage;
+
+import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
+
+import org.nasdanika.sdk.runtime.models.core.seal.SealPackage;
 
 import org.nasdanika.sdk.runtime.models.diagram.Bounds;
 import org.nasdanika.sdk.runtime.models.diagram.Connectable;
@@ -151,6 +169,15 @@ public class DiagramPackageImpl extends EPackageImpl implements DiagramPackage {
 		// Initialize simple dependencies
 		EcorePackage.eINSTANCE.eClass();
 		BasePackage.eINSTANCE.eClass();
+		RolePackage.eINSTANCE.eClass();
+		OccupancyPackage.eINSTANCE.eClass();
+		IamPackage.eINSTANCE.eClass();
+		LifecyclePackage.eINSTANCE.eClass();
+		KindPackage.eINSTANCE.eClass();
+		RelatedPackage.eINSTANCE.eClass();
+		AccountingPackage.eINSTANCE.eClass();
+		SealPackage.eINSTANCE.eClass();
+		ChangePackage.eINSTANCE.eClass();
 
 		// Create package meta-data objects
 		theDiagramPackage.createPackageContents();
@@ -501,6 +528,13 @@ public class DiagramPackageImpl extends EPackageImpl implements DiagramPackage {
 		// Obtain other dependent packages
 		EcorePackage theEcorePackage = (EcorePackage)EPackage.Registry.INSTANCE.getEPackage(EcorePackage.eNS_URI);
 		BasePackage theBasePackage = (BasePackage)EPackage.Registry.INSTANCE.getEPackage(BasePackage.eNS_URI);
+		RolePackage theRolePackage = (RolePackage)EPackage.Registry.INSTANCE.getEPackage(RolePackage.eNS_URI);
+		OccupancyPackage theOccupancyPackage = (OccupancyPackage)EPackage.Registry.INSTANCE.getEPackage(OccupancyPackage.eNS_URI);
+		IamPackage theIamPackage = (IamPackage)EPackage.Registry.INSTANCE.getEPackage(IamPackage.eNS_URI);
+		LifecyclePackage theLifecyclePackage = (LifecyclePackage)EPackage.Registry.INSTANCE.getEPackage(LifecyclePackage.eNS_URI);
+		KindPackage theKindPackage = (KindPackage)EPackage.Registry.INSTANCE.getEPackage(KindPackage.eNS_URI);
+		RelatedPackage theRelatedPackage = (RelatedPackage)EPackage.Registry.INSTANCE.getEPackage(RelatedPackage.eNS_URI);
+		AccountingPackage theAccountingPackage = (AccountingPackage)EPackage.Registry.INSTANCE.getEPackage(AccountingPackage.eNS_URI);
 
 		// Create type parameters
 
@@ -511,6 +545,13 @@ public class DiagramPackageImpl extends EPackageImpl implements DiagramPackage {
 		diagramElementEClass.getESuperTypes().add(theBasePackage.getNamedElement());
 		diagramElementEClass.getESuperTypes().add(theBasePackage.getStringIdentity());
 		diagramElementEClass.getESuperTypes().add(theBasePackage.getAttributed());
+		diagramElementEClass.getESuperTypes().add(theRolePackage.getUndergoer());
+		diagramElementEClass.getESuperTypes().add(theOccupancyPackage.getSituated());
+		diagramElementEClass.getESuperTypes().add(theIamPackage.getAccessControlled());
+		diagramElementEClass.getESuperTypes().add(theLifecyclePackage.getStaged());
+		diagramElementEClass.getESuperTypes().add(theKindPackage.getKinded());
+		diagramElementEClass.getESuperTypes().add(theRelatedPackage.getRelated());
+		diagramElementEClass.getESuperTypes().add(theAccountingPackage.getLedger());
 		diagramEClass.getESuperTypes().add(this.getDiagramElement());
 		layerEClass.getESuperTypes().add(this.getDiagramElement());
 		connectableEClass.getESuperTypes().add(this.getDiagramElement());
@@ -592,7 +633,7 @@ public class DiagramPackageImpl extends EPackageImpl implements DiagramPackage {
 		  (diagramElementEClass,
 		   source,
 		   new String[] {
-			   "documentation", "Attributes, from the base model\'s Attributed mixin, are generic string key/value pairs: the carrier for\nannotations, layout options and semantic mappings, and for what a source notation carries and\nthe model does not (same composability technique as the document model)."
+			   "documentation", "Attributes, from the base model\'s Attributed mixin, are generic string key/value pairs: the carrier for\nannotations, layout options and semantic mappings, and for what a source notation carries and\nthe model does not (same composability technique as the document model).\n\nAn element is also a ledger, so what it takes, such as tokens or dollars, can be booked to it."
 		   });
 		addAnnotation
 		  (getDiagramElement_SemanticElements(),

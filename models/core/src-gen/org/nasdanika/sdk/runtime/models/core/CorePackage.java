@@ -35,8 +35,8 @@ import org.nasdanika.sdk.runtime.models.core.enterprise.EnterprisePackage;
  *   - A class is here only if it adds something. There is no NamedElement here: what has a name
  *     extends the one of the base model.
  *   - What is specialized here is abstract where it comes from, so there is one class to create.
- *   - An aspect can be added later without breaking anybody, and cannot be taken away. Stages are
- *     not here yet: they come when lifecycles are reworked, or when a document needs them.
+ *   - An aspect can be added later without breaking anybody, and cannot be taken away. All classes
+ *     have stages: a document can be a draft. Stages bring signatures and access control with them.
  * <!-- end-model-doc -->
  * @see org.nasdanika.sdk.runtime.models.core.CoreFactory
  * @model kind="package"
@@ -178,13 +178,67 @@ public interface CorePackage extends EPackage {
 	int TEXT_DOCUMENT__ACCESS_CONTROL = BasePackage.TEXT_DOCUMENT_FEATURE_COUNT + 2;
 
 	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TEXT_DOCUMENT__ENCRYPTED_FEATURES = BasePackage.TEXT_DOCUMENT_FEATURE_COUNT + 3;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TEXT_DOCUMENT__VARIANT_FEATURES = BasePackage.TEXT_DOCUMENT_FEATURE_COUNT + 4;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TEXT_DOCUMENT__SIGNATURES = BasePackage.TEXT_DOCUMENT_FEATURE_COUNT + 5;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TEXT_DOCUMENT__LIFECYCLES = BasePackage.TEXT_DOCUMENT_FEATURE_COUNT + 6;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TEXT_DOCUMENT__SOJOURNS = BasePackage.TEXT_DOCUMENT_FEATURE_COUNT + 7;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TEXT_DOCUMENT__CURRENT = BasePackage.TEXT_DOCUMENT_FEATURE_COUNT + 8;
+
+	/**
 	 * The number of structural features of the '<em>Text Document</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int TEXT_DOCUMENT_FEATURE_COUNT = BasePackage.TEXT_DOCUMENT_FEATURE_COUNT + 3;
+	int TEXT_DOCUMENT_FEATURE_COUNT = BasePackage.TEXT_DOCUMENT_FEATURE_COUNT + 9;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -323,13 +377,67 @@ public interface CorePackage extends EPackage {
 	int DOCUMENT_CATALOG__ACCESS_CONTROL = BasePackage.DOCUMENT_CATALOG_FEATURE_COUNT + 2;
 
 	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT_CATALOG__ENCRYPTED_FEATURES = BasePackage.DOCUMENT_CATALOG_FEATURE_COUNT + 3;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT_CATALOG__VARIANT_FEATURES = BasePackage.DOCUMENT_CATALOG_FEATURE_COUNT + 4;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT_CATALOG__SIGNATURES = BasePackage.DOCUMENT_CATALOG_FEATURE_COUNT + 5;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT_CATALOG__LIFECYCLES = BasePackage.DOCUMENT_CATALOG_FEATURE_COUNT + 6;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT_CATALOG__SOJOURNS = BasePackage.DOCUMENT_CATALOG_FEATURE_COUNT + 7;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT_CATALOG__CURRENT = BasePackage.DOCUMENT_CATALOG_FEATURE_COUNT + 8;
+
+	/**
 	 * The number of structural features of the '<em>Document Catalog</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int DOCUMENT_CATALOG_FEATURE_COUNT = BasePackage.DOCUMENT_CATALOG_FEATURE_COUNT + 3;
+	int DOCUMENT_CATALOG_FEATURE_COUNT = BasePackage.DOCUMENT_CATALOG_FEATURE_COUNT + 9;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -504,13 +612,76 @@ public interface CorePackage extends EPackage {
 	int DOCUMENT__OCCUPANCIES = DocumentPackage.DOCUMENT_FEATURE_COUNT + 1;
 
 	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT__ACCESS_CONTROL = DocumentPackage.DOCUMENT_FEATURE_COUNT + 2;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT__ENCRYPTED_FEATURES = DocumentPackage.DOCUMENT_FEATURE_COUNT + 3;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT__VARIANT_FEATURES = DocumentPackage.DOCUMENT_FEATURE_COUNT + 4;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT__SIGNATURES = DocumentPackage.DOCUMENT_FEATURE_COUNT + 5;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT__LIFECYCLES = DocumentPackage.DOCUMENT_FEATURE_COUNT + 6;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT__SOJOURNS = DocumentPackage.DOCUMENT_FEATURE_COUNT + 7;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT__CURRENT = DocumentPackage.DOCUMENT_FEATURE_COUNT + 8;
+
+	/**
 	 * The number of structural features of the '<em>Document</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int DOCUMENT_FEATURE_COUNT = DocumentPackage.DOCUMENT_FEATURE_COUNT + 2;
+	int DOCUMENT_FEATURE_COUNT = DocumentPackage.DOCUMENT_FEATURE_COUNT + 9;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -676,13 +847,76 @@ public interface CorePackage extends EPackage {
 	int SECTION__OCCUPANCIES = DocumentPackage.SECTION_FEATURE_COUNT + 1;
 
 	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SECTION__ACCESS_CONTROL = DocumentPackage.SECTION_FEATURE_COUNT + 2;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SECTION__ENCRYPTED_FEATURES = DocumentPackage.SECTION_FEATURE_COUNT + 3;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SECTION__VARIANT_FEATURES = DocumentPackage.SECTION_FEATURE_COUNT + 4;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SECTION__SIGNATURES = DocumentPackage.SECTION_FEATURE_COUNT + 5;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SECTION__LIFECYCLES = DocumentPackage.SECTION_FEATURE_COUNT + 6;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SECTION__SOJOURNS = DocumentPackage.SECTION_FEATURE_COUNT + 7;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SECTION__CURRENT = DocumentPackage.SECTION_FEATURE_COUNT + 8;
+
+	/**
 	 * The number of structural features of the '<em>Section</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int SECTION_FEATURE_COUNT = DocumentPackage.SECTION_FEATURE_COUNT + 2;
+	int SECTION_FEATURE_COUNT = DocumentPackage.SECTION_FEATURE_COUNT + 9;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -848,13 +1082,76 @@ public interface CorePackage extends EPackage {
 	int STAKEHOLDER__OCCUPANCIES = EnterprisePackage.STAKEHOLDER_FEATURE_COUNT + 1;
 
 	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int STAKEHOLDER__ACCESS_CONTROL = EnterprisePackage.STAKEHOLDER_FEATURE_COUNT + 2;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int STAKEHOLDER__ENCRYPTED_FEATURES = EnterprisePackage.STAKEHOLDER_FEATURE_COUNT + 3;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int STAKEHOLDER__VARIANT_FEATURES = EnterprisePackage.STAKEHOLDER_FEATURE_COUNT + 4;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int STAKEHOLDER__SIGNATURES = EnterprisePackage.STAKEHOLDER_FEATURE_COUNT + 5;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int STAKEHOLDER__LIFECYCLES = EnterprisePackage.STAKEHOLDER_FEATURE_COUNT + 6;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int STAKEHOLDER__SOJOURNS = EnterprisePackage.STAKEHOLDER_FEATURE_COUNT + 7;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int STAKEHOLDER__CURRENT = EnterprisePackage.STAKEHOLDER_FEATURE_COUNT + 8;
+
+	/**
 	 * The number of structural features of the '<em>Stakeholder</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int STAKEHOLDER_FEATURE_COUNT = EnterprisePackage.STAKEHOLDER_FEATURE_COUNT + 2;
+	int STAKEHOLDER_FEATURE_COUNT = EnterprisePackage.STAKEHOLDER_FEATURE_COUNT + 9;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.

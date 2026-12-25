@@ -9,7 +9,7 @@ Namespace URI `{nsuri}`, package `org.nasdanika.sdk.runtime.models.diagram`.
 | Class | Extends | Features
 
 | `DiagramElement`, abstract
-| `NamedElement`, `StringIdentity` and `Attributed` of the core model
+| `NamedElement`, `StringIdentity`, `Attributed`, `Undergoer`, `Situated`, `AccessControlled`, `Staged`, `Kinded`, `Related` and `Ledger` of the core model
 | `attributes`, from `Attributed`: map of strings to strings. `semanticElements`: any `EObject`, many. `children`: `DiagramElement`, many, contained.
 
 | `Diagram`

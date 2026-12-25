@@ -250,13 +250,13 @@ public interface AccountingPackage extends EPackage {
 	int LEDGER__CURRENCY = OccupancyPackage.DIMENSION_CATALOG_FEATURE_COUNT + 4;
 
 	/**
-	 * The feature id for the '<em><b>Lifecycles</b></em>' containment reference list.
+	 * The feature id for the '<em><b>Entry Lifecycles</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int LEDGER__LIFECYCLES = OccupancyPackage.DIMENSION_CATALOG_FEATURE_COUNT + 5;
+	int LEDGER__ENTRY_LIFECYCLES = OccupancyPackage.DIMENSION_CATALOG_FEATURE_COUNT + 5;
 
 	/**
 	 * The feature id for the '<em><b>Actors</b></em>' containment reference list.
@@ -313,13 +313,22 @@ public interface AccountingPackage extends EPackage {
 	int LEDGER___SET_DOCUMENTATION__STRING = OccupancyPackage.DIMENSION_CATALOG___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Balance</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LEDGER___BALANCE__STRING_COMMODITY_LOCALDATE = OccupancyPackage.DIMENSION_CATALOG_OPERATION_COUNT + 0;
+
+	/**
 	 * The number of operations of the '<em>Ledger</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int LEDGER_OPERATION_COUNT = OccupancyPackage.DIMENSION_CATALOG_OPERATION_COUNT + 0;
+	int LEDGER_OPERATION_COUNT = OccupancyPackage.DIMENSION_CATALOG_OPERATION_COUNT + 1;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.accounting.Dated <em>Dated</em>}' class.
@@ -5005,15 +5014,15 @@ public interface AccountingPackage extends EPackage {
 	EReference getLedger_Currency();
 
 	/**
-	 * Returns the meta object for the containment reference list '{@link org.nasdanika.sdk.runtime.models.core.accounting.Ledger#getLifecycles <em>Lifecycles</em>}'.
+	 * Returns the meta object for the containment reference list '{@link org.nasdanika.sdk.runtime.models.core.accounting.Ledger#getEntryLifecycles <em>Entry Lifecycles</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return the meta object for the containment reference list '<em>Lifecycles</em>'.
-	 * @see org.nasdanika.sdk.runtime.models.core.accounting.Ledger#getLifecycles()
+	 * @return the meta object for the containment reference list '<em>Entry Lifecycles</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.core.accounting.Ledger#getEntryLifecycles()
 	 * @see #getLedger()
 	 * @generated
 	 */
-	EReference getLedger_Lifecycles();
+	EReference getLedger_EntryLifecycles();
 
 	/**
 	 * Returns the meta object for the containment reference list '{@link org.nasdanika.sdk.runtime.models.core.accounting.Ledger#getActors <em>Actors</em>}'.
@@ -5025,6 +5034,16 @@ public interface AccountingPackage extends EPackage {
 	 * @generated
 	 */
 	EReference getLedger_Actors();
+
+	/**
+	 * Returns the meta object for the '{@link org.nasdanika.sdk.runtime.models.core.accounting.Ledger#balance(java.lang.String, org.nasdanika.sdk.runtime.models.core.accounting.Commodity, java.time.LocalDate) <em>Balance</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Balance</em>' operation.
+	 * @see org.nasdanika.sdk.runtime.models.core.accounting.Ledger#balance(java.lang.String, org.nasdanika.sdk.runtime.models.core.accounting.Commodity, java.time.LocalDate)
+	 * @generated
+	 */
+	EOperation getLedger__Balance__String_Commodity_LocalDate();
 
 	/**
 	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.core.accounting.Dated <em>Dated</em>}'.
@@ -5897,12 +5916,12 @@ public interface AccountingPackage extends EPackage {
 		EReference LEDGER__CURRENCY = eINSTANCE.getLedger_Currency();
 
 		/**
-		 * The meta object literal for the '<em><b>Lifecycles</b></em>' containment reference list feature.
+		 * The meta object literal for the '<em><b>Entry Lifecycles</b></em>' containment reference list feature.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
 		 * @generated
 		 */
-		EReference LEDGER__LIFECYCLES = eINSTANCE.getLedger_Lifecycles();
+		EReference LEDGER__ENTRY_LIFECYCLES = eINSTANCE.getLedger_EntryLifecycles();
 
 		/**
 		 * The meta object literal for the '<em><b>Actors</b></em>' containment reference list feature.
@@ -5911,6 +5930,14 @@ public interface AccountingPackage extends EPackage {
 		 * @generated
 		 */
 		EReference LEDGER__ACTORS = eINSTANCE.getLedger_Actors();
+
+		/**
+		 * The meta object literal for the '<em><b>Balance</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation LEDGER___BALANCE__STRING_COMMODITY_LOCALDATE = eINSTANCE.getLedger__Balance__String_Commodity_LocalDate();
 
 		/**
 		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.core.accounting.Dated <em>Dated</em>}' class.

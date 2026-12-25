@@ -16,7 +16,7 @@ So one more model says it once and for everybody.
 The package `core` is built on the others, and has the classes that need several of them.
 
 .The core model
-image::core.svg["Five classes. TextDocument and DocumentCatalog extend the classes of the same name in base, and Undergoer, Situated and AccessControlled. Document and Section extend those in document, and Stakeholder the one in enterprise, and all three extend Undergoer and Situated.",pdfwidth=100%]
+image::core.svg["Five classes. TextDocument and DocumentCatalog extend the classes of the same name in base, and Undergoer, Situated, AccessControlled and Staged. Document and Section extend those in document, and Stakeholder the one in enterprise, and all three extend Undergoer, Situated and Staged.",pdfwidth=100%]
 
 These are the classes to create, with `CoreFactory`.
 What they extend is abstract, so there is one section to create and not two that look the same, one of which could never have an owner.
@@ -49,6 +49,14 @@ include::{booktests}/TogetherTests.java[tag=answerable,indent=0]
 
 So an owner is written down where it changes, and nowhere else.
 
+=== A draft
+
+A document can be a draft, as a policy can, and so can one section of a document that is in force.
+All five classes are `Staged`, so each can be in a stage of a lifecycle, with the record of how it got there (<<stages>>).
+
+Stages bring signatures with them (<<seals>>), and access (<<access>>).
+So a review of a section can be signed, and a document or a section can say who may read it, as a text and a folder can.
+
 === Somebody who speaks for a stakeholder
 
 A stakeholder is often a group: the customers, the auditors, a regulator.
@@ -65,6 +73,6 @@ include::{booktests}/TogetherTests.java[tag=stakeholder,indent=0]
 
 * *Nothing that would only be repeated.* There is no `NamedElement` in `core`. A second one would look like the one to extend, and the roles, kinds and concerns of the other models would not be instances of it. Your classes extend the one in `base`.
 * *Your classes.* A class that you define takes the models it needs in one line, as `Policy` does, and does not need this one.
-* *Stages* [.planned]#PLANNED#. A document can be a draft, as a policy can. Stages bring signatures and access with them, and are to be reworked (<<looking-ahead>>), so they come after that, or earlier if somebody needs them. They can be added without breaking what is built on these classes, and could not be taken away.
+* *Kinds and relationships.* These classes do not have them now. An aspect can be added without breaking what is built on these classes, and cannot be taken away.
 
 The reference of the package is <<core-reference>>.

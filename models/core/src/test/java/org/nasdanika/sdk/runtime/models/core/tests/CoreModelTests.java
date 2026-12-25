@@ -28,6 +28,7 @@ import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 import org.nasdanika.sdk.runtime.models.core.document.DocumentPackage;
 import org.nasdanika.sdk.runtime.models.core.enterprise.EnterprisePackage;
 import org.nasdanika.sdk.runtime.models.core.iam.AccessControlled;
+import org.nasdanika.sdk.runtime.models.core.lifecycle.Staged;
 import org.nasdanika.sdk.runtime.models.core.iam.IamFactory;
 import org.nasdanika.sdk.runtime.models.core.iam.IamPackage;
 import org.nasdanika.sdk.runtime.models.core.occupancy.Occupancy;
@@ -116,6 +117,8 @@ class CoreModelTests {
 			assertThat(type.getInstanceClass()).isAssignableTo(Undergoer.class).isAssignableTo(Situated.class).isAssignableTo(AccessControlled.class));
 		assertThat(List.of(Document.class, Section.class, Stakeholder.class)).allSatisfy(type ->
 			assertThat(type).isAssignableTo(Undergoer.class).isAssignableTo(Situated.class));
+		assertThat(classes(CorePackage.eINSTANCE)).allSatisfy(type ->
+			assertThat(type.getInstanceClass()).isAssignableTo(Staged.class).isAssignableTo(AccessControlled.class));
 	}
 
 	@Test

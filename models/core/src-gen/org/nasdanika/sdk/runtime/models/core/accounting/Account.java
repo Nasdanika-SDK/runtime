@@ -125,7 +125,7 @@ public interface Account extends AbstractAccount, AccountCatalog, EntryContainer
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * <!-- begin-model-doc -->
-	 * * The commodity of entries that do not name one: the first commodity of this account or of the one above, or the currency of the ledger.
+	 * * The commodity of entries that do not name one: the first commodity of this account or of the one above, or the currency of the nearest ledger that has one.
 	 * <!-- end-model-doc -->
 	 * @model kind="operation" unique="false"
 	 * @generated

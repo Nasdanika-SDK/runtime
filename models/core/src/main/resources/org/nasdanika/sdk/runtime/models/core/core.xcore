@@ -10,8 +10,8 @@
  *   - A class is here only if it adds something. There is no NamedElement here: what has a name
  *     extends the one of the base model.
  *   - What is specialized here is abstract where it comes from, so there is one class to create.
- *   - An aspect can be added later without breaking anybody, and cannot be taken away. Stages are
- *     not here yet: they come when lifecycles are reworked, or when a document needs them.
+ *   - An aspect can be added later without breaking anybody, and cannot be taken away. All classes
+ *     have stages: a document can be a draft. Stages bring signatures and access control with them.
  */
 @Ecore(nsURI="https://runtime.sdk.nasdanika.org/models/core", nsPrefix="org.nasdanika.sdk.runtime.models.core")
 @GenModel(
@@ -28,6 +28,7 @@ package org.nasdanika.sdk.runtime.models.core
 import org.nasdanika.sdk.runtime.models.core.iam.AccessControlled
 import org.nasdanika.sdk.runtime.models.core.occupancy.Situated
 import org.nasdanika.sdk.runtime.models.core.role.Undergoer
+import org.nasdanika.sdk.runtime.models.core.lifecycle.Staged
 
 annotation "http://www.eclipse.org/emf/2002/Ecore" as Ecore
 annotation "http://www.eclipse.org/emf/2002/GenModel" as GenModel
@@ -38,14 +39,14 @@ annotation "urn:org.nasdanika" as Nasdanika
  * and when it holds, and its entries who may read it. This is the text that setting the
  * documentation of an element to a string makes.
  */
-class TextDocument extends org.nasdanika.sdk.runtime.models.core.base.TextDocument, Undergoer, Situated, AccessControlled {
+class TextDocument extends org.nasdanika.sdk.runtime.models.core.base.TextDocument, Undergoer, Situated, AccessControlled, Staged {
 
 }
 
 /*
  * A folder of documents with those who answer for it, where and when it holds, and who may read it.
  */
-class DocumentCatalog extends org.nasdanika.sdk.runtime.models.core.base.DocumentCatalog, Undergoer, Situated, AccessControlled {
+class DocumentCatalog extends org.nasdanika.sdk.runtime.models.core.base.DocumentCatalog, Undergoer, Situated, AccessControlled, Staged {
 
 }
 
@@ -53,7 +54,7 @@ class DocumentCatalog extends org.nasdanika.sdk.runtime.models.core.base.Documen
  * A document with those who answer for it, such as an owner or a reviewer, and where and when it
  * holds: an edition for Canada, or one that applies from July.
  */
-class Document extends org.nasdanika.sdk.runtime.models.core.document.Document, Undergoer, Situated {
+class Document extends org.nasdanika.sdk.runtime.models.core.document.Document, Undergoer, Situated, Staged {
 
 }
 
@@ -61,7 +62,7 @@ class Document extends org.nasdanika.sdk.runtime.models.core.document.Document, 
  * A section with those who answer for it, which can be others than those of the document, and where
  * and when it holds.
  */
-class Section extends org.nasdanika.sdk.runtime.models.core.document.Section, Undergoer, Situated {
+class Section extends org.nasdanika.sdk.runtime.models.core.document.Section, Undergoer, Situated, Staged {
 
 }
 
@@ -69,6 +70,6 @@ class Section extends org.nasdanika.sdk.runtime.models.core.document.Section, Un
  * A stakeholder with those who speak for it: a representative of the customers, a contact at the
  * regulator. Its occupancies say where and when it has the interest.
  */
-class Stakeholder extends org.nasdanika.sdk.runtime.models.core.enterprise.Stakeholder, Undergoer, Situated {
+class Stakeholder extends org.nasdanika.sdk.runtime.models.core.enterprise.Stakeholder, Undergoer, Situated, Staged {
 
 }

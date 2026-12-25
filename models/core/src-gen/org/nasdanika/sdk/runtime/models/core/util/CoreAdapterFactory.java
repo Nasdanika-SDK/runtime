@@ -28,9 +28,13 @@ import org.nasdanika.sdk.runtime.models.core.enterprise.View;
 
 import org.nasdanika.sdk.runtime.models.core.iam.AccessControlled;
 
+import org.nasdanika.sdk.runtime.models.core.lifecycle.Staged;
+
 import org.nasdanika.sdk.runtime.models.core.occupancy.Situated;
 
 import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
+
+import org.nasdanika.sdk.runtime.models.core.seal.SealedElement;
 
 /**
  * <!-- begin-user-doc -->
@@ -143,6 +147,14 @@ public class CoreAdapterFactory extends AdapterFactoryImpl {
 			@Override
 			public Adapter caseAccessControlled(AccessControlled object) {
 				return createAccessControlledAdapter();
+			}
+			@Override
+			public Adapter caseSealedElement(SealedElement object) {
+				return createSealedElementAdapter();
+			}
+			@Override
+			public Adapter caseStaged(Staged object) {
+				return createStagedAdapter();
 			}
 			@Override
 			public Adapter caseDocumented(Documented object) {
@@ -405,6 +417,34 @@ public class CoreAdapterFactory extends AdapterFactoryImpl {
 	 * @generated
 	 */
 	public Adapter createAccessControlledAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.seal.SealedElement <em>Sealed Element</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.seal.SealedElement
+	 * @generated
+	 */
+	public Adapter createSealedElementAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.lifecycle.Staged <em>Staged</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.lifecycle.Staged
+	 * @generated
+	 */
+	public Adapter createStagedAdapter() {
 		return null;
 	}
 

@@ -100,7 +100,7 @@ class AccountingTests {
 		estimated = LifecycleFactory.eINSTANCE.createStage();
 		estimated.setName("Estimated");
 		lifecycle.getStages().addAll(List.of(scheduled, estimated));
-		ledger.getLifecycles().add(lifecycle);
+		ledger.getEntryLifecycles().add(lifecycle);
 	}
 
 	static Account account(AccountCatalog catalog, String name) {

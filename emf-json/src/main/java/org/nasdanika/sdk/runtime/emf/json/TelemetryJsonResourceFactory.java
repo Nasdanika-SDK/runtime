@@ -28,12 +28,14 @@ public class TelemetryJsonResourceFactory extends JsonResourceFactory {
 	 */
 	public TelemetryJsonResourceFactory(Notifier context) {
 		getMapper().registerModule(new TextModule());
+		getMapper().registerModule(new JavaTimeModule());
 		this.context = context;
 	}
 
 	public TelemetryJsonResourceFactory(Notifier context, ObjectMapper mapper) {
 		super(mapper);
 		mapper.registerModule(new TextModule());
+		mapper.registerModule(new JavaTimeModule());
 		this.context = context;
 	}
 

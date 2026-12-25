@@ -2,6 +2,8 @@
  */
 package org.nasdanika.sdk.runtime.models.core;
 
+import org.nasdanika.sdk.runtime.models.core.lifecycle.Staged;
+
 import org.nasdanika.sdk.runtime.models.core.occupancy.Situated;
 
 import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
@@ -21,5 +23,5 @@ import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
  * @model
  * @generated
  */
-public interface Document extends org.nasdanika.sdk.runtime.models.core.document.Document, Undergoer, Situated {
+public interface Document extends org.nasdanika.sdk.runtime.models.core.document.Document, Undergoer, Situated, Staged {
 } // Document

@@ -111,12 +111,14 @@ public class EcoreDiagrams {
 	/**
 	 * A class, its supertypes, its direct subtypes in the class's package, the classes its
 	 * references lead to, and the classes in its package whose references lead to it.
+	 * If packages are given, classes of other packages, and what only they refer to, are left out.
 	 */
-	public static Diagram classContext(EClass eClass) {
+	public static Diagram classContext(EClass eClass, EPackage... packages) {
+		Predicate<EClass> included = c -> packages.length == 0 || List.of(packages).contains(c.getEPackage());
 		EcoreDiagrams diagrams = new EcoreDiagrams(eClass.getName(), eClass.getName() + " context");
 		Set<EClass> all = new LinkedHashSet<>();
 		all.add(eClass);
-		all.addAll(eClass.getEAllSuperTypes());
+		eClass.getEAllSuperTypes().stream().filter(included).forEach(all::add);
 		Set<EClass> referrers = new LinkedHashSet<>();
 		for (EClassifier classifier: eClass.getEPackage().getEClassifiers()) {
 			if (classifier instanceof EClass other) {
@@ -134,8 +136,10 @@ public class EcoreDiagrams {
 		Set<EClass> sources = new LinkedHashSet<>(referrers);
 		sources.add(eClass);
 		for (EReference reference: eClass.getEAllReferences()) {
-			all.add(reference.getEReferenceType());
-			sources.add(reference.getEContainingClass());
+			if (included.test(reference.getEContainingClass()) && included.test(reference.getEReferenceType())) {
+				all.add(reference.getEReferenceType());
+				sources.add(reference.getEContainingClass());
+			}
 		}
 		diagrams.classes(all);
 		diagrams.generalizations();

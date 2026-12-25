@@ -26,9 +26,13 @@ import org.nasdanika.sdk.runtime.models.core.enterprise.View;
 
 import org.nasdanika.sdk.runtime.models.core.iam.AccessControlled;
 
+import org.nasdanika.sdk.runtime.models.core.lifecycle.Staged;
+
 import org.nasdanika.sdk.runtime.models.core.occupancy.Situated;
 
 import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
+
+import org.nasdanika.sdk.runtime.models.core.seal.SealedElement;
 
 /**
  * <!-- begin-user-doc -->
@@ -93,11 +97,13 @@ public class CoreSwitch<T> extends Switch<T> {
 				if (result == null) result = caseBase_TextDocument(textDocument);
 				if (result == null) result = caseUndergoer(textDocument);
 				if (result == null) result = caseSituated(textDocument);
-				if (result == null) result = caseAccessControlled(textDocument);
+				if (result == null) result = caseStaged(textDocument);
 				if (result == null) result = caseAbstractDocument(textDocument);
+				if (result == null) result = caseSealedElement(textDocument);
 				if (result == null) result = caseStringIdentity(textDocument);
 				if (result == null) result = caseNamed(textDocument);
 				if (result == null) result = caseMarked(textDocument);
+				if (result == null) result = caseAccessControlled(textDocument);
 				if (result == null) result = caseReferrable(textDocument);
 				if (result == null) result = defaultCase(theEObject);
 				return result;
@@ -108,12 +114,14 @@ public class CoreSwitch<T> extends Switch<T> {
 				if (result == null) result = caseBase_DocumentCatalog(documentCatalog);
 				if (result == null) result = caseUndergoer(documentCatalog);
 				if (result == null) result = caseSituated(documentCatalog);
-				if (result == null) result = caseAccessControlled(documentCatalog);
+				if (result == null) result = caseStaged(documentCatalog);
 				if (result == null) result = caseAbstractDocument(documentCatalog);
 				if (result == null) result = caseDocumented(documentCatalog);
+				if (result == null) result = caseSealedElement(documentCatalog);
 				if (result == null) result = caseStringIdentity(documentCatalog);
 				if (result == null) result = caseNamed(documentCatalog);
 				if (result == null) result = caseMarked(documentCatalog);
+				if (result == null) result = caseAccessControlled(documentCatalog);
 				if (result == null) result = caseReferrable(documentCatalog);
 				if (result == null) result = defaultCase(theEObject);
 				return result;
@@ -124,10 +132,13 @@ public class CoreSwitch<T> extends Switch<T> {
 				if (result == null) result = caseDocument_Document(document);
 				if (result == null) result = caseUndergoer(document);
 				if (result == null) result = caseSituated(document);
+				if (result == null) result = caseStaged(document);
 				if (result == null) result = caseView(document);
 				if (result == null) result = caseAbstractDocument(document);
+				if (result == null) result = caseSealedElement(document);
 				if (result == null) result = caseNamedElement(document);
 				if (result == null) result = caseAbstractView(document);
+				if (result == null) result = caseAccessControlled(document);
 				if (result == null) result = caseModelElement(document);
 				if (result == null) result = caseNamed(document);
 				if (result == null) result = caseStringIdentity(document);
@@ -143,9 +154,12 @@ public class CoreSwitch<T> extends Switch<T> {
 				if (result == null) result = caseDocument_Section(section);
 				if (result == null) result = caseUndergoer(section);
 				if (result == null) result = caseSituated(section);
+				if (result == null) result = caseStaged(section);
 				if (result == null) result = caseRepresentation(section);
 				if (result == null) result = caseAttributed(section);
+				if (result == null) result = caseSealedElement(section);
 				if (result == null) result = caseRepresentationElement(section);
+				if (result == null) result = caseAccessControlled(section);
 				if (result == null) result = caseModelElement(section);
 				if (result == null) result = caseStringIdentity(section);
 				if (result == null) result = caseDocumented(section);
@@ -160,9 +174,12 @@ public class CoreSwitch<T> extends Switch<T> {
 				if (result == null) result = caseEnterprise_Stakeholder(stakeholder);
 				if (result == null) result = caseUndergoer(stakeholder);
 				if (result == null) result = caseSituated(stakeholder);
+				if (result == null) result = caseStaged(stakeholder);
 				if (result == null) result = caseNamedElement(stakeholder);
+				if (result == null) result = caseSealedElement(stakeholder);
 				if (result == null) result = caseModelElement(stakeholder);
 				if (result == null) result = caseNamed(stakeholder);
+				if (result == null) result = caseAccessControlled(stakeholder);
 				if (result == null) result = caseStringIdentity(stakeholder);
 				if (result == null) result = caseDocumented(stakeholder);
 				if (result == null) result = caseMarked(stakeholder);
@@ -381,6 +398,36 @@ public class CoreSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseAccessControlled(AccessControlled object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Sealed Element</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Sealed Element</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseSealedElement(SealedElement object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Staged</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Staged</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseStaged(Staged object) {
 		return null;
 	}
 

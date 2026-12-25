@@ -4,6 +4,8 @@ package org.nasdanika.sdk.runtime.models.core;
 
 import org.nasdanika.sdk.runtime.models.core.iam.AccessControlled;
 
+import org.nasdanika.sdk.runtime.models.core.lifecycle.Staged;
+
 import org.nasdanika.sdk.runtime.models.core.occupancy.Situated;
 
 import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
@@ -22,5 +24,5 @@ import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
  * @model
  * @generated
  */
-public interface DocumentCatalog extends org.nasdanika.sdk.runtime.models.core.base.DocumentCatalog, Undergoer, Situated, AccessControlled {
+public interface DocumentCatalog extends org.nasdanika.sdk.runtime.models.core.base.DocumentCatalog, Undergoer, Situated, AccessControlled, Staged {
 } // DocumentCatalog

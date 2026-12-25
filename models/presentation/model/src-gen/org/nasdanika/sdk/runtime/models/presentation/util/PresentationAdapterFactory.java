@@ -9,6 +9,11 @@ import org.eclipse.emf.common.notify.impl.AdapterFactoryImpl;
 
 import org.eclipse.emf.ecore.EObject;
 
+import org.nasdanika.sdk.runtime.models.core.accounting.AccountCatalog;
+import org.nasdanika.sdk.runtime.models.core.accounting.CommodityCatalog;
+import org.nasdanika.sdk.runtime.models.core.accounting.Ledger;
+import org.nasdanika.sdk.runtime.models.core.accounting.SourceCatalog;
+
 import org.nasdanika.sdk.runtime.models.core.base.Attributed;
 import org.nasdanika.sdk.runtime.models.core.base.Documented;
 import org.nasdanika.sdk.runtime.models.core.base.Marked;
@@ -17,6 +22,21 @@ import org.nasdanika.sdk.runtime.models.core.base.Named;
 import org.nasdanika.sdk.runtime.models.core.base.NamedElement;
 import org.nasdanika.sdk.runtime.models.core.base.Referrable;
 import org.nasdanika.sdk.runtime.models.core.base.StringIdentity;
+
+import org.nasdanika.sdk.runtime.models.core.iam.AccessControlled;
+
+import org.nasdanika.sdk.runtime.models.core.kind.Kinded;
+
+import org.nasdanika.sdk.runtime.models.core.lifecycle.Staged;
+
+import org.nasdanika.sdk.runtime.models.core.occupancy.DimensionCatalog;
+import org.nasdanika.sdk.runtime.models.core.occupancy.Situated;
+
+import org.nasdanika.sdk.runtime.models.core.related.Related;
+
+import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
+
+import org.nasdanika.sdk.runtime.models.core.seal.SealedElement;
 
 import org.nasdanika.sdk.runtime.models.diagram.Connectable;
 import org.nasdanika.sdk.runtime.models.diagram.Connection;
@@ -173,6 +193,54 @@ public class PresentationAdapterFactory extends AdapterFactoryImpl {
 			@Override
 			public Adapter caseAttributed(Attributed object) {
 				return createAttributedAdapter();
+			}
+			@Override
+			public Adapter caseUndergoer(Undergoer object) {
+				return createUndergoerAdapter();
+			}
+			@Override
+			public Adapter caseSituated(Situated object) {
+				return createSituatedAdapter();
+			}
+			@Override
+			public Adapter caseAccessControlled(AccessControlled object) {
+				return createAccessControlledAdapter();
+			}
+			@Override
+			public Adapter caseSealedElement(SealedElement object) {
+				return createSealedElementAdapter();
+			}
+			@Override
+			public Adapter caseStaged(Staged object) {
+				return createStagedAdapter();
+			}
+			@Override
+			public Adapter caseKinded(Kinded object) {
+				return createKindedAdapter();
+			}
+			@Override
+			public Adapter caseRelated(Related object) {
+				return createRelatedAdapter();
+			}
+			@Override
+			public Adapter caseDimensionCatalog(DimensionCatalog object) {
+				return createDimensionCatalogAdapter();
+			}
+			@Override
+			public Adapter caseCommodityCatalog(CommodityCatalog object) {
+				return createCommodityCatalogAdapter();
+			}
+			@Override
+			public Adapter caseAccountCatalog(AccountCatalog object) {
+				return createAccountCatalogAdapter();
+			}
+			@Override
+			public Adapter caseSourceCatalog(SourceCatalog object) {
+				return createSourceCatalogAdapter();
+			}
+			@Override
+			public Adapter caseLedger(Ledger object) {
+				return createLedgerAdapter();
 			}
 			@Override
 			public Adapter caseDiagramElement(DiagramElement object) {
@@ -533,6 +601,174 @@ public class PresentationAdapterFactory extends AdapterFactoryImpl {
 	 * @generated
 	 */
 	public Adapter createAttributedAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.role.Undergoer <em>Undergoer</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.role.Undergoer
+	 * @generated
+	 */
+	public Adapter createUndergoerAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.occupancy.Situated <em>Situated</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.occupancy.Situated
+	 * @generated
+	 */
+	public Adapter createSituatedAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.iam.AccessControlled <em>Access Controlled</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.iam.AccessControlled
+	 * @generated
+	 */
+	public Adapter createAccessControlledAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.seal.SealedElement <em>Sealed Element</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.seal.SealedElement
+	 * @generated
+	 */
+	public Adapter createSealedElementAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.lifecycle.Staged <em>Staged</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.lifecycle.Staged
+	 * @generated
+	 */
+	public Adapter createStagedAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.kind.Kinded <em>Kinded</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.kind.Kinded
+	 * @generated
+	 */
+	public Adapter createKindedAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.related.Related <em>Related</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.related.Related
+	 * @generated
+	 */
+	public Adapter createRelatedAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.occupancy.DimensionCatalog <em>Dimension Catalog</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.occupancy.DimensionCatalog
+	 * @generated
+	 */
+	public Adapter createDimensionCatalogAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.accounting.CommodityCatalog <em>Commodity Catalog</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.accounting.CommodityCatalog
+	 * @generated
+	 */
+	public Adapter createCommodityCatalogAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.accounting.AccountCatalog <em>Account Catalog</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.accounting.AccountCatalog
+	 * @generated
+	 */
+	public Adapter createAccountCatalogAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.accounting.SourceCatalog <em>Source Catalog</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.accounting.SourceCatalog
+	 * @generated
+	 */
+	public Adapter createSourceCatalogAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.accounting.Ledger <em>Ledger</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.accounting.Ledger
+	 * @generated
+	 */
+	public Adapter createLedgerAdapter() {
 		return null;
 	}
 

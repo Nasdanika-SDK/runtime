@@ -6,9 +6,23 @@ import org.eclipse.emf.common.util.EList;
 
 import org.eclipse.emf.ecore.EObject;
 
+import org.nasdanika.sdk.runtime.models.core.accounting.Ledger;
+
 import org.nasdanika.sdk.runtime.models.core.base.Attributed;
 import org.nasdanika.sdk.runtime.models.core.base.NamedElement;
 import org.nasdanika.sdk.runtime.models.core.base.StringIdentity;
+
+import org.nasdanika.sdk.runtime.models.core.iam.AccessControlled;
+
+import org.nasdanika.sdk.runtime.models.core.kind.Kinded;
+
+import org.nasdanika.sdk.runtime.models.core.lifecycle.Staged;
+
+import org.nasdanika.sdk.runtime.models.core.occupancy.Situated;
+
+import org.nasdanika.sdk.runtime.models.core.related.Related;
+
+import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
 
 /**
  * <!-- begin-user-doc -->
@@ -19,6 +33,8 @@ import org.nasdanika.sdk.runtime.models.core.base.StringIdentity;
  * Attributes, from the base model's Attributed mixin, are generic string key/value pairs: the carrier for
  * annotations, layout options and semantic mappings, and for what a source notation carries and
  * the model does not (same composability technique as the document model).
+ * 
+ * An element is also a ledger, so what it takes, such as tokens or dollars, can be booked to it.
  * <!-- end-model-doc -->
  *
  * <p>
@@ -33,7 +49,7 @@ import org.nasdanika.sdk.runtime.models.core.base.StringIdentity;
  * @model abstract="true"
  * @generated
  */
-public interface DiagramElement extends NamedElement, StringIdentity, Attributed {
+public interface DiagramElement extends NamedElement, StringIdentity, Attributed, Undergoer, Situated, AccessControlled, Staged, Kinded, Related, Ledger {
 	/**
 	 * Returns the value of the '<em><b>Semantic Elements</b></em>' reference list.
 	 * The list contents are of type {@link org.eclipse.emf.ecore.EObject}.

@@ -4,10 +4,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.net.URL;
 
+import org.eclipse.emf.ecore.EcorePackage;
 import org.junit.jupiter.api.Test;
 import org.nasdanika.sdk.runtime.drawio.Document;
 import org.nasdanika.sdk.runtime.drawio.Geometry;
 import org.nasdanika.sdk.runtime.drawio.ModelElement;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 import org.nasdanika.sdk.runtime.models.diagram.Bounds;
 import org.nasdanika.sdk.runtime.models.diagram.Connection;
 import org.nasdanika.sdk.runtime.models.diagram.Diagram;
@@ -36,7 +38,8 @@ public class FigureTests {
 
 	@Test
 	public void testContextFigure() throws Exception {
-		Diagram diagram = EcoreDiagrams.classContext(DiagramPackage.Literals.NODE);
+		Diagram diagram = EcoreDiagrams.classContext(DiagramPackage.Literals.NODE,
+				DiagramPackage.eINSTANCE, BasePackage.eINSTANCE, EcorePackage.eINSTANCE);
 		new ElkLayout().layout(diagram);
 		assertMatches(diagram, "node-context.png");
 	}

@@ -252,7 +252,7 @@ public final class DemoLedger {
 		Lifecycle lifecycle = LifecycleFactory.eINSTANCE.createLifecycle();
 		lifecycle.setName(name);
 		lifecycle.setId(slug(name));
-		ledger.getLifecycles().add(lifecycle);
+		ledger.getEntryLifecycles().add(lifecycle);
 		return lifecycle;
 	}
 

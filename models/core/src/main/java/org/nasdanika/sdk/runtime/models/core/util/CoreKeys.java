@@ -38,7 +38,7 @@ final class CoreKeys {
 		installed = true;
 		EAttribute id = BasePackage.Literals.STRING_IDENTITY__ID;
 		for (EReference reference : List.of(
-				AccountingPackage.Literals.LEDGER__LIFECYCLES,
+				AccountingPackage.Literals.LEDGER__ENTRY_LIFECYCLES,
 				AccountingPackage.Literals.LEDGER__ACTORS,
 				AccountingPackage.Literals.COMMODITY_CATALOG__COMMODITIES,
 				AccountingPackage.Literals.COMMODITY__CONVERSIONS,

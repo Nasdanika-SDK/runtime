@@ -1,4 +1,5 @@
 // Defaults for previewing this file on its own; index.adoc and the Maven build set these
+ifndef::booktests[:booktests: ../../../test/java/org/nasdanika/sdk/runtime/models/diagram/tests/book]
 ifndef::imagesdir[:imagesdir: ../../../test/resources/org/nasdanika/sdk/runtime/models/diagram/tests/book]
 
 [#the-model]
@@ -20,10 +21,37 @@ It extends `NamedElement`, `StringIdentity` and `Attributed` of the runtime's co
 * an `icon`, and `uris` that identify the element across models and versions;
 * `attributes`, a map from strings to strings, for whatever a source notation carries and the model does not, and for conventions of your own (<<not-here>>). The same mixin carries the attributes of the runtime's other models, so a convention looks the same on a diagram and on a document.
 
+It also has the aspects of the core model, which the _Core Model_ book describes. They make a diagram a simple architecture model, and an element that does not use them has empty lists:
+
+* `roles`, from `Undergoer`: who answers for it;
+* `occupancies`, from `Situated`: where and when it holds;
+* `accessControl`, from `AccessControlled`: who may see it;
+* `lifecycles` and `sojourns`, from `Staged`: how far along it is, with the signatures and sealed features that come with stages;
+* `kinds`, from `Kinded`: what it is classified as;
+* `relationships`, from `Related`: relationships to any other elements, whether or not a connection shows them;
+* `accounts`, `commodities`, `currency` and the rest of a `Ledger`: what it takes, such as tokens, hours or dollars. The lifecycles of the entries are in `entryLifecycles`. A currency that is set on a diagram holds for the elements in it that do not have their own.
+
 It adds two features:
 
 `semanticElements`:: The objects of other models that the element depicts. Any `EObject`, as many as it takes (<<semantic-elements>>).
 `children`:: The elements it contains. Containment is how documents contain pages, pages contain layers, and shapes contain shapes.
+
+==== What a system costs
+
+Each element has its own accounts, and what they come to rolls up from the elements inside:
+
+.The running cost of a system and its parts (`AspectTests.java`)
+[source,java]
+----
+include::{booktests}/AspectTests.java[tag=rollup,indent=0]
+----
+<1> The model and the index are children of the assistant.
+<2> A cost of another sort is on an account with another id, so it is not in the running cost.
+<3> The accounts with the id `run` of the assistant and of everything in it, in the currency of the diagram.
+<4> The tokens as well, at their price in dollars.
+
+Only containment counts.
+A system that another one depends on, through a connection or a relationship, is not a part of it, and neither is what the element depicts.
 
 === Diagram and Layer
 

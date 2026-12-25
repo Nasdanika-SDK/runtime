@@ -26,11 +26,15 @@ import org.nasdanika.sdk.runtime.models.core.enterprise.EnterprisePackage;
 
 import org.nasdanika.sdk.runtime.models.core.iam.IamPackage;
 
+import org.nasdanika.sdk.runtime.models.core.lifecycle.LifecyclePackage;
+
 import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyPackage;
 
 import org.nasdanika.sdk.runtime.models.core.related.RelatedPackage;
 
 import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
+
+import org.nasdanika.sdk.runtime.models.core.seal.SealPackage;
 
 /**
  * <!-- begin-user-doc -->
@@ -125,6 +129,8 @@ public class CorePackageImpl extends EPackageImpl implements CorePackage {
 		RolePackage.eINSTANCE.eClass();
 		OccupancyPackage.eINSTANCE.eClass();
 		IamPackage.eINSTANCE.eClass();
+		LifecyclePackage.eINSTANCE.eClass();
+		SealPackage.eINSTANCE.eClass();
 		DocumentPackage.eINSTANCE.eClass();
 		EnterprisePackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();
@@ -257,6 +263,7 @@ public class CorePackageImpl extends EPackageImpl implements CorePackage {
 		RolePackage theRolePackage = (RolePackage)EPackage.Registry.INSTANCE.getEPackage(RolePackage.eNS_URI);
 		OccupancyPackage theOccupancyPackage = (OccupancyPackage)EPackage.Registry.INSTANCE.getEPackage(OccupancyPackage.eNS_URI);
 		IamPackage theIamPackage = (IamPackage)EPackage.Registry.INSTANCE.getEPackage(IamPackage.eNS_URI);
+		LifecyclePackage theLifecyclePackage = (LifecyclePackage)EPackage.Registry.INSTANCE.getEPackage(LifecyclePackage.eNS_URI);
 		DocumentPackage theDocumentPackage = (DocumentPackage)EPackage.Registry.INSTANCE.getEPackage(DocumentPackage.eNS_URI);
 		EnterprisePackage theEnterprisePackage = (EnterprisePackage)EPackage.Registry.INSTANCE.getEPackage(EnterprisePackage.eNS_URI);
 
@@ -269,19 +276,24 @@ public class CorePackageImpl extends EPackageImpl implements CorePackage {
 		textDocumentEClass.getESuperTypes().add(theRolePackage.getUndergoer());
 		textDocumentEClass.getESuperTypes().add(theOccupancyPackage.getSituated());
 		textDocumentEClass.getESuperTypes().add(theIamPackage.getAccessControlled());
+		textDocumentEClass.getESuperTypes().add(theLifecyclePackage.getStaged());
 		documentCatalogEClass.getESuperTypes().add(theBasePackage.getDocumentCatalog());
 		documentCatalogEClass.getESuperTypes().add(theRolePackage.getUndergoer());
 		documentCatalogEClass.getESuperTypes().add(theOccupancyPackage.getSituated());
 		documentCatalogEClass.getESuperTypes().add(theIamPackage.getAccessControlled());
+		documentCatalogEClass.getESuperTypes().add(theLifecyclePackage.getStaged());
 		documentEClass.getESuperTypes().add(theDocumentPackage.getDocument());
 		documentEClass.getESuperTypes().add(theRolePackage.getUndergoer());
 		documentEClass.getESuperTypes().add(theOccupancyPackage.getSituated());
+		documentEClass.getESuperTypes().add(theLifecyclePackage.getStaged());
 		sectionEClass.getESuperTypes().add(theDocumentPackage.getSection());
 		sectionEClass.getESuperTypes().add(theRolePackage.getUndergoer());
 		sectionEClass.getESuperTypes().add(theOccupancyPackage.getSituated());
+		sectionEClass.getESuperTypes().add(theLifecyclePackage.getStaged());
 		stakeholderEClass.getESuperTypes().add(theEnterprisePackage.getStakeholder());
 		stakeholderEClass.getESuperTypes().add(theRolePackage.getUndergoer());
 		stakeholderEClass.getESuperTypes().add(theOccupancyPackage.getSituated());
+		stakeholderEClass.getESuperTypes().add(theLifecyclePackage.getStaged());
 
 		// Initialize classes, features, and operations; add parameters
 		initEClass(textDocumentEClass, TextDocument.class, "TextDocument", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
@@ -316,7 +328,7 @@ public class CorePackageImpl extends EPackageImpl implements CorePackage {
 		  (this,
 		   source,
 		   new String[] {
-			   "documentation", "The outer model: classes that need several of the other models, and the ones to create.\n\nThe models below are aspects, and a class takes the ones it needs by extending them. That works\nfor a class of one\'s own. A text, a folder of texts, a document, a section and a stakeholder are\ncreated and not extended, by readers of formats, by generators and by programs, so somebody has\nto say once and for all of them which aspects they have. This model says it.\n\nRules:\n  - A class is here only if it adds something. There is no NamedElement here: what has a name\n    extends the one of the base model.\n  - What is specialized here is abstract where it comes from, so there is one class to create.\n  - An aspect can be added later without breaking anybody, and cannot be taken away. Stages are\n    not here yet: they come when lifecycles are reworked, or when a document needs them.",
+			   "documentation", "The outer model: classes that need several of the other models, and the ones to create.\n\nThe models below are aspects, and a class takes the ones it needs by extending them. That works\nfor a class of one\'s own. A text, a folder of texts, a document, a section and a stakeholder are\ncreated and not extended, by readers of formats, by generators and by programs, so somebody has\nto say once and for all of them which aspects they have. This model says it.\n\nRules:\n  - A class is here only if it adds something. There is no NamedElement here: what has a name\n    extends the one of the base model.\n  - What is specialized here is abstract where it comes from, so there is one class to create.\n  - An aspect can be added later without breaking anybody, and cannot be taken away. All classes\n    have stages: a document can be a draft. Stages bring signatures and access control with them.",
 			   "modelDirectory", "/org.nasdanika.sdk.runtime.models.core/src-gen",
 			   "featureDelegation", "Dynamic",
 			   "complianceLevel", "25",

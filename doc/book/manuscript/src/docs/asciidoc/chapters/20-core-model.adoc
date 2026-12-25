@@ -202,7 +202,7 @@ The core module has a nano-model for each of these, in a package of its own (<<p
 
 One more model is built on these, and is the package `core` itself.
 A text, a folder of texts, a document, a section and a stakeholder are created by programs, and nobody extends them to add an owner.
-So `core` has a class for each, with roles and occupancies, and access rules for texts and folders.
+So `core` has a class for each, with roles, occupancies and stages, and with the access rules and signatures that stages bring.
 These are the ones to create, with `CoreFactory`; the classes that they specialize are abstract.
 
 They are structure: elements that can be created, saved, loaded and documented.
