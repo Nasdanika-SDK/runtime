@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" width="640" height="240" viewBox="0 0 640 240">
+  <title>Pass rate by prompt version</title>
+  <desc>v3 passes 86% of cases, the most of four versions. v2, v3 and v4 are above the release threshold of 80%.</desc>
+  <g class="grid">
+    <path fill="none" stroke="#e1e0d9" stroke-width="1" d="M 29.4 14 L 29.4 212"/>
+    <path fill="none" stroke="#e1e0d9" stroke-width="1" d="M 146.8 14 L 146.8 212"/>
+    <path fill="none" stroke="#e1e0d9" stroke-width="1" d="M 264.1 14 L 264.1 212"/>
+    <path fill="none" stroke="#e1e0d9" stroke-width="1" d="M 381.4 14 L 381.4 212"/>
+    <path fill="none" stroke="#e1e0d9" stroke-width="1" d="M 498.7 14 L 498.7 212"/>
+    <path fill="none" stroke="#e1e0d9" stroke-width="1" d="M 616 14 L 616 212"/>
+    <path fill="none" stroke="#e1e0d9" stroke-width="1" d="M 29.4 38.8 L 616 38.8"/>
+    <path fill="none" stroke="#e1e0d9" stroke-width="1" d="M 29.4 88.3 L 616 88.3"/>
+    <path fill="none" stroke="#e1e0d9" stroke-width="1" d="M 29.4 137.8 L 616 137.8"/>
+    <path fill="none" stroke="#e1e0d9" stroke-width="1" d="M 29.4 187.3 L 616 187.3"/>
+  </g>
+  <g class="axes">
+    <path fill="none" stroke="#c3c2b7" stroke-width="1" d="M 29.4 14 L 29.4 212"/>
+    <text fill="#52514e" text-anchor="end" x="21.4" y="43">v1</text>
+    <text fill="#52514e" text-anchor="end" x="21.4" y="92.5">v2</text>
+    <text fill="#52514e" text-anchor="end" x="21.4" y="142">v3</text>
+    <text fill="#52514e" text-anchor="end" x="21.4" y="191.5">v4</text>
+    <text fill="#52514e" text-anchor="middle" x="29.4" y="228">0%</text>
+    <text fill="#52514e" text-anchor="middle" x="146.8" y="228">20%</text>
+    <text fill="#52514e" text-anchor="middle" x="264.1" y="228">40%</text>
+    <text fill="#52514e" text-anchor="middle" x="381.4" y="228">60%</text>
+    <text fill="#52514e" text-anchor="middle" x="498.7" y="228">80%</text>
+    <text fill="#52514e" text-anchor="middle" x="616" y="228">100%</text>
+  </g>
+  <g class="bars">
+    <path fill="#898781" d="M 29.4 26.8 L 447.8 26.8 Q 451.8 26.8 451.8 30.8 L 451.8 46.8 Q 451.8 50.8 447.8 50.8 L 29.4 50.8 Z"/>
+    <path fill="#898781" d="M 29.4 76.3 L 500.6 76.3 Q 504.6 76.3 504.6 80.3 L 504.6 96.3 Q 504.6 100.3 500.6 100.3 L 29.4 100.3 Z"/>
+    <path fill="#2a78d6" d="M 29.4 125.8 L 529.9 125.8 Q 533.9 125.8 533.9 129.8 L 533.9 145.8 Q 533.9 149.8 529.9 149.8 L 29.4 149.8 Z"/>
+    <path fill="#898781" d="M 29.4 175.3 L 518.2 175.3 Q 522.2 175.3 522.2 179.3 L 522.2 195.3 Q 522.2 199.3 518.2 199.3 L 29.4 199.3 Z"/>
+  </g>
+  <g class="reference-lines">
+    <path fill="none" stroke="#52514e" stroke-width="1" stroke-dasharray="3 3" d="M 498.7 14 L 498.7 212"/>
+    <text fill="#0b0b0b" text-anchor="start" x="502.7" y="26">Release threshold</text>
+  </g>
+</svg>

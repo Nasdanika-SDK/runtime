@@ -6,6 +6,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -45,6 +46,9 @@ import org.nasdanika.sdk.runtime.models.core.enterprise.Part;
 import org.nasdanika.sdk.runtime.models.core.enterprise.ViewReference;
 import org.nasdanika.sdk.runtime.models.core.enterprise.Viewpoint;
 import org.nasdanika.sdk.runtime.models.document.asciidoc.AsciiDocWriter;
+import org.nasdanika.sdk.runtime.models.svg.Svg;
+import org.nasdanika.sdk.runtime.models.svg.chart.ChartSvgWriter;
+import org.nasdanika.sdk.runtime.models.svg.resource.SvgFormat;
 
 /**
  * Who is shown what, the document they are shown, and a chart in it.
@@ -216,7 +220,7 @@ class EnterpriseTests {
 		due.setDataKey("boxes"); // <2>
 		ReferenceLine capacity = ChartFactory.eINSTANCE.createReferenceLine();
 		capacity.setY("300");
-		capacity.setLabel("What the shredding service takes in a year");
+		capacity.setLabel("Limit");
 		BarChart chart = ChartFactory.eINSTANCE.createBarChart();
 		chart.setTitle("Boxes due for destruction");
 		chart.setAlternativeText( // <3>
@@ -234,6 +238,14 @@ class EnterpriseTests {
 		// end::chart[]
 		assertThat(chart.getXAxis()).isNull();
 		assertThat(chart.getLayout()).isEqualTo(Layout.HORIZONTAL);
+
+		// tag::draw[]
+		Svg drawing = new ChartSvgWriter().write(chart); // <1>
+		String svg = SvgFormat.toString(drawing); // <2>
+		// end::draw[]
+		assertThat(svg).contains(chart.getAlternativeText());
+		Files.createDirectories(FigureTests.DIRECTORY);
+		Files.writeString(FigureTests.DIRECTORY.resolve("boxes-by-year.svg"), svg);
 
 		// tag::frame-file[]
 		ResourceSet resourceSet = Retention.resourceSet();

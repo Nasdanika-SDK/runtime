@@ -47,6 +47,22 @@ Where two lines cross on one chart with two scales depends on where each scale h
 
 The model has no dependencies beyond the document model.
 Whatever draws a chart has some, and is a module of its own.
-There is none in the runtime yet [.planned]#PLANNED#, and the writer of AsciiDoc refuses a document with a chart.
+The runtime has one, `models/svg/chart`, which draws a chart as SVG:
+
+.The chart of the boxes, drawn (`EnterpriseTests.java`)
+[source,java]
+----
+include::{booktests}/EnterpriseTests.java[tag=draw,indent=0]
+----
+<1> An element of the runtime's SVG model, which can still be changed or put into a larger drawing.
+<2> The drawing as text, to save or to put in a page.
+
+.Boxes due for destruction
+image::boxes-by-year.svg["Bar chart of boxes due for destruction: 310 in 2027, 270 in 2028, 420 in 2029 and 190 in 2030, with a line at 300, what the shredding service takes in a year",pdfwidth=100%]
+
+The _SVG Model_ book has a chapter on it, with more kinds of charts, how they are laid out, and what is not drawn yet.
+
+Draw.io, a terminal, HTML and Markdown are [.planned]#PLANNED#.
+So is a chart inside a document: the writer of AsciiDoc refuses a document with one.
 
 The reference of the package is <<chart-reference>>.

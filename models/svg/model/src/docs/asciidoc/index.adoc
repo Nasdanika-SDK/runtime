@@ -1,8 +1,8 @@
 = SVG Model: A Nasdanika Zephyr Book
 Pavel Vlasov
 :doctype: book
-:description: A pragmatic subset of SVG as an EMF model, written and read by EMF's XML resource: generated diagrams laid out with ELK and drawn as SVG that works in HTML, PDF and EPUB, with links and tooltips.
-:keywords: SVG, EMF, Ecore, Xcore, ExtendedMetaData, diagrams, ELK, layout, generated diagrams, Nasdanika
+:description: A pragmatic subset of SVG as an EMF model, written and read by EMF's XML resource: generated diagrams laid out with ELK and drawn as SVG that works in HTML, PDF and EPUB, with links and tooltips, and charts drawn without a charting library.
+:keywords: SVG, EMF, Ecore, Xcore, ExtendedMetaData, diagrams, ELK, layout, generated diagrams, charts, Nasdanika
 :lang: en
 :sectnums:
 :sectnumlevels: 2
@@ -32,6 +32,8 @@ ifndef::group-id[:group-id: org.nasdanika.sdk.runtime.models.svg]
 ifndef::artifact-id[:artifact-id: model]
 :booktests: {testdir}/org/nasdanika/sdk/runtime/models/svg/tests
 :bookresources: {testresourcesdir}/org/nasdanika/sdk/runtime/models/svg/tests
+// The chart module writes charts to the model; its tests are the listings of the chapter on charts
+:charttests: {runtime-root}/models/svg/chart/src/test/java/org/nasdanika/sdk/runtime/models/svg/chart
 :imagesdir: {bookresources}
 // The EPUB converter resolves images relative to this directory and packs them by that path
 ifdef::zephyr-epub[:imagesdir: ../../test/resources/org/nasdanika/sdk/runtime/models/svg/tests]
@@ -54,7 +56,7 @@ include::chapters/02-svg-as-a-model.adoc[]
 = The How
 
 [partintro]
-The model in Java: adding it to a project, its classes, building, writing and reading SVG, and drawing a diagram that ELK has laid out.
+The model in Java: adding it to a project, its classes, building, writing and reading SVG, drawing a diagram that ELK has laid out, and drawing charts.
 
 include::chapters/03-getting-started.adoc[]
 
@@ -64,13 +66,15 @@ include::chapters/05-building.adoc[]
 
 include::chapters/06-from-diagrams.adoc[]
 
+include::chapters/07-charts.adoc[]
+
 [#ahead]
 = Looking Ahead
 
 [partintro]
-What comes next for generated diagrams.
+What comes next for generated diagrams and charts.
 
-include::chapters/07-looking-ahead.adoc[]
+include::chapters/08-looking-ahead.adoc[]
 
 include::appendices/a-reference.adoc[]
 

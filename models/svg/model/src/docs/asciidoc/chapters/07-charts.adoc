@@ -1,0 +1,192 @@
+// Defaults for previewing this file on its own; index.adoc and the Maven build set these
+ifndef::runtime-root[:runtime-root: ../../../../../../..]
+ifndef::charttests[:charttests: {runtime-root}/models/svg/chart/src/test/java/org/nasdanika/sdk/runtime/models/svg/chart]
+ifndef::imagesdir[:imagesdir: ../../../test/resources/org/nasdanika/sdk/runtime/models/svg/tests]
+
+[#charts]
+== Charts
+
+Some results read better as a chart than as a table: an evaluation across versions, a cost against a benefit, a share of outcomes.
+The runtime has a model of charts, in its core module, and a writer that turns such a chart into an element of the SVG model.
+There is no charting library in between: the layout of a basic chart is a small amount of arithmetic.
+
+=== The chart model, in short
+
+A chart is made from a *frame*: named columns of equal length, as a data frame in pandas.
+Each *series* of the chart, a bar, a line, an area, a scatter or a pie, names the column that it draws.
+Axes, a grid, reference lines, a legend and a tooltip are parts that a chart has or does not have.
+There are line, area, bar, scatter, composed and pie charts.
+
+The classes and their defaults are those of Recharts, a library of charts for React, where it has one, so people and assistants who know Recharts can read a chart here.
+A chart is also a block of the core module's document model, so it goes where text and tables go.
+The _Core Model_ book describes both models. This chapter has what drawing a chart needs.
+
+=== Adding the writer
+
+The writer is in a module of its own, `{group-id}:chart`, next to the SVG model, so that the SVG model does not depend on the core module.
+The models' bill of materials manages its version.
+
+.The module declaration of the chart writer
+[source,java]
+----
+include::{runtime-root}/models/svg/chart/src/main/java/module-info.java[tag=module,indent=0]
+----
+
+Your `module-info.java` needs `requires org.nasdanika.sdk.runtime.models.svg.chart;`, which brings the chart model and the SVG model with it.
+
+=== From a frame to a drawing
+
+Four versions of a prompt were evaluated, and each passed a share of the cases:
+
+.The data (`ChartSvgTests.java`)
+[source,java]
+----
+include::{charttests}/ChartSvgTests.java[tag=data,indent=0]
+----
+<1> `column` is a helper of the test: it creates a column with a name, a type and values. Values are text, read by the type of the column.
+<2> The label of a column is what a reader sees. Its name is what a series refers to.
+
+.The chart
+[source,java]
+----
+include::{charttests}/ChartSvgTests.java[tag=chart,indent=0]
+----
+<1> The column to draw. The categories are the first column, because no axis says otherwise.
+<2> A cell gives one category a fill of its own, by its name and not by its position, so sorting the rows does not move the color.
+<3> The axis ends at 100. Without it, the writer ends the axis at a round number above the data.
+<4> A line across the chart at a value that means something.
+<5> What the chart says, in words, for whoever cannot see it.
+
+.Writing it
+[source,java]
+----
+include::{charttests}/ChartSvgTests.java[tag=write,indent=0]
+----
+<1> The writer returns an element of the SVG model, not text, so it can still be changed or put inside a larger picture.
+<2> A helper of the test that saves it with `SvgFormat` (<<building>>).
+<3> The bars of the other versions are grey, and the one that shipped has the fill of its cell.
+<4> With a tooltip, each mark has an SVG title, which a browser shows on hover when the SVG is a page or a part of one.
+<5> The alternative text is the description of the SVG.
+
+.Pass rate by prompt version
+image::chart-pass-rate.svg["Bar chart of pass rate by prompt version: v1 72, v2 81, v3 86 in blue, v4 84, with a dashed release threshold at 80",pdfwidth=100%]
+
+The title of the chart is the accessible name of the SVG.
+It is not drawn, since a document makes it a caption, as here.
+
+=== Turned, as a ring, and with a gap
+
+The same chart in a vertical layout, with a grid.
+Nothing else changed: the x axis still has the categories.
+
+.The same chart, turned
+image::chart-pass-rate-vertical.svg["Horizontal bars of pass rate by prompt version with a grid and the release threshold as a vertical dashed line",pdfwidth=100%]
+
+A pie with an inner radius is a ring.
+Its legend names the slices.
+
+.Outcomes of v3, as a ring
+image::chart-outcomes.svg["Ring chart of outcomes: passed 103, failed 13, errored 4",pdfwidth=100%]
+
+A line, drawn as steps.
+The value of the third week is missing, and a missing value is a gap and not a zero:
+
+.A weekly trend with a gap
+image::chart-weekly-trend.svg["Step line of weekly pass rate from 72 to 86, with a gap in week 3",pdfwidth=100%]
+
+=== One scale to a chart
+
+Cost and pass rate have different units, so they are two small charts of one frame, one above the other.
+One chart with a scale on each side would invite comparisons that the data does not support: where a line crosses a bar depends only on where each scale happens to start and end.
+The two charts refer to one frame, so they show the same rows in the same order, and their y axes have one width, so the categories line up.
+
+.Cost of four versions of a prompt
+image::chart-cost-per-case.svg["Bar chart of cost per case: v1 1.2, v2 1.4, v3 2.1, v4 1.4 cents",pdfwidth=100%]
+
+.Their pass rate, below it
+image::chart-pass-rate-line.svg["Line chart of pass rate: v1 72%, v2 81%, v3 86%, v4 84%",pdfwidth=100%]
+
+The model lets a chart have a second y axis on the right, since Recharts has one, and the writer draws it.
+A composed chart is for series of one unit, such as bars of the pass rate of each version with a line of the baseline they are compared with.
+
+[#cost-benefit]
+=== More than two goals
+
+A scatter can show more than two goals.
+Here are six configurations of an assistant, from a frame with a row for each.
+Cost goes along x and business value up y.
+Coverage is the size of a point, risk its shade, and a border marks the result from too few runs to trust.
+
+.Five columns in one chart
+[source,java]
+----
+include::{charttests}/ChartSvgTests.java[tag=cost-benefit,indent=0]
+----
+<1> Value up y, and the name of each point from a column.
+<2> The size of a point from a column: a z axis, as Recharts calls it. Size is by area and from zero, so twice the coverage is twice the ink.
+<3> The fill from a column: a shade of one color, light for the least risk and dark for the most. Without colors of its own, a shade takes the writer's.
+<4> A border where the column is "yes", dashed here.
+<5> Cost along x, an axis of numbers.
+<6> A floor of quality: a point under it is out, whatever it costs.
+
+.Cost and value of six configurations
+image::chart-cost-benefit.svg["Scatter of six configurations by cost and business value. Large + RAG is the highest, 88 at 2.4 cents, with the largest point, the lightest shade and a dashed border. Small, zero-shot is under the quality floor at 70.",pdfwidth=100%]
+
+Large + tools costs more than large + RAG and is worth less, so it leaves the discussion, and what is left are the candidates.
+The chart does not choose among them.
+Choosing is a decision with weights that people own, and the chart is its evidence.
+
+=== The look
+
+The writer applies one set of rules to every chart, and a chart can still say otherwise where the model lets it, such as the color of a series:
+
+* Eight categorical colors, in an order checked for color vision deficiency, used in order and never by rank.
+* Lines 2 pixels wide. Bars at most 24 pixels thick, square at the base and rounded at the end.
+* Dots of at least 8 pixels, ringed in the color of the surface so they stay legible where they cross a line. A gap of 2 pixels in the same color between stacked bars and between slices.
+* A grid of hairlines, and text in ink and never in the color of a series.
+
+Colors and the font are a `ChartTheme`, a record that the constructor of `ChartSvgWriter` takes.
+Without one, the theme is `ChartTheme.light()`.
+Its first font is Noto Sans, the font of this book's PDF, and a browser without it uses the system's.
+
+=== The layout
+
+The layout is three small pieces, and none of them knows SVG.
+
+* *Ticks* puts the ends of a numeric axis and its ticks at round numbers, steps of 1, 2 or 5 times a power of ten, which is Heckbert's method.
+* *A band per category* places bars and points, and the gap between categories and the gap between bars, both from Recharts, divide it.
+* *Two directions.* Geometry is worked out along the categories and along the values, and turned into x and y last, so a vertical layout is a swap and not a second drawing.
+
+It is also what is worth testing, since it can be checked without drawing anything.
+
+[#charts-limits]
+=== What is not drawn yet
+
+[.planned]#PLANNED#.
+A chart that asks for one of these is drawn, but differently:
+
+[cols="2,3",options="header"]
+|===
+| The chart has | It is drawn with
+
+| A logarithmic axis | A linear one
+| An axis of times | An axis of numbers
+| A monotone curve | Straight segments
+| An area in steps | Straight segments
+| A cross, a star or a wye as the shape of a scatter | A circle
+|===
+
+A frame that is kept somewhere else, at a location, is an error: the writer does not read it.
+
+The width of text is estimated from its length, so a long label can collide with what is next to it.
+The names of the points of a scatter go to the right of each point, or to the left where the right has no room, and nothing moves them off one another or off the label of a reference line.
+That label is at the start of its line, so a long one can cross a bar that is higher than the line.
+
+ifdef::editor-notes[]
+[IMPORTANT,caption="Editor's note"]
+====
+The data of the cost-benefit chart was adjusted until its labels did not collide.
+Shades are mixed in sRGB between the steps of the ramp, which is close enough between neighboring steps.
+The tests check the structure of a chart and that the figures here are what the writer draws. How a chart looks was checked by eye.
+====
+endif::[]

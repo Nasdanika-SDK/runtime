@@ -57,6 +57,7 @@ They form one family, and most of its value comes from the supertypes:
 * *The presentation model*, `models/presentation` [.sketch]#SKETCH#, extends the diagram model with decks: a presentation is a diagram of slides, and a slide is a diagram of shapes, text, images, tables and connectors.
 * *The Draw.io model*, `models/drawio`, extends both: a document is a presentation, a page is a slide, and its layers, nodes and connections are their diagram namesakes. A `.drawio` file, or a PNG or SVG image that Draw.io exported with the diagram in it, loads into any resource set as a model and saves back.
 * *The SVG model*, `models/svg`, is a subset of SVG as EMF, with SVG's own namespace, so that a resource of it is an SVG file. It is the vector target for generated diagrams, the same in HTML, PDF and EPUB.
+* *Charts*, `models/svg/chart`, draws the charts of the core module's chart model (<<core-model>>) with the SVG model: bars, lines, areas, scatters and pies, with axes, reference lines, a legend and tooltips. It uses no charting library.
 
 So a program written against the diagram model reads a Draw.io page without knowing it is one, and ELK lays out a Draw.io page because it lays out diagrams.
 The example shows both.
@@ -153,7 +154,7 @@ Each of these modules is documented in depth in a Zephyr Book (<<zephyr-books>>)
 * *Draw.io Model*, for `models/drawio`: loading, saving and generating Draw.io documents as models, with a diagram of the running JVM's modules generated, laid out with ELK and rendered by Draw.io's viewer.
 * *Diagram Model*, for `models/diagram`: diagrams as data, stored as YAML, converted from Draw.io and mapped to the models they depict.
 * *Diagram Layout with ELK*, for `models/diagram/elk`: layout options, diagrams of Ecore models, and rendering with React Flow and Draw.io.
-* *SVG Model*, for `models/svg`: SVG as a model, and diagrams laid out with ELK drawn as SVG, every shape a link and every documented shape a tooltip.
+* *SVG Model*, for `models/svg`: SVG as a model, and diagrams laid out with ELK drawn as SVG, every shape a link and every documented shape a tooltip, and charts drawn as SVG.
 * *Presentation Model*, for `models/presentation`: decks, slides, masters, shapes, text, tables, connectors and speaker notes as a model on the diagram model, because a slide is a diagram.
 
 === What comes next

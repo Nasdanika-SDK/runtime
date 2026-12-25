@@ -24,7 +24,7 @@ Diagrams need a fraction:
 
 The subset is set by what generated diagrams need and by what Asciidoctor PDF's SVG renderer, prawn-svg, draws.
 prawn-svg draws the basic shapes, paths, text, `use`, markers and linear gradients, and not `foreignObject`, filters or masks.
-Staying inside it means that one SVG works in the HTML, the PDF and the EPUB of a book; this book's figure is the test.
+Staying inside it means that one SVG works in the HTML, the PDF and the EPUB of a book; this book's figures are the test.
 
 === Written by EMF, not by hand
 

@@ -15,7 +15,8 @@
         A pragmatic subset of SVG as an EMF model, annotated with ExtendedMetaData so that EMF's XML
         resource writes and reads SVG: the elements and presentation attributes generated diagrams
         need. Its Nasdanika Zephyr Book, "SVG Model", is built from src/docs/asciidoc with listings
-        from the tests, among them a diagram laid out with ELK and written as SVG.
+        from the tests, among them a diagram laid out with ELK and written as SVG. The book also covers
+        the chart module next to this one.
     </description>
 
     <properties>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" width="640" height="360" viewBox="0 0 640 360">
+  <title>Cost and value of six configurations</title>
+  <desc>Value rises with cost up to large + RAG, 88 at 2.4 cents, with the widest coverage and the least risk, from too few runs. Large + tools costs more and is worth less. Small, zero-shot is under the quality floor of 70.</desc>
+  <g class="legend">
+    <text fill="#52514e" text-anchor="start" x="90.6" y="336.1">Coverage</text>
+    <text fill="#52514e" text-anchor="start" x="152.3" y="336.1">25%</text>
+    <circle fill="none" stroke="#52514e" stroke-width="1" cx="188.5" cy="331.9" r="10.0"/>
+    <circle fill="none" stroke="#52514e" stroke-width="1" cx="220.6" cy="331.9" r="18.1"/>
+    <text fill="#52514e" text-anchor="start" x="242.7" y="336.1">95%</text>
+    <text fill="#52514e" text-anchor="start" x="278.9" y="336.1">Risk</text>
+    <text fill="#52514e" text-anchor="start" x="313.7" y="336.1">0.15</text>
+    <circle fill="#86b6ef" cx="351.6" cy="331.9" r="5.0"/>
+    <circle fill="#4e94e7" cx="365.6" cy="331.9" r="5.0"/>
+    <circle fill="#2871cb" cx="379.6" cy="331.9" r="5.0"/>
+    <circle fill="#19529b" cx="393.6" cy="331.9" r="5.0"/>
+    <circle fill="#0d366b" cx="407.6" cy="331.9" r="5.0"/>
+    <text fill="#52514e" text-anchor="start" x="416.6" y="336.1">0.6</text>
+    <circle fill="#e1e0d9" stroke="#0b0b0b" stroke-width="2" stroke-dasharray="3 2" cx="459.8" cy="331.9" r="5.0"/>
+    <text fill="#52514e" text-anchor="start" x="468.8" y="336.1">Too few runs</text>
+  </g>
+  <g class="axes">
+    <path fill="none" stroke="#c3c2b7" stroke-width="1" d="M 56.2 263.9 L 616 263.9"/>
+    <text fill="#52514e" text-anchor="middle" x="56.2" y="279.9">0</text>
+    <text fill="#52514e" text-anchor="middle" x="196.1" y="279.9">1</text>
+    <text fill="#52514e" text-anchor="middle" x="336.1" y="279.9">2</text>
+    <text fill="#52514e" text-anchor="middle" x="476" y="279.9">3</text>
+    <text fill="#52514e" text-anchor="middle" x="616" y="279.9">4</text>
+    <text fill="#52514e" text-anchor="middle" x="336.1" y="299.9">Cost per case, cents</text>
+    <text fill="#52514e" text-anchor="end" x="48.2" y="268.1">60</text>
+    <text fill="#52514e" text-anchor="end" x="48.2" y="206.6">70</text>
+    <text fill="#52514e" text-anchor="end" x="48.2" y="145.1">80</text>
+    <text fill="#52514e" text-anchor="end" x="48.2" y="83.7">90</text>
+    <text fill="#52514e" text-anchor="end" x="48.2" y="22.2">100</text>
+    <text transform="rotate(-90 15.2 140.9)" fill="#52514e" text-anchor="middle" x="15.2" y="145.1">Business value</text>
+  </g>
+  <g class="scatters">
+    <circle fill="#86b6ef" stroke="#0b0b0b" stroke-width="2" stroke-dasharray="3 2" cx="392.1" cy="91.8" r="18.0540666735282">
+      <title>large + RAG
+Cost per case, cents : 2.4
+Value : 88
+Coverage : 95%
+Risk : 0.15
+Too few runs : yes</title>
+    </circle>
+    <circle fill="#184f95" stroke="#ffffff" stroke-width="2" cx="490.0" cy="122.5" r="16.6643405500338">
+      <title>large + tools
+Cost per case, cents : 3.1
+Value : 83
+Coverage : 80%
+Risk : 0.5
+Too few runs : no</title>
+    </circle>
+    <circle fill="#3987e5" stroke="#ffffff" stroke-width="2" cx="182.1" cy="147.1" r="15.669530762311725">
+      <title>small + RAG
+Cost per case, cents : 0.9
+Value : 79
+Coverage : 70%
+Risk : 0.3
+Too few runs : no</title>
+    </circle>
+    <circle fill="#5598e7" stroke="#ffffff" stroke-width="2" cx="308.1" cy="116.4" r="13.461132604580454">
+      <title>large, few-shot
+Cost per case, cents : 1.8
+Value : 84
+Coverage : 50%
+Risk : 0.25
+Too few runs : no</title>
+    </circle>
+    <circle fill="#1c5cab" stroke="#ffffff" stroke-width="2" cx="126.1" cy="165.5" r="12.208031755431819">
+      <title>small, few-shot
+Cost per case, cents : 0.5
+Value : 76
+Coverage : 40%
+Risk : 0.45
+Too few runs : no</title>
+    </circle>
+    <circle fill="#0d366b" stroke="#ffffff" stroke-width="2" cx="98.1" cy="257.7" r="10.039270982343828">
+      <title>small, zero-shot
+Cost per case, cents : 0.3
+Value : 61
+Coverage : 25%
+Risk : 0.6
+Too few runs : no</title>
+    </circle>
+  </g>
+  <g class="labels">
+    <text fill="#0b0b0b" text-anchor="start" x="414.1" y="96">large + RAG</text>
+    <text fill="#0b0b0b" text-anchor="start" x="510.7" y="126.7">large + tools</text>
+    <text fill="#0b0b0b" text-anchor="start" x="201.8" y="151.3">small + RAG</text>
+    <text fill="#0b0b0b" text-anchor="start" x="325.5" y="120.6">large, few-shot</text>
+    <text fill="#0b0b0b" text-anchor="start" x="142.3" y="169.7">small, few-shot</text>
+    <text fill="#0b0b0b" text-anchor="start" x="112.2" y="261.9">small, zero-shot</text>
+  </g>
+  <g class="reference-lines">
+    <path fill="none" stroke="#52514e" stroke-width="1" stroke-dasharray="3 3" d="M 56.2 202.4 L 616 202.4"/>
+    <text fill="#0b0b0b" text-anchor="start" x="60.2" y="198.4">Quality floor</text>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" width="640" height="200" viewBox="0 0 640 200">
+  <title>Pass rate by prompt version</title>
+  <g class="axes">
+    <path fill="none" stroke="#c3c2b7" stroke-width="1" d="M 72 172 L 616 172"/>
+    <text fill="#52514e" text-anchor="middle" x="140" y="188">v1</text>
+    <text fill="#52514e" text-anchor="middle" x="276" y="188">v2</text>
+    <text fill="#52514e" text-anchor="middle" x="412" y="188">v3</text>
+    <text fill="#52514e" text-anchor="middle" x="548" y="188">v4</text>
+    <text fill="#52514e" text-anchor="end" x="64" y="176.2">0%</text>
+    <text fill="#52514e" text-anchor="end" x="64" y="145.4">20%</text>
+    <text fill="#52514e" text-anchor="end" x="64" y="114.6">40%</text>
+    <text fill="#52514e" text-anchor="end" x="64" y="83.8">60%</text>
+    <text fill="#52514e" text-anchor="end" x="64" y="53">80%</text>
+    <text fill="#52514e" text-anchor="end" x="64" y="22.2">100%</text>
+    <text transform="rotate(-90 15.2 95)" fill="#52514e" text-anchor="middle" x="15.2" y="99.2">Pass rate</text>
+  </g>
+  <g class="lines">
+    <path fill="none" stroke="#2a78d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M 140 61.1 L 276 47.3 L 412 39.6 L 548 42.6"/>
+    <circle fill="#2a78d6" stroke="#ffffff" stroke-width="2" cx="140.0" cy="61.1" r="4.0"/>
+    <circle fill="#2a78d6" stroke="#ffffff" stroke-width="2" cx="276.0" cy="47.3" r="4.0"/>
+    <circle fill="#2a78d6" stroke="#ffffff" stroke-width="2" cx="412.0" cy="39.6" r="4.0"/>
+    <circle fill="#2a78d6" stroke="#ffffff" stroke-width="2" cx="548.0" cy="42.6" r="4.0"/>
+  </g>
+</svg>

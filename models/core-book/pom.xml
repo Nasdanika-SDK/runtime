@@ -57,6 +57,12 @@
 			<artifactId>model</artifactId>
 			<scope>test</scope>
 		</dependency>
+		<!-- The chart of the chapter on charts -->
+		<dependency>
+			<groupId>org.nasdanika.sdk.runtime.models.svg</groupId>
+			<artifactId>chart</artifactId>
+			<scope>test</scope>
+		</dependency>
 		<!-- Listings: recording changes, saving, and an evaluator with a script -->
 		<dependency>
 			<groupId>org.eclipse.emf</groupId>

@@ -26,5 +26,6 @@
 	
 	<modules>
 		<module>model</module>
+		<module>chart</module>
 	</modules>
 </project>

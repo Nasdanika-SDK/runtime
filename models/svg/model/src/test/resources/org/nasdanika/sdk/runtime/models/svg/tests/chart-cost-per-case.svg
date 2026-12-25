@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" width="640" height="200" viewBox="0 0 640 200">
+  <title>Cost per case by prompt version</title>
+  <g class="axes">
+    <path fill="none" stroke="#c3c2b7" stroke-width="1" d="M 72 172 L 616 172"/>
+    <text fill="#52514e" text-anchor="middle" x="140" y="188">v1</text>
+    <text fill="#52514e" text-anchor="middle" x="276" y="188">v2</text>
+    <text fill="#52514e" text-anchor="middle" x="412" y="188">v3</text>
+    <text fill="#52514e" text-anchor="middle" x="548" y="188">v4</text>
+    <text fill="#52514e" text-anchor="end" x="64" y="176.2">0</text>
+    <text fill="#52514e" text-anchor="end" x="64" y="145.4">0.5</text>
+    <text fill="#52514e" text-anchor="end" x="64" y="114.6">1</text>
+    <text fill="#52514e" text-anchor="end" x="64" y="83.8">1.5</text>
+    <text fill="#52514e" text-anchor="end" x="64" y="53">2</text>
+    <text fill="#52514e" text-anchor="end" x="64" y="22.2">2.5</text>
+    <text transform="rotate(-90 15.2 95)" fill="#52514e" text-anchor="middle" x="15.2" y="99.2">Cents per case</text>
+  </g>
+  <g class="bars">
+    <path fill="#2a78d6" d="M 128 172 L 128 102.1 Q 128 98.1 132 98.1 L 148 98.1 Q 152 98.1 152 102.1 L 152 172 Z"/>
+    <path fill="#2a78d6" d="M 264 172 L 264 89.8 Q 264 85.8 268 85.8 L 284 85.8 Q 288 85.8 288 89.8 L 288 172 Z"/>
+    <path fill="#2a78d6" d="M 400 172 L 400 46.6 Q 400 42.6 404 42.6 L 420 42.6 Q 424 42.6 424 46.6 L 424 172 Z"/>
+    <path fill="#2a78d6" d="M 536 172 L 536 89.8 Q 536 85.8 540 85.8 L 556 85.8 Q 560 85.8 560 89.8 L 560 172 Z"/>
+  </g>
+</svg>

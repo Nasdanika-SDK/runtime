@@ -188,6 +188,11 @@ Maven `org.nasdanika.sdk.runtime.models.svg:model` +
 Module `org.nasdanika.sdk.runtime.models.svg` +
 A subset of SVG as a model, with SVG's own namespace URI, `http://www.w3.org/2000/svg`, so that a resource of it is an SVG file: the elements and presentation attributes generated diagrams need, written and read by EMF (<<diagrams>>). Its Zephyr Book is _SVG Model_.
 
+`models/svg/chart`::
+Maven `org.nasdanika.sdk.runtime.models.svg:chart` +
+Module `org.nasdanika.sdk.runtime.models.svg.chart` +
+`ChartSvgWriter`, which draws the charts of the core module's chart model as elements of the SVG model, without a charting library (<<diagrams>>). It is documented in the _SVG Model_ Zephyr Book.
+
 `models/markdown`::
 Maven `org.nasdanika.sdk.runtime.models:markdown` +
 Module `org.nasdanika.sdk.runtime.models.markdown` +

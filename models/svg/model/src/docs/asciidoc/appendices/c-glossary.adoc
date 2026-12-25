@@ -8,8 +8,11 @@ EMF's annotations that map a model to XML: which element or attribute a class or
 Feature map::
 An EMF list of entries, each a feature and a value, which keeps values of different features in one order. Here, the children of a container and the characters and spans of a text.
 
+Frame::
+Data for a chart or a table: named columns of equal length, with a type for each.
+
 Layout::
-Positions and sizes of nodes, routes of connections and positions of labels, computed here by the Eclipse Layout Kernel.
+Positions and sizes of nodes, routes of connections and positions of labels, computed here by the Eclipse Layout Kernel. For a chart, the positions of ticks, bars and points, computed by its writer.
 
 Marker::
 A small drawing at the vertices of a line, such as an arrowhead, defined once and referred to by the lines that use it.
@@ -22,6 +25,9 @@ The library Asciidoctor PDF draws SVG with. What it draws sets the subset of thi
 
 Qualifier::
 A part of a file name between dots. In `system.drawio.svg`, the qualifiers are `svg`, `drawio` and `system`, read right to left.
+
+Series::
+What a chart draws from one column of a frame: a bar per row, a line, an area, points or slices.
 
 View box::
 The rectangle of user coordinates that an `svg` element shows, `min-x min-y width height`.

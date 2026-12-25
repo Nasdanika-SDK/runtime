@@ -166,7 +166,7 @@ What acts on the structure is another matter, and it is uneven.
 | The `document` module writes documents as AsciiDoc, and makes references of models as documents. Other formats are [.planned]#PLANNED#.
 
 | `chart`
-| Nothing in the runtime draws a chart yet [.planned]#PLANNED#.
+| The `chart` module next to the SVG model draws charts as SVG. Other formats, and charts in documents written as AsciiDoc, are [.planned]#PLANNED#.
 
 | `accounting`
 | Dates, balances, roll-ups, conversions, reconciliation of statements, and amounts computed by evaluators.

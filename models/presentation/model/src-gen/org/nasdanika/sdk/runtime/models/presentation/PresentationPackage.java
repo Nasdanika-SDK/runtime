@@ -404,6 +404,15 @@ public interface PresentationPackage extends EPackage {
 	int PRESENTATION___SET_DOCUMENTATION__STRING = DiagramPackage.DIAGRAM___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Balance</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PRESENTATION___BALANCE__STRING_COMMODITY_LOCALDATE = DiagramPackage.DIAGRAM___BALANCE__STRING_COMMODITY_LOCALDATE;
+
+	/**
 	 * The number of operations of the '<em>Presentation</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -747,6 +756,15 @@ public interface PresentationPackage extends EPackage {
 	int SLIDE___SET_DOCUMENTATION__STRING = DiagramPackage.DIAGRAM___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Balance</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SLIDE___BALANCE__STRING_COMMODITY_LOCALDATE = DiagramPackage.DIAGRAM___BALANCE__STRING_COMMODITY_LOCALDATE;
+
+	/**
 	 * The number of operations of the '<em>Slide</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1088,6 +1106,15 @@ public interface PresentationPackage extends EPackage {
 	 * @ordered
 	 */
 	int MASTER_SLIDE___SET_DOCUMENTATION__STRING = SLIDE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Balance</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MASTER_SLIDE___BALANCE__STRING_COMMODITY_LOCALDATE = SLIDE___BALANCE__STRING_COMMODITY_LOCALDATE;
 
 	/**
 	 * The number of operations of the '<em>Master Slide</em>' class.
@@ -1515,6 +1542,15 @@ public interface PresentationPackage extends EPackage {
 	int SHAPE___SET_DOCUMENTATION__STRING = DiagramPackage.NODE___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Balance</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SHAPE___BALANCE__STRING_COMMODITY_LOCALDATE = DiagramPackage.NODE___BALANCE__STRING_COMMODITY_LOCALDATE;
+
+	/**
 	 * The number of operations of the '<em>Shape</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1901,6 +1937,15 @@ public interface PresentationPackage extends EPackage {
 	 * @ordered
 	 */
 	int GROUP_SHAPE___SET_DOCUMENTATION__STRING = SHAPE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Balance</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int GROUP_SHAPE___BALANCE__STRING_COMMODITY_LOCALDATE = SHAPE___BALANCE__STRING_COMMODITY_LOCALDATE;
 
 	/**
 	 * The number of operations of the '<em>Group Shape</em>' class.
@@ -2298,6 +2343,15 @@ public interface PresentationPackage extends EPackage {
 	 * @ordered
 	 */
 	int TEXT_SHAPE___SET_DOCUMENTATION__STRING = SHAPE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Balance</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TEXT_SHAPE___BALANCE__STRING_COMMODITY_LOCALDATE = SHAPE___BALANCE__STRING_COMMODITY_LOCALDATE;
 
 	/**
 	 * The number of operations of the '<em>Text Shape</em>' class.
@@ -2861,6 +2915,15 @@ public interface PresentationPackage extends EPackage {
 	int IMAGE_SHAPE___SET_DOCUMENTATION__STRING = SHAPE___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Balance</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int IMAGE_SHAPE___BALANCE__STRING_COMMODITY_LOCALDATE = SHAPE___BALANCE__STRING_COMMODITY_LOCALDATE;
+
+	/**
 	 * The number of operations of the '<em>Image Shape</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3267,6 +3330,15 @@ public interface PresentationPackage extends EPackage {
 	int MEDIA_SHAPE___SET_DOCUMENTATION__STRING = SHAPE___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Balance</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MEDIA_SHAPE___BALANCE__STRING_COMMODITY_LOCALDATE = SHAPE___BALANCE__STRING_COMMODITY_LOCALDATE;
+
+	/**
 	 * The number of operations of the '<em>Media Shape</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3662,6 +3734,15 @@ public interface PresentationPackage extends EPackage {
 	 * @ordered
 	 */
 	int TABLE_SHAPE___SET_DOCUMENTATION__STRING = SHAPE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Balance</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TABLE_SHAPE___BALANCE__STRING_COMMODITY_LOCALDATE = SHAPE___BALANCE__STRING_COMMODITY_LOCALDATE;
 
 	/**
 	 * The number of operations of the '<em>Table Shape</em>' class.
@@ -4106,6 +4187,15 @@ public interface PresentationPackage extends EPackage {
 	 * @ordered
 	 */
 	int CONNECTOR_SHAPE___SET_DOCUMENTATION__STRING = DiagramPackage.CONNECTION___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Balance</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTOR_SHAPE___BALANCE__STRING_COMMODITY_LOCALDATE = DiagramPackage.CONNECTION___BALANCE__STRING_COMMODITY_LOCALDATE;
 
 	/**
 	 * The number of operations of the '<em>Connector Shape</em>' class.

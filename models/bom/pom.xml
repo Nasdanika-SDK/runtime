@@ -182,6 +182,12 @@
 			</dependency>
 
 			<dependency>
+				<groupId>org.nasdanika.sdk.runtime.models.svg</groupId>
+				<version>${revision}</version>
+				<artifactId>chart</artifactId>				
+			</dependency>
+
+			<dependency>
 				<groupId>org.nasdanika.sdk.runtime.models</groupId>
 				<version>${revision}</version>
 				<artifactId>all</artifactId>

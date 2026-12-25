@@ -473,6 +473,15 @@ public interface DrawioPackage extends EPackage {
 	int DOCUMENT___SET_DOCUMENTATION__STRING = PresentationPackage.PRESENTATION___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Balance</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT___BALANCE__STRING_COMMODITY_LOCALDATE = PresentationPackage.PRESENTATION___BALANCE__STRING_COMMODITY_LOCALDATE;
+
+	/**
 	 * The number of operations of the '<em>Document</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -914,6 +923,15 @@ public interface DrawioPackage extends EPackage {
 	 * @ordered
 	 */
 	int PAGE___SET_DOCUMENTATION__STRING = PresentationPackage.SLIDE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Balance</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAGE___BALANCE__STRING_COMMODITY_LOCALDATE = PresentationPackage.SLIDE___BALANCE__STRING_COMMODITY_LOCALDATE;
 
 	/**
 	 * The number of operations of the '<em>Page</em>' class.
@@ -1368,6 +1386,15 @@ public interface DrawioPackage extends EPackage {
 	int LAYER___SET_DOCUMENTATION__STRING = DiagramPackage.LAYER___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Balance</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LAYER___BALANCE__STRING_COMMODITY_LOCALDATE = DiagramPackage.LAYER___BALANCE__STRING_COMMODITY_LOCALDATE;
+
+	/**
 	 * The number of operations of the '<em>Layer</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1783,6 +1810,15 @@ public interface DrawioPackage extends EPackage {
 	int NODE___SET_DOCUMENTATION__STRING = DiagramPackage.NODE___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Balance</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NODE___BALANCE__STRING_COMMODITY_LOCALDATE = DiagramPackage.NODE___BALANCE__STRING_COMMODITY_LOCALDATE;
+
+	/**
 	 * The number of operations of the '<em>Node</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2178,6 +2214,15 @@ public interface DrawioPackage extends EPackage {
 	 * @ordered
 	 */
 	int CONNECTION___SET_DOCUMENTATION__STRING = DiagramPackage.CONNECTION___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Balance</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTION___BALANCE__STRING_COMMODITY_LOCALDATE = DiagramPackage.CONNECTION___BALANCE__STRING_COMMODITY_LOCALDATE;
 
 	/**
 	 * The number of operations of the '<em>Connection</em>' class.

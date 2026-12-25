@@ -128,6 +128,11 @@
 		</dependency>
 
 		<dependency>
+			<groupId>org.nasdanika.sdk.runtime.models.svg</groupId>
+			<artifactId>chart</artifactId>				
+		</dependency>
+
+		<dependency>
 			<groupId>org.nasdanika.sdk.runtime.models</groupId>
 			<artifactId>markdown</artifactId>				
 		</dependency>

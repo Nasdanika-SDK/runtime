@@ -24,6 +24,19 @@
 | Provides the package as a service.
 |===
 
+In the module `models/svg/chart`, package `org.nasdanika.sdk.runtime.models.svg.chart` (<<charts>>):
+
+[cols="2,5",options="header"]
+|===
+| Class | What it is for
+
+| `ChartSvgWriter`
+| `write(chart)` draws a chart of the chart model as an `svg` element. Its constructor takes a theme, or none for the light one.
+
+| `ChartTheme`
+| What a chart does not say and a page does: the colors of series without one, the shades, the colors of the surface, of text, of the grid and of the axis, the font and its size. `light()` is the default.
+|===
+
 === Writing options
 
 `SvgFormat` writes and reads with EMF's XML resource and these options:

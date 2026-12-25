@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" width="640" height="360" viewBox="0 0 640 360">
+  <title>Outcomes of v3</title>
+  <g class="legend">
+    <rect fill="#2a78d6" x="216.2" y="337.0" width="10.0" height="10.0" rx="2.0"/>
+    <text fill="#52514e" text-anchor="start" x="232.2" y="346.2">passed</text>
+    <rect fill="#eb6834" x="288.5" y="337.0" width="10.0" height="10.0" rx="2.0"/>
+    <text fill="#52514e" text-anchor="start" x="304.5" y="346.2">failed</text>
+    <rect fill="#1baf7a" x="360.8" y="337.0" width="10.0" height="10.0" rx="2.0"/>
+    <text fill="#52514e" text-anchor="start" x="376.8" y="346.2">errored</text>
+  </g>
+  <g class="pies">
+    <path fill="#2a78d6" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" d="M 420.8 166 A 100.8 100.8 0 1 0 383.4 244.3 L 367.6 224.8 A 75.6 75.6 0 1 1 395.6 166 Z"/>
+    <text fill="#0b0b0b" text-anchor="end" x="221.8" y="123.4">passed 103</text>
+    <path fill="#eb6834" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" d="M 383.4 244.3 A 100.8 100.8 0 0 0 418.6 187 L 393.9 181.7 A 75.6 75.6 0 0 1 367.6 224.8 Z"/>
+    <text fill="#0b0b0b" text-anchor="start" x="412.8" y="227">failed 13</text>
+    <path fill="#1baf7a" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" d="M 418.6 187 A 100.8 100.8 0 0 0 420.8 166 L 395.6 166 A 75.6 75.6 0 0 1 393.9 181.7 Z"/>
+    <text fill="#0b0b0b" text-anchor="start" x="428.2" y="181.6">errored 4</text>
+  </g>
+</svg>

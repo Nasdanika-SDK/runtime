@@ -46,7 +46,7 @@ Documents and sections have stages already (<<together>>), and what they have ch
 === Writers and readers
 
 [.planned]#PLANNED#.
-Markdown read into documents, a directory of Markdown files read into a catalog, documents written as Markdown and HTML, and charts drawn as SVG, in Draw.io and on a terminal.
+Markdown read into documents, a directory of Markdown files read into a catalog, documents written as Markdown and HTML, charts in documents written as AsciiDoc, and charts drawn in Draw.io and on a terminal, as they are in SVG now.
 
 === Catalogs
 
