@@ -2,6 +2,7 @@ package org.nasdanika.sdk.runtime.models.document.tests;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.MatchResult;
@@ -48,8 +49,15 @@ class Rendering implements AutoCloseable {
 	 * book, and references to what is not there, which a book lets through
 	 */
 	String asciiDoc(String asciiDoc) {
+		return asciiDoc(asciiDoc, Path.of("").toAbsolutePath());
+	}
+
+	/**
+	 * @param directory Where the files that the text refers to are
+	 */
+	String asciiDoc(String asciiDoc, Path directory) {
 		log.clear();
-		String html = asciidoctor.convert(asciiDoc, Options.builder().safe(SafeMode.SAFE).build());
+		String html = asciidoctor.convert(asciiDoc, Options.builder().safe(SafeMode.SAFE).baseDir(directory.toFile()).build());
 		assertThat(log).as(asciiDoc).extracting(LogRecord::getMessage).isEmpty();
 		return html;
 	}

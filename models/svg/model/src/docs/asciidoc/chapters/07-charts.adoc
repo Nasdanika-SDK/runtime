@@ -159,6 +159,13 @@ The layout is three small pieces, and none of them knows SVG.
 
 It is also what is worth testing, since it can be checked without drawing anything.
 
+=== In a document
+
+A chart that is a block of a document is drawn when the document is written as AsciiDoc: `AsciiDocWriter`, in the runtime's `models/document`, writes the drawing to a file beside the document and refers to it.
+The title of the chart is the caption, and its alternative text goes with the image.
+When the chart has a tooltip, the drawing becomes a part of the HTML page, so the tooltips work.
+The _Core Model_ book shows a report written in this way.
+
 [#charts-limits]
 === What is not drawn yet
 

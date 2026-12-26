@@ -1,0 +1,24 @@
+= What is due for destruction
+
+== By year
+
+.Boxes due for destruction
+image::report-boxes.svg["2027 and 2029 are over the 300 boxes that the service takes in a year."]
+
+[%header,cols="1,1"]
+|===
+|Due
+|Boxes
+
+|2027
+|310
+
+|2028
+|270
+
+|2029
+|420
+
+|2030
+|190
+|===

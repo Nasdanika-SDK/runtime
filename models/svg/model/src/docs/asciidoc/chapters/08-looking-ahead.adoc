@@ -26,11 +26,6 @@ After them, a shade that diverges from a neutral middle, for a value with a sign
 The Draw.io model is the next format to draw a chart in, as shapes that a person can then edit.
 Its writer takes the layout as it is, and the layout moves to a module of its own when it does.
 
-=== Charts in documents
-
-The writer of AsciiDoc in the runtime's `models/document` refuses a document with a chart today.
-It is to write the chart as SVG beside the document and include it.
-
 === Dark mode
 
 The colors of diagrams and of charts are for a light page.

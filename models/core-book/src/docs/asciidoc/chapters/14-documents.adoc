@@ -56,7 +56,8 @@ Text in Markdown is converted, and what is markup in AsciiDoc and plain in Markd
 The headings of a text go below the section that the text is in.
 Text that is AsciiDoc already is written as it is.
 An attribute of a block or a section that starts with `asciidoc.`, such as `asciidoc.cols`, becomes an attribute in AsciiDoc.
-What the writer does not know, such as a chart, is an error and is not left out quietly.
+A chart is drawn in a file beside the document (<<charts>>).
+What the writer does not know is an error and is not left out quietly.
 
 The reference in this book is made in this way, from documents that were made from the models: <<references>>.
 

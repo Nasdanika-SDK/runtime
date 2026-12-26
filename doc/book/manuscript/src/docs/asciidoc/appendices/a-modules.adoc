@@ -201,7 +201,7 @@ Package `models/markdown`. Markdown documents as a model: headings with what is 
 `models/document`::
 Maven `org.nasdanika.sdk.runtime.models:document` +
 Module `org.nasdanika.sdk.runtime.models.document` +
-`EcoreReference`, which makes a document of the core module's document model from an Ecore package, with a section for each class, and `AsciiDocWriter`, which writes documents as AsciiDoc and converts text in Markdown on the way (<<core-model>>). It is documented in the _Core Model_ Zephyr Book, whose reference it generates.
+`EcoreReference`, which makes a document of the core module's document model from an Ecore package, with a section for each class, and `AsciiDocWriter`, which writes documents as AsciiDoc, converts text in Markdown on the way, and draws charts as SVG beside the document (<<core-model>>). It is documented in the _Core Model_ Zephyr Book, whose reference it generates.
 
 === Book examples
 

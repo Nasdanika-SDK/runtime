@@ -13,7 +13,8 @@
 	<name>Nasdanika SDK Runtime Document Model Readers and Writers</name>
 	<description>
 		What makes documents of the core module's document model, and what writes them: the reference of
-		an Ecore package as a document, documents as AsciiDoc, and Markdown text as AsciiDoc.
+		an Ecore package as a document, documents as AsciiDoc with their charts as SVG, and Markdown
+		text as AsciiDoc.
 	</description>
 
 	<dependencyManagement>
@@ -32,6 +33,11 @@
 		<dependency>
 			<groupId>org.nasdanika.sdk.runtime.models</groupId>
 			<artifactId>core</artifactId>
+		</dependency>
+		<!-- Draws the charts of documents -->
+		<dependency>
+			<groupId>org.nasdanika.sdk.runtime.models.svg</groupId>
+			<artifactId>chart</artifactId>
 		</dependency>
 		<dependency>
 			<groupId>org.eclipse.emf</groupId>

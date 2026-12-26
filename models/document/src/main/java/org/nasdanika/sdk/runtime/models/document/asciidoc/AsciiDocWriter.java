@@ -4,11 +4,14 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import org.eclipse.emf.common.util.EMap;
 import org.nasdanika.sdk.runtime.models.core.base.Attributed;
+import org.nasdanika.sdk.runtime.models.core.chart.Chart;
 import org.nasdanika.sdk.runtime.models.core.document.AbstractFrame;
 import org.nasdanika.sdk.runtime.models.core.document.Column;
 import org.nasdanika.sdk.runtime.models.core.document.Document;
@@ -25,6 +28,8 @@ import org.nasdanika.sdk.runtime.models.core.document.Table;
 import org.nasdanika.sdk.runtime.models.core.document.Text;
 import org.nasdanika.sdk.runtime.models.core.enterprise.Representation;
 import org.nasdanika.sdk.runtime.models.core.enterprise.RepresentationElement;
+import org.nasdanika.sdk.runtime.models.svg.chart.ChartSvgWriter;
+import org.nasdanika.sdk.runtime.models.svg.resource.SvgFormat;
 
 /**
  * Writes documents of the document model as AsciiDoc.
@@ -46,7 +51,14 @@ import org.nasdanika.sdk.runtime.models.core.enterprise.RepresentationElement;
  * its AsciiDoc attributes, without the prefix: {@code asciidoc.cols} for the columns of a table.
  *
  * <p>
- * What the writer does not know, such as a chart, is an error and is not left out.
+ * A chart is drawn as SVG in a file beside the document, so a document with charts is written to a
+ * file: {@link #write(Document, Path)}. The name of the drawing is the name of the document's file
+ * with the id of the chart, or with its number if it has no id: {@code report-boxes.svg},
+ * {@code report-chart-1.svg}. AsciiDoc looks for images in the {@code imagesdir} of the document that
+ * is rendered, so a book that includes the document from another directory sets it.
+ *
+ * <p>
+ * What the writer does not know is an error and is not left out.
  */
 public class AsciiDocWriter {
 
@@ -59,23 +71,39 @@ public class AsciiDocWriter {
 	private static final int TITLE_LEVEL = 1;
 
 	/**
-	 * Writes a document to a file in UTF-8, creating its directory if needed.
+	 * Writes a document to a file in UTF-8, and its charts to files beside it, creating the directory
+	 * if needed. Nothing is written if a part of the document cannot be.
 	 */
 	public void write(Document document, Path file) throws IOException {
+		String name = file.getFileName().toString();
+		int extension = name.lastIndexOf('.');
+		Drawings drawings = new Drawings(extension > 0 ? name.substring(0, extension) : name, new LinkedHashMap<>());
+		String text = text(document, drawings);
 		Path directory = file.toAbsolutePath().getParent();
 		if (directory != null) {
 			Files.createDirectories(directory);
 		}
-		Files.writeString(file, write(document));
+		for (Map.Entry<String, String> drawing: drawings.files().entrySet()) {
+			Files.writeString(file.resolveSibling(drawing.getKey()), drawing.getValue());
+		}
+		Files.writeString(file, text);
 	}
 
+	/**
+	 * @throws UnsupportedOperationException if the document has a chart, which needs a file:
+	 * {@link #write(Document, Path)}
+	 */
 	public String write(Document document) {
+		return text(document, null);
+	}
+
+	private String text(Document document, Drawings drawings) {
 		List<String> parts = new ArrayList<>();
 		if (document.getName() != null && !document.getName().isBlank()) {
 			parts.add(anchor(document.getId()) + "= " + MarkdownToAsciiDoc.plain(document.getName().strip()));
 		}
 		for (Representation representation: document.getRepresentations()) {
-			parts.add(element(representation, new Place(TITLE_LEVEL, 0, 0)));
+			parts.add(element(representation, new Place(TITLE_LEVEL, 0, 0, drawings)));
 		}
 		return join(parts) + "\n";
 	}
@@ -86,8 +114,32 @@ public class AsciiDocWriter {
 	 * @param level Of the section it is in, as the number of equal signs in its title
 	 * @param lists The number of lists it is in
 	 * @param tables The number of tables it is in
+	 * @param drawings Of the document, or null if there is no place for them
 	 */
-	private record Place(int level, int lists, int tables) { }
+	private record Place(int level, int lists, int tables, Drawings drawings) { }
+
+	/**
+	 * The charts of a document, drawn.
+	 *
+	 * @param prefix Of the names of the files
+	 * @param files Their content by name
+	 */
+	private record Drawings(String prefix, Map<String, String> files) {
+
+		/**
+		 * @return The name of the file
+		 */
+		String add(String id, String content) {
+			String suffix = id == null || id.isBlank() ? "chart-" + (files.size() + 1) : id.strip().replaceAll("[^\\p{L}\\p{N}._-]+", "-");
+			String name = prefix + "-" + suffix + ".svg";
+			for (int i = 2; files.containsKey(name); ++i) {
+				name = prefix + "-" + suffix + "-" + i + ".svg";
+			}
+			files.put(name, content);
+			return name;
+		}
+
+	}
 
 	/**
 	 * Converts Markdown text. To be overridden to change how, such as where links go.
@@ -96,6 +148,13 @@ public class AsciiDocWriter {
 	 */
 	protected MarkdownToAsciiDoc markdown(int level) {
 		return new MarkdownToAsciiDoc(level, true);
+	}
+
+	/**
+	 * Draws charts. To be overridden to change how they look.
+	 */
+	protected ChartSvgWriter charts() {
+		return new ChartSvgWriter();
 	}
 
 	private String element(RepresentationElement element, Place place) {
@@ -107,6 +166,7 @@ public class AsciiDocWriter {
 			case ItemList list -> attributes(list) + list(list, place);
 			case Listing listing -> attributes(listing) + MarkdownToAsciiDoc.listing(listing.getLanguage(), nonNull(listing.getText()));
 			case Figure figure -> attributes(figure) + MarkdownToAsciiDoc.image(figure.getLocation(), figure.getTitle(), figure.getAlternativeText());
+			case Chart<?> chart -> chart(chart, place);
 			case Link link -> attributes(link) + markdown(place.level()).link(link.getTarget(), link.getLabel() == null ? "" : MarkdownToAsciiDoc.plain(link.getLabel()));
 			case Include include -> attributes(include) + include(include, place);
 			default -> throw new UnsupportedOperationException("Not written as AsciiDoc: " + element.eClass().getName());
@@ -122,7 +182,7 @@ public class AsciiDocWriter {
 			throw new IllegalArgumentException("A section cannot be in a table or a list: " + section.getTitle());
 		}
 		String title = "=".repeat(place.level() + 1) + " " + MarkdownToAsciiDoc.plain(nonNull(section.getTitle()).strip());
-		return join(List.of(attributes(section) + anchor(section.getId()) + title, elements(section, new Place(place.level() + 1, 0, 0))));
+		return join(List.of(attributes(section) + anchor(section.getId()) + title, elements(section, new Place(place.level() + 1, 0, 0, place.drawings()))));
 	}
 
 	private String text(Text text, Place place) {
@@ -146,11 +206,27 @@ public class AsciiDocWriter {
 		return "include::" + include.getLocation() + "[leveloffset=+" + place.level() + "]";
 	}
 
+	// Charts
+
+	/**
+	 * An image of the drawing. The title of the chart is the caption. With a tooltip, the drawing is made
+	 * a part of an HTML page, since a browser shows no tooltips of an image.
+	 */
+	private String chart(Chart<?> chart, Place place) {
+		if (place.drawings() == null) {
+			throw new UnsupportedOperationException("A chart is drawn in a file beside the document, so write the document to a file: " + chart.eClass().getName());
+		}
+		String name = place.drawings().add(chart.getId(), SvgFormat.toString(charts().write(chart)));
+		boolean options = chart.getAttributes().containsKey(ATTRIBUTE_PREFIX + "opts") || chart.getAttributes().containsKey(ATTRIBUTE_PREFIX + "options");
+		String alternativeText = nonNull(chart.getAlternativeText()).isBlank() ? chart.getTitle() : chart.getAlternativeText();
+		return (chart.getTooltip() == null || options ? "" : "[opts=\"inline\"]\n") + attributes(chart) + MarkdownToAsciiDoc.image(name, chart.getTitle(), alternativeText);
+	}
+
 	// Lists
 
 	private String list(ItemList list, Place place) {
 		String marker = (list.isOrdered() ? "." : "*").repeat(place.lists() + 1);
-		return list.getItems().stream().map(item -> marker + " " + item(item, new Place(place.level(), place.lists() + 1, place.tables()))).collect(Collectors.joining("\n"));
+		return list.getItems().stream().map(item -> marker + " " + item(item, new Place(place.level(), place.lists() + 1, place.tables(), place.drawings()))).collect(Collectors.joining("\n"));
 	}
 
 	/**
@@ -174,7 +250,7 @@ public class AsciiDocWriter {
 			return out.append("\n").append(element(nested, place)).toString();
 		}
 		if (!attached.isEmpty()) {
-			out.append("\n+\n--\n").append(join(attached.stream().map(element -> element(element, new Place(place.level(), 0, place.tables()))).toList())).append("\n--");
+			out.append("\n+\n--\n").append(join(attached.stream().map(element -> element(element, new Place(place.level(), 0, place.tables(), place.drawings()))).toList())).append("\n--");
 		}
 		return out.toString();
 	}
@@ -242,7 +318,7 @@ public class AsciiDocWriter {
 
 	private String cell(Representation cell, char separator, Place place) {
 		boolean simple = cell.getElements().isEmpty() || cell.getElements().size() == 1 && isParagraph(cell.getElements().getFirst());
-		String content = elements(cell, new Place(place.level(), 0, place.tables() + 1));
+		String content = elements(cell, new Place(place.level(), 0, place.tables() + 1, place.drawings()));
 		return (simple ? separator : "a" + separator + "\n") + MarkdownToAsciiDoc.cell(content, separator);
 	}
 

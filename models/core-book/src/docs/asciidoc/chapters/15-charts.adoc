@@ -1,5 +1,6 @@
 // Defaults for previewing this file on its own; index.adoc and the Maven build set these
 ifndef::booktests[:booktests: ../../../test/java/org/nasdanika/sdk/runtime/models/core/book]
+ifndef::bookresources[:bookresources: ../../../test/resources/org/nasdanika/sdk/runtime/models/core/book]
 ifndef::imagesdir[:imagesdir: ../../../../target/figures]
 
 [#charts]
@@ -63,6 +64,30 @@ image::boxes-by-year.svg["Bar chart of boxes due for destruction: 310 in 2027, 2
 The _SVG Model_ book has a chapter on it, with more kinds of charts, how they are laid out, and what is not drawn yet.
 
 Draw.io, a terminal, HTML and Markdown are [.planned]#PLANNED#.
-So is a chart inside a document: the writer of AsciiDoc refuses a document with one.
+
+=== In a document
+
+The writer of AsciiDoc (<<documents>>) draws the charts of a document.
+The report of the boxes, with its chart and its table, is written to a file:
+
+.The report, written (`EnterpriseTests.java`)
+[source,java]
+----
+include::{booktests}/EnterpriseTests.java[tag=write-chart,indent=0]
+----
+
+.What it writes (`report.adoc`)
+[source,asciidoc]
+----
+include::{bookresources}/report.adoc[]
+----
+
+The drawing is in a file beside the document.
+Its name has the id of the chart, `boxes`, so it stays the same when another chart is added before it.
+A chart without an id has its number there: `report-chart-1.svg`.
+
+* *A document with a chart is written to a file.* Writing it to a string is an error, since there is no place for the drawing.
+* *A chart with a tooltip is made a part of an HTML page.* A browser shows no tooltips of an SVG that is an image, so the writer asks Asciidoctor to put the drawing into the page. In a PDF it is a picture as any other. An `asciidoc.opts` attribute of the chart is used in place of that.
+* *A book that includes the document* finds images in its own `imagesdir`, as AsciiDoc does, and not beside the included file. Set it to the directory of the document, or copy the drawings.
 
 The reference of the package is <<chart-reference>>.

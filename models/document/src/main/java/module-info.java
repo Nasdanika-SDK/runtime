@@ -8,6 +8,7 @@ module org.nasdanika.sdk.runtime.models.document {
 	exports org.nasdanika.sdk.runtime.models.document.ecore;
 
 	requires transitive org.nasdanika.sdk.runtime.models.core;
+	requires transitive org.nasdanika.sdk.runtime.models.svg.chart;
 	requires transitive org.eclipse.emf.ecore;
 	requires org.eclipse.emf.common;
 	requires flexmark;

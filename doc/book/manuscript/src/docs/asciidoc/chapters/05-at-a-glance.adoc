@@ -132,8 +132,8 @@ The runtime is one Maven reactor in one Git repository, released as one unit wit
 | `common`, Flexmark
 
 | `models/document`
-| References of Ecore models as documents of the core module's document model, and documents written as AsciiDoc
-| `models/core`, Flexmark
+| References of Ecore models as documents of the core module's document model, and documents written as AsciiDoc, with their charts as SVG
+| `models/core`, `models/svg` for charts, Flexmark
 
 | `bom`, `all`
 | A bill of materials for consumers, and an aggregate of everything
@@ -249,6 +249,7 @@ package "Models" {
 [svgchart] --> [core]
 [markdown] --> [common]
 [document] --> [core]
+[document] --> [svgchart]
 ----
 
 Two things stand out.

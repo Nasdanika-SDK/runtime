@@ -222,6 +222,7 @@ class EnterpriseTests {
 		capacity.setY("300");
 		capacity.setLabel("Limit");
 		BarChart chart = ChartFactory.eINSTANCE.createBarChart();
+		chart.setId("boxes");
 		chart.setTitle("Boxes due for destruction");
 		chart.setAlternativeText( // <3>
 				"2027 and 2029 are over the 300 boxes that the service takes in a year.");
@@ -233,6 +234,7 @@ class EnterpriseTests {
 		table.setData(reference(boxes)); // <4>
 
 		Section section = CoreFactory.eINSTANCE.createSection();
+		section.setTitle("By year");
 		section.getElements().addAll(List.of(chart, table));
 		report.getRepresentations().add(section);
 		// end::chart[]
@@ -246,6 +248,15 @@ class EnterpriseTests {
 		assertThat(svg).contains(chart.getAlternativeText());
 		Files.createDirectories(FigureTests.DIRECTORY);
 		Files.writeString(FigureTests.DIRECTORY.resolve("boxes-by-year.svg"), svg);
+
+		// tag::write-chart[]
+		Path file = directory.resolve("report.adoc");
+		new AsciiDocWriter().write(report, file);
+		// end::write-chart[]
+		try (InputStream expected = getClass().getResourceAsStream("report.adoc")) {
+			assertThat(Files.readString(file)).isEqualToNormalizingNewlines(new String(expected.readAllBytes(), StandardCharsets.UTF_8));
+		}
+		assertThat(directory.resolve("report-boxes.svg")).hasContent(svg);
 
 		// tag::frame-file[]
 		ResourceSet resourceSet = Retention.resourceSet();

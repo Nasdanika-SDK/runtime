@@ -208,7 +208,7 @@ These are the ones to create, with `CoreFactory`; the classes that they speciali
 They are structure: elements that can be created, saved, loaded and documented.
 Little in the runtime acts on them yet.
 Applying changes, deciding about access and signing are [.planned]#PLANNED#.
-What works is documents and charts: the module `models/document` turns an Ecore package into a document of the document model, a section for each class, and writes documents as AsciiDoc, and `models/svg/chart` draws charts as SVG (<<diagrams>>) [.available]#AVAILABLE#.
+What works is documents and charts: the module `models/document` turns an Ecore package into a document of the document model, a section for each class, and writes documents as AsciiDoc with their charts, which `models/svg/chart` draws as SVG (<<diagrams>>) [.available]#AVAILABLE#.
 
 The Zephyr Book _Core Model_ (<<zephyr-books>>) has a chapter for each, with a policy that gains an owner, a period, readers, signatures and stages one model at a time, and a reference of every class that is generated in this way.
 

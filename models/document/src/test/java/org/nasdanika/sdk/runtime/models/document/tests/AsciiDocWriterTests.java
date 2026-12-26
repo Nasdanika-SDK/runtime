@@ -3,12 +3,18 @@ package org.nasdanika.sdk.runtime.models.document.tests;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.nasdanika.sdk.runtime.models.core.CoreFactory;
 import org.nasdanika.sdk.runtime.models.core.Document;
 import org.nasdanika.sdk.runtime.models.core.Section;
+import org.nasdanika.sdk.runtime.models.core.chart.Bar;
+import org.nasdanika.sdk.runtime.models.core.chart.BarChart;
 import org.nasdanika.sdk.runtime.models.core.chart.ChartFactory;
 import org.nasdanika.sdk.runtime.models.core.document.Column;
 import org.nasdanika.sdk.runtime.models.core.document.DocumentFactory;
@@ -22,6 +28,7 @@ import org.nasdanika.sdk.runtime.models.core.document.Listing;
 import org.nasdanika.sdk.runtime.models.core.document.Row;
 import org.nasdanika.sdk.runtime.models.core.document.Table;
 import org.nasdanika.sdk.runtime.models.core.document.Text;
+import org.nasdanika.sdk.runtime.models.core.document.impl.BlockImpl;
 import org.nasdanika.sdk.runtime.models.core.enterprise.EnterpriseFactory;
 import org.nasdanika.sdk.runtime.models.core.enterprise.Representation;
 import org.nasdanika.sdk.runtime.models.core.enterprise.RepresentationElement;
@@ -183,15 +190,98 @@ class AsciiDocWriterTests {
 	}
 
 	@Test
+	void aChartIsDrawnBesideTheDocument(@TempDir Path directory) throws IOException {
+		BarChart rates = chart("rates");
+		rates.setTitle("Rates");
+		rates.setAlternativeText("v2 is \"better\"");
+		BarChart untitled = chart(null);
+		Path file = directory.resolve("new").resolve("my.report.adoc");
+		writer.write(document(rates, untitled), file);
+
+		String asciiDoc = Files.readString(file);
+		assertThat(asciiDoc).startsWith("""
+				.Rates
+				image::my.report-rates.svg["v2 is """).endsWith("""
+				image::my.report-chart-2.svg[""]
+				""");
+		assertThat(file.resolveSibling("my.report-rates.svg")).content().contains("<svg ", "<title>Rates</title>");
+		assertThat(file.resolveSibling("my.report-chart-2.svg")).content().contains("<svg ");
+		try (Rendering rendering = new Rendering()) {
+			assertThat(rendering.asciiDoc(asciiDoc, file.getParent()))
+					.contains("<img src=\"my.report-rates.svg\" alt=\"v2 is &#34;better&#34;\">", "Rates</div>");
+		}
+	}
+
+	@Test
+	void aChartWithATooltipIsAPartOfThePage(@TempDir Path directory) throws IOException {
+		BarChart chart = chart("rates");
+		chart.setTooltip(ChartFactory.eINSTANCE.createTooltip());
+		chart.getAttributes().put("asciidoc.role", "wide");
+		Path file = directory.resolve("report.adoc");
+		writer.write(document(chart), file);
+
+		try (Rendering rendering = new Rendering()) {
+			assertThat(rendering.asciiDoc(Files.readString(file), directory))
+					.contains("class=\"imageblock wide\"", "<svg ", "<title>v2, Rate : 0.8</title>").doesNotContain("<img");
+		}
+
+		chart.getAttributes().put("asciidoc.opts", "interactive");
+		writer.write(document(chart), file);
+		assertThat(file).content().contains("opts=\"interactive\"").doesNotContain("inline");
+	}
+
+	@Test
+	void chartsAreInCellsAndItems(@TempDir Path directory) throws IOException {
+		ItemList list = FACTORY.createItemList();
+		list.getItems().add(group(text("an item"), chart("a/b")));
+		Path file = directory.resolve("report.adoc");
+		writer.write(document(table(row(chart("a b"), text("a cell"))), list), file);
+
+		assertThat(directory.resolve("report-a-b.svg")).exists();
+		assertThat(directory.resolve("report-a-b-2.svg")).exists();
+		try (Rendering rendering = new Rendering()) {
+			assertThat(rendering.asciiDoc(Files.readString(file), directory))
+					.contains("<img src=\"report-a-b.svg\"", "<img src=\"report-a-b-2.svg\"");
+		}
+	}
+
+	@Test
+	void aChartNeedsAFile(@TempDir Path directory) {
+		assertThatThrownBy(() -> write(chart("rates"))).isInstanceOf(UnsupportedOperationException.class).hasMessageContaining("to a file").hasMessageContaining("BarChart");
+
+		// A chart that cannot be drawn leaves nothing behind
+		BarChart empty = ChartFactory.eINSTANCE.createBarChart();
+		assertThatThrownBy(() -> writer.write(document(chart("rates"), empty), directory.resolve("report.adoc"))).isInstanceOf(IllegalArgumentException.class);
+		assertThat(directory).isEmptyDirectory();
+	}
+
+	private static BarChart chart(String id) {
+		Frame frame = FACTORY.createFrame();
+		frame.getColumns().add(column("version", null, "v1", "v2"));
+		frame.getColumns().add(column("rate", "Rate", "0.7", "0.8"));
+		Bar bar = ChartFactory.eINSTANCE.createBar();
+		bar.setDataKey("rate");
+		BarChart chart = ChartFactory.eINSTANCE.createBarChart();
+		chart.setId(id);
+		chart.setData(frame);
+		chart.getSeries().add(bar);
+		return chart;
+	}
+
+	@Test
 	void whatCannotBeWrittenIsAnError() {
-		assertThatThrownBy(() -> write(ChartFactory.eINSTANCE.createBarChart())).isInstanceOf(UnsupportedOperationException.class).hasMessageContaining("BarChart");
+		assertThatThrownBy(() -> write(new BlockImpl() { })).isInstanceOf(UnsupportedOperationException.class).hasMessageContaining("Block");
 		assertThatThrownBy(() -> write(table(row(section("s", "In a cell"))))).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("In a cell");
 	}
 
 	private String write(RepresentationElement... elements) {
+		return writer.write(document(elements));
+	}
+
+	private static Document document(RepresentationElement... elements) {
 		Document document = CoreFactory.eINSTANCE.createDocument();
 		document.getRepresentations().add(group(elements));
-		return writer.write(document);
+		return document;
 	}
 
 	private static Representation group(RepresentationElement... elements) {
