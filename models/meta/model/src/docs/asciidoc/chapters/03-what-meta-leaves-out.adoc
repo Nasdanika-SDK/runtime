@@ -2,11 +2,11 @@
 == What Meta leaves out
 
 The rule is that what a class-based type system cannot express is not a class in Meta.
-That keeps Meta at about twenty classifiers, against Ecore's fifty-three, of which a loader at run time uses a few:
+That keeps Meta at about thirty classifiers, against Ecore's fifty-three, of which a loader at run time uses a few:
 
 * *No `volatile`, `transient`, `unsettable` or `resolveProxies`*: implementation concerns of EMF with no meaning in a browser.
 * *No feature maps, no factories, no algebra of generic types.* Unions, intersections and wildcards are carried, so that a Java or TypeScript signature can be written down without loss, but nothing computes subtyping or substitution with them.
-* *No subpackages*, which neither TypeScript modules nor npm packages need. A loader flattens them and records the original path.
+* *No subpackages*, which neither TypeScript modules nor npm packages need. A loader flattens them and records the original path. Packages are organized with catalogs instead, which are no part of their identity (<<package-catalogs>>).
 * *No interface flag.* Whether a class becomes an interface, a type alias or a class is the projection's decision, not a property of the model.
 
 === Annotations, the bargain Ecore makes

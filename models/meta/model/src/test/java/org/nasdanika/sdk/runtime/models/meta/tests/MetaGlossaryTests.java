@@ -28,7 +28,7 @@ public class MetaGlossaryTests {
 	@Test
 	public void rulesAreInPlainWords(@TempDir Path directory) throws IOException {
 		String glossary = glossary(directory, """
-				package test namespace "urn:test"
+				package test id "urn:test"
 
 				class Thing {
 				    string optional
@@ -70,7 +70,7 @@ public class MetaGlossaryTests {
 	@Test
 	public void typesAreInPlainWords(@TempDir Path directory) throws IOException {
 		String glossary = glossary(directory, """
-				package test namespace "urn:test" version "1.2"
+				package test id "urn:test" version "1.2"
 
 				import "urn:elsewhere" as elsewhere
 
@@ -107,7 +107,7 @@ public class MetaGlossaryTests {
 	public void kindsEnumerationsAndOperations(@TempDir Path directory) throws IOException {
 		String glossary = glossary(directory, """
 				/** The package. */
-				package test namespace "urn:test"
+				package test id "urn:test"
 
 				/** The state of something. */
 				enum Status {
@@ -143,7 +143,7 @@ public class MetaGlossaryTests {
 	@Test
 	public void aDefinitionStaysInItsCell(@TempDir Path directory) throws IOException {
 		String glossary = glossary(directory, """
-				package test namespace "urn:test"
+				package test id "urn:test"
 
 				class Thing {
 				    /**
@@ -160,13 +160,13 @@ public class MetaGlossaryTests {
 	public void filesAreReadTogetherAndWrittenInTheirRelativeDirectories(@TempDir Path directory) throws IOException {
 		Path source = Files.createDirectories(directory.resolve("source/retail"));
 		Files.writeString(directory.resolve("source/party.nmeta"), """
-				package party namespace "urn:party"
+				package party id "urn:party"
 
 				class Party {}
 				""");
 		// "account" sorts before "party", and is in a subdirectory
 		Files.writeString(source.resolve("account.nmeta"), """
-				package account namespace "urn:account"
+				package account id "urn:account"
 
 				import "urn:party" as party
 
@@ -183,7 +183,7 @@ public class MetaGlossaryTests {
 
 	@Test
 	public void anErrorFailsTheGeneration(@TempDir Path directory) throws IOException {
-		Files.writeString(directory.resolve("broken.nmeta"), "package b namespace \"urn:b\" class {");
+		Files.writeString(directory.resolve("broken.nmeta"), "package b id \"urn:b\" class {");
 		assertThatThrownBy(() -> MetaGlossary.generate(directory, directory.resolve("glossary")))
 			.isInstanceOf(RuntimeException.class);
 		assertThat(directory.resolve("glossary/broken.md")).doesNotExist();

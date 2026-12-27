@@ -13,6 +13,17 @@ import org.eclipse.emf.ecore.InternalEObject;
 
 import org.eclipse.emf.ecore.util.InternalEList;
 
+import org.nasdanika.sdk.runtime.models.core.kind.KindCatalog;
+
+import org.nasdanika.sdk.runtime.models.core.lifecycle.Lifecycle;
+
+import org.nasdanika.sdk.runtime.models.core.occupancy.AbstractDimension;
+import org.nasdanika.sdk.runtime.models.core.occupancy.DimensionCatalog;
+import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyPackage;
+
+import org.nasdanika.sdk.runtime.models.core.role.AbstractActor;
+
+import org.nasdanika.sdk.runtime.models.meta.AspectCatalog;
 import org.nasdanika.sdk.runtime.models.meta.Classifier;
 import org.nasdanika.sdk.runtime.models.meta.MetaPackage;
 
@@ -24,7 +35,10 @@ import org.nasdanika.sdk.runtime.models.meta.MetaPackage;
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.PackageImpl#getNamespace <em>Namespace</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.PackageImpl#getDimensions <em>Dimensions</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.PackageImpl#getElementLifecycles <em>Element Lifecycles</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.PackageImpl#getActors <em>Actors</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.PackageImpl#getKindCatalogs <em>Kind Catalogs</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.PackageImpl#getPrefix <em>Prefix</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.PackageImpl#getVersion <em>Version</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.PackageImpl#getClassifiers <em>Classifiers</em>}</li>
@@ -32,17 +46,7 @@ import org.nasdanika.sdk.runtime.models.meta.MetaPackage;
  *
  * @generated
  */
-public class PackageImpl extends ModelElementImpl implements org.nasdanika.sdk.runtime.models.meta.Package {
-	/**
-	 * The default value of the '{@link #getNamespace() <em>Namespace</em>}' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @see #getNamespace()
-	 * @generated
-	 * @ordered
-	 */
-	protected static final String NAMESPACE_EDEFAULT = null;
-
+public class PackageImpl extends AbstractPackageImpl implements org.nasdanika.sdk.runtime.models.meta.Package {
 	/**
 	 * The default value of the '{@link #getPrefix() <em>Prefix</em>}' attribute.
 	 * <!-- begin-user-doc -->
@@ -87,8 +91,9 @@ public class PackageImpl extends ModelElementImpl implements org.nasdanika.sdk.r
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public String getNamespace() {
-		return (String)eDynamicGet(MetaPackage.PACKAGE__NAMESPACE, MetaPackage.Literals.PACKAGE__NAMESPACE, true, true);
+	@SuppressWarnings("unchecked")
+	public EList<AbstractDimension> getDimensions() {
+		return (EList<AbstractDimension>)eDynamicGet(MetaPackage.PACKAGE__DIMENSIONS, OccupancyPackage.Literals.DIMENSION_CATALOG__DIMENSIONS, true, true);
 	}
 
 	/**
@@ -96,8 +101,29 @@ public class PackageImpl extends ModelElementImpl implements org.nasdanika.sdk.r
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public void setNamespace(String newNamespace) {
-		eDynamicSet(MetaPackage.PACKAGE__NAMESPACE, MetaPackage.Literals.PACKAGE__NAMESPACE, newNamespace);
+	@SuppressWarnings("unchecked")
+	public EList<Lifecycle> getElementLifecycles() {
+		return (EList<Lifecycle>)eDynamicGet(MetaPackage.PACKAGE__ELEMENT_LIFECYCLES, MetaPackage.Literals.ASPECT_CATALOG__ELEMENT_LIFECYCLES, true, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@SuppressWarnings("unchecked")
+	public EList<AbstractActor> getActors() {
+		return (EList<AbstractActor>)eDynamicGet(MetaPackage.PACKAGE__ACTORS, MetaPackage.Literals.ASPECT_CATALOG__ACTORS, true, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@SuppressWarnings("unchecked")
+	public EList<KindCatalog> getKindCatalogs() {
+		return (EList<KindCatalog>)eDynamicGet(MetaPackage.PACKAGE__KIND_CATALOGS, MetaPackage.Literals.ASPECT_CATALOG__KIND_CATALOGS, true, true);
 	}
 
 	/**
@@ -154,6 +180,14 @@ public class PackageImpl extends ModelElementImpl implements org.nasdanika.sdk.r
 	@Override
 	public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs) {
 		switch (featureID) {
+			case MetaPackage.PACKAGE__DIMENSIONS:
+				return ((InternalEList<?>)getDimensions()).basicRemove(otherEnd, msgs);
+			case MetaPackage.PACKAGE__ELEMENT_LIFECYCLES:
+				return ((InternalEList<?>)getElementLifecycles()).basicRemove(otherEnd, msgs);
+			case MetaPackage.PACKAGE__ACTORS:
+				return ((InternalEList<?>)getActors()).basicRemove(otherEnd, msgs);
+			case MetaPackage.PACKAGE__KIND_CATALOGS:
+				return ((InternalEList<?>)getKindCatalogs()).basicRemove(otherEnd, msgs);
 			case MetaPackage.PACKAGE__CLASSIFIERS:
 				return ((InternalEList<?>)getClassifiers()).basicRemove(otherEnd, msgs);
 		}
@@ -168,8 +202,14 @@ public class PackageImpl extends ModelElementImpl implements org.nasdanika.sdk.r
 	@Override
 	public Object eGet(int featureID, boolean resolve, boolean coreType) {
 		switch (featureID) {
-			case MetaPackage.PACKAGE__NAMESPACE:
-				return getNamespace();
+			case MetaPackage.PACKAGE__DIMENSIONS:
+				return getDimensions();
+			case MetaPackage.PACKAGE__ELEMENT_LIFECYCLES:
+				return getElementLifecycles();
+			case MetaPackage.PACKAGE__ACTORS:
+				return getActors();
+			case MetaPackage.PACKAGE__KIND_CATALOGS:
+				return getKindCatalogs();
 			case MetaPackage.PACKAGE__PREFIX:
 				return getPrefix();
 			case MetaPackage.PACKAGE__VERSION:
@@ -189,8 +229,21 @@ public class PackageImpl extends ModelElementImpl implements org.nasdanika.sdk.r
 	@Override
 	public void eSet(int featureID, Object newValue) {
 		switch (featureID) {
-			case MetaPackage.PACKAGE__NAMESPACE:
-				setNamespace((String)newValue);
+			case MetaPackage.PACKAGE__DIMENSIONS:
+				getDimensions().clear();
+				getDimensions().addAll((Collection<? extends AbstractDimension>)newValue);
+				return;
+			case MetaPackage.PACKAGE__ELEMENT_LIFECYCLES:
+				getElementLifecycles().clear();
+				getElementLifecycles().addAll((Collection<? extends Lifecycle>)newValue);
+				return;
+			case MetaPackage.PACKAGE__ACTORS:
+				getActors().clear();
+				getActors().addAll((Collection<? extends AbstractActor>)newValue);
+				return;
+			case MetaPackage.PACKAGE__KIND_CATALOGS:
+				getKindCatalogs().clear();
+				getKindCatalogs().addAll((Collection<? extends KindCatalog>)newValue);
 				return;
 			case MetaPackage.PACKAGE__PREFIX:
 				setPrefix((String)newValue);
@@ -214,8 +267,17 @@ public class PackageImpl extends ModelElementImpl implements org.nasdanika.sdk.r
 	@Override
 	public void eUnset(int featureID) {
 		switch (featureID) {
-			case MetaPackage.PACKAGE__NAMESPACE:
-				setNamespace(NAMESPACE_EDEFAULT);
+			case MetaPackage.PACKAGE__DIMENSIONS:
+				getDimensions().clear();
+				return;
+			case MetaPackage.PACKAGE__ELEMENT_LIFECYCLES:
+				getElementLifecycles().clear();
+				return;
+			case MetaPackage.PACKAGE__ACTORS:
+				getActors().clear();
+				return;
+			case MetaPackage.PACKAGE__KIND_CATALOGS:
+				getKindCatalogs().clear();
 				return;
 			case MetaPackage.PACKAGE__PREFIX:
 				setPrefix(PREFIX_EDEFAULT);
@@ -238,8 +300,14 @@ public class PackageImpl extends ModelElementImpl implements org.nasdanika.sdk.r
 	@Override
 	public boolean eIsSet(int featureID) {
 		switch (featureID) {
-			case MetaPackage.PACKAGE__NAMESPACE:
-				return NAMESPACE_EDEFAULT == null ? getNamespace() != null : !NAMESPACE_EDEFAULT.equals(getNamespace());
+			case MetaPackage.PACKAGE__DIMENSIONS:
+				return !getDimensions().isEmpty();
+			case MetaPackage.PACKAGE__ELEMENT_LIFECYCLES:
+				return !getElementLifecycles().isEmpty();
+			case MetaPackage.PACKAGE__ACTORS:
+				return !getActors().isEmpty();
+			case MetaPackage.PACKAGE__KIND_CATALOGS:
+				return !getKindCatalogs().isEmpty();
 			case MetaPackage.PACKAGE__PREFIX:
 				return PREFIX_EDEFAULT == null ? getPrefix() != null : !PREFIX_EDEFAULT.equals(getPrefix());
 			case MetaPackage.PACKAGE__VERSION:
@@ -248,6 +316,54 @@ public class PackageImpl extends ModelElementImpl implements org.nasdanika.sdk.r
 				return !getClassifiers().isEmpty();
 		}
 		return super.eIsSet(featureID);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public int eBaseStructuralFeatureID(int derivedFeatureID, Class<?> baseClass) {
+		if (baseClass == DimensionCatalog.class) {
+			switch (derivedFeatureID) {
+				case MetaPackage.PACKAGE__DIMENSIONS: return OccupancyPackage.DIMENSION_CATALOG__DIMENSIONS;
+				default: return -1;
+			}
+		}
+		if (baseClass == AspectCatalog.class) {
+			switch (derivedFeatureID) {
+				case MetaPackage.PACKAGE__ELEMENT_LIFECYCLES: return MetaPackage.ASPECT_CATALOG__ELEMENT_LIFECYCLES;
+				case MetaPackage.PACKAGE__ACTORS: return MetaPackage.ASPECT_CATALOG__ACTORS;
+				case MetaPackage.PACKAGE__KIND_CATALOGS: return MetaPackage.ASPECT_CATALOG__KIND_CATALOGS;
+				default: return -1;
+			}
+		}
+		return super.eBaseStructuralFeatureID(derivedFeatureID, baseClass);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public int eDerivedStructuralFeatureID(int baseFeatureID, Class<?> baseClass) {
+		if (baseClass == DimensionCatalog.class) {
+			switch (baseFeatureID) {
+				case OccupancyPackage.DIMENSION_CATALOG__DIMENSIONS: return MetaPackage.PACKAGE__DIMENSIONS;
+				default: return -1;
+			}
+		}
+		if (baseClass == AspectCatalog.class) {
+			switch (baseFeatureID) {
+				case MetaPackage.ASPECT_CATALOG__ELEMENT_LIFECYCLES: return MetaPackage.PACKAGE__ELEMENT_LIFECYCLES;
+				case MetaPackage.ASPECT_CATALOG__ACTORS: return MetaPackage.PACKAGE__ACTORS;
+				case MetaPackage.ASPECT_CATALOG__KIND_CATALOGS: return MetaPackage.PACKAGE__KIND_CATALOGS;
+				default: return -1;
+			}
+		}
+		return super.eDerivedStructuralFeatureID(baseFeatureID, baseClass);
 	}
 
 } //PackageImpl

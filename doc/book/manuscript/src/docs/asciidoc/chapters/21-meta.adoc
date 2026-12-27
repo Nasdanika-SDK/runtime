@@ -12,7 +12,7 @@ It is that one definition, of a customer, of a book, of a service, lives in many
 Each is a projection of a domain model that was never written down.
 
 Meta, in `models/meta`, is a place to write it down once and project.
-It is a micro-model of typed domain models, about twenty classifiers, positioned directly on the core model (<<core-model>>).
+It is a micro-model of typed domain models, about thirty classifiers, positioned directly on the core model (<<core-model>>).
 In the terms of Domain-Driven Design it is a Published Language: a documented, shared vocabulary that bounded contexts translate into and out of, with the part that was out of reach when the term was coined: the vocabulary is machine-checkable, because the types and the documentation are generated from it.
 
 === What it models
@@ -21,6 +21,7 @@ In the terms of Domain-Driven Design it is a Published Language: a documented, s
 |===
 | Area | Classifiers
 | Base | `ModelElement`, on the core model's `NamedElement`, and `Annotation`
+| Catalogs | `AbstractPackage`, `PackageCatalog`, `PackageReference`, `AspectCatalog`
 | Structure | `Package`, `Classifier`, `Class`, `DataType`, `Enum`, `EnumLiteral`
 | Members | `TypedElement`, `Feature`, `Attribute`, `Reference`, `Operation`, `Parameter`
 | Types | `TypeParameter`, `TypeReference`, `ClassifierReference`, `TypeParameterReference`, `PrimitiveTypeReference`, `UnionTypeReference`, `IntersectionTypeReference`, `WildcardTypeReference`, `OpaqueTypeReference`, `PrimitiveKind`
@@ -30,13 +31,19 @@ In the terms of Domain-Driven Design it is a Published Language: a documented, s
 `Attribute.identifying` marks the attributes that identify an instance, which is how a reference cites a target, and how a Domain-Driven Design entity is told from a value object.
 `Reference.containment` separates tree edges from graph edges; `opposite` and `keys` carry bidirectionality and identity within a list.
 A `Package` is the unit of publication: one package becomes one Maven artifact or one npm package.
+A `PackageCatalog` keeps packages together, in one file or in several, and makes them available to each other's imports.
+
+Every element has the aspects of the core model: roles, occupancies, stages, kinds, relationships and work.
+They say who answers for a definition, where and when it holds, and whether it is approved, and they are about the definition and not about its instances.
+A package or a catalog keeps the actors, lifecycles, dimensions and kinds that they refer to.
+The text syntax below has no notation for them yet, so a package that has them is saved as YAML or XMI.
 
 The model is metacircular: a package containing classes describes `Package` and `Class`, so a runtime can bootstrap from it alone.
 
 === What it leaves out
 
 The rule is that what a class-based type system cannot express is not a class in Meta.
-That keeps it at about twenty classifiers, against Ecore's fifty-three:
+That keeps it at about thirty classifiers, against Ecore's fifty-three:
 
 * No `volatile`, `transient`, `unsettable` or `resolveProxies`: implementation concerns of EMF with no meaning in a browser.
 * No feature maps, no factories, no generic type algebra. Unions, intersections and wildcards are carried, so that a Java or TypeScript signature can be written down without loss, but nothing computes subtyping or substitution with them.
@@ -111,8 +118,8 @@ Lending is a vocabulary of its own, kept by the circulation desk, which refers t
 include::{examplesdir}/meta/src/main/meta/lending.nmeta[tag=package]
 ----
 
-* The namespace URI is the package's identity: what other packages import, and what a reference to one of its classes resolves against. The prefix and the version are optional.
-* `import` names another package by its namespace, under an alias. `library.Book` is then the class `Book` of that package. A namespace is a name, not an address: nothing is fetched from it.
+* The id, a URI, is the package's identity: what other packages import, and what a reference to one of its classes resolves against. The prefix and the version are optional.
+* `import` names another package by its id, under an alias. `library.Book` is then the class `Book` of that package. An id is a name, not an address: nothing is fetched from it.
 * `annotation` declares an alias for an annotation source, so that `+@Nasdanika(icon = "bi-person")+` is an annotation with the source `urn:org.nasdanika` and a detail `icon`.
 
 .Data types and enumerations (`meta/src/main/meta/lending.nmeta`)
@@ -159,8 +166,8 @@ They are rarely needed in a business vocabulary, and they are what lets a Java o
 An annotation is a bag of strings keyed by its source.
 A facet is typed: `+@occupancy.Presence { jurisdiction: "CA-ON" }+` says where the fine applies, with a class of an occupancy model as the type of what it says.
 A facet is checked against its type when the type is available, and a property the class has no feature for is a warning.
-The occupancy model is [.planned]#PLANNED#, so here the facet is read without checking, and the warning says so.
-Until the core model has facets, a facet is recorded as an annotation whose source is the URI of its type [.sketch]#SKETCH#.
+The type is not available here, so the facet is read without checking, and the warning says so.
+A facet is recorded as an annotation whose source is the URI of its type, and not yet as the aspect it is about [.sketch]#SKETCH#.
 
 === Reading and writing text
 
@@ -172,7 +179,7 @@ A vocabulary in text loads like any other model:
 include::{examplesdir}/meta/src/test/java/org/example/meta/TestMeta.java[tag=text-resource-set,indent=0]
 ----
 <1> The module's resource set contributor registers the text syntax for `.nmeta` files.
-<2> The library is another team's vocabulary. The URI map says where its namespace is found here: a file next to this one.
+<2> The library is another team's vocabulary. The URI map says where the package with that id is found here: a file next to this one.
 
 .Loading the lending vocabulary (`meta/.../TestMeta.java`)
 [source,java]
@@ -183,9 +190,9 @@ include::{examplesdir}/meta/src/test/java/org/example/meta/TestMeta.java[tag=tex
 <2> The target is part of this object, its opposite is the member, and `loanId` identifies it within the list.
 <3> The occupancy facet's type is not available. That is a warning, not an error.
 
-A name qualified with an alias becomes a classifier reference with the imported namespace and the class name.
-Its target is set when the package of that namespace is available: loaded in the resource set already, or loadable because the URI converter maps the namespace to a location.
-Otherwise the reference keeps the namespace and the name, and the package is read on its own, which is what lets a team publish its vocabulary without the vocabularies it refers to.
+A name qualified with an alias becomes a classifier reference with the imported id and the class name.
+Its target is set when the package with that id is available: loaded in the resource set already, by itself or in a catalog of packages, or loadable because the URI converter maps the id to a location.
+Otherwise the reference keeps the id and the name, and the package is read on its own, which is what lets a team publish its vocabulary without the vocabularies it refers to.
 
 The reader collects what is wrong in the resource's `getErrors()` and `getWarnings()`, each with its file, line and column, and loading fails with the first error, as EMF's XML resources do.
 Every package, classifier, feature, operation, parameter and enum literal it reads gets a core model marker with the file's URI and the `line:column` where its declaration starts.
@@ -202,7 +209,7 @@ include::{examplesdir}/meta/src/test/java/org/example/meta/TestMeta.java[tag=tex
 <1> The vocabulary built with the builders above. The text is `library.nmeta`, which the test checks.
 <2> The same text, as a file.
 
-The text is canonical, not a copy of a source: comments other than documentation and the layout of the source are not kept, and the imports and annotation aliases are derived from the namespaces and sources the package uses.
+The text is canonical, not a copy of a source: comments other than documentation and the layout of the source are not kept, and the imports and annotation aliases are derived from the package ids and sources the package uses.
 Reading what was written and writing it again gives the same text.
 That makes the text syntax a target as well as a source: a vocabulary harvested from a database or authored in a spreadsheet can be written as text, reviewed as text, and compared with last month's as text.
 
@@ -328,7 +335,7 @@ In the runtime as of this edition, the operations of `Object` are declared and h
 === Federated by design
 
 There is no server and no central repository.
-A vocabulary is files in Git, or an artifact published to Maven Central or npm, and packages reference each other by namespace URI, as `lending.nmeta` refers to the library.
+A vocabulary is files in Git, or an artifact published to Maven Central or npm, and packages reference each other by id, which is a URI, as `lending.nmeta` refers to the library.
 A team owns its vocabulary and refers to another team's without coordinating a release, and gets what a catalog cannot give:
 
 * *Branching.* A proposed change to a term, reviewed as a pull request.

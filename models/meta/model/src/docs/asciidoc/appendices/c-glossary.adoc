@@ -8,6 +8,9 @@ A directory of instructions that an AI assistant loads when a task calls for the
 Annotation::
 Details keyed by the URI of their owner, carrying what a source expressed and Meta does not.
 
+Aspect::
+What the core model lets any element have besides its own features: roles, occupancies, stages, kinds, relationships and work. In Meta an aspect is about a definition, and not about its instances.
+
 Bounded context::
 In Domain-Driven Design, a boundary within which a model and its words have one meaning.
 
@@ -31,6 +34,9 @@ Able to describe itself: Meta's package of classes can be written in Meta.
 
 Occupancy::
 Where and when an element applies: a region of a space of dimensions, such as jurisdiction, time and language.
+
+Package catalog::
+Packages kept together, in one file or in several. A place and not a namespace: it is no part of the identity of its packages.
 
 Projection::
 A transformation of a vocabulary into a form a consumer needs: a glossary, an Ecore package, TypeScript, a JSON Schema.

@@ -26,6 +26,7 @@ import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.nasdanika.sdk.runtime.models.core.base.BaseFactory;
 import org.nasdanika.sdk.runtime.models.core.base.Marker;
+import org.nasdanika.sdk.runtime.models.meta.AbstractPackage;
 import org.nasdanika.sdk.runtime.models.meta.Annotation;
 import org.nasdanika.sdk.runtime.models.meta.Attribute;
 import org.nasdanika.sdk.runtime.models.meta.Class;            // Shadows java.lang.Class in this file
@@ -42,6 +43,8 @@ import org.nasdanika.sdk.runtime.models.meta.ModelElement;
 import org.nasdanika.sdk.runtime.models.meta.OpaqueTypeReference;
 import org.nasdanika.sdk.runtime.models.meta.Operation;
 import org.nasdanika.sdk.runtime.models.meta.Package;          // Shadows java.lang.Package in this file
+import org.nasdanika.sdk.runtime.models.meta.PackageCatalog;
+import org.nasdanika.sdk.runtime.models.meta.PackageReference;
 import org.nasdanika.sdk.runtime.models.meta.Parameter;
 import org.nasdanika.sdk.runtime.models.meta.PrimitiveKind;
 import org.nasdanika.sdk.runtime.models.meta.PrimitiveTypeReference;
@@ -55,6 +58,7 @@ import org.nasdanika.sdk.runtime.models.meta.WildcardTypeReference;
 import org.nasdanika.sdk.runtime.models.meta.parser.MetaLexer;
 import org.nasdanika.sdk.runtime.models.meta.parser.MetaParser;
 import org.nasdanika.sdk.runtime.models.meta.parser.MetaParser.*;
+import org.nasdanika.sdk.runtime.models.meta.services.MetaKeys;
 
 /**
  * Reads the text syntax of Meta, one file being one {@link Package}. The grammar,
@@ -64,21 +68,22 @@ import org.nasdanika.sdk.runtime.models.meta.parser.MetaParser.*;
  *
  * A type name is resolved against the type parameters in scope, then against the classifiers of
  * the file, wherever they are declared in it. A name qualified with an import alias,
- * {@code party.Party}, becomes a {@link ClassifierReference} with the imported namespace and the
- * classifier name, and its target is set when the package of that namespace is available: loaded
- * in the resource set already, or loadable because the resource set's URI converter maps the
- * namespace to a location, such as a file next to this one. Otherwise the reference keeps the
- * namespace and the name, which is what lets a package be read on its own.
+ * {@code party.Party}, becomes a {@link ClassifierReference} with the imported package id and the
+ * classifier name, and its target is set when the package with that id is available: loaded in the
+ * resource set already, by itself or in a {@link PackageCatalog}, or loadable because the resource
+ * set's URI converter maps the id to a location, such as a file next to this one. A catalog in the
+ * resource set makes all its packages available, those in files of their own included. Otherwise
+ * the reference keeps the id and the name, which is what lets a package be read on its own.
  *
  * <h2>Facets</h2>
  *
- * Until the core model has facets, a facet, {@code @role.Assignment { role: owner }}, is recorded
- * as an {@link Annotation}: its source is the URI of the facet type, the namespace and the class
- * name joined with {@code #}, its name is the class name, and its properties are details. An
- * object value is a nested annotation named after its property, with the URI of its type as the
- * source when the type is known; a list is a nested annotation with the source {@link #LIST} and
- * its items keyed by position. A facet whose type is available is checked against it, and one
- * whose type is not is a warning.
+ * A facet, {@code @role.Assignment { role: owner }}, is recorded as an {@link Annotation}, and not
+ * yet as what the model has for it, such as a role: its source is the URI of the facet type, the
+ * package id and the class name joined with {@code #}, its name is the class name, and its
+ * properties are details. An object value is a nested annotation named after its property, with the
+ * URI of its type as the source when the type is known; a list is a nested annotation with the
+ * source {@link #LIST} and its items keyed by position. A facet whose type is available is checked
+ * against it, and one whose type is not is a warning.
  *
  * <h2>Provenance</h2>
  *
@@ -87,6 +92,10 @@ import org.nasdanika.sdk.runtime.models.meta.parser.MetaParser.*;
  * {@code line:column} of its first token.
  */
 public class MetaReader {
+
+	static {
+		MetaKeys.install(); // Keys that Xcore does not generate
+	}
 
 	/**
 	 * The source of an annotation that holds the items of a list value of a facet.
@@ -102,7 +111,7 @@ public class MetaReader {
 
 	private CommonTokenStream tokens;
 	private Package pkg;
-	private final Map<String, String> imports = new HashMap<>();            // alias -> namespace
+	private final Map<String, String> imports = new HashMap<>();            // alias -> package id
 	private final Map<String, String> annotationSources = new HashMap<>();  // alias -> source
 	private final Map<String, Classifier> classifiers = new LinkedHashMap<>();
 	private final Map<String, Optional<Package>> importedPackages = new HashMap<>();
@@ -199,7 +208,7 @@ public class MetaReader {
 		result.setName(qualifiedName(ctx.qualifiedName()));
 		for (PackageClauseContext clause: ctx.packageClause()) {
 			switch (clause) {
-				case PackageNamespaceContext namespace -> result.setNamespace(string(namespace.STRING()));
+				case PackageIdContext id -> result.setId(string(id.STRING()));
 				case PackagePrefixContext prefix -> result.setPrefix(name(prefix.name()));
 				case PackageQuotedPrefixContext prefix -> result.setPrefix(string(prefix.STRING()));
 				case PackageVersionContext version -> result.setVersion(string(version.STRING()));
@@ -571,16 +580,16 @@ public class MetaReader {
 				result.setTarget(target);
 			}
 		} else if (segments.size() == 2) {
-			String namespace = imports.get(segments.getFirst());
+			String packageId = imports.get(segments.getFirst());
 			result.setClassifierName(segments.getLast());
-			if (namespace == null) {
+			if (packageId == null) {
 				error(ctx, "Unknown import alias " + segments.getFirst() + " in " + ctx.qualifiedTypeName().getText());
 			} else {
-				result.setNamespace(namespace);
-				result.setTarget(imported(namespace, segments.getLast()));
+				result.setPackageId(packageId);
+				result.setTarget(imported(packageId, segments.getLast()));
 				// A package that is not available is not checked; one that is must have the classifier
-				if (result.getTarget() == null && isAvailable(namespace)) {
-					error(ctx, "Unknown type " + segments.getLast() + " in " + namespace);
+				if (result.getTarget() == null && isAvailable(packageId)) {
+					error(ctx, "Unknown type " + segments.getLast() + " in " + packageId);
 				}
 			}
 		} else {
@@ -608,60 +617,90 @@ public class MetaReader {
 	}
 
 	/**
-	 * @return A classifier of an available package with the namespace, or null
+	 * @return A classifier of an available package with the id, or null
 	 */
-	private Classifier imported(String namespace, String name) {
-		if (namespace.equals(pkg.getNamespace())) {
+	private Classifier imported(String packageId, String name) {
+		if (packageId.equals(pkg.getId())) {
 			return classifiers.get(name);
 		}
 		return importedPackages
-			.computeIfAbsent(namespace, this::findPackage)
+			.computeIfAbsent(packageId, this::findPackage)
 			.flatMap(imported -> imported.getClassifiers().stream().filter(c -> name.equals(c.getName())).findFirst())
 			.orElse(null);
 	}
 
-	private boolean isAvailable(String namespace) {
-		return namespace.equals(pkg.getNamespace()) || importedPackages.computeIfAbsent(namespace, this::findPackage).isPresent();
+	private boolean isAvailable(String packageId) {
+		return packageId.equals(pkg.getId()) || importedPackages.computeIfAbsent(packageId, this::findPackage).isPresent();
 	}
 
 	/**
-	 * A package loaded in the resource set, or loaded from where the URI converter maps its namespace.
+	 * A package loaded in the resource set, or loaded from where the URI converter maps its id.
 	 */
-	private Optional<Package> findPackage(String namespace) {
+	private Optional<Package> findPackage(String packageId) {
 		ResourceSet resourceSet = resource == null ? null : resource.getResourceSet();
 		if (resourceSet == null) {
 			return Optional.empty();
 		}
 		for (Resource candidate: List.copyOf(resourceSet.getResources())) {
-			Optional<Package> found = packageIn(candidate, namespace);
+			Optional<Package> found = packageIn(candidate, packageId);
 			if (found.isPresent()) {
 				return found;
 			}
 		}
-		URI uri = URI.createURI(namespace);
+		URI uri = URI.createURI(packageId);
 		URI mapped = resourceSet.getURIConverter().normalize(uri);
 		if (mapped.equals(uri)) {
-			return Optional.empty(); // Namespaces are names, they are not fetched
+			return Optional.empty(); // Ids are names, they are not fetched
 		}
 		try {
-			// The mapped location, not the namespace, selects the resource factory, by its extension
-			return packageIn(resourceSet.getResource(mapped, true), namespace);
+			// The mapped location, not the id, selects the resource factory, by its extension
+			return packageIn(resourceSet.getResource(mapped, true), packageId);
 		} catch (RuntimeException e) {
-			warnings.add(new MetaDiagnostic("Cannot load " + namespace + " from " + mapped + ": " + e.getMessage(), location, 1, 1));
+			warnings.add(new MetaDiagnostic("Cannot load " + packageId + " from " + mapped + ": " + e.getMessage(), location, 1, 1));
 			return Optional.empty();
 		}
 	}
 
-	private Optional<Package> packageIn(Resource candidate, String namespace) {
+	private Optional<Package> packageIn(Resource candidate, String packageId) {
 		if (candidate == resource) {
 			return Optional.empty();
 		}
-		for (EObject root: candidate.getContents()) {
-			if (root instanceof Package candidatePackage && namespace.equals(candidatePackage.getNamespace())) {
-				return Optional.of(candidatePackage);
+		Set<AbstractPackage> visited = new HashSet<>();
+		for (EObject root: List.copyOf(candidate.getContents())) {
+			if (root instanceof AbstractPackage candidatePackage) {
+				Optional<Package> found = packageIn(candidatePackage, packageId, visited);
+				if (found.isPresent()) {
+					return found;
+				}
 			}
 		}
 		return Optional.empty();
+	}
+
+	/**
+	 * The package itself, one in the catalog at any depth, or what the reference leads to. One that
+	 * is in a file of its own is loaded, and is passed over if it cannot be: then it stays a proxy,
+	 * which has no id.
+	 */
+	private static Optional<Package> packageIn(AbstractPackage candidate, String packageId, Set<AbstractPackage> visited) {
+		if (candidate == null || !visited.add(candidate)) {
+			return Optional.empty();
+		}
+		return switch (candidate) {
+			case Package candidatePackage -> packageId.equals(candidatePackage.getId()) ? Optional.of(candidatePackage) : Optional.empty();
+			case PackageReference reference -> packageIn(reference.getTarget(), packageId, visited);
+			case PackageCatalog catalog -> {
+				// By index: loading a package that imports another one of the catalog comes back here
+				for (int i = 0; i < catalog.getPackages().size(); ++i) {
+					Optional<Package> found = packageIn(catalog.getPackages().get(i), packageId, visited);
+					if (found.isPresent()) {
+						yield found;
+					}
+				}
+				yield Optional.empty();
+			}
+			default -> Optional.empty();
+		};
 	}
 
 	private static PrimitiveKind primitiveKind(PrimitiveTypeContext ctx) {
@@ -751,18 +790,18 @@ public class MetaReader {
 	private FacetType facetType(QualifiedTypeNameContext ctx) {
 		List<String> segments = ctx.typeName().stream().map(MetaReader::typeName).toList();
 		String name = segments.getLast();
-		String namespace;
+		String packageId;
 		Classifier type;
 		if (segments.size() == 1) {
-			namespace = pkg.getNamespace();
+			packageId = pkg.getId();
 			type = classifiers.get(name);
 		} else if (segments.size() == 2) {
-			namespace = imports.get(segments.getFirst());
-			if (namespace == null) {
+			packageId = imports.get(segments.getFirst());
+			if (packageId == null) {
 				error(ctx, "Unknown import alias " + segments.getFirst() + " in " + ctx.getText());
 				return new FacetType(null, name, null);
 			}
-			type = imported(namespace, name);
+			type = imported(packageId, name);
 		} else {
 			error(ctx, "A facet type is Name or alias.Name: " + ctx.getText());
 			return new FacetType(null, name, null);
@@ -772,14 +811,14 @@ public class MetaReader {
 		} else if (!(type instanceof Class)) {
 			error(ctx, "A facet type is a class: " + ctx.getText());
 		}
-		return new FacetType(typeURI(namespace, name), name, type instanceof Class facetClass ? facetClass : null);
+		return new FacetType(typeURI(packageId, name), name, type instanceof Class facetClass ? facetClass : null);
 	}
 
 	/**
-	 * The namespace and the class name joined with {@code #}.
+	 * The package id and the class name joined with {@code #}.
 	 */
-	private static String typeURI(String namespace, String name) {
-		return (namespace == null ? "" : namespace) + "#" + name;
+	private static String typeURI(String packageId, String name) {
+		return (packageId == null ? "" : packageId) + "#" + name;
 	}
 
 	private Annotation object(ObjectLiteralContext ctx, FacetType type) {
@@ -817,8 +856,8 @@ public class MetaReader {
 				// The type comes from the property, when it is known
 				FacetType type = null;
 				if (feature != null && targetClass(feature) instanceof Class propertyType) {
-					String namespace = propertyType.eContainer() instanceof Package typePackage ? typePackage.getNamespace() : null;
-					type = new FacetType(typeURI(namespace, propertyType.getName()), propertyType.getName(), propertyType);
+					String packageId = propertyType.eContainer() instanceof Package typePackage ? typePackage.getId() : null;
+					type = new FacetType(typeURI(packageId, propertyType.getName()), propertyType.getName(), propertyType);
 				}
 				Annotation object = object(untyped.objectLiteral(), type);
 				object.setName(key);

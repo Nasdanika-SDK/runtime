@@ -1,7 +1,7 @@
 [preface]
 == Preface
 
-This book is about Meta, the language-neutral type system of the Nasdanika SDK Runtime: a micro-model of typed domain models, with packages, classes, features, operations and the type references between them, in about twenty classifiers.
+This book is about Meta, the language-neutral type system of the Nasdanika SDK Runtime: a micro-model of typed domain models, with packages, classes, features, operations and the type references between them, in about thirty classifiers.
 A vocabulary is written down once in Meta, with its documentation as structure, and projected to whatever its consumers need: a glossary or a PDF for people, a dynamic Ecore package for tools, TypeScript for browsers, JSON Schema for the tools of agents.
 Developers write it in Meta's text syntax, `.nmeta` files.
 The people who own the words can have an AI assistant write it for them today, with the build checking the structure and themselves the meaning; they will also write it in the spreadsheets, diagrams and Markdown they already use.
@@ -43,8 +43,8 @@ ifdef::editor-notes[]
 ====
 Editor's notes record inconsistencies between the model and its documentation found while writing. They are shown in builds for the author and left out of published editions.
 
-This book replaces the model's readme, `models/meta/model/doc/readme.md`, which is deleted. The readme placed Meta in a model tower with floors and an occupancy model; the runtime has neither yet, and this book describes what it has, with the rest as planned. The Xcore's comments still say "nxcore" for the core model.
+This book replaces the model's readme, `models/meta/model/doc/readme.md`, which is deleted. The readme placed Meta in a model tower with floors, which the runtime does not have; this book describes what it has, with the rest as planned. The Xcore's comments still say "nxcore" for the core model.
 
-The example in the header of `Meta.g4` throws `Error`, which it does not declare, so the reader reports an unknown type; the tests declare it. The grammar's header says a facet is attached to its element as a contained object; the core model's `facets` feature is commented out, so the reader records facets as annotations until it is not (<<facets>>).
+The example in the header of `Meta.g4` throws `Error`, which it does not declare, so the reader reports an unknown type; the tests declare it. The grammar's header says a facet is attached to its element as a contained object; the core model's `facets` feature is commented out, and the reader records facets as annotations, also those that the model has aspects for (<<facets>>).
 ====
 endif::[]

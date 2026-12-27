@@ -40,7 +40,7 @@ public final class Projections {
 		EcoreFactory ecore = EcoreFactory.eINSTANCE;
 		EPackage ePackage = ecore.createEPackage();
 		ePackage.setName(vocabulary.getName());
-		ePackage.setNsURI(vocabulary.getNamespace());
+		ePackage.setNsURI(vocabulary.getId());
 		ePackage.setNsPrefix(vocabulary.getName());
 
 		Map<Class, EClass> classes = new HashMap<>();

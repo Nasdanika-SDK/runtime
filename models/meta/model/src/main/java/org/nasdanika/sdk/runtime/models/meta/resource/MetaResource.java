@@ -5,6 +5,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
+import java.util.Set;
 
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.EObject;
@@ -15,6 +16,7 @@ import org.nasdanika.sdk.runtime.models.meta.Enum;             // Shadows java.l
 import org.nasdanika.sdk.runtime.models.meta.EnumLiteral;
 import org.nasdanika.sdk.runtime.models.meta.Feature;
 import org.nasdanika.sdk.runtime.models.meta.Package;          // Shadows java.lang.Package in this file
+import org.nasdanika.sdk.runtime.models.meta.services.MetaKeys;
 
 /**
  * A Meta package in the text syntax, a {@code .nmeta} file, read with {@link MetaReader} and
@@ -28,12 +30,21 @@ import org.nasdanika.sdk.runtime.models.meta.Package;          // Shadows java.l
  * <p>
  * Classifiers, their features and enum literals are addressed by name, {@code //Account} and
  * {@code //Account/balance}, so that references from other resources survive reordering. Other
- * elements are addressed by position.
+ * elements are addressed by position, or by their keys where their lists have them.
+ *
+ * <p>
+ * The text has no notation yet for the aspects of elements, such as roles, stages and work, nor for
+ * what a package keeps for them, such as actors and lifecycles. Saving a package that has them
+ * fails, instead of losing them. The formats that write any model, such as YAML and XMI, keep them.
  *
  * <p>
  * Load, save and unload run in {@link ResourceTelemetry} spans.
  */
 public class MetaResource extends ResourceImpl {
+
+	static {
+		MetaKeys.install(); // Keys that Xcore does not generate
+	}
 
 	public static final String EXTENSION = "nmeta";
 
@@ -59,6 +70,11 @@ public class MetaResource extends ResourceImpl {
 		ResourceTelemetry.save(this, outputStream, out -> {
 			if (getContents().size() != 1 || !(getContents().getFirst() instanceof Package pkg)) {
 				throw new IOException("A Meta resource contains one package: " + getURI());
+			}
+			Set<String> unwritable = MetaWriter.unwritable(pkg);
+			if (!unwritable.isEmpty()) {
+				throw new IOException("The text syntax has no notation for " + String.join(", ", unwritable)
+						+ ", which " + getURI() + " would lose. Save the package in another format, such as YAML");
 			}
 			out.write(MetaWriter.write(pkg).getBytes(StandardCharsets.UTF_8));
 		});

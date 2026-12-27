@@ -20,7 +20,7 @@ import org.nasdanika.sdk.runtime.models.meta.resource.MetaValidator.Severity;
 public class MetaValidatorTests {
 
 	private static final String PARTY = """
-			package party namespace "https://example.org/party"
+			package party id "https://example.org/party"
 
 			class Party {
 			    id string[1] partyId
@@ -32,7 +32,7 @@ public class MetaValidatorTests {
 		Files.writeString(directory.resolve("party.nmeta"), PARTY);
 		// "account" sorts before "party", so it is read first
 		Files.writeString(directory.resolve("account.nmeta"), """
-				package account namespace "https://example.org/account"
+				package account id "https://example.org/account"
 
 				import "https://example.org/party" as party
 
@@ -48,7 +48,7 @@ public class MetaValidatorTests {
 		Files.writeString(directory.resolve("party.nmeta"), PARTY);
 		Files.createDirectories(directory.resolve("src/main/meta"));
 		Files.writeString(directory.resolve("src/main/meta/account.nmeta"), """
-				package account namespace "https://example.org/account"
+				package account id "https://example.org/account"
 
 				import "https://example.org/party" as party
 				import "https://example.org/elsewhere" as elsewhere
@@ -60,7 +60,7 @@ public class MetaValidatorTests {
 				}
 				""");
 		List<Problem> problems = MetaValidator.validate(directory, directory);
-		// elsewhere.Branch is not checked: no file has that namespace
+		// elsewhere.Branch is not checked: no file has a package with that id
 		assertThat(problems).extracting(Problem::toString).containsExactly(
 				"src/main/meta/account.nmeta:7:12: error: Unknown type Partyy in https://example.org/party",
 				"src/main/meta/account.nmeta:9:5: error: Unknown type Custmer");
@@ -70,14 +70,14 @@ public class MetaValidatorTests {
 	@Test
 	public void errorsComeBeforeWarnings(@TempDir Path directory) throws IOException {
 		Files.writeString(directory.resolve("a.nmeta"), """
-				package a namespace "urn:a"
+				package a id "urn:a"
 
 				import "urn:facets" as facets
 
 				@facets.Owner { team: "a" }
 				class A {}
 				""");
-		Files.writeString(directory.resolve("b.nmeta"), "package b namespace \"urn:b\" class {");
+		Files.writeString(directory.resolve("b.nmeta"), "package b id \"urn:b\" class {");
 		List<Problem> problems = MetaValidator.validate(directory, directory);
 		assertThat(problems.getFirst().severity()).isEqualTo(Severity.ERROR);
 		assertThat(problems.getLast().severity()).isEqualTo(Severity.WARNING);
@@ -87,11 +87,11 @@ public class MetaValidatorTests {
 	}
 
 	@Test
-	public void aNamespaceBelongsToOneFile(@TempDir Path directory) throws IOException {
+	public void aPackageIdBelongsToOneFile(@TempDir Path directory) throws IOException {
 		Files.writeString(directory.resolve("party.nmeta"), PARTY);
 		Files.writeString(directory.resolve("people.nmeta"), PARTY);
 		assertThat(MetaValidator.validate(directory, directory)).extracting(Problem::toString).containsExactly(
-				"people.nmeta:0:0: error: Namespace https://example.org/party is also the namespace of party.nmeta");
+				"people.nmeta:0:0: error: Package id https://example.org/party is also the id of party.nmeta");
 	}
 
 	@Test

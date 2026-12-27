@@ -31,6 +31,24 @@ public interface MetaFactory extends EFactory {
 	Annotation createAnnotation();
 
 	/**
+	 * Returns a new object of class '<em>Package Catalog</em>'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return a new object of class '<em>Package Catalog</em>'.
+	 * @generated
+	 */
+	PackageCatalog createPackageCatalog();
+
+	/**
+	 * Returns a new object of class '<em>Package Reference</em>'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return a new object of class '<em>Package Reference</em>'.
+	 * @generated
+	 */
+	PackageReference createPackageReference();
+
+	/**
 	 * Returns a new object of class '<em>Package</em>'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->

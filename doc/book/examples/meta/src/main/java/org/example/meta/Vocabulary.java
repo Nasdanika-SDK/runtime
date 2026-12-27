@@ -24,7 +24,7 @@ public final class Vocabulary {
 	public static Package library() {
 		Package vocabulary = META.createPackage();
 		vocabulary.setName("library");
-		vocabulary.setNamespace("https://example.org/vocabulary/library");
+		vocabulary.setId("https://example.org/vocabulary/library");
 		vocabulary.setDocumentation("The words a library uses, and what they mean here.");
 
 		Class person = type(vocabulary, "Person",

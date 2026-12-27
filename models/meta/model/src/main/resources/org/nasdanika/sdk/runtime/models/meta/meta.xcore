@@ -14,6 +14,16 @@ package org.nasdanika.sdk.runtime.models.meta
 
 import org.nasdanika.sdk.runtime.models.core.base.NamedElement
 import org.nasdanika.sdk.runtime.models.core.base.StringToStringMapEntry
+import org.nasdanika.sdk.runtime.models.core.kind.KindCatalog
+import org.nasdanika.sdk.runtime.models.core.kind.Kinded
+import org.nasdanika.sdk.runtime.models.core.lifecycle.Lifecycle
+import org.nasdanika.sdk.runtime.models.core.lifecycle.Staged
+import org.nasdanika.sdk.runtime.models.core.occupancy.DimensionCatalog
+import org.nasdanika.sdk.runtime.models.core.occupancy.Situated
+import org.nasdanika.sdk.runtime.models.core.related.Related
+import org.nasdanika.sdk.runtime.models.core.role.AbstractActor
+import org.nasdanika.sdk.runtime.models.core.role.Undergoer
+import org.nasdanika.sdk.runtime.models.core.work.Workable
 
 annotation "http://www.eclipse.org/emf/2002/Ecore" as Ecore
 annotation "http://www.eclipse.org/emf/2002/GenModel" as GenModel
@@ -23,15 +33,31 @@ annotation "urn:org.nasdanika" as Nasdanika
  * Base of everything. Inherits name, documentation-as-structure and nested
  * markers from nxcore - markers are what let a Class say which XSD element or
  * which JDBC table it was loaded from, which is the whole provenance story.
+ *
+ * The aspects of the core model say the rest of what there is to say about a
+ * definition: who answers for it (roles), where and when it holds (occupancies),
+ * whether it is a draft, approved or deprecated and who signed it off (stages),
+ * what it is classified as, such as an entity or a value object (kinds), what it
+ * is related to, such as a synonym in another vocabulary (relationships), and
+ * what there is to do on it (work).
+ *
+ * They are about the definition and not about its instances. A projection of a
+ * Class emits its features, and not its owners, so what is generated from a
+ * package does not depend on them. What they refer to - lifecycles, actors,
+ * dimensions and kinds - can be kept in the package, or in a catalog of packages.
  */
-abstract class ModelElement extends NamedElement {
+abstract class ModelElement extends NamedElement, Undergoer, Situated, Staged, Kinded, Related, Workable {
     /*
      * Everything a source language expressed that this model does not. Loaders
      * put what they cannot map here rather than dropping it silently, so a
      * round trip back to the source stays possible even though this model is a
      * projection.
+     *
+     * Keyed by source, so one annotation for each: a source that has more to say
+     * adds details. The facets that the text syntax keeps here are the exception:
+     * two of one type have one source, and a URI into them leads to the first.
      */
-    contains Annotation[] annotations
+    contains Annotation[] annotations keys source
 }
 
 /*
@@ -49,21 +75,71 @@ class Annotation extends ModelElement {
 // ---------------------------------------------------------------------------
 
 /*
- * A namespace of classifiers, and the unit of publication - one Package becomes
- * one npm package and one Maven artifact.
+ * What the aspects of elements refer to, kept in one place: a package has its
+ * own, and packages in a catalog can share those of the catalog. The dimensions
+ * are those that the occupancies of elements are in, such as jurisdictions.
+ */
+abstract class AspectCatalog extends DimensionCatalog {
+    /*
+     * The lifecycles of elements, such as from a draft to approved to deprecated.
+     * Those that the package or the catalog itself goes through are lifecycles.
+     */
+    contains resolving Lifecycle[] elementLifecycles keys ^id
+    /* Who can be in a role: people, teams, and domains of them. */
+    contains resolving AbstractActor[] actors keys ^id
+    /* What elements are classified as. The kinds of the package or the catalog itself are kinds. */
+    contains resolving KindCatalog[] kindCatalogs keys ^id
+}
+
+/*
+ * What a catalog of packages holds: a package, a catalog, or a reference to
+ * either.
+ *
+ * The id of a package is its identity: a URI by convention, such as
+ * https://example.org/vocabulary/bank, which is what other packages import and
+ * what a reference to one of its classifiers resolves against. It is a name and
+ * not an address, and nothing is fetched from it.
+ */
+abstract class AbstractPackage extends ModelElement {
+    /* The catalog that holds this. A package in a file of its own names it there. */
+    container resolving PackageCatalog packageCatalog opposite packages
+}
+
+/*
+ * Packages kept together: those of an enterprise, of a domain, or of one file.
+ * Catalogs nest.
+ *
+ * A catalog is a place and not a namespace. It is not a part of the identity of
+ * its packages, so a package that moves to another catalog is the same package,
+ * and references to it hold.
+ */
+class PackageCatalog extends AbstractPackage, AspectCatalog {
+    contains resolving AbstractPackage[] packages opposite packageCatalog keys ^id
+}
+
+/*
+ * A package or a catalog that is defined somewhere else: the vocabulary of
+ * another team in the catalog of a program.
+ */
+class PackageReference extends AbstractPackage {
+    refers AbstractPackage target
+}
+
+/*
+ * Classifiers that belong together, and the unit of publication - one Package
+ * becomes one npm package and one Maven artifact. Its id is its identity.
  *
  * There are no subpackages, by design: nesting exists in Ecore and XSD but adds
  * a dimension that neither TypeScript modules nor npm packages need. A loader
- * flattens, recording the original path in an Annotation.
+ * flattens, recording the original path in an Annotation. Packages are organized
+ * with catalogs.
  */
-class Package extends ModelElement {
-    /* Namespace URI - the identity of this package, and what a reference resolves against. */
-    String namespace
+class Package extends AbstractPackage, AspectCatalog {
     /* Short prefix, for qualified names and generated identifiers. */
     String prefix
     /* Version of the package this model describes, e.g. 2026.9.0. */
     String version
-    contains Classifier[] classifiers
+    contains Classifier[] classifiers keys name
 }
 
 abstract class Classifier extends ModelElement {
@@ -72,7 +148,7 @@ abstract class Classifier extends ModelElement {
      * be parameterized too - which is what a loader needs for List<T> style
      * source types.
      */
-    contains TypeParameter[] typeParameters
+    contains TypeParameter[] typeParameters keys name
 }
 
 /*
@@ -117,7 +193,8 @@ class Class extends Classifier {
      * supertype may be parameterized: Repository<Account, string>.
      */
     contains TypeReference[] superTypes
-    contains Feature[] features
+    contains Feature[] features keys name
+    /* By position and not by name, because operations can be overloaded. */
     contains Operation[] operations
 }
 
@@ -135,7 +212,7 @@ class DataType extends Classifier {
 }
 
 class Enum extends Classifier {
-    contains EnumLiteral[] literals
+    contains EnumLiteral[] literals keys name
 }
 
 class EnumLiteral extends ModelElement {
@@ -209,8 +286,8 @@ class Reference extends Feature {
  * projection emits it only when something else supplies the body.
  */
 class Operation extends TypedElement {
-    contains TypeParameter[] typeParameters
-    contains Parameter[] parameters
+    contains TypeParameter[] typeParameters keys name
+    contains Parameter[] parameters keys name
     /*
      * Declared exceptions. TypeScript has no equivalent, so this does not
      * project - it survives as a JSDoc @throws and as provenance for languages
@@ -243,13 +320,14 @@ abstract class TypeReference extends ModelElement {
 }
 
 /*
- * Reference to a Classifier. `target` is set within a model; `namespace` plus
+ * Reference to a Classifier. `target` is set within a model; `packageId` plus
  * `classifierName` name one in a package this model does not contain, which is
  * what lets a package be loaded and projected on its own.
  */
 class ClassifierReference extends TypeReference {
     refers Classifier target
-    String namespace
+    /* The id of the package. The id of the reference is its own. */
+    String packageId
     String classifierName
     contains TypeReference[] typeArguments
 }
@@ -393,7 +471,7 @@ class Object {
      * what fits into features and leaves the rest where it was. Promotion in one
      * direction, residue in the other, one mechanism.
      */
-    contains Annotation[] annotations
+    contains Annotation[] annotations keys source
     
     /**
      * Object identities - zero or more. 

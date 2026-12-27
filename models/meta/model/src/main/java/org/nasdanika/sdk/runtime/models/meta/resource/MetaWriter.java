@@ -7,11 +7,17 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.TreeSet;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import org.eclipse.emf.common.util.TreeIterator;
+import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EObject;
+import org.eclipse.emf.ecore.EPackage;
+import org.eclipse.emf.ecore.EReference;
+import org.eclipse.emf.ecore.EStructuralFeature;
+import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 import org.nasdanika.sdk.runtime.models.meta.Annotation;
 import org.nasdanika.sdk.runtime.models.meta.Attribute;
 import org.nasdanika.sdk.runtime.models.meta.Class;            // Shadows java.lang.Class in this file
@@ -22,6 +28,7 @@ import org.nasdanika.sdk.runtime.models.meta.Enum;             // Shadows java.l
 import org.nasdanika.sdk.runtime.models.meta.EnumLiteral;
 import org.nasdanika.sdk.runtime.models.meta.Feature;
 import org.nasdanika.sdk.runtime.models.meta.IntersectionTypeReference;
+import org.nasdanika.sdk.runtime.models.meta.MetaPackage;
 import org.nasdanika.sdk.runtime.models.meta.ModelElement;
 import org.nasdanika.sdk.runtime.models.meta.OpaqueTypeReference;
 import org.nasdanika.sdk.runtime.models.meta.Operation;
@@ -44,8 +51,12 @@ import org.nasdanika.sdk.runtime.models.meta.WildcardTypeReference;
  * <p>
  * The text is canonical rather than a copy of what was read: comments other than documentation
  * and the layout of the source are not kept, imports and annotation aliases are derived from the
- * namespaces and sources the package uses, and every annotation is written with an alias. Reading
+ * package ids and sources the package uses, and every annotation is written with an alias. Reading
  * what was written and writing it again gives the same text.
+ *
+ * <p>
+ * The aspects of elements, such as roles and stages, have no notation and are left out.
+ * {@link #unwritable(Package)} says which a package has.
  */
 public class MetaWriter {
 
@@ -67,9 +78,12 @@ public class MetaWriter {
 	private static final Pattern NUMBER = Pattern.compile("-?[0-9]+(\\.[0-9]+)?([eE][+-]?[0-9]+)?");
 	private static final Pattern SOURCE_TYPE = Pattern.compile("[\\p{L}_$][\\p{L}\\p{N}_$]*(\\.[\\p{L}_$][\\p{L}\\p{N}_$]*)*(\\[\\])*");
 
+	/** The features that the text is about are those of Meta and of the base model. The aspects are in other models. */
+	private static final Set<EPackage> MODELS = Set.of(MetaPackage.eINSTANCE, BasePackage.eINSTANCE);
+
 	private final Package pkg;
 	private final StringBuilder out = new StringBuilder();
-	private final Map<String, String> namespaceAliases = new LinkedHashMap<>();
+	private final Map<String, String> packageAliases = new LinkedHashMap<>();
 	private final Map<String, String> sourceAliases = new LinkedHashMap<>();
 
 	private MetaWriter(Package pkg) {
@@ -86,6 +100,37 @@ public class MetaWriter {
 		return writer.out.toString();
 	}
 
+	/**
+	 * The aspects that a package and its elements have, and what the package keeps for them, which the
+	 * text has no notation for.
+	 *
+	 * @return Names of features, such as {@code roles}, in alphabetical order. Empty if there are none
+	 */
+	public static Set<String> unwritable(Package pkg) {
+		Set<String> names = new TreeSet<>();
+		unwritable(pkg, names);
+		return names;
+	}
+
+	private static void unwritable(EObject element, Set<String> names) {
+		for (EStructuralFeature feature: element.eClass().getEAllStructuralFeatures()) {
+			boolean container = feature instanceof EReference reference && reference.isContainer();
+			if (!container && !feature.isDerived() && element.eIsSet(feature) && isAspect(feature)) {
+				names.add(feature.getName());
+			}
+		}
+		for (EObject child: element.eContents()) {
+			if (!isAspect(child.eContainmentFeature())) {
+				unwritable(child, names);
+			}
+		}
+	}
+
+	private static boolean isAspect(EStructuralFeature feature) {
+		EClass owner = feature.getEContainingClass();
+		return owner == MetaPackage.Literals.ASPECT_CATALOG || !MODELS.contains(owner.getEPackage());
+	}
+
 	// --- Aliases ---
 
 	private void collectAliases() {
@@ -93,17 +138,17 @@ public class MetaWriter {
 		while (contents.hasNext()) {
 			switch (contents.next()) {
 				case ClassifierReference reference -> {
-					String namespace = namespace(reference);
-					if (namespace != null && !namespace.equals(pkg.getNamespace())) {
+					String packageId = packageId(reference);
+					if (packageId != null && !packageId.equals(pkg.getId())) {
 						String prefix = reference.getTarget() != null && reference.getTarget().eContainer() instanceof Package target ? target.getPrefix() : null;
-						alias(namespaceAliases, namespace, prefix == null ? lastSegment(namespace) : prefix, false);
+						alias(packageAliases, packageId, prefix == null ? lastSegment(packageId) : prefix, false);
 					}
 				}
 				case Annotation annotation when annotation.getSource() != null && !MetaReader.LIST.equals(annotation.getSource()) -> {
 					if (annotation.eContainer() instanceof Annotation || isFacet(annotation)) {
-						String namespace = annotation.getSource().substring(0, annotation.getSource().lastIndexOf('#'));
-						if (!namespace.isEmpty() && !namespace.equals(pkg.getNamespace())) {
-							alias(namespaceAliases, namespace, lastSegment(namespace), false);
+						String packageId = annotation.getSource().substring(0, annotation.getSource().lastIndexOf('#'));
+						if (!packageId.isEmpty() && !packageId.equals(pkg.getId())) {
+							alias(packageAliases, packageId, lastSegment(packageId), false);
 						}
 					} else {
 						alias(sourceAliases, annotation.getSource(), lastSegment(annotation.getSource()), true);
@@ -142,11 +187,11 @@ public class MetaWriter {
 		return "ns";
 	}
 
-	private static String namespace(ClassifierReference reference) {
+	private static String packageId(ClassifierReference reference) {
 		if (reference.getTarget() != null && reference.getTarget().eContainer() instanceof Package target) {
-			return target.getNamespace();
+			return target.getId();
 		}
-		return reference.getNamespace();
+		return reference.getPackageId();
 	}
 
 	/**
@@ -165,8 +210,8 @@ public class MetaWriter {
 		documentation(pkg, "");
 		annotations(pkg, "", true);
 		out.append("package ").append(List.of(pkg.getName().split("\\.")).stream().map(MetaWriter::name).collect(Collectors.joining(".")));
-		if (pkg.getNamespace() != null) {
-			out.append(" namespace ").append(string(pkg.getNamespace()));
+		if (pkg.getId() != null) {
+			out.append(" id ").append(string(pkg.getId()));
 		}
 		if (pkg.getPrefix() != null) {
 			out.append(" prefix ").append(string(pkg.getPrefix()));
@@ -176,10 +221,10 @@ public class MetaWriter {
 		}
 		out.append("\n");
 
-		if (!namespaceAliases.isEmpty() || !sourceAliases.isEmpty()) {
+		if (!packageAliases.isEmpty() || !sourceAliases.isEmpty()) {
 			out.append("\n");
 		}
-		namespaceAliases.forEach((namespace, alias) -> out.append("import ").append(string(namespace)).append(" as ").append(typeName(alias)).append("\n"));
+		packageAliases.forEach((packageId, alias) -> out.append("import ").append(string(packageId)).append(" as ").append(typeName(alias)).append("\n"));
 		sourceAliases.forEach((source, alias) -> out.append("annotation ").append(string(source)).append(" as ").append(name(alias)).append("\n"));
 
 		for (Classifier classifier: pkg.getClassifiers()) {
@@ -373,8 +418,8 @@ public class MetaWriter {
 
 	private String classifierName(ClassifierReference reference) {
 		String name = typeName(reference.getTarget() == null ? reference.getClassifierName() : reference.getTarget().getName());
-		String namespace = namespace(reference);
-		return namespace == null || namespace.equals(pkg.getNamespace()) ? name : typeName(namespaceAliases.get(namespace)) + "." + name;
+		String packageId = packageId(reference);
+		return packageId == null || packageId.equals(pkg.getId()) ? name : typeName(packageAliases.get(packageId)) + "." + name;
 	}
 
 	private String typeArguments(List<TypeReference> typeArguments) {
@@ -428,9 +473,9 @@ public class MetaWriter {
 
 	private String facetTypeName(String typeURI) {
 		int hash = typeURI.lastIndexOf('#');
-		String namespace = typeURI.substring(0, hash);
+		String packageId = typeURI.substring(0, hash);
 		String name = typeName(typeURI.substring(hash + 1));
-		return namespace.isEmpty() || namespace.equals(pkg.getNamespace()) ? name : typeName(namespaceAliases.get(namespace)) + "." + name;
+		return packageId.isEmpty() || packageId.equals(pkg.getId()) ? name : typeName(packageAliases.get(packageId)) + "." + name;
 	}
 
 	/**

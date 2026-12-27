@@ -37,7 +37,7 @@ So review only works where the reviewer can judge what is reviewed, and this way
 | Whether the file is well formed, and does not have to
 
 | A developer or an architect
-| How the vocabulary fits with others: its namespace, what other teams already own, whether a change is safe to publish
+| How the vocabulary fits with others: its id, what other teams already own, whether a change is safe to publish
 | What the business means by its words
 |===
 
@@ -47,7 +47,7 @@ A vocabulary the validator accepts can still be wrong about the business, and it
 === How it goes
 
 . *Bring what exists.* A glossary, a spreadsheet extract, a policy document, meeting notes, or your own words. An assistant works from what it is given, so the more of your organization's own language it sees, the less it invents.
-. *Answer what it cannot infer.* It asks what the vocabulary's namespace is, a name that identifies it and belongs to your organization, and which terms other teams already own.
+. *Answer what it cannot infer.* It asks what the vocabulary's id is, a URI that identifies it and belongs to your organization, and which terms other teams already own.
 . *It drafts.* One file per package, with a definition for every term, written for a business reader.
 . *The build checks the draft.* The assistant runs the validator, reads what it reports, and fixes every error at its line and column. You do not have to look at any of this. It tells you about warnings rather than hiding them.
 . *It tells you what it did*, in terms of the business: the terms added, renamed or redefined, and anything it was unsure of.
@@ -149,7 +149,7 @@ The conventions are the part a language reference would not give an assistant:
 * Every class, data type, enumeration and feature has a definition for a business reader, starting with one sentence that could stand alone in a glossary. Not how it is stored, and not "the X of the Y".
 * The multiplicity says the business rule, `contains` means the target does not exist without its owner, and two-way relationships are paired.
 * Money and identifiers are data types, not numbers, so that no projection turns money into a floating-point number.
-* A term another team owns is imported by namespace, not copied, and a namespace is never invented under someone else's domain.
+* A term another team owns is imported by its package's id, not copied, and an id is never invented under someone else's domain.
 
 The model's tests, `SkillTests`, check what an assistant learns from the skill: its examples are the files of this book, they validate, every `nmeta` block in its Markdown loads without errors, its read-back examples are lines of `bank.nmeta`, and the glossary is where it says.
 They do not test an assistant.

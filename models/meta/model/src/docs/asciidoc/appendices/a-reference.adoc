@@ -7,9 +7,13 @@
 [cols="2,5",options="header"]
 |===
 | Classifier | What it is
-| `ModelElement` | Abstract base of Meta's elements, on the core model's `NamedElement`; contains annotations
+| `ModelElement` | Abstract base of Meta's elements, on the core model's `NamedElement`, with its aspects (<<aspects>>); contains annotations
 | `Annotation` | Details keyed by a source URI
-| `Package` | A namespace of classifiers with a namespace URI, a prefix and a version; the unit of publication
+| `AbstractPackage` | What a catalog holds: a package, a catalog, or a reference to either
+| `Package` | Classifiers that belong together, with an id, a prefix and a version; the unit of publication
+| `PackageCatalog` | Packages kept together, in one file or in several. Catalogs nest
+| `PackageReference` | A package or a catalog that is defined somewhere else
+| `AspectCatalog` | Abstract: the lifecycles, actors, dimensions and kinds that a package or a catalog keeps for the aspects of its elements
 | `Classifier` | Abstract base of classes, data types and enumerations; contains type parameters
 | `Class` | A type with features and operations, possibly abstract, with supertypes
 | `DataType` | A named scalar type, with its representation and source type
@@ -30,8 +34,8 @@
 [cols="3,4",options="header"]
 |===
 | Written | Read as
-| `package bank namespace "..." prefix "bank" version "..."` | `Package`, its name, namespace, prefix and version
-| `import "<namespace>" as party` | `party.Name` is a `ClassifierReference` with that namespace and classifier name
+| `package bank id "..." prefix "bank" version "..."` | `Package`, its name, id, prefix and version. `namespace` is read as `id`
+| `import "<package id>" as party` | `party.Name` is a `ClassifierReference` with that package id and classifier name
 | `annotation "<source>" as Nasdanika`, then `@Nasdanika(key = "value")` | `Annotation` with the source and details
 | `@occupancy.Presence { jurisdiction: "CA-QC" }` | A facet, recorded as an `Annotation` for now (<<facets>>)
 | `/** ... */` | The documentation of the element that follows, Markdown

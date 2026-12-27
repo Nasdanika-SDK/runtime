@@ -1,5 +1,5 @@
 /** The words a library uses, and what they mean here. */
-package library namespace "https://example.org/vocabulary/library" version "2026.10.0"
+package library id "https://example.org/vocabulary/library" version "2026.10.0"
 
 annotation "https://example.org/catalog/schema" as Schema
 

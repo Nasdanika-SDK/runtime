@@ -16,7 +16,26 @@ import org.nasdanika.sdk.runtime.models.core.base.NamedElement;
 import org.nasdanika.sdk.runtime.models.core.base.Referrable;
 import org.nasdanika.sdk.runtime.models.core.base.StringIdentity;
 
+import org.nasdanika.sdk.runtime.models.core.iam.AccessControlled;
+
+import org.nasdanika.sdk.runtime.models.core.kind.Kinded;
+
+import org.nasdanika.sdk.runtime.models.core.lifecycle.Staged;
+
+import org.nasdanika.sdk.runtime.models.core.occupancy.DimensionCatalog;
+import org.nasdanika.sdk.runtime.models.core.occupancy.Situated;
+
+import org.nasdanika.sdk.runtime.models.core.related.Related;
+
+import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
+
+import org.nasdanika.sdk.runtime.models.core.seal.SealedElement;
+
+import org.nasdanika.sdk.runtime.models.core.work.Workable;
+
+import org.nasdanika.sdk.runtime.models.meta.AbstractPackage;
 import org.nasdanika.sdk.runtime.models.meta.Annotation;
+import org.nasdanika.sdk.runtime.models.meta.AspectCatalog;
 import org.nasdanika.sdk.runtime.models.meta.Attribute;
 import org.nasdanika.sdk.runtime.models.meta.Classifier;
 import org.nasdanika.sdk.runtime.models.meta.ClassifierReference;
@@ -29,6 +48,8 @@ import org.nasdanika.sdk.runtime.models.meta.MetaPackage;
 import org.nasdanika.sdk.runtime.models.meta.ModelElement;
 import org.nasdanika.sdk.runtime.models.meta.OpaqueTypeReference;
 import org.nasdanika.sdk.runtime.models.meta.Operation;
+import org.nasdanika.sdk.runtime.models.meta.PackageCatalog;
+import org.nasdanika.sdk.runtime.models.meta.PackageReference;
 import org.nasdanika.sdk.runtime.models.meta.Parameter;
 import org.nasdanika.sdk.runtime.models.meta.PrimitiveTypeReference;
 import org.nasdanika.sdk.runtime.models.meta.Reference;
@@ -102,6 +123,22 @@ public class MetaAdapterFactory extends AdapterFactoryImpl {
 			@Override
 			public Adapter caseAnnotation(Annotation object) {
 				return createAnnotationAdapter();
+			}
+			@Override
+			public Adapter caseAspectCatalog(AspectCatalog object) {
+				return createAspectCatalogAdapter();
+			}
+			@Override
+			public Adapter caseAbstractPackage(AbstractPackage object) {
+				return createAbstractPackageAdapter();
+			}
+			@Override
+			public Adapter casePackageCatalog(PackageCatalog object) {
+				return createPackageCatalogAdapter();
+			}
+			@Override
+			public Adapter casePackageReference(PackageReference object) {
+				return createPackageReferenceAdapter();
 			}
 			@Override
 			public Adapter casePackage(org.nasdanika.sdk.runtime.models.meta.Package object) {
@@ -224,6 +261,42 @@ public class MetaAdapterFactory extends AdapterFactoryImpl {
 				return createNamedElementAdapter();
 			}
 			@Override
+			public Adapter caseUndergoer(Undergoer object) {
+				return createUndergoerAdapter();
+			}
+			@Override
+			public Adapter caseSituated(Situated object) {
+				return createSituatedAdapter();
+			}
+			@Override
+			public Adapter caseAccessControlled(AccessControlled object) {
+				return createAccessControlledAdapter();
+			}
+			@Override
+			public Adapter caseSealedElement(SealedElement object) {
+				return createSealedElementAdapter();
+			}
+			@Override
+			public Adapter caseStaged(Staged object) {
+				return createStagedAdapter();
+			}
+			@Override
+			public Adapter caseKinded(Kinded object) {
+				return createKindedAdapter();
+			}
+			@Override
+			public Adapter caseRelated(Related object) {
+				return createRelatedAdapter();
+			}
+			@Override
+			public Adapter caseWorkable(Workable object) {
+				return createWorkableAdapter();
+			}
+			@Override
+			public Adapter caseDimensionCatalog(DimensionCatalog object) {
+				return createDimensionCatalogAdapter();
+			}
+			@Override
 			public Adapter defaultCase(EObject object) {
 				return createEObjectAdapter();
 			}
@@ -268,6 +341,62 @@ public class MetaAdapterFactory extends AdapterFactoryImpl {
 	 * @generated
 	 */
 	public Adapter createAnnotationAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.meta.AspectCatalog <em>Aspect Catalog</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.meta.AspectCatalog
+	 * @generated
+	 */
+	public Adapter createAspectCatalogAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.meta.AbstractPackage <em>Abstract Package</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.meta.AbstractPackage
+	 * @generated
+	 */
+	public Adapter createAbstractPackageAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.meta.PackageCatalog <em>Package Catalog</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.meta.PackageCatalog
+	 * @generated
+	 */
+	public Adapter createPackageCatalogAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.meta.PackageReference <em>Package Reference</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.meta.PackageReference
+	 * @generated
+	 */
+	public Adapter createPackageReferenceAdapter() {
 		return null;
 	}
 
@@ -688,6 +817,132 @@ public class MetaAdapterFactory extends AdapterFactoryImpl {
 	 * @generated
 	 */
 	public Adapter createNamedElementAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.role.Undergoer <em>Undergoer</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.role.Undergoer
+	 * @generated
+	 */
+	public Adapter createUndergoerAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.occupancy.Situated <em>Situated</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.occupancy.Situated
+	 * @generated
+	 */
+	public Adapter createSituatedAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.iam.AccessControlled <em>Access Controlled</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.iam.AccessControlled
+	 * @generated
+	 */
+	public Adapter createAccessControlledAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.seal.SealedElement <em>Sealed Element</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.seal.SealedElement
+	 * @generated
+	 */
+	public Adapter createSealedElementAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.lifecycle.Staged <em>Staged</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.lifecycle.Staged
+	 * @generated
+	 */
+	public Adapter createStagedAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.kind.Kinded <em>Kinded</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.kind.Kinded
+	 * @generated
+	 */
+	public Adapter createKindedAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.related.Related <em>Related</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.related.Related
+	 * @generated
+	 */
+	public Adapter createRelatedAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.work.Workable <em>Workable</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.work.Workable
+	 * @generated
+	 */
+	public Adapter createWorkableAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.occupancy.DimensionCatalog <em>Dimension Catalog</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.occupancy.DimensionCatalog
+	 * @generated
+	 */
+	public Adapter createDimensionCatalogAdapter() {
 		return null;
 	}
 

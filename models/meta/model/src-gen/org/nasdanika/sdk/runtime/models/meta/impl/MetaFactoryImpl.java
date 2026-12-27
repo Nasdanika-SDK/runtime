@@ -22,6 +22,8 @@ import org.nasdanika.sdk.runtime.models.meta.MetaFactory;
 import org.nasdanika.sdk.runtime.models.meta.MetaPackage;
 import org.nasdanika.sdk.runtime.models.meta.OpaqueTypeReference;
 import org.nasdanika.sdk.runtime.models.meta.Operation;
+import org.nasdanika.sdk.runtime.models.meta.PackageCatalog;
+import org.nasdanika.sdk.runtime.models.meta.PackageReference;
 import org.nasdanika.sdk.runtime.models.meta.Parameter;
 import org.nasdanika.sdk.runtime.models.meta.PrimitiveKind;
 import org.nasdanika.sdk.runtime.models.meta.PrimitiveTypeReference;
@@ -76,6 +78,8 @@ public class MetaFactoryImpl extends EFactoryImpl implements MetaFactory {
 	public EObject create(EClass eClass) {
 		switch (eClass.getClassifierID()) {
 			case MetaPackage.ANNOTATION: return createAnnotation();
+			case MetaPackage.PACKAGE_CATALOG: return createPackageCatalog();
+			case MetaPackage.PACKAGE_REFERENCE: return createPackageReference();
 			case MetaPackage.PACKAGE: return createPackage();
 			case MetaPackage.CLASS: return createClass();
 			case MetaPackage.DATA_TYPE: return createDataType();
@@ -138,6 +142,26 @@ public class MetaFactoryImpl extends EFactoryImpl implements MetaFactory {
 	public Annotation createAnnotation() {
 		AnnotationImpl annotation = new AnnotationImpl();
 		return annotation;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public PackageCatalog createPackageCatalog() {
+		PackageCatalogImpl packageCatalog = new PackageCatalogImpl();
+		return packageCatalog;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public PackageReference createPackageReference() {
+		PackageReferenceImpl packageReference = new PackageReferenceImpl();
+		return packageReference;
 	}
 
 	/**

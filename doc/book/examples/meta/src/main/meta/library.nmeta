@@ -1,5 +1,5 @@
 /** The words a library uses, and what they mean here. */
-package library namespace "https://example.org/vocabulary/library"
+package library id "https://example.org/vocabulary/library"
 
 /** Someone who wrote, edited or translated a book. */
 class Person {

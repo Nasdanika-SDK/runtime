@@ -69,9 +69,9 @@ public class SkillTests {
 			while (matcher.find()) {
 				String block = matcher.group(1).stripIndent();
 				if (!Pattern.compile("(?m)^package ").matcher(block).find()) {
-					block = "package snippet namespace \"urn:example:snippet\"\n\n" + block;
+					block = "package snippet id \"urn:example:snippet\"\n\n" + block;
 				}
-				// One directory per block, so that the blocks' namespaces do not collide
+				// One directory per block, so that the blocks' package ids do not collide
 				Path blockDirectory = Files.createDirectories(directory.resolve(file.getFileName() + "-" + ++index));
 				Files.writeString(blockDirectory.resolve("block.nmeta"), block);
 				blocks.add(blockDirectory.getFileName().toString());

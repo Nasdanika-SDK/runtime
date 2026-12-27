@@ -10,18 +10,19 @@ example is valid on its own once it has a `package` line.
  * The words a bank uses with its customers, and what they mean here.
  * Documentation is Markdown.
  */
-package bank namespace "https://example.org/vocabulary/bank" prefix "bank" version "2026.10.0"
+package bank id "https://example.org/vocabulary/bank" prefix "bank" version "2026.10.0"
 
 import "https://example.org/vocabulary/party" as party
 annotation "urn:org.nasdanika" as Nasdanika
 ```
 
-- `package` comes first. The name is required; `namespace` is the package's identity, what
-  other packages import. `prefix` and `version` are optional.
-- `import "<namespace>" as alias` makes `alias.Name` a reference to the class `Name` of that
-  package. A namespace is a name, not an address: nothing is downloaded. The build resolves it
-  to a file in the project when one has that namespace; otherwise the reference keeps the
-  namespace and the name, and nothing is checked.
+- `package` comes first. The name is required; `id` is the package's identity, a URI, and what
+  other packages import. `prefix` and `version` are optional. Older files say `namespace` instead
+  of `id`; that is still read, and new files use `id`.
+- `import "<package id>" as alias` makes `alias.Name` a reference to the class `Name` of that
+  package. An id is a name, not an address: nothing is downloaded. The build resolves it to a
+  file in the project when one has a package with that id; otherwise the reference keeps the id
+  and the name, and nothing is checked.
 - `annotation "<source>" as Alias` lets `@Alias(key = "value")` stand for an annotation with that
   source. `@"<source>"(key = "value")` writes the source in place.
 - Imports and annotation aliases come after the package line and before the classifiers.

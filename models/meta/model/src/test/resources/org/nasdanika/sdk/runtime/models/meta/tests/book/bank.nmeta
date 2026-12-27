@@ -4,7 +4,7 @@
  *
  * Kept by the business and reviewed as a pull request, like the code it is generated into.
  */
-package bank namespace "https://example.org/vocabulary/bank" prefix "bank" version "2026.10.0"
+package bank id "https://example.org/vocabulary/bank" prefix "bank" version "2026.10.0"
 
 import "https://example.org/vocabulary/party" as party
 import "https://runtime.sdk.nasdanika.org/models/occupancy" as occupancy

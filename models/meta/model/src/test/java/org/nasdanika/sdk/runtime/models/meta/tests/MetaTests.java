@@ -46,7 +46,7 @@ public class MetaTests {
 	 */
 	private static final String SHOP = """
 			/** Orders placed in the shop. Documentation is Markdown. */
-			package shop namespace "https://example.org/shop" prefix "shop" version "1.0.0"
+			package shop id "https://example.org/shop" prefix "shop" version "1.0.0"
 
 			import "https://example.org/party" as party
 			import "https://example.org/role" as role
@@ -96,7 +96,7 @@ public class MetaTests {
 		Resource resource = load(SHOP);
 		Package shop = (Package) resource.getContents().getFirst();
 		assertThat(shop.getName()).isEqualTo("shop");
-		assertThat(shop.getNamespace()).isEqualTo("https://example.org/shop");
+		assertThat(shop.getId()).isEqualTo("https://example.org/shop");
 		assertThat(shop.getPrefix()).isEqualTo("shop");
 		assertThat(shop.getVersion()).isEqualTo("1.0.0");
 		assertThat(shop.getDocumentationText()).isEqualTo("Orders placed in the shop. Documentation is Markdown.");
@@ -133,7 +133,7 @@ public class MetaTests {
 		assertThat(customer.isContainment()).isFalse();
 		ClassifierReference customerType = (ClassifierReference) customer.getType();
 		assertThat(customerType.getTarget()).isNull();
-		assertThat(customerType.getNamespace()).isEqualTo("https://example.org/party");
+		assertThat(customerType.getPackageId()).isEqualTo("https://example.org/party");
 		assertThat(customerType.getClassifierName()).isEqualTo("Customer");
 
 		Reference lines = (Reference) order.getFeatures().get(4);
@@ -177,6 +177,14 @@ public class MetaTests {
 			.contains("    contains OrderLine[*] lines opposite order\n")
 			.contains("    op number discount(number rate = 0.1, string... codes) throws Error\n")
 			.contains("    PLACED as \"placed\",\n");
+	}
+
+	/** The word for the id until 2027.2.0. It is read, and not written. */
+	@Test
+	public void namespaceIsReadAsTheId() throws IOException {
+		Package shop = read("package shop namespace \"https://example.org/shop\" prefix \"shop\" version \"1.0.0\"");
+		assertThat(shop.getId()).isEqualTo("https://example.org/shop");
+		assertThat(MetaWriter.write(shop)).isEqualTo("package shop id \"https://example.org/shop\" prefix \"shop\" version \"1.0.0\"\n");
 	}
 
 	@Test
@@ -309,7 +317,7 @@ public class MetaTests {
 	@Test
 	public void facets() throws IOException {
 		Resource resource = load("""
-				package facets namespace "https://example.org/facets"
+				package facets id "https://example.org/facets"
 
 				class Assignment {
 				    string role

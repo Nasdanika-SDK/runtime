@@ -25,10 +25,13 @@ A file starts with its package:
 include::{bookresources}/bank.nmeta[tag=package]
 ----
 
-* The package has a name, and its namespace URI is its identity: what other packages import, and what a reference to one of its classes resolves against. The prefix and the version are optional.
-* `import` names another package by its namespace, under an alias. `party.Party` is then the class `Party` of that package. A namespace is a name, not an address: nothing is fetched from it.
+* The package has a name, and its id, a URI, is its identity: what other packages import, and what a reference to one of its classes resolves against. The prefix and the version are optional.
+* `import` names another package by its id, under an alias. `party.Party` is then the class `Party` of that package. An id is a name, not an address: nothing is fetched from it.
 * `annotation` declares an alias for an annotation source, so that `@Nasdanika(icon = "bi-box")` is an annotation with the source `urn:org.nasdanika` and a detail `icon`.
 * A documentation comment, `/** ... */`, is the Markdown documentation of the element that follows it. Other comments are ignored.
+
+Before 2027.2.0 the keyword of the id was `namespace`.
+Files that have it are still read, and are written with `id`.
 
 === Data types and enumerations
 
@@ -92,7 +95,7 @@ On the module path, the module's resource set contributor registers it for `.nme
 include::{booktests}/TextSyntaxTests.java[tag=resource-set,indent=0]
 ----
 <1> The text syntax.
-<2> The party vocabulary is owned by another team. The URI map says where its namespace is found here: a file next to this one, in a test.
+<2> The party vocabulary is owned by another team. The URI map says where the package with that id is found here: a file next to this one, in a test.
 
 A vocabulary then loads like any other model:
 
@@ -116,9 +119,9 @@ include::{bookresources}/party.nmeta[]
 ----
 
 A type name is resolved against the type parameters in scope, then against the classifiers of the file, wherever in it they are declared.
-A name qualified with an alias, `party.Party`, becomes a classifier reference with the imported namespace and the class name.
-Its target is set when the package of that namespace is available: loaded in the resource set already, or loadable because the URI converter maps the namespace to a location.
-Otherwise the reference keeps the namespace and the name, and the package is read on its own, which is what lets a team publish its vocabulary without the vocabularies it refers to.
+A name qualified with an alias, `party.Party`, becomes a classifier reference with the imported id and the class name.
+Its target is set when the package with that id is available: loaded in the resource set already, by itself or in a catalog (<<package-catalogs>>), or loadable because the URI converter maps the id to a location.
+Otherwise the reference keeps the id and the name, and the package is read on its own, which is what lets a team publish its vocabulary without the vocabularies it refers to.
 
 [#facets]
 === Facets
@@ -130,7 +133,7 @@ Its value is an object literal, with strings, numbers, lists in `[ ]`, nested ob
 A facet is checked against its type when the type is available: a property its class has no feature for is a warning.
 When the type is not available, as here, the facet is read without checking, and the warning says so.
 
-Until the core model has facets, a facet is recorded as an annotation [.sketch]#SKETCH#: its source is the URI of its type, the namespace and the class name joined with `#`, its name is the class name, and its properties are details.
+A facet is recorded as an annotation, and not yet as the aspect it is about [.sketch]#SKETCH#: its source is the URI of its type, the package id and the class name joined with `#`, its name is the class name, and its properties are details.
 An object value is a nested annotation named after its property, and a list one whose source is `MetaReader.LIST`, with its items keyed by position.
 
 .A facet, as recorded (`TextSyntaxTests.java`)
@@ -140,6 +143,7 @@ include::{booktests}/TextSyntaxTests.java[tag=facet,indent=0]
 ----
 
 Roles, owners and occupancy are what facets are for: data about an element that another model defines and validates (<<variability-and-occupancy>>).
+The model has aspects for them now (<<aspects>>), and reading such a facet into its aspect is the next step [.planned]#PLANNED#.
 
 === Problems and provenance
 
@@ -168,12 +172,12 @@ include::{booktests}/TextSyntaxTests.java[tag=validate,indent=0]
 <3> Warnings do not fail a build. What does is up to the caller, and this is what it asks.
 
 The files are read twice.
-The first pass learns the namespace of each package, and the second loads them all in one resource set whose URI map points each namespace to its file, so an import resolves whichever file is read first.
+The first pass learns the id of each package, and the second loads them all in one resource set whose URI map points each id to its file, so an import resolves whichever file is read first.
 That decides what the validator can know:
 
 * A type the imported package does not have is an error, when that package is in the directory: `party.Partyy` is `Unknown type Partyy in https://example.org/party`.
-* An import of a namespace no file in the directory has is not checked, which is what lets a team validate its vocabulary without the vocabularies of other teams.
-* Two files with one namespace are an error, since a namespace identifies one package.
+* An import of an id that no file in the directory has is not checked, which is what lets a team validate its vocabulary without the vocabularies of other teams.
+* Two files with one package id are an error, since an id identifies one package.
 
 Problems come errors first, then by file and position, one per line in the format of compilers:
 
@@ -218,7 +222,7 @@ include::{booktests}/TextSyntaxTests.java[tag=write,indent=0]
 include::{bookresources}/library.nmeta[]
 ----
 
-The text is canonical, not a copy of a source: comments other than documentation and the layout of the source are not kept, and the imports and annotation aliases are derived from the namespaces and sources the package uses.
+The text is canonical, not a copy of a source: comments other than documentation and the layout of the source are not kept, and the imports and annotation aliases are derived from the package ids and sources the package uses.
 Reading what was written and writing it again gives the same text, which the tests check.
 That makes the text syntax a target as well as a source: a vocabulary harvested from a database or authored in a spreadsheet can be written as text, reviewed as text, and compared with last month's as text.
 

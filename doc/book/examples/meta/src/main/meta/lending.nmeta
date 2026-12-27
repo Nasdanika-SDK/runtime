@@ -1,6 +1,6 @@
 // tag::package[]
 /** What the circulation desk lends, to whom and for how long. */
-package lending namespace "https://example.org/vocabulary/lending" version "2026.10.0"
+package lending id "https://example.org/vocabulary/lending" version "2026.10.0"
 
 import "https://example.org/vocabulary/library" as library
 import "https://runtime.sdk.nasdanika.org/models/occupancy" as occupancy

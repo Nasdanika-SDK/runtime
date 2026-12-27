@@ -5,7 +5,7 @@
  * One file is one Meta Package:
  *
  *   /** Orders placed in the shop. Documentation is Markdown. *\/
- *   package shop namespace "https://example.org/shop" prefix "shop" version "1.0.0"
+ *   package shop id "https://example.org/shop" prefix "shop" version "1.0.0"
  *
  *   import "https://example.org/party" as party
  *   import "https://runtime.sdk.nasdanika.org/models/role" as role
@@ -39,9 +39,10 @@
  *
  * How the syntax maps to Meta:
  *
- *   - package: Package.name, namespace, prefix, version.
- *   - import "<namespace URI>" as alias: a qualified type name alias.Name becomes a
- *     ClassifierReference with that namespace and classifierName Name.
+ *   - package: Package.name, id, prefix, version. The id was written with the keyword
+ *     namespace before 2027.2.0, and files that have it are still read.
+ *   - import "<package id>" as alias: a qualified type name alias.Name becomes a
+ *     ClassifierReference with that packageId and classifierName Name.
  *   - annotation "<source URI>" as Alias, then @Alias(key = "value") or
  *     @"<source URI>"(...): an Annotation with that source and details. Detail
  *     values are strings or text blocks.
@@ -110,10 +111,10 @@ packageDeclaration
     ;
 
 packageClause
-    : NAMESPACE STRING      # packageNamespace
-    | PREFIX name           # packagePrefix
-    | PREFIX STRING         # packageQuotedPrefix
-    | VERSION STRING        # packageVersion
+    : (ID | NAMESPACE) STRING   # packageId
+    | PREFIX name               # packagePrefix
+    | PREFIX STRING             # packageQuotedPrefix
+    | VERSION STRING            # packageVersion
     ;
 
 /* The alias is a plain identifier because it is the first segment of a qualified type name. */

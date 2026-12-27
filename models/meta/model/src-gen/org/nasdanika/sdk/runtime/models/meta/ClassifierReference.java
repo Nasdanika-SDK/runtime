@@ -10,7 +10,7 @@ import org.eclipse.emf.common.util.EList;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- * Reference to a Classifier. `target` is set within a model; `namespace` plus
+ * Reference to a Classifier. `target` is set within a model; `packageId` plus
  * `classifierName` name one in a package this model does not contain, which is
  * what lets a package be loaded and projected on its own.
  * <!-- end-model-doc -->
@@ -20,7 +20,7 @@ import org.eclipse.emf.common.util.EList;
  * </p>
  * <ul>
  *   <li>{@link org.nasdanika.sdk.runtime.models.meta.ClassifierReference#getTarget <em>Target</em>}</li>
- *   <li>{@link org.nasdanika.sdk.runtime.models.meta.ClassifierReference#getNamespace <em>Namespace</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.meta.ClassifierReference#getPackageId <em>Package Id</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.meta.ClassifierReference#getClassifierName <em>Classifier Name</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.meta.ClassifierReference#getTypeArguments <em>Type Arguments</em>}</li>
  * </ul>
@@ -53,26 +53,29 @@ public interface ClassifierReference extends TypeReference {
 	void setTarget(Classifier value);
 
 	/**
-	 * Returns the value of the '<em><b>Namespace</b></em>' attribute.
+	 * Returns the value of the '<em><b>Package Id</b></em>' attribute.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return the value of the '<em>Namespace</em>' attribute.
-	 * @see #setNamespace(String)
-	 * @see org.nasdanika.sdk.runtime.models.meta.MetaPackage#getClassifierReference_Namespace()
+	 * <!-- begin-model-doc -->
+	 *  The id of the package. The id of the reference is its own.
+	 * <!-- end-model-doc -->
+	 * @return the value of the '<em>Package Id</em>' attribute.
+	 * @see #setPackageId(String)
+	 * @see org.nasdanika.sdk.runtime.models.meta.MetaPackage#getClassifierReference_PackageId()
 	 * @model unique="false"
 	 * @generated
 	 */
-	String getNamespace();
+	String getPackageId();
 
 	/**
-	 * Sets the value of the '{@link org.nasdanika.sdk.runtime.models.meta.ClassifierReference#getNamespace <em>Namespace</em>}' attribute.
+	 * Sets the value of the '{@link org.nasdanika.sdk.runtime.models.meta.ClassifierReference#getPackageId <em>Package Id</em>}' attribute.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @param value the new value of the '<em>Namespace</em>' attribute.
-	 * @see #getNamespace()
+	 * @param value the new value of the '<em>Package Id</em>' attribute.
+	 * @see #getPackageId()
 	 * @generated
 	 */
-	void setNamespace(String value);
+	void setPackageId(String value);
 
 	/**
 	 * Returns the value of the '<em><b>Classifier Name</b></em>' attribute.

@@ -17,10 +17,10 @@ glossary. Write it for both audiences: precise structure, plain-language definit
    `assets/vocabulary-project/` into the place they choose and tell them what was created.
 2. **Read an example before writing.** `examples/bank.nmeta` is the reference for style:
    imports, data types, enumerations, documented classes and features, keys and opposites.
-   `examples/party.nmeta` is a package another team owns, imported by namespace.
+   `examples/party.nmeta` is a package another team owns, imported by its id.
    `examples/library.nmeta` is a small vocabulary. For the full syntax, read
    `references/syntax.md`.
-3. **Ask for what you cannot infer**: the package's namespace URI (it identifies the
+3. **Ask for what you cannot infer**: the package's id, a URI (it identifies the
    vocabulary, so it belongs to the organization, never invented under someone else's domain),
    and which terms other teams already own and publish.
 4. **Draft.** One package per file. Declare every type you use; order does not matter.
@@ -89,7 +89,7 @@ Say so when your sources use two words for one thing, or one word for two, and w
   numbers that are not quantities (account numbers, postal codes) are `string`.
 - **Stay language-neutral.** Use Meta's primitive kinds (`string`, `number`, `boolean`,
   `date`, `dateTime`, ...). Source-language types appear only after `wraps`, as provenance.
-- **Do not copy terms another team owns.** Import their package by namespace and refer to
+- **Do not copy terms another team owns.** Import their package by its id and refer to
   `alias.Name`. If their package is not available, the reference is kept unresolved and the
   file still validates.
 - **Derived values** are `derived readonly`. Operations are signatures only: Meta has no bodies.
@@ -100,7 +100,7 @@ Say so when your sources use two words for one thing, or one word for two, and w
 
 ```nmeta
 /** Documentation of the package, Markdown. */
-package bank namespace "https://example.org/vocabulary/bank" prefix "bank" version "1.0.0"
+package bank id "https://example.org/vocabulary/bank" prefix "bank" version "1.0.0"
 
 import "https://example.org/vocabulary/party" as party       // party.Party is a class there
 annotation "urn:org.nasdanika" as Nasdanika                  // then @Nasdanika(icon = "bi-bank")

@@ -39,7 +39,7 @@ Vocabularies are also harvested from where they are already written down: Ecore,
 Most of a domain model exists somewhere already, and asking people to type it again is how modeling efforts die.
 
 A team chooses its format per package.
-Imports resolve by namespace through the resource set, so a package written in the text syntax imports one kept in a spreadsheet the same way it imports `party.nmeta`: the URI map points the namespace to an `.xlsx` file instead.
+Imports resolve by package id through the resource set, so a package written in the text syntax imports one kept in a spreadsheet the same way it imports `party.nmeta`: the URI map points the id to an `.xlsx` file instead.
 
 === Hybrid authoring
 

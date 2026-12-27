@@ -5,6 +5,7 @@
 |===
 | Area | Classifiers
 | Base | `ModelElement`, on the core model's `NamedElement`, and `Annotation`
+| Catalogs | `AbstractPackage`, `PackageCatalog`, `PackageReference`, `AspectCatalog`
 | Structure | `Package`, `Classifier`, `Class`, `DataType`, `Enum`, `EnumLiteral`
 | Members | `TypedElement`, `Feature`, `Attribute`, `Reference`, `Operation`, `Parameter`
 | Types | `TypeParameter`, `TypeReference`, `ClassifierReference`, `TypeParameterReference`, `PrimitiveTypeReference`, `UnionTypeReference`, `IntersectionTypeReference`, `WildcardTypeReference`, `OpaqueTypeReference`, `PrimitiveKind`
@@ -20,10 +21,34 @@ It contains `annotations`.
 
 An `Annotation` has a `source`, a URI that names its owner, such as `urn:org.nasdanika` or the schema an element was loaded from, and `details`, a map of strings.
 
+[#aspects]
+=== Aspects
+
+A definition has more to it than its text.
+Every element has the aspects of the core model too:
+
+[cols="1,1,3",options="header"]
+|===
+| Aspect | Feature | What it says about a definition
+| `Undergoer` | `roles` | Who answers for it, in what capacity, and since when: the owner of the term, its steward
+| `Situated` | `occupancies` | Where and when it holds, such as in Quebec, or from July
+| `Staged` | `lifecycles`, `sojourns` | Whether it is a draft, approved or deprecated, and how it got there. Signatures and access control come with it
+| `Kinded` | `kinds` | What it is classified as, such as an entity or a value object of Domain-Driven Design
+| `Related` | `relationships` | What it has to do with elements elsewhere, such as a synonym in the vocabulary of another team
+| `Workable` | `work` | What there is to do on it, such as a definition to be agreed
+|===
+
+They are about the definition and not about its instances: the owner of the class `Account` answers for what the word means, and not for anybody's account.
+An aspect that is not used is not written, and nothing generated from a package depends on one that is.
+
+The text syntax has no notation for aspects yet [.planned]#PLANNED#.
+A package that has them is saved in another format, such as YAML or XMI, and saving it as text is an error, so that they are not lost.
+
 === Structure
 
-A `Package` is a namespace of classifiers, and the unit of publication: one package becomes one Maven artifact or one npm package.
-It has a `namespace` URI, its identity and what references resolve against, a short `prefix`, a `version`, and `classifiers`.
+A `Package` is classifiers that belong together, and the unit of publication: one package becomes one Maven artifact or one npm package.
+Its `id`, a URI by convention, is its identity and what references resolve against.
+It has a short `prefix`, a `version`, and `classifiers`.
 
 A `Classifier` is abstract and contains `typeParameters`, so that a data type may be parameterized too.
 
@@ -34,6 +59,31 @@ A `DataType` is a scalar type with a name of its own: `Instant`, `Duration`, `Em
 Its `representation` is how it crosses the wire and what a projection emits, an `Instant` is a string; its `sourceType`, such as `java.time.Instant`, is provenance only.
 
 An `Enum` contains `literals`. An `EnumLiteral` has a serialized `value`, the name when unset, and an `ordinal`.
+
+[#package-catalogs]
+=== Catalogs
+
+A `PackageCatalog` keeps packages together: those of an enterprise, of a domain, or of one file.
+What it holds is an `AbstractPackage`: a package, another catalog, or a `PackageReference` to either, for a vocabulary that is kept somewhere else.
+A package knows its catalog as `packageCatalog`.
+
+A catalog is a place and not a namespace.
+It is not a part of the identity of its packages, so a package that moves to another catalog is the same package, and what imports it does not change.
+
+The packages can all be in the file of the catalog, or each in a file of its own, `.nmeta` files included.
+A catalog in the resource set makes its packages available to imports, without a URI map.
+
+Packages and catalogs also keep what the aspects of elements refer to, as an `AspectCatalog`: `elementLifecycles`, `actors`, the `dimensions` of occupancies, and `kindCatalogs`.
+A package can have its own, and packages in a catalog can share those of the catalog, such as one lifecycle from draft to deprecated for all the vocabularies of a bank.
+
+=== References by key
+
+A reference in a file names its target by keys and not by position, so it survives elements added, removed and reordered by hand: `//@packages[id='shared']/@classifiers[name='Party']`.
+Packages are keyed by id, annotations by source, and classifiers, features, literals, parameters and type parameters by name.
+Operations are by position, because overloaded ones have one name.
+
+A key has to be there, and to be unique in its list.
+If it is not, a reference leads to the first element that matches, and `KeySupport.check` of the core model finds such elements.
 
 === Members
 
@@ -59,7 +109,7 @@ The set is small on purpose: enough to write a declaration, with an escape hatch
 [cols="2,5",options="header"]
 |===
 | Class | What it references
-| `ClassifierReference` | A classifier: `target` within a model, or `namespace` and `classifierName` for one in a package the model does not contain, with `typeArguments`
+| `ClassifierReference` | A classifier: `target` within a model, or `packageId` and `classifierName` for one in a package the model does not contain, with `typeArguments`
 | `TypeParameterReference` | A type parameter, by `target` or `parameterName`
 | `PrimitiveTypeReference` | A `PrimitiveKind`
 | `UnionTypeReference` | One of several `types`: JSON Schema's `oneOf`, an XSD choice, a TypeScript union

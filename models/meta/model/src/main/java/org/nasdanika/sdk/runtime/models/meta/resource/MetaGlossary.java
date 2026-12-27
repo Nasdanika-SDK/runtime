@@ -61,7 +61,7 @@ public final class MetaGlossary {
 	 */
 	public static List<Path> generate(Path directory, Path output) {
 		List<Path> files = MetaValidator.files(directory);
-		ResourceSet resourceSet = MetaValidator.readTogether(files, (file, previous, namespace) -> { });
+		ResourceSet resourceSet = MetaValidator.readTogether(files, (file, previous, id) -> { });
 		List<Path> written = new ArrayList<>();
 		try {
 			for (Path file: files) {
@@ -221,8 +221,8 @@ public final class MetaGlossary {
 			if (target != pkg) {
 				name.append(" (from ").append(target.getName()).append(")");
 			}
-		} else if (reference.getNamespace() != null && !reference.getNamespace().equals(pkg.getNamespace())) {
-			name.append(" (from ").append(reference.getNamespace()).append(")");
+		} else if (reference.getPackageId() != null && !reference.getPackageId().equals(pkg.getId())) {
+			name.append(" (from ").append(reference.getPackageId()).append(")");
 		}
 		return name.toString();
 	}

@@ -28,8 +28,9 @@ A bank in the United States and Canada has two currencies, several jurisdictions
 Jurisdiction, currency, language and legal entity do not line up: Canadian customers commonly hold accounts in US dollars, so currency is not jurisdiction.
 
 A fork per variant drifts within a release.
-Instead, classes, features and literals will be situated in coordinates, such as jurisdiction, language, time, product tier and audience [.planned]#PLANNED#.
-One vocabulary then carries its variants together, the elements that differ marked with where and when they apply, and generating for a coordinate emits what applies there and nothing else: a product line, not a fork.
+Instead, classes, features and literals are situated in coordinates, such as jurisdiction, language, time, product tier and audience (<<aspects>>).
+One vocabulary then carries its variants together, the elements that differ marked with where and when they apply.
+Generating for a coordinate will emit what applies there and nothing else [.planned]#PLANNED#: a product line, not a fork.
 Two operations will do it, and they are different on purpose:
 
 * *Restriction* drops what does not apply to a region and keeps the vocabulary variable in every dimension it still spans. It is set restriction, so restricting to Ontario and then adding Quebec gives what restricting to both would.
@@ -40,12 +41,11 @@ A resolved vocabulary records the point it was resolved at, so that a PDF says i
 === Occupancy
 
 Variability needs a way to say "this is true here, then, in that range" once, not five times: for jurisdictions, periods, versions, languages and product tiers alike.
-That is occupancy [.planned]#PLANNED#.
+That is occupancy, and every element of a vocabulary can have it (<<aspects>>).
 An element occupies a region of a space of dimensions, the region being a union of boxes, each a point or a range per dimension, and a dimension that is not mentioned is unconstrained, not unknown.
 Time is one dimension among others, with the best tooling and no special treatment.
 
-The text syntax is ready for it.
-A facet attaches an occupancy to any element:
+In the text syntax a facet will say it, on any element [.planned]#PLANNED#:
 
 [source,text]
 ----
@@ -55,12 +55,12 @@ string contractLanguage = "fr"
 ----
 
 The bank's vocabulary in <<text-syntax>> says exactly that today, and the reader records the facet as an annotation, with a warning that its type is not available.
-When the occupancy model is, the same text is checked against it, and restriction and specialization become transformations from Meta to Meta, testable by comparison like flattening.
+Once it reads the facet into the occupancy of the element, restriction and specialization become transformations from Meta to Meta, testable by comparison like flattening.
 
 === Kinds and types
 
 A type, a Meta class or an Xcore class, fixes structure: which features an element has.
-The runtime's core model is gaining kinds, which say what an element is for regardless of its type.
-Generated Meta documentation will explain the difference, and the kind model comes first [.planned]#PLANNED#.
+A kind of the core model says what an element is for regardless of its type, and every element of a vocabulary can have kinds (<<aspects>>).
+Generated Meta documentation will explain the difference [.planned]#PLANNED#.
 
 The bank's vocabulary already leans that way: a checking account product is an instance of `Product`, not a class, so a jurisdiction's variant of a product is data, not a change to the vocabulary.

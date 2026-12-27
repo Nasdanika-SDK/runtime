@@ -11,6 +11,8 @@ import org.eclipse.emf.ecore.EReference;
 
 import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
+import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyPackage;
+
 /**
  * <!-- begin-user-doc -->
  * The <b>Package</b> for the model.
@@ -136,13 +138,121 @@ public interface MetaPackage extends EPackage {
 	int MODEL_ELEMENT__NAME = BasePackage.NAMED_ELEMENT__NAME;
 
 	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MODEL_ELEMENT__ROLES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MODEL_ELEMENT__OCCUPANCIES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MODEL_ELEMENT__ACCESS_CONTROL = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 2;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MODEL_ELEMENT__ENCRYPTED_FEATURES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 3;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MODEL_ELEMENT__VARIANT_FEATURES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 4;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MODEL_ELEMENT__SIGNATURES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 5;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MODEL_ELEMENT__LIFECYCLES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 6;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MODEL_ELEMENT__SOJOURNS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 7;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MODEL_ELEMENT__CURRENT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 8;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MODEL_ELEMENT__KINDS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 9;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MODEL_ELEMENT__RELATIONSHIPS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 10;
+
+	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MODEL_ELEMENT__WORK = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 11;
+
+	/**
 	 * The feature id for the '<em><b>Annotations</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int MODEL_ELEMENT__ANNOTATIONS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
+	int MODEL_ELEMENT__ANNOTATIONS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 12;
 
 	/**
 	 * The number of structural features of the '<em>Model Element</em>' class.
@@ -151,7 +261,7 @@ public interface MetaPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int MODEL_ELEMENT_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
+	int MODEL_ELEMENT_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 13;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -190,13 +300,22 @@ public interface MetaPackage extends EPackage {
 	int MODEL_ELEMENT___SET_DOCUMENTATION__STRING = BasePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MODEL_ELEMENT___GET_ALL_WORK = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
+
+	/**
 	 * The number of operations of the '<em>Model Element</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int MODEL_ELEMENT_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
+	int MODEL_ELEMENT_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 1;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.meta.impl.AnnotationImpl <em>Annotation</em>}' class.
@@ -272,6 +391,114 @@ public interface MetaPackage extends EPackage {
 	int ANNOTATION__NAME = MODEL_ELEMENT__NAME;
 
 	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ANNOTATION__ROLES = MODEL_ELEMENT__ROLES;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ANNOTATION__OCCUPANCIES = MODEL_ELEMENT__OCCUPANCIES;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ANNOTATION__ACCESS_CONTROL = MODEL_ELEMENT__ACCESS_CONTROL;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ANNOTATION__ENCRYPTED_FEATURES = MODEL_ELEMENT__ENCRYPTED_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ANNOTATION__VARIANT_FEATURES = MODEL_ELEMENT__VARIANT_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ANNOTATION__SIGNATURES = MODEL_ELEMENT__SIGNATURES;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ANNOTATION__LIFECYCLES = MODEL_ELEMENT__LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ANNOTATION__SOJOURNS = MODEL_ELEMENT__SOJOURNS;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ANNOTATION__CURRENT = MODEL_ELEMENT__CURRENT;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ANNOTATION__KINDS = MODEL_ELEMENT__KINDS;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ANNOTATION__RELATIONSHIPS = MODEL_ELEMENT__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ANNOTATION__WORK = MODEL_ELEMENT__WORK;
+
+	/**
 	 * The feature id for the '<em><b>Annotations</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -344,6 +571,15 @@ public interface MetaPackage extends EPackage {
 	int ANNOTATION___SET_DOCUMENTATION__STRING = MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ANNOTATION___GET_ALL_WORK = MODEL_ELEMENT___GET_ALL_WORK;
+
+	/**
 	 * The number of operations of the '<em>Annotation</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -353,14 +589,14 @@ public interface MetaPackage extends EPackage {
 	int ANNOTATION_OPERATION_COUNT = MODEL_ELEMENT_OPERATION_COUNT + 0;
 
 	/**
-	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.meta.impl.PackageImpl <em>Package</em>}' class.
+	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.meta.impl.AspectCatalogImpl <em>Aspect Catalog</em>}' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @see org.nasdanika.sdk.runtime.models.meta.impl.PackageImpl
-	 * @see org.nasdanika.sdk.runtime.models.meta.impl.MetaPackageImpl#getPackage()
+	 * @see org.nasdanika.sdk.runtime.models.meta.impl.AspectCatalogImpl
+	 * @see org.nasdanika.sdk.runtime.models.meta.impl.MetaPackageImpl#getAspectCatalog()
 	 * @generated
 	 */
-	int PACKAGE = 2;
+	int ASPECT_CATALOG = 2;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -369,7 +605,7 @@ public interface MetaPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PACKAGE__ID = MODEL_ELEMENT__ID;
+	int ASPECT_CATALOG__ID = OccupancyPackage.DIMENSION_CATALOG__ID;
 
 	/**
 	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
@@ -378,7 +614,7 @@ public interface MetaPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PACKAGE__DOCUMENTATION = MODEL_ELEMENT__DOCUMENTATION;
+	int ASPECT_CATALOG__DOCUMENTATION = OccupancyPackage.DIMENSION_CATALOG__DOCUMENTATION;
 
 	/**
 	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
@@ -387,7 +623,7 @@ public interface MetaPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PACKAGE__DOCUMENTS = MODEL_ELEMENT__DOCUMENTS;
+	int ASPECT_CATALOG__DOCUMENTS = OccupancyPackage.DIMENSION_CATALOG__DOCUMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
@@ -396,7 +632,7 @@ public interface MetaPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PACKAGE__MARKERS = MODEL_ELEMENT__MARKERS;
+	int ASPECT_CATALOG__MARKERS = OccupancyPackage.DIMENSION_CATALOG__MARKERS;
 
 	/**
 	 * The feature id for the '<em><b>Icon</b></em>' attribute.
@@ -405,7 +641,7 @@ public interface MetaPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PACKAGE__ICON = MODEL_ELEMENT__ICON;
+	int ASPECT_CATALOG__ICON = OccupancyPackage.DIMENSION_CATALOG__ICON;
 
 	/**
 	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
@@ -414,7 +650,7 @@ public interface MetaPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PACKAGE__URIS = MODEL_ELEMENT__URIS;
+	int ASPECT_CATALOG__URIS = OccupancyPackage.DIMENSION_CATALOG__URIS;
 
 	/**
 	 * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -423,61 +659,52 @@ public interface MetaPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PACKAGE__NAME = MODEL_ELEMENT__NAME;
+	int ASPECT_CATALOG__NAME = OccupancyPackage.DIMENSION_CATALOG__NAME;
 
 	/**
-	 * The feature id for the '<em><b>Annotations</b></em>' containment reference list.
+	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int PACKAGE__ANNOTATIONS = MODEL_ELEMENT__ANNOTATIONS;
+	int ASPECT_CATALOG__DIMENSIONS = OccupancyPackage.DIMENSION_CATALOG__DIMENSIONS;
 
 	/**
-	 * The feature id for the '<em><b>Namespace</b></em>' attribute.
+	 * The feature id for the '<em><b>Element Lifecycles</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int PACKAGE__NAMESPACE = MODEL_ELEMENT_FEATURE_COUNT + 0;
+	int ASPECT_CATALOG__ELEMENT_LIFECYCLES = OccupancyPackage.DIMENSION_CATALOG_FEATURE_COUNT + 0;
 
 	/**
-	 * The feature id for the '<em><b>Prefix</b></em>' attribute.
+	 * The feature id for the '<em><b>Actors</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int PACKAGE__PREFIX = MODEL_ELEMENT_FEATURE_COUNT + 1;
+	int ASPECT_CATALOG__ACTORS = OccupancyPackage.DIMENSION_CATALOG_FEATURE_COUNT + 1;
 
 	/**
-	 * The feature id for the '<em><b>Version</b></em>' attribute.
+	 * The feature id for the '<em><b>Kind Catalogs</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int PACKAGE__VERSION = MODEL_ELEMENT_FEATURE_COUNT + 2;
+	int ASPECT_CATALOG__KIND_CATALOGS = OccupancyPackage.DIMENSION_CATALOG_FEATURE_COUNT + 2;
 
 	/**
-	 * The feature id for the '<em><b>Classifiers</b></em>' containment reference list.
+	 * The number of structural features of the '<em>Aspect Catalog</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int PACKAGE__CLASSIFIERS = MODEL_ELEMENT_FEATURE_COUNT + 3;
-
-	/**
-	 * The number of structural features of the '<em>Package</em>' class.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 * @ordered
-	 */
-	int PACKAGE_FEATURE_COUNT = MODEL_ELEMENT_FEATURE_COUNT + 4;
+	int ASPECT_CATALOG_FEATURE_COUNT = OccupancyPackage.DIMENSION_CATALOG_FEATURE_COUNT + 3;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -486,7 +713,7 @@ public interface MetaPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PACKAGE___COLLECT__OBJECT_EREFERENCE_ELIST = MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+	int ASPECT_CATALOG___COLLECT__OBJECT_EREFERENCE_ELIST = OccupancyPackage.DIMENSION_CATALOG___COLLECT__OBJECT_EREFERENCE_ELIST;
 
 	/**
 	 * The operation id for the '<em>Get Referrers</em>' operation.
@@ -495,7 +722,7 @@ public interface MetaPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PACKAGE___GET_REFERRERS__EREFERENCE = MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
+	int ASPECT_CATALOG___GET_REFERRERS__EREFERENCE = OccupancyPackage.DIMENSION_CATALOG___GET_REFERRERS__EREFERENCE;
 
 	/**
 	 * The operation id for the '<em>Get Documentation Text</em>' operation.
@@ -504,7 +731,7 @@ public interface MetaPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PACKAGE___GET_DOCUMENTATION_TEXT = MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
+	int ASPECT_CATALOG___GET_DOCUMENTATION_TEXT = OccupancyPackage.DIMENSION_CATALOG___GET_DOCUMENTATION_TEXT;
 
 	/**
 	 * The operation id for the '<em>Set Documentation</em>' operation.
@@ -513,7 +740,1172 @@ public interface MetaPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PACKAGE___SET_DOCUMENTATION__STRING = MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+	int ASPECT_CATALOG___SET_DOCUMENTATION__STRING = OccupancyPackage.DIMENSION_CATALOG___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The number of operations of the '<em>Aspect Catalog</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ASPECT_CATALOG_OPERATION_COUNT = OccupancyPackage.DIMENSION_CATALOG_OPERATION_COUNT + 0;
+
+	/**
+	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.meta.impl.AbstractPackageImpl <em>Abstract Package</em>}' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see org.nasdanika.sdk.runtime.models.meta.impl.AbstractPackageImpl
+	 * @see org.nasdanika.sdk.runtime.models.meta.impl.MetaPackageImpl#getAbstractPackage()
+	 * @generated
+	 */
+	int ABSTRACT_PACKAGE = 3;
+
+	/**
+	 * The feature id for the '<em><b>Id</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_PACKAGE__ID = MODEL_ELEMENT__ID;
+
+	/**
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_PACKAGE__DOCUMENTATION = MODEL_ELEMENT__DOCUMENTATION;
+
+	/**
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_PACKAGE__DOCUMENTS = MODEL_ELEMENT__DOCUMENTS;
+
+	/**
+	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_PACKAGE__MARKERS = MODEL_ELEMENT__MARKERS;
+
+	/**
+	 * The feature id for the '<em><b>Icon</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_PACKAGE__ICON = MODEL_ELEMENT__ICON;
+
+	/**
+	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_PACKAGE__URIS = MODEL_ELEMENT__URIS;
+
+	/**
+	 * The feature id for the '<em><b>Name</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_PACKAGE__NAME = MODEL_ELEMENT__NAME;
+
+	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_PACKAGE__ROLES = MODEL_ELEMENT__ROLES;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_PACKAGE__OCCUPANCIES = MODEL_ELEMENT__OCCUPANCIES;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_PACKAGE__ACCESS_CONTROL = MODEL_ELEMENT__ACCESS_CONTROL;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_PACKAGE__ENCRYPTED_FEATURES = MODEL_ELEMENT__ENCRYPTED_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_PACKAGE__VARIANT_FEATURES = MODEL_ELEMENT__VARIANT_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_PACKAGE__SIGNATURES = MODEL_ELEMENT__SIGNATURES;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_PACKAGE__LIFECYCLES = MODEL_ELEMENT__LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_PACKAGE__SOJOURNS = MODEL_ELEMENT__SOJOURNS;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_PACKAGE__CURRENT = MODEL_ELEMENT__CURRENT;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_PACKAGE__KINDS = MODEL_ELEMENT__KINDS;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_PACKAGE__RELATIONSHIPS = MODEL_ELEMENT__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_PACKAGE__WORK = MODEL_ELEMENT__WORK;
+
+	/**
+	 * The feature id for the '<em><b>Annotations</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_PACKAGE__ANNOTATIONS = MODEL_ELEMENT__ANNOTATIONS;
+
+	/**
+	 * The feature id for the '<em><b>Package Catalog</b></em>' container reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_PACKAGE__PACKAGE_CATALOG = MODEL_ELEMENT_FEATURE_COUNT + 0;
+
+	/**
+	 * The number of structural features of the '<em>Abstract Package</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_PACKAGE_FEATURE_COUNT = MODEL_ELEMENT_FEATURE_COUNT + 1;
+
+	/**
+	 * The operation id for the '<em>Collect</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_PACKAGE___COLLECT__OBJECT_EREFERENCE_ELIST = MODEL_ELEMENT___COLLECT__OBJECT_EREFERENCE_ELIST;
+
+	/**
+	 * The operation id for the '<em>Get Referrers</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_PACKAGE___GET_REFERRERS__EREFERENCE = MODEL_ELEMENT___GET_REFERRERS__EREFERENCE;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_PACKAGE___GET_DOCUMENTATION_TEXT = MODEL_ELEMENT___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_PACKAGE___SET_DOCUMENTATION__STRING = MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_PACKAGE___GET_ALL_WORK = MODEL_ELEMENT___GET_ALL_WORK;
+
+	/**
+	 * The number of operations of the '<em>Abstract Package</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_PACKAGE_OPERATION_COUNT = MODEL_ELEMENT_OPERATION_COUNT + 0;
+
+	/**
+	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.meta.impl.PackageCatalogImpl <em>Package Catalog</em>}' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see org.nasdanika.sdk.runtime.models.meta.impl.PackageCatalogImpl
+	 * @see org.nasdanika.sdk.runtime.models.meta.impl.MetaPackageImpl#getPackageCatalog()
+	 * @generated
+	 */
+	int PACKAGE_CATALOG = 4;
+
+	/**
+	 * The feature id for the '<em><b>Id</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG__ID = ABSTRACT_PACKAGE__ID;
+
+	/**
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG__DOCUMENTATION = ABSTRACT_PACKAGE__DOCUMENTATION;
+
+	/**
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG__DOCUMENTS = ABSTRACT_PACKAGE__DOCUMENTS;
+
+	/**
+	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG__MARKERS = ABSTRACT_PACKAGE__MARKERS;
+
+	/**
+	 * The feature id for the '<em><b>Icon</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG__ICON = ABSTRACT_PACKAGE__ICON;
+
+	/**
+	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG__URIS = ABSTRACT_PACKAGE__URIS;
+
+	/**
+	 * The feature id for the '<em><b>Name</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG__NAME = ABSTRACT_PACKAGE__NAME;
+
+	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG__ROLES = ABSTRACT_PACKAGE__ROLES;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG__OCCUPANCIES = ABSTRACT_PACKAGE__OCCUPANCIES;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG__ACCESS_CONTROL = ABSTRACT_PACKAGE__ACCESS_CONTROL;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG__ENCRYPTED_FEATURES = ABSTRACT_PACKAGE__ENCRYPTED_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG__VARIANT_FEATURES = ABSTRACT_PACKAGE__VARIANT_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG__SIGNATURES = ABSTRACT_PACKAGE__SIGNATURES;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG__LIFECYCLES = ABSTRACT_PACKAGE__LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG__SOJOURNS = ABSTRACT_PACKAGE__SOJOURNS;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG__CURRENT = ABSTRACT_PACKAGE__CURRENT;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG__KINDS = ABSTRACT_PACKAGE__KINDS;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG__RELATIONSHIPS = ABSTRACT_PACKAGE__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG__WORK = ABSTRACT_PACKAGE__WORK;
+
+	/**
+	 * The feature id for the '<em><b>Annotations</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG__ANNOTATIONS = ABSTRACT_PACKAGE__ANNOTATIONS;
+
+	/**
+	 * The feature id for the '<em><b>Package Catalog</b></em>' container reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG__PACKAGE_CATALOG = ABSTRACT_PACKAGE__PACKAGE_CATALOG;
+
+	/**
+	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG__DIMENSIONS = ABSTRACT_PACKAGE_FEATURE_COUNT + 0;
+
+	/**
+	 * The feature id for the '<em><b>Element Lifecycles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG__ELEMENT_LIFECYCLES = ABSTRACT_PACKAGE_FEATURE_COUNT + 1;
+
+	/**
+	 * The feature id for the '<em><b>Actors</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG__ACTORS = ABSTRACT_PACKAGE_FEATURE_COUNT + 2;
+
+	/**
+	 * The feature id for the '<em><b>Kind Catalogs</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG__KIND_CATALOGS = ABSTRACT_PACKAGE_FEATURE_COUNT + 3;
+
+	/**
+	 * The feature id for the '<em><b>Packages</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG__PACKAGES = ABSTRACT_PACKAGE_FEATURE_COUNT + 4;
+
+	/**
+	 * The number of structural features of the '<em>Package Catalog</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG_FEATURE_COUNT = ABSTRACT_PACKAGE_FEATURE_COUNT + 5;
+
+	/**
+	 * The operation id for the '<em>Collect</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG___COLLECT__OBJECT_EREFERENCE_ELIST = ABSTRACT_PACKAGE___COLLECT__OBJECT_EREFERENCE_ELIST;
+
+	/**
+	 * The operation id for the '<em>Get Referrers</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG___GET_REFERRERS__EREFERENCE = ABSTRACT_PACKAGE___GET_REFERRERS__EREFERENCE;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG___GET_DOCUMENTATION_TEXT = ABSTRACT_PACKAGE___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG___SET_DOCUMENTATION__STRING = ABSTRACT_PACKAGE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG___GET_ALL_WORK = ABSTRACT_PACKAGE___GET_ALL_WORK;
+
+	/**
+	 * The number of operations of the '<em>Package Catalog</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG_OPERATION_COUNT = ABSTRACT_PACKAGE_OPERATION_COUNT + 0;
+
+	/**
+	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.meta.impl.PackageReferenceImpl <em>Package Reference</em>}' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see org.nasdanika.sdk.runtime.models.meta.impl.PackageReferenceImpl
+	 * @see org.nasdanika.sdk.runtime.models.meta.impl.MetaPackageImpl#getPackageReference()
+	 * @generated
+	 */
+	int PACKAGE_REFERENCE = 5;
+
+	/**
+	 * The feature id for the '<em><b>Id</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_REFERENCE__ID = ABSTRACT_PACKAGE__ID;
+
+	/**
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_REFERENCE__DOCUMENTATION = ABSTRACT_PACKAGE__DOCUMENTATION;
+
+	/**
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_REFERENCE__DOCUMENTS = ABSTRACT_PACKAGE__DOCUMENTS;
+
+	/**
+	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_REFERENCE__MARKERS = ABSTRACT_PACKAGE__MARKERS;
+
+	/**
+	 * The feature id for the '<em><b>Icon</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_REFERENCE__ICON = ABSTRACT_PACKAGE__ICON;
+
+	/**
+	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_REFERENCE__URIS = ABSTRACT_PACKAGE__URIS;
+
+	/**
+	 * The feature id for the '<em><b>Name</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_REFERENCE__NAME = ABSTRACT_PACKAGE__NAME;
+
+	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_REFERENCE__ROLES = ABSTRACT_PACKAGE__ROLES;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_REFERENCE__OCCUPANCIES = ABSTRACT_PACKAGE__OCCUPANCIES;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_REFERENCE__ACCESS_CONTROL = ABSTRACT_PACKAGE__ACCESS_CONTROL;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_REFERENCE__ENCRYPTED_FEATURES = ABSTRACT_PACKAGE__ENCRYPTED_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_REFERENCE__VARIANT_FEATURES = ABSTRACT_PACKAGE__VARIANT_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_REFERENCE__SIGNATURES = ABSTRACT_PACKAGE__SIGNATURES;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_REFERENCE__LIFECYCLES = ABSTRACT_PACKAGE__LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_REFERENCE__SOJOURNS = ABSTRACT_PACKAGE__SOJOURNS;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_REFERENCE__CURRENT = ABSTRACT_PACKAGE__CURRENT;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_REFERENCE__KINDS = ABSTRACT_PACKAGE__KINDS;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_REFERENCE__RELATIONSHIPS = ABSTRACT_PACKAGE__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_REFERENCE__WORK = ABSTRACT_PACKAGE__WORK;
+
+	/**
+	 * The feature id for the '<em><b>Annotations</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_REFERENCE__ANNOTATIONS = ABSTRACT_PACKAGE__ANNOTATIONS;
+
+	/**
+	 * The feature id for the '<em><b>Package Catalog</b></em>' container reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_REFERENCE__PACKAGE_CATALOG = ABSTRACT_PACKAGE__PACKAGE_CATALOG;
+
+	/**
+	 * The feature id for the '<em><b>Target</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_REFERENCE__TARGET = ABSTRACT_PACKAGE_FEATURE_COUNT + 0;
+
+	/**
+	 * The number of structural features of the '<em>Package Reference</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_REFERENCE_FEATURE_COUNT = ABSTRACT_PACKAGE_FEATURE_COUNT + 1;
+
+	/**
+	 * The operation id for the '<em>Collect</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_REFERENCE___COLLECT__OBJECT_EREFERENCE_ELIST = ABSTRACT_PACKAGE___COLLECT__OBJECT_EREFERENCE_ELIST;
+
+	/**
+	 * The operation id for the '<em>Get Referrers</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_REFERENCE___GET_REFERRERS__EREFERENCE = ABSTRACT_PACKAGE___GET_REFERRERS__EREFERENCE;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_REFERENCE___GET_DOCUMENTATION_TEXT = ABSTRACT_PACKAGE___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_REFERENCE___SET_DOCUMENTATION__STRING = ABSTRACT_PACKAGE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_REFERENCE___GET_ALL_WORK = ABSTRACT_PACKAGE___GET_ALL_WORK;
+
+	/**
+	 * The number of operations of the '<em>Package Reference</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_REFERENCE_OPERATION_COUNT = ABSTRACT_PACKAGE_OPERATION_COUNT + 0;
+
+	/**
+	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.meta.impl.PackageImpl <em>Package</em>}' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see org.nasdanika.sdk.runtime.models.meta.impl.PackageImpl
+	 * @see org.nasdanika.sdk.runtime.models.meta.impl.MetaPackageImpl#getPackage()
+	 * @generated
+	 */
+	int PACKAGE = 6;
+
+	/**
+	 * The feature id for the '<em><b>Id</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE__ID = ABSTRACT_PACKAGE__ID;
+
+	/**
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE__DOCUMENTATION = ABSTRACT_PACKAGE__DOCUMENTATION;
+
+	/**
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE__DOCUMENTS = ABSTRACT_PACKAGE__DOCUMENTS;
+
+	/**
+	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE__MARKERS = ABSTRACT_PACKAGE__MARKERS;
+
+	/**
+	 * The feature id for the '<em><b>Icon</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE__ICON = ABSTRACT_PACKAGE__ICON;
+
+	/**
+	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE__URIS = ABSTRACT_PACKAGE__URIS;
+
+	/**
+	 * The feature id for the '<em><b>Name</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE__NAME = ABSTRACT_PACKAGE__NAME;
+
+	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE__ROLES = ABSTRACT_PACKAGE__ROLES;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE__OCCUPANCIES = ABSTRACT_PACKAGE__OCCUPANCIES;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE__ACCESS_CONTROL = ABSTRACT_PACKAGE__ACCESS_CONTROL;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE__ENCRYPTED_FEATURES = ABSTRACT_PACKAGE__ENCRYPTED_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE__VARIANT_FEATURES = ABSTRACT_PACKAGE__VARIANT_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE__SIGNATURES = ABSTRACT_PACKAGE__SIGNATURES;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE__LIFECYCLES = ABSTRACT_PACKAGE__LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE__SOJOURNS = ABSTRACT_PACKAGE__SOJOURNS;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE__CURRENT = ABSTRACT_PACKAGE__CURRENT;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE__KINDS = ABSTRACT_PACKAGE__KINDS;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE__RELATIONSHIPS = ABSTRACT_PACKAGE__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE__WORK = ABSTRACT_PACKAGE__WORK;
+
+	/**
+	 * The feature id for the '<em><b>Annotations</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE__ANNOTATIONS = ABSTRACT_PACKAGE__ANNOTATIONS;
+
+	/**
+	 * The feature id for the '<em><b>Package Catalog</b></em>' container reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE__PACKAGE_CATALOG = ABSTRACT_PACKAGE__PACKAGE_CATALOG;
+
+	/**
+	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE__DIMENSIONS = ABSTRACT_PACKAGE_FEATURE_COUNT + 0;
+
+	/**
+	 * The feature id for the '<em><b>Element Lifecycles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE__ELEMENT_LIFECYCLES = ABSTRACT_PACKAGE_FEATURE_COUNT + 1;
+
+	/**
+	 * The feature id for the '<em><b>Actors</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE__ACTORS = ABSTRACT_PACKAGE_FEATURE_COUNT + 2;
+
+	/**
+	 * The feature id for the '<em><b>Kind Catalogs</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE__KIND_CATALOGS = ABSTRACT_PACKAGE_FEATURE_COUNT + 3;
+
+	/**
+	 * The feature id for the '<em><b>Prefix</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE__PREFIX = ABSTRACT_PACKAGE_FEATURE_COUNT + 4;
+
+	/**
+	 * The feature id for the '<em><b>Version</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE__VERSION = ABSTRACT_PACKAGE_FEATURE_COUNT + 5;
+
+	/**
+	 * The feature id for the '<em><b>Classifiers</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE__CLASSIFIERS = ABSTRACT_PACKAGE_FEATURE_COUNT + 6;
+
+	/**
+	 * The number of structural features of the '<em>Package</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_FEATURE_COUNT = ABSTRACT_PACKAGE_FEATURE_COUNT + 7;
+
+	/**
+	 * The operation id for the '<em>Collect</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE___COLLECT__OBJECT_EREFERENCE_ELIST = ABSTRACT_PACKAGE___COLLECT__OBJECT_EREFERENCE_ELIST;
+
+	/**
+	 * The operation id for the '<em>Get Referrers</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE___GET_REFERRERS__EREFERENCE = ABSTRACT_PACKAGE___GET_REFERRERS__EREFERENCE;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE___GET_DOCUMENTATION_TEXT = ABSTRACT_PACKAGE___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE___SET_DOCUMENTATION__STRING = ABSTRACT_PACKAGE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE___GET_ALL_WORK = ABSTRACT_PACKAGE___GET_ALL_WORK;
 
 	/**
 	 * The number of operations of the '<em>Package</em>' class.
@@ -522,7 +1914,7 @@ public interface MetaPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PACKAGE_OPERATION_COUNT = MODEL_ELEMENT_OPERATION_COUNT + 0;
+	int PACKAGE_OPERATION_COUNT = ABSTRACT_PACKAGE_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.meta.impl.ClassifierImpl <em>Classifier</em>}' class.
@@ -532,7 +1924,7 @@ public interface MetaPackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.meta.impl.MetaPackageImpl#getClassifier()
 	 * @generated
 	 */
-	int CLASSIFIER = 3;
+	int CLASSIFIER = 7;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -598,6 +1990,114 @@ public interface MetaPackage extends EPackage {
 	int CLASSIFIER__NAME = MODEL_ELEMENT__NAME;
 
 	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASSIFIER__ROLES = MODEL_ELEMENT__ROLES;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASSIFIER__OCCUPANCIES = MODEL_ELEMENT__OCCUPANCIES;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASSIFIER__ACCESS_CONTROL = MODEL_ELEMENT__ACCESS_CONTROL;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASSIFIER__ENCRYPTED_FEATURES = MODEL_ELEMENT__ENCRYPTED_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASSIFIER__VARIANT_FEATURES = MODEL_ELEMENT__VARIANT_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASSIFIER__SIGNATURES = MODEL_ELEMENT__SIGNATURES;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASSIFIER__LIFECYCLES = MODEL_ELEMENT__LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASSIFIER__SOJOURNS = MODEL_ELEMENT__SOJOURNS;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASSIFIER__CURRENT = MODEL_ELEMENT__CURRENT;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASSIFIER__KINDS = MODEL_ELEMENT__KINDS;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASSIFIER__RELATIONSHIPS = MODEL_ELEMENT__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASSIFIER__WORK = MODEL_ELEMENT__WORK;
+
+	/**
 	 * The feature id for the '<em><b>Annotations</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -661,6 +2161,15 @@ public interface MetaPackage extends EPackage {
 	int CLASSIFIER___SET_DOCUMENTATION__STRING = MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASSIFIER___GET_ALL_WORK = MODEL_ELEMENT___GET_ALL_WORK;
+
+	/**
 	 * The number of operations of the '<em>Classifier</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -677,7 +2186,7 @@ public interface MetaPackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.meta.impl.MetaPackageImpl#getClass_()
 	 * @generated
 	 */
-	int CLASS = 4;
+	int CLASS = 8;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -741,6 +2250,114 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int CLASS__NAME = CLASSIFIER__NAME;
+
+	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASS__ROLES = CLASSIFIER__ROLES;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASS__OCCUPANCIES = CLASSIFIER__OCCUPANCIES;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASS__ACCESS_CONTROL = CLASSIFIER__ACCESS_CONTROL;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASS__ENCRYPTED_FEATURES = CLASSIFIER__ENCRYPTED_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASS__VARIANT_FEATURES = CLASSIFIER__VARIANT_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASS__SIGNATURES = CLASSIFIER__SIGNATURES;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASS__LIFECYCLES = CLASSIFIER__LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASS__SOJOURNS = CLASSIFIER__SOJOURNS;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASS__CURRENT = CLASSIFIER__CURRENT;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASS__KINDS = CLASSIFIER__KINDS;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASS__RELATIONSHIPS = CLASSIFIER__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASS__WORK = CLASSIFIER__WORK;
 
 	/**
 	 * The feature id for the '<em><b>Annotations</b></em>' containment reference list.
@@ -842,6 +2459,15 @@ public interface MetaPackage extends EPackage {
 	int CLASS___SET_DOCUMENTATION__STRING = CLASSIFIER___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASS___GET_ALL_WORK = CLASSIFIER___GET_ALL_WORK;
+
+	/**
 	 * The number of operations of the '<em>Class</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -858,7 +2484,7 @@ public interface MetaPackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.meta.impl.MetaPackageImpl#getDataType()
 	 * @generated
 	 */
-	int DATA_TYPE = 5;
+	int DATA_TYPE = 9;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -922,6 +2548,114 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int DATA_TYPE__NAME = CLASSIFIER__NAME;
+
+	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DATA_TYPE__ROLES = CLASSIFIER__ROLES;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DATA_TYPE__OCCUPANCIES = CLASSIFIER__OCCUPANCIES;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DATA_TYPE__ACCESS_CONTROL = CLASSIFIER__ACCESS_CONTROL;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DATA_TYPE__ENCRYPTED_FEATURES = CLASSIFIER__ENCRYPTED_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DATA_TYPE__VARIANT_FEATURES = CLASSIFIER__VARIANT_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DATA_TYPE__SIGNATURES = CLASSIFIER__SIGNATURES;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DATA_TYPE__LIFECYCLES = CLASSIFIER__LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DATA_TYPE__SOJOURNS = CLASSIFIER__SOJOURNS;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DATA_TYPE__CURRENT = CLASSIFIER__CURRENT;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DATA_TYPE__KINDS = CLASSIFIER__KINDS;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DATA_TYPE__RELATIONSHIPS = CLASSIFIER__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DATA_TYPE__WORK = CLASSIFIER__WORK;
 
 	/**
 	 * The feature id for the '<em><b>Annotations</b></em>' containment reference list.
@@ -1005,6 +2739,15 @@ public interface MetaPackage extends EPackage {
 	int DATA_TYPE___SET_DOCUMENTATION__STRING = CLASSIFIER___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DATA_TYPE___GET_ALL_WORK = CLASSIFIER___GET_ALL_WORK;
+
+	/**
 	 * The number of operations of the '<em>Data Type</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1021,7 +2764,7 @@ public interface MetaPackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.meta.impl.MetaPackageImpl#getEnum()
 	 * @generated
 	 */
-	int ENUM = 6;
+	int ENUM = 10;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -1085,6 +2828,114 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int ENUM__NAME = CLASSIFIER__NAME;
+
+	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENUM__ROLES = CLASSIFIER__ROLES;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENUM__OCCUPANCIES = CLASSIFIER__OCCUPANCIES;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENUM__ACCESS_CONTROL = CLASSIFIER__ACCESS_CONTROL;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENUM__ENCRYPTED_FEATURES = CLASSIFIER__ENCRYPTED_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENUM__VARIANT_FEATURES = CLASSIFIER__VARIANT_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENUM__SIGNATURES = CLASSIFIER__SIGNATURES;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENUM__LIFECYCLES = CLASSIFIER__LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENUM__SOJOURNS = CLASSIFIER__SOJOURNS;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENUM__CURRENT = CLASSIFIER__CURRENT;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENUM__KINDS = CLASSIFIER__KINDS;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENUM__RELATIONSHIPS = CLASSIFIER__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENUM__WORK = CLASSIFIER__WORK;
 
 	/**
 	 * The feature id for the '<em><b>Annotations</b></em>' containment reference list.
@@ -1159,6 +3010,15 @@ public interface MetaPackage extends EPackage {
 	int ENUM___SET_DOCUMENTATION__STRING = CLASSIFIER___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENUM___GET_ALL_WORK = CLASSIFIER___GET_ALL_WORK;
+
+	/**
 	 * The number of operations of the '<em>Enum</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1175,7 +3035,7 @@ public interface MetaPackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.meta.impl.MetaPackageImpl#getEnumLiteral()
 	 * @generated
 	 */
-	int ENUM_LITERAL = 7;
+	int ENUM_LITERAL = 11;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -1239,6 +3099,114 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int ENUM_LITERAL__NAME = MODEL_ELEMENT__NAME;
+
+	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENUM_LITERAL__ROLES = MODEL_ELEMENT__ROLES;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENUM_LITERAL__OCCUPANCIES = MODEL_ELEMENT__OCCUPANCIES;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENUM_LITERAL__ACCESS_CONTROL = MODEL_ELEMENT__ACCESS_CONTROL;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENUM_LITERAL__ENCRYPTED_FEATURES = MODEL_ELEMENT__ENCRYPTED_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENUM_LITERAL__VARIANT_FEATURES = MODEL_ELEMENT__VARIANT_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENUM_LITERAL__SIGNATURES = MODEL_ELEMENT__SIGNATURES;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENUM_LITERAL__LIFECYCLES = MODEL_ELEMENT__LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENUM_LITERAL__SOJOURNS = MODEL_ELEMENT__SOJOURNS;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENUM_LITERAL__CURRENT = MODEL_ELEMENT__CURRENT;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENUM_LITERAL__KINDS = MODEL_ELEMENT__KINDS;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENUM_LITERAL__RELATIONSHIPS = MODEL_ELEMENT__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENUM_LITERAL__WORK = MODEL_ELEMENT__WORK;
 
 	/**
 	 * The feature id for the '<em><b>Annotations</b></em>' containment reference list.
@@ -1313,6 +3281,15 @@ public interface MetaPackage extends EPackage {
 	int ENUM_LITERAL___SET_DOCUMENTATION__STRING = MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENUM_LITERAL___GET_ALL_WORK = MODEL_ELEMENT___GET_ALL_WORK;
+
+	/**
 	 * The number of operations of the '<em>Enum Literal</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1329,7 +3306,7 @@ public interface MetaPackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.meta.impl.MetaPackageImpl#getTypedElement()
 	 * @generated
 	 */
-	int TYPED_ELEMENT = 8;
+	int TYPED_ELEMENT = 12;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -1393,6 +3370,114 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int TYPED_ELEMENT__NAME = MODEL_ELEMENT__NAME;
+
+	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPED_ELEMENT__ROLES = MODEL_ELEMENT__ROLES;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPED_ELEMENT__OCCUPANCIES = MODEL_ELEMENT__OCCUPANCIES;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPED_ELEMENT__ACCESS_CONTROL = MODEL_ELEMENT__ACCESS_CONTROL;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPED_ELEMENT__ENCRYPTED_FEATURES = MODEL_ELEMENT__ENCRYPTED_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPED_ELEMENT__VARIANT_FEATURES = MODEL_ELEMENT__VARIANT_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPED_ELEMENT__SIGNATURES = MODEL_ELEMENT__SIGNATURES;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPED_ELEMENT__LIFECYCLES = MODEL_ELEMENT__LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPED_ELEMENT__SOJOURNS = MODEL_ELEMENT__SOJOURNS;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPED_ELEMENT__CURRENT = MODEL_ELEMENT__CURRENT;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPED_ELEMENT__KINDS = MODEL_ELEMENT__KINDS;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPED_ELEMENT__RELATIONSHIPS = MODEL_ELEMENT__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPED_ELEMENT__WORK = MODEL_ELEMENT__WORK;
 
 	/**
 	 * The feature id for the '<em><b>Annotations</b></em>' containment reference list.
@@ -1494,6 +3579,15 @@ public interface MetaPackage extends EPackage {
 	int TYPED_ELEMENT___SET_DOCUMENTATION__STRING = MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPED_ELEMENT___GET_ALL_WORK = MODEL_ELEMENT___GET_ALL_WORK;
+
+	/**
 	 * The number of operations of the '<em>Typed Element</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1510,7 +3604,7 @@ public interface MetaPackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.meta.impl.MetaPackageImpl#getFeature()
 	 * @generated
 	 */
-	int FEATURE = 9;
+	int FEATURE = 13;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -1574,6 +3668,114 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int FEATURE__NAME = TYPED_ELEMENT__NAME;
+
+	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FEATURE__ROLES = TYPED_ELEMENT__ROLES;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FEATURE__OCCUPANCIES = TYPED_ELEMENT__OCCUPANCIES;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FEATURE__ACCESS_CONTROL = TYPED_ELEMENT__ACCESS_CONTROL;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FEATURE__ENCRYPTED_FEATURES = TYPED_ELEMENT__ENCRYPTED_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FEATURE__VARIANT_FEATURES = TYPED_ELEMENT__VARIANT_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FEATURE__SIGNATURES = TYPED_ELEMENT__SIGNATURES;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FEATURE__LIFECYCLES = TYPED_ELEMENT__LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FEATURE__SOJOURNS = TYPED_ELEMENT__SOJOURNS;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FEATURE__CURRENT = TYPED_ELEMENT__CURRENT;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FEATURE__KINDS = TYPED_ELEMENT__KINDS;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FEATURE__RELATIONSHIPS = TYPED_ELEMENT__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FEATURE__WORK = TYPED_ELEMENT__WORK;
 
 	/**
 	 * The feature id for the '<em><b>Annotations</b></em>' containment reference list.
@@ -1702,6 +3904,15 @@ public interface MetaPackage extends EPackage {
 	int FEATURE___SET_DOCUMENTATION__STRING = TYPED_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FEATURE___GET_ALL_WORK = TYPED_ELEMENT___GET_ALL_WORK;
+
+	/**
 	 * The number of operations of the '<em>Feature</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1718,7 +3929,7 @@ public interface MetaPackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.meta.impl.MetaPackageImpl#getAttribute()
 	 * @generated
 	 */
-	int ATTRIBUTE = 10;
+	int ATTRIBUTE = 14;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -1782,6 +3993,114 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int ATTRIBUTE__NAME = FEATURE__NAME;
+
+	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTRIBUTE__ROLES = FEATURE__ROLES;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTRIBUTE__OCCUPANCIES = FEATURE__OCCUPANCIES;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTRIBUTE__ACCESS_CONTROL = FEATURE__ACCESS_CONTROL;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTRIBUTE__ENCRYPTED_FEATURES = FEATURE__ENCRYPTED_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTRIBUTE__VARIANT_FEATURES = FEATURE__VARIANT_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTRIBUTE__SIGNATURES = FEATURE__SIGNATURES;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTRIBUTE__LIFECYCLES = FEATURE__LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTRIBUTE__SOJOURNS = FEATURE__SOJOURNS;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTRIBUTE__CURRENT = FEATURE__CURRENT;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTRIBUTE__KINDS = FEATURE__KINDS;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTRIBUTE__RELATIONSHIPS = FEATURE__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTRIBUTE__WORK = FEATURE__WORK;
 
 	/**
 	 * The feature id for the '<em><b>Annotations</b></em>' containment reference list.
@@ -1919,6 +4238,15 @@ public interface MetaPackage extends EPackage {
 	int ATTRIBUTE___SET_DOCUMENTATION__STRING = FEATURE___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTRIBUTE___GET_ALL_WORK = FEATURE___GET_ALL_WORK;
+
+	/**
 	 * The number of operations of the '<em>Attribute</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1935,7 +4263,7 @@ public interface MetaPackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.meta.impl.MetaPackageImpl#getReference()
 	 * @generated
 	 */
-	int REFERENCE = 11;
+	int REFERENCE = 15;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -1999,6 +4327,114 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int REFERENCE__NAME = FEATURE__NAME;
+
+	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int REFERENCE__ROLES = FEATURE__ROLES;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int REFERENCE__OCCUPANCIES = FEATURE__OCCUPANCIES;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int REFERENCE__ACCESS_CONTROL = FEATURE__ACCESS_CONTROL;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int REFERENCE__ENCRYPTED_FEATURES = FEATURE__ENCRYPTED_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int REFERENCE__VARIANT_FEATURES = FEATURE__VARIANT_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int REFERENCE__SIGNATURES = FEATURE__SIGNATURES;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int REFERENCE__LIFECYCLES = FEATURE__LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int REFERENCE__SOJOURNS = FEATURE__SOJOURNS;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int REFERENCE__CURRENT = FEATURE__CURRENT;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int REFERENCE__KINDS = FEATURE__KINDS;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int REFERENCE__RELATIONSHIPS = FEATURE__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int REFERENCE__WORK = FEATURE__WORK;
 
 	/**
 	 * The feature id for the '<em><b>Annotations</b></em>' containment reference list.
@@ -2154,6 +4590,15 @@ public interface MetaPackage extends EPackage {
 	int REFERENCE___SET_DOCUMENTATION__STRING = FEATURE___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int REFERENCE___GET_ALL_WORK = FEATURE___GET_ALL_WORK;
+
+	/**
 	 * The number of operations of the '<em>Reference</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2170,7 +4615,7 @@ public interface MetaPackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.meta.impl.MetaPackageImpl#getOperation()
 	 * @generated
 	 */
-	int OPERATION = 12;
+	int OPERATION = 16;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -2234,6 +4679,114 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int OPERATION__NAME = TYPED_ELEMENT__NAME;
+
+	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPERATION__ROLES = TYPED_ELEMENT__ROLES;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPERATION__OCCUPANCIES = TYPED_ELEMENT__OCCUPANCIES;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPERATION__ACCESS_CONTROL = TYPED_ELEMENT__ACCESS_CONTROL;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPERATION__ENCRYPTED_FEATURES = TYPED_ELEMENT__ENCRYPTED_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPERATION__VARIANT_FEATURES = TYPED_ELEMENT__VARIANT_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPERATION__SIGNATURES = TYPED_ELEMENT__SIGNATURES;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPERATION__LIFECYCLES = TYPED_ELEMENT__LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPERATION__SOJOURNS = TYPED_ELEMENT__SOJOURNS;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPERATION__CURRENT = TYPED_ELEMENT__CURRENT;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPERATION__KINDS = TYPED_ELEMENT__KINDS;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPERATION__RELATIONSHIPS = TYPED_ELEMENT__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPERATION__WORK = TYPED_ELEMENT__WORK;
 
 	/**
 	 * The feature id for the '<em><b>Annotations</b></em>' containment reference list.
@@ -2362,6 +4915,15 @@ public interface MetaPackage extends EPackage {
 	int OPERATION___SET_DOCUMENTATION__STRING = TYPED_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPERATION___GET_ALL_WORK = TYPED_ELEMENT___GET_ALL_WORK;
+
+	/**
 	 * The number of operations of the '<em>Operation</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2378,7 +4940,7 @@ public interface MetaPackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.meta.impl.MetaPackageImpl#getParameter()
 	 * @generated
 	 */
-	int PARAMETER = 13;
+	int PARAMETER = 17;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -2442,6 +5004,114 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int PARAMETER__NAME = TYPED_ELEMENT__NAME;
+
+	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PARAMETER__ROLES = TYPED_ELEMENT__ROLES;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PARAMETER__OCCUPANCIES = TYPED_ELEMENT__OCCUPANCIES;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PARAMETER__ACCESS_CONTROL = TYPED_ELEMENT__ACCESS_CONTROL;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PARAMETER__ENCRYPTED_FEATURES = TYPED_ELEMENT__ENCRYPTED_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PARAMETER__VARIANT_FEATURES = TYPED_ELEMENT__VARIANT_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PARAMETER__SIGNATURES = TYPED_ELEMENT__SIGNATURES;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PARAMETER__LIFECYCLES = TYPED_ELEMENT__LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PARAMETER__SOJOURNS = TYPED_ELEMENT__SOJOURNS;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PARAMETER__CURRENT = TYPED_ELEMENT__CURRENT;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PARAMETER__KINDS = TYPED_ELEMENT__KINDS;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PARAMETER__RELATIONSHIPS = TYPED_ELEMENT__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PARAMETER__WORK = TYPED_ELEMENT__WORK;
 
 	/**
 	 * The feature id for the '<em><b>Annotations</b></em>' containment reference list.
@@ -2561,6 +5231,15 @@ public interface MetaPackage extends EPackage {
 	int PARAMETER___SET_DOCUMENTATION__STRING = TYPED_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PARAMETER___GET_ALL_WORK = TYPED_ELEMENT___GET_ALL_WORK;
+
+	/**
 	 * The number of operations of the '<em>Parameter</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2577,7 +5256,7 @@ public interface MetaPackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.meta.impl.MetaPackageImpl#getTypeParameter()
 	 * @generated
 	 */
-	int TYPE_PARAMETER = 14;
+	int TYPE_PARAMETER = 18;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -2641,6 +5320,114 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int TYPE_PARAMETER__NAME = MODEL_ELEMENT__NAME;
+
+	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_PARAMETER__ROLES = MODEL_ELEMENT__ROLES;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_PARAMETER__OCCUPANCIES = MODEL_ELEMENT__OCCUPANCIES;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_PARAMETER__ACCESS_CONTROL = MODEL_ELEMENT__ACCESS_CONTROL;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_PARAMETER__ENCRYPTED_FEATURES = MODEL_ELEMENT__ENCRYPTED_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_PARAMETER__VARIANT_FEATURES = MODEL_ELEMENT__VARIANT_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_PARAMETER__SIGNATURES = MODEL_ELEMENT__SIGNATURES;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_PARAMETER__LIFECYCLES = MODEL_ELEMENT__LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_PARAMETER__SOJOURNS = MODEL_ELEMENT__SOJOURNS;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_PARAMETER__CURRENT = MODEL_ELEMENT__CURRENT;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_PARAMETER__KINDS = MODEL_ELEMENT__KINDS;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_PARAMETER__RELATIONSHIPS = MODEL_ELEMENT__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_PARAMETER__WORK = MODEL_ELEMENT__WORK;
 
 	/**
 	 * The feature id for the '<em><b>Annotations</b></em>' containment reference list.
@@ -2715,6 +5502,15 @@ public interface MetaPackage extends EPackage {
 	int TYPE_PARAMETER___SET_DOCUMENTATION__STRING = MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_PARAMETER___GET_ALL_WORK = MODEL_ELEMENT___GET_ALL_WORK;
+
+	/**
 	 * The number of operations of the '<em>Type Parameter</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2731,7 +5527,7 @@ public interface MetaPackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.meta.impl.MetaPackageImpl#getTypeReference()
 	 * @generated
 	 */
-	int TYPE_REFERENCE = 15;
+	int TYPE_REFERENCE = 19;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -2797,6 +5593,114 @@ public interface MetaPackage extends EPackage {
 	int TYPE_REFERENCE__NAME = MODEL_ELEMENT__NAME;
 
 	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_REFERENCE__ROLES = MODEL_ELEMENT__ROLES;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_REFERENCE__OCCUPANCIES = MODEL_ELEMENT__OCCUPANCIES;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_REFERENCE__ACCESS_CONTROL = MODEL_ELEMENT__ACCESS_CONTROL;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_REFERENCE__ENCRYPTED_FEATURES = MODEL_ELEMENT__ENCRYPTED_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_REFERENCE__VARIANT_FEATURES = MODEL_ELEMENT__VARIANT_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_REFERENCE__SIGNATURES = MODEL_ELEMENT__SIGNATURES;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_REFERENCE__LIFECYCLES = MODEL_ELEMENT__LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_REFERENCE__SOJOURNS = MODEL_ELEMENT__SOJOURNS;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_REFERENCE__CURRENT = MODEL_ELEMENT__CURRENT;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_REFERENCE__KINDS = MODEL_ELEMENT__KINDS;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_REFERENCE__RELATIONSHIPS = MODEL_ELEMENT__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_REFERENCE__WORK = MODEL_ELEMENT__WORK;
+
+	/**
 	 * The feature id for the '<em><b>Annotations</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2851,6 +5755,15 @@ public interface MetaPackage extends EPackage {
 	int TYPE_REFERENCE___SET_DOCUMENTATION__STRING = MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_REFERENCE___GET_ALL_WORK = MODEL_ELEMENT___GET_ALL_WORK;
+
+	/**
 	 * The number of operations of the '<em>Type Reference</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2867,7 +5780,7 @@ public interface MetaPackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.meta.impl.MetaPackageImpl#getClassifierReference()
 	 * @generated
 	 */
-	int CLASSIFIER_REFERENCE = 16;
+	int CLASSIFIER_REFERENCE = 20;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -2933,6 +5846,114 @@ public interface MetaPackage extends EPackage {
 	int CLASSIFIER_REFERENCE__NAME = TYPE_REFERENCE__NAME;
 
 	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASSIFIER_REFERENCE__ROLES = TYPE_REFERENCE__ROLES;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASSIFIER_REFERENCE__OCCUPANCIES = TYPE_REFERENCE__OCCUPANCIES;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASSIFIER_REFERENCE__ACCESS_CONTROL = TYPE_REFERENCE__ACCESS_CONTROL;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASSIFIER_REFERENCE__ENCRYPTED_FEATURES = TYPE_REFERENCE__ENCRYPTED_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASSIFIER_REFERENCE__VARIANT_FEATURES = TYPE_REFERENCE__VARIANT_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASSIFIER_REFERENCE__SIGNATURES = TYPE_REFERENCE__SIGNATURES;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASSIFIER_REFERENCE__LIFECYCLES = TYPE_REFERENCE__LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASSIFIER_REFERENCE__SOJOURNS = TYPE_REFERENCE__SOJOURNS;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASSIFIER_REFERENCE__CURRENT = TYPE_REFERENCE__CURRENT;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASSIFIER_REFERENCE__KINDS = TYPE_REFERENCE__KINDS;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASSIFIER_REFERENCE__RELATIONSHIPS = TYPE_REFERENCE__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASSIFIER_REFERENCE__WORK = TYPE_REFERENCE__WORK;
+
+	/**
 	 * The feature id for the '<em><b>Annotations</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2951,13 +5972,13 @@ public interface MetaPackage extends EPackage {
 	int CLASSIFIER_REFERENCE__TARGET = TYPE_REFERENCE_FEATURE_COUNT + 0;
 
 	/**
-	 * The feature id for the '<em><b>Namespace</b></em>' attribute.
+	 * The feature id for the '<em><b>Package Id</b></em>' attribute.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int CLASSIFIER_REFERENCE__NAMESPACE = TYPE_REFERENCE_FEATURE_COUNT + 1;
+	int CLASSIFIER_REFERENCE__PACKAGE_ID = TYPE_REFERENCE_FEATURE_COUNT + 1;
 
 	/**
 	 * The feature id for the '<em><b>Classifier Name</b></em>' attribute.
@@ -3023,6 +6044,15 @@ public interface MetaPackage extends EPackage {
 	int CLASSIFIER_REFERENCE___SET_DOCUMENTATION__STRING = TYPE_REFERENCE___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASSIFIER_REFERENCE___GET_ALL_WORK = TYPE_REFERENCE___GET_ALL_WORK;
+
+	/**
 	 * The number of operations of the '<em>Classifier Reference</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3039,7 +6069,7 @@ public interface MetaPackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.meta.impl.MetaPackageImpl#getTypeParameterReference()
 	 * @generated
 	 */
-	int TYPE_PARAMETER_REFERENCE = 17;
+	int TYPE_PARAMETER_REFERENCE = 21;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -3103,6 +6133,114 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int TYPE_PARAMETER_REFERENCE__NAME = TYPE_REFERENCE__NAME;
+
+	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_PARAMETER_REFERENCE__ROLES = TYPE_REFERENCE__ROLES;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_PARAMETER_REFERENCE__OCCUPANCIES = TYPE_REFERENCE__OCCUPANCIES;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_PARAMETER_REFERENCE__ACCESS_CONTROL = TYPE_REFERENCE__ACCESS_CONTROL;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_PARAMETER_REFERENCE__ENCRYPTED_FEATURES = TYPE_REFERENCE__ENCRYPTED_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_PARAMETER_REFERENCE__VARIANT_FEATURES = TYPE_REFERENCE__VARIANT_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_PARAMETER_REFERENCE__SIGNATURES = TYPE_REFERENCE__SIGNATURES;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_PARAMETER_REFERENCE__LIFECYCLES = TYPE_REFERENCE__LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_PARAMETER_REFERENCE__SOJOURNS = TYPE_REFERENCE__SOJOURNS;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_PARAMETER_REFERENCE__CURRENT = TYPE_REFERENCE__CURRENT;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_PARAMETER_REFERENCE__KINDS = TYPE_REFERENCE__KINDS;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_PARAMETER_REFERENCE__RELATIONSHIPS = TYPE_REFERENCE__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_PARAMETER_REFERENCE__WORK = TYPE_REFERENCE__WORK;
 
 	/**
 	 * The feature id for the '<em><b>Annotations</b></em>' containment reference list.
@@ -3177,6 +6315,15 @@ public interface MetaPackage extends EPackage {
 	int TYPE_PARAMETER_REFERENCE___SET_DOCUMENTATION__STRING = TYPE_REFERENCE___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_PARAMETER_REFERENCE___GET_ALL_WORK = TYPE_REFERENCE___GET_ALL_WORK;
+
+	/**
 	 * The number of operations of the '<em>Type Parameter Reference</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3193,7 +6340,7 @@ public interface MetaPackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.meta.impl.MetaPackageImpl#getPrimitiveTypeReference()
 	 * @generated
 	 */
-	int PRIMITIVE_TYPE_REFERENCE = 18;
+	int PRIMITIVE_TYPE_REFERENCE = 22;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -3259,6 +6406,114 @@ public interface MetaPackage extends EPackage {
 	int PRIMITIVE_TYPE_REFERENCE__NAME = TYPE_REFERENCE__NAME;
 
 	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PRIMITIVE_TYPE_REFERENCE__ROLES = TYPE_REFERENCE__ROLES;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PRIMITIVE_TYPE_REFERENCE__OCCUPANCIES = TYPE_REFERENCE__OCCUPANCIES;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PRIMITIVE_TYPE_REFERENCE__ACCESS_CONTROL = TYPE_REFERENCE__ACCESS_CONTROL;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PRIMITIVE_TYPE_REFERENCE__ENCRYPTED_FEATURES = TYPE_REFERENCE__ENCRYPTED_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PRIMITIVE_TYPE_REFERENCE__VARIANT_FEATURES = TYPE_REFERENCE__VARIANT_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PRIMITIVE_TYPE_REFERENCE__SIGNATURES = TYPE_REFERENCE__SIGNATURES;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PRIMITIVE_TYPE_REFERENCE__LIFECYCLES = TYPE_REFERENCE__LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PRIMITIVE_TYPE_REFERENCE__SOJOURNS = TYPE_REFERENCE__SOJOURNS;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PRIMITIVE_TYPE_REFERENCE__CURRENT = TYPE_REFERENCE__CURRENT;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PRIMITIVE_TYPE_REFERENCE__KINDS = TYPE_REFERENCE__KINDS;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PRIMITIVE_TYPE_REFERENCE__RELATIONSHIPS = TYPE_REFERENCE__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PRIMITIVE_TYPE_REFERENCE__WORK = TYPE_REFERENCE__WORK;
+
+	/**
 	 * The feature id for the '<em><b>Annotations</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3322,6 +6577,15 @@ public interface MetaPackage extends EPackage {
 	int PRIMITIVE_TYPE_REFERENCE___SET_DOCUMENTATION__STRING = TYPE_REFERENCE___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PRIMITIVE_TYPE_REFERENCE___GET_ALL_WORK = TYPE_REFERENCE___GET_ALL_WORK;
+
+	/**
 	 * The number of operations of the '<em>Primitive Type Reference</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3338,7 +6602,7 @@ public interface MetaPackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.meta.impl.MetaPackageImpl#getUnionTypeReference()
 	 * @generated
 	 */
-	int UNION_TYPE_REFERENCE = 19;
+	int UNION_TYPE_REFERENCE = 23;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -3404,6 +6668,114 @@ public interface MetaPackage extends EPackage {
 	int UNION_TYPE_REFERENCE__NAME = TYPE_REFERENCE__NAME;
 
 	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int UNION_TYPE_REFERENCE__ROLES = TYPE_REFERENCE__ROLES;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int UNION_TYPE_REFERENCE__OCCUPANCIES = TYPE_REFERENCE__OCCUPANCIES;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int UNION_TYPE_REFERENCE__ACCESS_CONTROL = TYPE_REFERENCE__ACCESS_CONTROL;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int UNION_TYPE_REFERENCE__ENCRYPTED_FEATURES = TYPE_REFERENCE__ENCRYPTED_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int UNION_TYPE_REFERENCE__VARIANT_FEATURES = TYPE_REFERENCE__VARIANT_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int UNION_TYPE_REFERENCE__SIGNATURES = TYPE_REFERENCE__SIGNATURES;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int UNION_TYPE_REFERENCE__LIFECYCLES = TYPE_REFERENCE__LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int UNION_TYPE_REFERENCE__SOJOURNS = TYPE_REFERENCE__SOJOURNS;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int UNION_TYPE_REFERENCE__CURRENT = TYPE_REFERENCE__CURRENT;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int UNION_TYPE_REFERENCE__KINDS = TYPE_REFERENCE__KINDS;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int UNION_TYPE_REFERENCE__RELATIONSHIPS = TYPE_REFERENCE__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int UNION_TYPE_REFERENCE__WORK = TYPE_REFERENCE__WORK;
+
+	/**
 	 * The feature id for the '<em><b>Annotations</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3467,6 +6839,15 @@ public interface MetaPackage extends EPackage {
 	int UNION_TYPE_REFERENCE___SET_DOCUMENTATION__STRING = TYPE_REFERENCE___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int UNION_TYPE_REFERENCE___GET_ALL_WORK = TYPE_REFERENCE___GET_ALL_WORK;
+
+	/**
 	 * The number of operations of the '<em>Union Type Reference</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3483,7 +6864,7 @@ public interface MetaPackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.meta.impl.MetaPackageImpl#getIntersectionTypeReference()
 	 * @generated
 	 */
-	int INTERSECTION_TYPE_REFERENCE = 20;
+	int INTERSECTION_TYPE_REFERENCE = 24;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -3549,6 +6930,114 @@ public interface MetaPackage extends EPackage {
 	int INTERSECTION_TYPE_REFERENCE__NAME = TYPE_REFERENCE__NAME;
 
 	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INTERSECTION_TYPE_REFERENCE__ROLES = TYPE_REFERENCE__ROLES;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INTERSECTION_TYPE_REFERENCE__OCCUPANCIES = TYPE_REFERENCE__OCCUPANCIES;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INTERSECTION_TYPE_REFERENCE__ACCESS_CONTROL = TYPE_REFERENCE__ACCESS_CONTROL;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INTERSECTION_TYPE_REFERENCE__ENCRYPTED_FEATURES = TYPE_REFERENCE__ENCRYPTED_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INTERSECTION_TYPE_REFERENCE__VARIANT_FEATURES = TYPE_REFERENCE__VARIANT_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INTERSECTION_TYPE_REFERENCE__SIGNATURES = TYPE_REFERENCE__SIGNATURES;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INTERSECTION_TYPE_REFERENCE__LIFECYCLES = TYPE_REFERENCE__LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INTERSECTION_TYPE_REFERENCE__SOJOURNS = TYPE_REFERENCE__SOJOURNS;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INTERSECTION_TYPE_REFERENCE__CURRENT = TYPE_REFERENCE__CURRENT;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INTERSECTION_TYPE_REFERENCE__KINDS = TYPE_REFERENCE__KINDS;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INTERSECTION_TYPE_REFERENCE__RELATIONSHIPS = TYPE_REFERENCE__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INTERSECTION_TYPE_REFERENCE__WORK = TYPE_REFERENCE__WORK;
+
+	/**
 	 * The feature id for the '<em><b>Annotations</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3612,6 +7101,15 @@ public interface MetaPackage extends EPackage {
 	int INTERSECTION_TYPE_REFERENCE___SET_DOCUMENTATION__STRING = TYPE_REFERENCE___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INTERSECTION_TYPE_REFERENCE___GET_ALL_WORK = TYPE_REFERENCE___GET_ALL_WORK;
+
+	/**
 	 * The number of operations of the '<em>Intersection Type Reference</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3628,7 +7126,7 @@ public interface MetaPackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.meta.impl.MetaPackageImpl#getWildcardTypeReference()
 	 * @generated
 	 */
-	int WILDCARD_TYPE_REFERENCE = 21;
+	int WILDCARD_TYPE_REFERENCE = 25;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -3692,6 +7190,114 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int WILDCARD_TYPE_REFERENCE__NAME = TYPE_REFERENCE__NAME;
+
+	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WILDCARD_TYPE_REFERENCE__ROLES = TYPE_REFERENCE__ROLES;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WILDCARD_TYPE_REFERENCE__OCCUPANCIES = TYPE_REFERENCE__OCCUPANCIES;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WILDCARD_TYPE_REFERENCE__ACCESS_CONTROL = TYPE_REFERENCE__ACCESS_CONTROL;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WILDCARD_TYPE_REFERENCE__ENCRYPTED_FEATURES = TYPE_REFERENCE__ENCRYPTED_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WILDCARD_TYPE_REFERENCE__VARIANT_FEATURES = TYPE_REFERENCE__VARIANT_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WILDCARD_TYPE_REFERENCE__SIGNATURES = TYPE_REFERENCE__SIGNATURES;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WILDCARD_TYPE_REFERENCE__LIFECYCLES = TYPE_REFERENCE__LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WILDCARD_TYPE_REFERENCE__SOJOURNS = TYPE_REFERENCE__SOJOURNS;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WILDCARD_TYPE_REFERENCE__CURRENT = TYPE_REFERENCE__CURRENT;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WILDCARD_TYPE_REFERENCE__KINDS = TYPE_REFERENCE__KINDS;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WILDCARD_TYPE_REFERENCE__RELATIONSHIPS = TYPE_REFERENCE__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WILDCARD_TYPE_REFERENCE__WORK = TYPE_REFERENCE__WORK;
 
 	/**
 	 * The feature id for the '<em><b>Annotations</b></em>' containment reference list.
@@ -3766,6 +7372,15 @@ public interface MetaPackage extends EPackage {
 	int WILDCARD_TYPE_REFERENCE___SET_DOCUMENTATION__STRING = TYPE_REFERENCE___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WILDCARD_TYPE_REFERENCE___GET_ALL_WORK = TYPE_REFERENCE___GET_ALL_WORK;
+
+	/**
 	 * The number of operations of the '<em>Wildcard Type Reference</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3782,7 +7397,7 @@ public interface MetaPackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.meta.impl.MetaPackageImpl#getOpaqueTypeReference()
 	 * @generated
 	 */
-	int OPAQUE_TYPE_REFERENCE = 22;
+	int OPAQUE_TYPE_REFERENCE = 26;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -3846,6 +7461,114 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int OPAQUE_TYPE_REFERENCE__NAME = TYPE_REFERENCE__NAME;
+
+	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPAQUE_TYPE_REFERENCE__ROLES = TYPE_REFERENCE__ROLES;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPAQUE_TYPE_REFERENCE__OCCUPANCIES = TYPE_REFERENCE__OCCUPANCIES;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPAQUE_TYPE_REFERENCE__ACCESS_CONTROL = TYPE_REFERENCE__ACCESS_CONTROL;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPAQUE_TYPE_REFERENCE__ENCRYPTED_FEATURES = TYPE_REFERENCE__ENCRYPTED_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPAQUE_TYPE_REFERENCE__VARIANT_FEATURES = TYPE_REFERENCE__VARIANT_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPAQUE_TYPE_REFERENCE__SIGNATURES = TYPE_REFERENCE__SIGNATURES;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPAQUE_TYPE_REFERENCE__LIFECYCLES = TYPE_REFERENCE__LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPAQUE_TYPE_REFERENCE__SOJOURNS = TYPE_REFERENCE__SOJOURNS;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPAQUE_TYPE_REFERENCE__CURRENT = TYPE_REFERENCE__CURRENT;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPAQUE_TYPE_REFERENCE__KINDS = TYPE_REFERENCE__KINDS;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPAQUE_TYPE_REFERENCE__RELATIONSHIPS = TYPE_REFERENCE__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPAQUE_TYPE_REFERENCE__WORK = TYPE_REFERENCE__WORK;
 
 	/**
 	 * The feature id for the '<em><b>Annotations</b></em>' containment reference list.
@@ -3920,6 +7643,15 @@ public interface MetaPackage extends EPackage {
 	int OPAQUE_TYPE_REFERENCE___SET_DOCUMENTATION__STRING = TYPE_REFERENCE___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPAQUE_TYPE_REFERENCE___GET_ALL_WORK = TYPE_REFERENCE___GET_ALL_WORK;
+
+	/**
 	 * The number of operations of the '<em>Opaque Type Reference</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3936,7 +7668,7 @@ public interface MetaPackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.meta.impl.MetaPackageImpl#getObject()
 	 * @generated
 	 */
-	int OBJECT = 23;
+	int OBJECT = 27;
 
 	/**
 	 * The feature id for the '<em><b>Type</b></em>' reference.
@@ -4135,7 +7867,7 @@ public interface MetaPackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.meta.impl.MetaPackageImpl#getIncomingReference()
 	 * @generated
 	 */
-	int INCOMING_REFERENCE = 24;
+	int INCOMING_REFERENCE = 28;
 
 	/**
 	 * The feature id for the '<em><b>Source</b></em>' reference.
@@ -4190,7 +7922,7 @@ public interface MetaPackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.meta.impl.MetaPackageImpl#getPrimitiveKind()
 	 * @generated
 	 */
-	int PRIMITIVE_KIND = 25;
+	int PRIMITIVE_KIND = 29;
 
 
 	/**
@@ -4247,6 +7979,112 @@ public interface MetaPackage extends EPackage {
 	EReference getAnnotation_Details();
 
 	/**
+	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.meta.AspectCatalog <em>Aspect Catalog</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for class '<em>Aspect Catalog</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.meta.AspectCatalog
+	 * @generated
+	 */
+	EClass getAspectCatalog();
+
+	/**
+	 * Returns the meta object for the containment reference list '{@link org.nasdanika.sdk.runtime.models.meta.AspectCatalog#getElementLifecycles <em>Element Lifecycles</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the containment reference list '<em>Element Lifecycles</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.meta.AspectCatalog#getElementLifecycles()
+	 * @see #getAspectCatalog()
+	 * @generated
+	 */
+	EReference getAspectCatalog_ElementLifecycles();
+
+	/**
+	 * Returns the meta object for the containment reference list '{@link org.nasdanika.sdk.runtime.models.meta.AspectCatalog#getActors <em>Actors</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the containment reference list '<em>Actors</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.meta.AspectCatalog#getActors()
+	 * @see #getAspectCatalog()
+	 * @generated
+	 */
+	EReference getAspectCatalog_Actors();
+
+	/**
+	 * Returns the meta object for the containment reference list '{@link org.nasdanika.sdk.runtime.models.meta.AspectCatalog#getKindCatalogs <em>Kind Catalogs</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the containment reference list '<em>Kind Catalogs</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.meta.AspectCatalog#getKindCatalogs()
+	 * @see #getAspectCatalog()
+	 * @generated
+	 */
+	EReference getAspectCatalog_KindCatalogs();
+
+	/**
+	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.meta.AbstractPackage <em>Abstract Package</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for class '<em>Abstract Package</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.meta.AbstractPackage
+	 * @generated
+	 */
+	EClass getAbstractPackage();
+
+	/**
+	 * Returns the meta object for the container reference '{@link org.nasdanika.sdk.runtime.models.meta.AbstractPackage#getPackageCatalog <em>Package Catalog</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the container reference '<em>Package Catalog</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.meta.AbstractPackage#getPackageCatalog()
+	 * @see #getAbstractPackage()
+	 * @generated
+	 */
+	EReference getAbstractPackage_PackageCatalog();
+
+	/**
+	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.meta.PackageCatalog <em>Package Catalog</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for class '<em>Package Catalog</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.meta.PackageCatalog
+	 * @generated
+	 */
+	EClass getPackageCatalog();
+
+	/**
+	 * Returns the meta object for the containment reference list '{@link org.nasdanika.sdk.runtime.models.meta.PackageCatalog#getPackages <em>Packages</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the containment reference list '<em>Packages</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.meta.PackageCatalog#getPackages()
+	 * @see #getPackageCatalog()
+	 * @generated
+	 */
+	EReference getPackageCatalog_Packages();
+
+	/**
+	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.meta.PackageReference <em>Package Reference</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for class '<em>Package Reference</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.meta.PackageReference
+	 * @generated
+	 */
+	EClass getPackageReference();
+
+	/**
+	 * Returns the meta object for the reference '{@link org.nasdanika.sdk.runtime.models.meta.PackageReference#getTarget <em>Target</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the reference '<em>Target</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.meta.PackageReference#getTarget()
+	 * @see #getPackageReference()
+	 * @generated
+	 */
+	EReference getPackageReference_Target();
+
+	/**
 	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.meta.Package <em>Package</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -4255,17 +8093,6 @@ public interface MetaPackage extends EPackage {
 	 * @generated
 	 */
 	EClass getPackage();
-
-	/**
-	 * Returns the meta object for the attribute '{@link org.nasdanika.sdk.runtime.models.meta.Package#getNamespace <em>Namespace</em>}'.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @return the meta object for the attribute '<em>Namespace</em>'.
-	 * @see org.nasdanika.sdk.runtime.models.meta.Package#getNamespace()
-	 * @see #getPackage()
-	 * @generated
-	 */
-	EAttribute getPackage_Namespace();
 
 	/**
 	 * Returns the meta object for the attribute '{@link org.nasdanika.sdk.runtime.models.meta.Package#getPrefix <em>Prefix</em>}'.
@@ -4771,15 +8598,15 @@ public interface MetaPackage extends EPackage {
 	EReference getClassifierReference_Target();
 
 	/**
-	 * Returns the meta object for the attribute '{@link org.nasdanika.sdk.runtime.models.meta.ClassifierReference#getNamespace <em>Namespace</em>}'.
+	 * Returns the meta object for the attribute '{@link org.nasdanika.sdk.runtime.models.meta.ClassifierReference#getPackageId <em>Package Id</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return the meta object for the attribute '<em>Namespace</em>'.
-	 * @see org.nasdanika.sdk.runtime.models.meta.ClassifierReference#getNamespace()
+	 * @return the meta object for the attribute '<em>Package Id</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.meta.ClassifierReference#getPackageId()
 	 * @see #getClassifierReference()
 	 * @generated
 	 */
-	EAttribute getClassifierReference_Namespace();
+	EAttribute getClassifierReference_PackageId();
 
 	/**
 	 * Returns the meta object for the attribute '{@link org.nasdanika.sdk.runtime.models.meta.ClassifierReference#getClassifierName <em>Classifier Name</em>}'.
@@ -5285,6 +9112,94 @@ public interface MetaPackage extends EPackage {
 		EReference ANNOTATION__DETAILS = eINSTANCE.getAnnotation_Details();
 
 		/**
+		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.meta.impl.AspectCatalogImpl <em>Aspect Catalog</em>}' class.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @see org.nasdanika.sdk.runtime.models.meta.impl.AspectCatalogImpl
+		 * @see org.nasdanika.sdk.runtime.models.meta.impl.MetaPackageImpl#getAspectCatalog()
+		 * @generated
+		 */
+		EClass ASPECT_CATALOG = eINSTANCE.getAspectCatalog();
+
+		/**
+		 * The meta object literal for the '<em><b>Element Lifecycles</b></em>' containment reference list feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference ASPECT_CATALOG__ELEMENT_LIFECYCLES = eINSTANCE.getAspectCatalog_ElementLifecycles();
+
+		/**
+		 * The meta object literal for the '<em><b>Actors</b></em>' containment reference list feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference ASPECT_CATALOG__ACTORS = eINSTANCE.getAspectCatalog_Actors();
+
+		/**
+		 * The meta object literal for the '<em><b>Kind Catalogs</b></em>' containment reference list feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference ASPECT_CATALOG__KIND_CATALOGS = eINSTANCE.getAspectCatalog_KindCatalogs();
+
+		/**
+		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.meta.impl.AbstractPackageImpl <em>Abstract Package</em>}' class.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @see org.nasdanika.sdk.runtime.models.meta.impl.AbstractPackageImpl
+		 * @see org.nasdanika.sdk.runtime.models.meta.impl.MetaPackageImpl#getAbstractPackage()
+		 * @generated
+		 */
+		EClass ABSTRACT_PACKAGE = eINSTANCE.getAbstractPackage();
+
+		/**
+		 * The meta object literal for the '<em><b>Package Catalog</b></em>' container reference feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference ABSTRACT_PACKAGE__PACKAGE_CATALOG = eINSTANCE.getAbstractPackage_PackageCatalog();
+
+		/**
+		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.meta.impl.PackageCatalogImpl <em>Package Catalog</em>}' class.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @see org.nasdanika.sdk.runtime.models.meta.impl.PackageCatalogImpl
+		 * @see org.nasdanika.sdk.runtime.models.meta.impl.MetaPackageImpl#getPackageCatalog()
+		 * @generated
+		 */
+		EClass PACKAGE_CATALOG = eINSTANCE.getPackageCatalog();
+
+		/**
+		 * The meta object literal for the '<em><b>Packages</b></em>' containment reference list feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference PACKAGE_CATALOG__PACKAGES = eINSTANCE.getPackageCatalog_Packages();
+
+		/**
+		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.meta.impl.PackageReferenceImpl <em>Package Reference</em>}' class.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @see org.nasdanika.sdk.runtime.models.meta.impl.PackageReferenceImpl
+		 * @see org.nasdanika.sdk.runtime.models.meta.impl.MetaPackageImpl#getPackageReference()
+		 * @generated
+		 */
+		EClass PACKAGE_REFERENCE = eINSTANCE.getPackageReference();
+
+		/**
+		 * The meta object literal for the '<em><b>Target</b></em>' reference feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference PACKAGE_REFERENCE__TARGET = eINSTANCE.getPackageReference_Target();
+
+		/**
 		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.meta.impl.PackageImpl <em>Package</em>}' class.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
@@ -5293,14 +9208,6 @@ public interface MetaPackage extends EPackage {
 		 * @generated
 		 */
 		EClass PACKAGE = eINSTANCE.getPackage();
-
-		/**
-		 * The meta object literal for the '<em><b>Namespace</b></em>' attribute feature.
-		 * <!-- begin-user-doc -->
-		 * <!-- end-user-doc -->
-		 * @generated
-		 */
-		EAttribute PACKAGE__NAMESPACE = eINSTANCE.getPackage_Namespace();
 
 		/**
 		 * The meta object literal for the '<em><b>Prefix</b></em>' attribute feature.
@@ -5707,12 +9614,12 @@ public interface MetaPackage extends EPackage {
 		EReference CLASSIFIER_REFERENCE__TARGET = eINSTANCE.getClassifierReference_Target();
 
 		/**
-		 * The meta object literal for the '<em><b>Namespace</b></em>' attribute feature.
+		 * The meta object literal for the '<em><b>Package Id</b></em>' attribute feature.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
 		 * @generated
 		 */
-		EAttribute CLASSIFIER_REFERENCE__NAMESPACE = eINSTANCE.getClassifierReference_Namespace();
+		EAttribute CLASSIFIER_REFERENCE__PACKAGE_ID = eINSTANCE.getClassifierReference_PackageId();
 
 		/**
 		 * The meta object literal for the '<em><b>Classifier Name</b></em>' attribute feature.

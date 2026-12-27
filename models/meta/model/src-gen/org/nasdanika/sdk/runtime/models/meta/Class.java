@@ -114,6 +114,9 @@ public interface Class extends Classifier {
 	 * The list contents are of type {@link org.nasdanika.sdk.runtime.models.meta.Operation}.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
+	 * <!-- begin-model-doc -->
+	 *  By position and not by name, because operations can be overloaded.
+	 * <!-- end-model-doc -->
 	 * @return the value of the '<em>Operations</em>' containment reference list.
 	 * @see org.nasdanika.sdk.runtime.models.meta.MetaPackage#getClass_Operations()
 	 * @model containment="true"

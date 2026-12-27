@@ -22,8 +22,8 @@ import org.nasdanika.sdk.runtime.models.meta.Package;          // Shadows java.l
  * Validates the {@code .nmeta} files under a directory, as a vocabulary project's build does.
  *
  * <p>
- * The files are read twice. The first pass learns the namespace of each package, the second loads
- * them all in one resource set whose URI map points each namespace to its file, so that an import
+ * The files are read twice. The first pass learns the id of each package, the second loads them
+ * all in one resource set whose URI map points each id to its file, so that an import
  * of a package in the same directory resolves whichever file is read first, and a type it does not
  * have is an error.
  *
@@ -69,8 +69,8 @@ public final class MetaValidator {
 		List<Path> files = files(directory);
 		List<Problem> problems = new ArrayList<>();
 
-		ResourceSet resourceSet = readTogether(files, (file, previous, namespace) -> problems.add(
-				new Problem(Severity.ERROR, name(file, base), 0, 0, "Namespace " + namespace + " is also the namespace of " + name(previous, base))));
+		ResourceSet resourceSet = readTogether(files, (file, previous, id) -> problems.add(
+				new Problem(Severity.ERROR, name(file, base), 0, 0, "Package id " + id + " is also the id of " + name(previous, base))));
 
 		// Pass 2: all files in one resource set
 		for (Path file: files) {
@@ -113,22 +113,22 @@ public final class MetaValidator {
 	}
 
 	/**
-	 * Called for a file whose namespace an earlier file already has.
+	 * Called for a file whose package has the id of the package of an earlier file.
 	 */
 	@FunctionalInterface
-	interface DuplicateNamespace {
+	interface DuplicateId {
 
-		void report(Path file, Path previous, String namespace);
+		void report(Path file, Path previous, String id);
 
 	}
 
 	/**
-	 * Pass 1: learns the namespace of each file.
+	 * Pass 1: learns the package id of each file.
 	 *
-	 * @return A resource set whose URI map points each namespace to its file, to load the files in
+	 * @return A resource set whose URI map points each id to its file, to load the files in
 	 */
-	static ResourceSet readTogether(List<Path> files, DuplicateNamespace duplicateNamespace) {
-		Map<String, Path> namespaces = new HashMap<>();
+	static ResourceSet readTogether(List<Path> files, DuplicateId duplicateId) {
+		Map<String, Path> ids = new HashMap<>();
 		for (Path file: files) {
 			Resource resource = resourceSet().createResource(uri(file));
 			try {
@@ -136,15 +136,15 @@ public final class MetaValidator {
 			} catch (IOException e) {
 				// Reported when the file is loaded in the returned resource set
 			}
-			if (!resource.getContents().isEmpty() && resource.getContents().getFirst() instanceof Package pkg && pkg.getNamespace() != null) {
-				Path previous = namespaces.putIfAbsent(pkg.getNamespace(), file);
+			if (!resource.getContents().isEmpty() && resource.getContents().getFirst() instanceof Package pkg && pkg.getId() != null) {
+				Path previous = ids.putIfAbsent(pkg.getId(), file);
 				if (previous != null) {
-					duplicateNamespace.report(file, previous, pkg.getNamespace());
+					duplicateId.report(file, previous, pkg.getId());
 				}
 			}
 		}
 		ResourceSet resourceSet = resourceSet();
-		namespaces.forEach((namespace, file) -> resourceSet.getURIConverter().getURIMap().put(URI.createURI(namespace), uri(file)));
+		ids.forEach((id, file) -> resourceSet.getURIConverter().getURIMap().put(URI.createURI(id), uri(file)));
 		return resourceSet;
 	}
 

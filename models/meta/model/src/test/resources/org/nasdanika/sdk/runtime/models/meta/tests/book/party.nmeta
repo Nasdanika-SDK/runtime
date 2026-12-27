@@ -2,7 +2,7 @@
  * The people and organizations the bank does business with.
  * Owned by the party team and used by every other vocabulary of the bank.
  */
-package party namespace "https://example.org/vocabulary/party" version "2026.10.0"
+package party id "https://example.org/vocabulary/party" version "2026.10.0"
 
 /** A person or an organization: whoever can hold an account or sign a contract. */
 abstract class Party {

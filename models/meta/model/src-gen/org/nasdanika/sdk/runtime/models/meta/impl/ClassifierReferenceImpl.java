@@ -27,7 +27,7 @@ import org.nasdanika.sdk.runtime.models.meta.TypeReference;
  * </p>
  * <ul>
  *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.ClassifierReferenceImpl#getTarget <em>Target</em>}</li>
- *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.ClassifierReferenceImpl#getNamespace <em>Namespace</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.ClassifierReferenceImpl#getPackageId <em>Package Id</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.ClassifierReferenceImpl#getClassifierName <em>Classifier Name</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.ClassifierReferenceImpl#getTypeArguments <em>Type Arguments</em>}</li>
  * </ul>
@@ -36,14 +36,14 @@ import org.nasdanika.sdk.runtime.models.meta.TypeReference;
  */
 public class ClassifierReferenceImpl extends TypeReferenceImpl implements ClassifierReference {
 	/**
-	 * The default value of the '{@link #getNamespace() <em>Namespace</em>}' attribute.
+	 * The default value of the '{@link #getPackageId() <em>Package Id</em>}' attribute.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @see #getNamespace()
+	 * @see #getPackageId()
 	 * @generated
 	 * @ordered
 	 */
-	protected static final String NAMESPACE_EDEFAULT = null;
+	protected static final String PACKAGE_ID_EDEFAULT = null;
 
 	/**
 	 * The default value of the '{@link #getClassifierName() <em>Classifier Name</em>}' attribute.
@@ -106,8 +106,8 @@ public class ClassifierReferenceImpl extends TypeReferenceImpl implements Classi
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public String getNamespace() {
-		return (String)eDynamicGet(MetaPackage.CLASSIFIER_REFERENCE__NAMESPACE, MetaPackage.Literals.CLASSIFIER_REFERENCE__NAMESPACE, true, true);
+	public String getPackageId() {
+		return (String)eDynamicGet(MetaPackage.CLASSIFIER_REFERENCE__PACKAGE_ID, MetaPackage.Literals.CLASSIFIER_REFERENCE__PACKAGE_ID, true, true);
 	}
 
 	/**
@@ -115,8 +115,8 @@ public class ClassifierReferenceImpl extends TypeReferenceImpl implements Classi
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public void setNamespace(String newNamespace) {
-		eDynamicSet(MetaPackage.CLASSIFIER_REFERENCE__NAMESPACE, MetaPackage.Literals.CLASSIFIER_REFERENCE__NAMESPACE, newNamespace);
+	public void setPackageId(String newPackageId) {
+		eDynamicSet(MetaPackage.CLASSIFIER_REFERENCE__PACKAGE_ID, MetaPackage.Literals.CLASSIFIER_REFERENCE__PACKAGE_ID, newPackageId);
 	}
 
 	/**
@@ -172,8 +172,8 @@ public class ClassifierReferenceImpl extends TypeReferenceImpl implements Classi
 			case MetaPackage.CLASSIFIER_REFERENCE__TARGET:
 				if (resolve) return getTarget();
 				return basicGetTarget();
-			case MetaPackage.CLASSIFIER_REFERENCE__NAMESPACE:
-				return getNamespace();
+			case MetaPackage.CLASSIFIER_REFERENCE__PACKAGE_ID:
+				return getPackageId();
 			case MetaPackage.CLASSIFIER_REFERENCE__CLASSIFIER_NAME:
 				return getClassifierName();
 			case MetaPackage.CLASSIFIER_REFERENCE__TYPE_ARGUMENTS:
@@ -194,8 +194,8 @@ public class ClassifierReferenceImpl extends TypeReferenceImpl implements Classi
 			case MetaPackage.CLASSIFIER_REFERENCE__TARGET:
 				setTarget((Classifier)newValue);
 				return;
-			case MetaPackage.CLASSIFIER_REFERENCE__NAMESPACE:
-				setNamespace((String)newValue);
+			case MetaPackage.CLASSIFIER_REFERENCE__PACKAGE_ID:
+				setPackageId((String)newValue);
 				return;
 			case MetaPackage.CLASSIFIER_REFERENCE__CLASSIFIER_NAME:
 				setClassifierName((String)newValue);
@@ -219,8 +219,8 @@ public class ClassifierReferenceImpl extends TypeReferenceImpl implements Classi
 			case MetaPackage.CLASSIFIER_REFERENCE__TARGET:
 				setTarget((Classifier)null);
 				return;
-			case MetaPackage.CLASSIFIER_REFERENCE__NAMESPACE:
-				setNamespace(NAMESPACE_EDEFAULT);
+			case MetaPackage.CLASSIFIER_REFERENCE__PACKAGE_ID:
+				setPackageId(PACKAGE_ID_EDEFAULT);
 				return;
 			case MetaPackage.CLASSIFIER_REFERENCE__CLASSIFIER_NAME:
 				setClassifierName(CLASSIFIER_NAME_EDEFAULT);
@@ -242,8 +242,8 @@ public class ClassifierReferenceImpl extends TypeReferenceImpl implements Classi
 		switch (featureID) {
 			case MetaPackage.CLASSIFIER_REFERENCE__TARGET:
 				return basicGetTarget() != null;
-			case MetaPackage.CLASSIFIER_REFERENCE__NAMESPACE:
-				return NAMESPACE_EDEFAULT == null ? getNamespace() != null : !NAMESPACE_EDEFAULT.equals(getNamespace());
+			case MetaPackage.CLASSIFIER_REFERENCE__PACKAGE_ID:
+				return PACKAGE_ID_EDEFAULT == null ? getPackageId() != null : !PACKAGE_ID_EDEFAULT.equals(getPackageId());
 			case MetaPackage.CLASSIFIER_REFERENCE__CLASSIFIER_NAME:
 				return CLASSIFIER_NAME_EDEFAULT == null ? getClassifierName() != null : !CLASSIFIER_NAME_EDEFAULT.equals(getClassifierName());
 			case MetaPackage.CLASSIFIER_REFERENCE__TYPE_ARGUMENTS:

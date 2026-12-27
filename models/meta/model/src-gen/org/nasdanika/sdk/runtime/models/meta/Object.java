@@ -79,7 +79,7 @@ public interface Object extends EObject {
 	 * <!-- end-model-doc -->
 	 * @return the value of the '<em>Annotations</em>' containment reference list.
 	 * @see org.nasdanika.sdk.runtime.models.meta.MetaPackage#getObject_Annotations()
-	 * @model containment="true"
+	 * @model containment="true" keys="source"
 	 * @generated
 	 */
 	EList<Annotation> getAnnotations();

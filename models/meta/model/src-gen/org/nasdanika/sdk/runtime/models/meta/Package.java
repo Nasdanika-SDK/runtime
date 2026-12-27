@@ -10,19 +10,19 @@ import org.eclipse.emf.common.util.EList;
  * <!-- end-user-doc -->
  *
  * <!-- begin-model-doc -->
- * A namespace of classifiers, and the unit of publication - one Package becomes
- * one npm package and one Maven artifact.
+ * Classifiers that belong together, and the unit of publication - one Package
+ * becomes one npm package and one Maven artifact. Its id is its identity.
  * 
  * There are no subpackages, by design: nesting exists in Ecore and XSD but adds
  * a dimension that neither TypeScript modules nor npm packages need. A loader
- * flattens, recording the original path in an Annotation.
+ * flattens, recording the original path in an Annotation. Packages are organized
+ * with catalogs.
  * <!-- end-model-doc -->
  *
  * <p>
  * The following features are supported:
  * </p>
  * <ul>
- *   <li>{@link org.nasdanika.sdk.runtime.models.meta.Package#getNamespace <em>Namespace</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.meta.Package#getPrefix <em>Prefix</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.meta.Package#getVersion <em>Version</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.meta.Package#getClassifiers <em>Classifiers</em>}</li>
@@ -32,32 +32,7 @@ import org.eclipse.emf.common.util.EList;
  * @model
  * @generated
  */
-public interface Package extends ModelElement {
-	/**
-	 * Returns the value of the '<em><b>Namespace</b></em>' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * <!-- begin-model-doc -->
-	 *  Namespace URI - the identity of this package, and what a reference resolves against.
-	 * <!-- end-model-doc -->
-	 * @return the value of the '<em>Namespace</em>' attribute.
-	 * @see #setNamespace(String)
-	 * @see org.nasdanika.sdk.runtime.models.meta.MetaPackage#getPackage_Namespace()
-	 * @model unique="false"
-	 * @generated
-	 */
-	String getNamespace();
-
-	/**
-	 * Sets the value of the '{@link org.nasdanika.sdk.runtime.models.meta.Package#getNamespace <em>Namespace</em>}' attribute.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @param value the new value of the '<em>Namespace</em>' attribute.
-	 * @see #getNamespace()
-	 * @generated
-	 */
-	void setNamespace(String value);
-
+public interface Package extends AbstractPackage, AspectCatalog {
 	/**
 	 * Returns the value of the '<em><b>Prefix</b></em>' attribute.
 	 * <!-- begin-user-doc -->

@@ -14,7 +14,29 @@ import org.eclipse.emf.ecore.impl.EPackageImpl;
 
 import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
+import org.nasdanika.sdk.runtime.models.core.change.ChangePackage;
+
+import org.nasdanika.sdk.runtime.models.core.flow.FlowPackage;
+
+import org.nasdanika.sdk.runtime.models.core.iam.IamPackage;
+
+import org.nasdanika.sdk.runtime.models.core.kind.KindPackage;
+
+import org.nasdanika.sdk.runtime.models.core.lifecycle.LifecyclePackage;
+
+import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyPackage;
+
+import org.nasdanika.sdk.runtime.models.core.related.RelatedPackage;
+
+import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
+
+import org.nasdanika.sdk.runtime.models.core.seal.SealPackage;
+
+import org.nasdanika.sdk.runtime.models.core.work.WorkPackage;
+
+import org.nasdanika.sdk.runtime.models.meta.AbstractPackage;
 import org.nasdanika.sdk.runtime.models.meta.Annotation;
+import org.nasdanika.sdk.runtime.models.meta.AspectCatalog;
 import org.nasdanika.sdk.runtime.models.meta.Attribute;
 import org.nasdanika.sdk.runtime.models.meta.Classifier;
 import org.nasdanika.sdk.runtime.models.meta.ClassifierReference;
@@ -28,6 +50,8 @@ import org.nasdanika.sdk.runtime.models.meta.MetaPackage;
 import org.nasdanika.sdk.runtime.models.meta.ModelElement;
 import org.nasdanika.sdk.runtime.models.meta.OpaqueTypeReference;
 import org.nasdanika.sdk.runtime.models.meta.Operation;
+import org.nasdanika.sdk.runtime.models.meta.PackageCatalog;
+import org.nasdanika.sdk.runtime.models.meta.PackageReference;
 import org.nasdanika.sdk.runtime.models.meta.Parameter;
 import org.nasdanika.sdk.runtime.models.meta.PrimitiveKind;
 import org.nasdanika.sdk.runtime.models.meta.PrimitiveTypeReference;
@@ -59,6 +83,34 @@ public class MetaPackageImpl extends EPackageImpl implements MetaPackage {
 	 * @generated
 	 */
 	private EClass annotationEClass = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EClass aspectCatalogEClass = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EClass abstractPackageEClass = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EClass packageCatalogEClass = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EClass packageReferenceEClass = null;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -276,7 +328,17 @@ public class MetaPackageImpl extends EPackageImpl implements MetaPackage {
 
 		// Initialize simple dependencies
 		BasePackage.eINSTANCE.eClass();
+		RolePackage.eINSTANCE.eClass();
+		OccupancyPackage.eINSTANCE.eClass();
+		LifecyclePackage.eINSTANCE.eClass();
+		KindPackage.eINSTANCE.eClass();
+		RelatedPackage.eINSTANCE.eClass();
+		WorkPackage.eINSTANCE.eClass();
+		IamPackage.eINSTANCE.eClass();
+		SealPackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();
+		ChangePackage.eINSTANCE.eClass();
+		FlowPackage.eINSTANCE.eClass();
 
 		// Create package meta-data objects
 		theMetaPackage.createPackageContents();
@@ -342,6 +404,96 @@ public class MetaPackageImpl extends EPackageImpl implements MetaPackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
+	public EClass getAspectCatalog() {
+		return aspectCatalogEClass;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EReference getAspectCatalog_ElementLifecycles() {
+		return (EReference)aspectCatalogEClass.getEStructuralFeatures().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EReference getAspectCatalog_Actors() {
+		return (EReference)aspectCatalogEClass.getEStructuralFeatures().get(1);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EReference getAspectCatalog_KindCatalogs() {
+		return (EReference)aspectCatalogEClass.getEStructuralFeatures().get(2);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EClass getAbstractPackage() {
+		return abstractPackageEClass;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EReference getAbstractPackage_PackageCatalog() {
+		return (EReference)abstractPackageEClass.getEStructuralFeatures().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EClass getPackageCatalog() {
+		return packageCatalogEClass;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EReference getPackageCatalog_Packages() {
+		return (EReference)packageCatalogEClass.getEStructuralFeatures().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EClass getPackageReference() {
+		return packageReferenceEClass;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EReference getPackageReference_Target() {
+		return (EReference)packageReferenceEClass.getEStructuralFeatures().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
 	public EClass getPackage() {
 		return packageEClass;
 	}
@@ -351,7 +503,7 @@ public class MetaPackageImpl extends EPackageImpl implements MetaPackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public EAttribute getPackage_Namespace() {
+	public EAttribute getPackage_Prefix() {
 		return (EAttribute)packageEClass.getEStructuralFeatures().get(0);
 	}
 
@@ -360,7 +512,7 @@ public class MetaPackageImpl extends EPackageImpl implements MetaPackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public EAttribute getPackage_Prefix() {
+	public EAttribute getPackage_Version() {
 		return (EAttribute)packageEClass.getEStructuralFeatures().get(1);
 	}
 
@@ -369,17 +521,8 @@ public class MetaPackageImpl extends EPackageImpl implements MetaPackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public EAttribute getPackage_Version() {
-		return (EAttribute)packageEClass.getEStructuralFeatures().get(2);
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
 	public EReference getPackage_Classifiers() {
-		return (EReference)packageEClass.getEStructuralFeatures().get(3);
+		return (EReference)packageEClass.getEStructuralFeatures().get(2);
 	}
 
 	/**
@@ -783,7 +926,7 @@ public class MetaPackageImpl extends EPackageImpl implements MetaPackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public EAttribute getClassifierReference_Namespace() {
+	public EAttribute getClassifierReference_PackageId() {
 		return (EAttribute)classifierReferenceEClass.getEStructuralFeatures().get(1);
 	}
 
@@ -1200,8 +1343,21 @@ public class MetaPackageImpl extends EPackageImpl implements MetaPackage {
 		createEAttribute(annotationEClass, ANNOTATION__SOURCE);
 		createEReference(annotationEClass, ANNOTATION__DETAILS);
 
+		aspectCatalogEClass = createEClass(ASPECT_CATALOG);
+		createEReference(aspectCatalogEClass, ASPECT_CATALOG__ELEMENT_LIFECYCLES);
+		createEReference(aspectCatalogEClass, ASPECT_CATALOG__ACTORS);
+		createEReference(aspectCatalogEClass, ASPECT_CATALOG__KIND_CATALOGS);
+
+		abstractPackageEClass = createEClass(ABSTRACT_PACKAGE);
+		createEReference(abstractPackageEClass, ABSTRACT_PACKAGE__PACKAGE_CATALOG);
+
+		packageCatalogEClass = createEClass(PACKAGE_CATALOG);
+		createEReference(packageCatalogEClass, PACKAGE_CATALOG__PACKAGES);
+
+		packageReferenceEClass = createEClass(PACKAGE_REFERENCE);
+		createEReference(packageReferenceEClass, PACKAGE_REFERENCE__TARGET);
+
 		packageEClass = createEClass(PACKAGE);
-		createEAttribute(packageEClass, PACKAGE__NAMESPACE);
 		createEAttribute(packageEClass, PACKAGE__PREFIX);
 		createEAttribute(packageEClass, PACKAGE__VERSION);
 		createEReference(packageEClass, PACKAGE__CLASSIFIERS);
@@ -1263,7 +1419,7 @@ public class MetaPackageImpl extends EPackageImpl implements MetaPackage {
 
 		classifierReferenceEClass = createEClass(CLASSIFIER_REFERENCE);
 		createEReference(classifierReferenceEClass, CLASSIFIER_REFERENCE__TARGET);
-		createEAttribute(classifierReferenceEClass, CLASSIFIER_REFERENCE__NAMESPACE);
+		createEAttribute(classifierReferenceEClass, CLASSIFIER_REFERENCE__PACKAGE_ID);
 		createEAttribute(classifierReferenceEClass, CLASSIFIER_REFERENCE__CLASSIFIER_NAME);
 		createEReference(classifierReferenceEClass, CLASSIFIER_REFERENCE__TYPE_ARGUMENTS);
 
@@ -1343,6 +1499,12 @@ public class MetaPackageImpl extends EPackageImpl implements MetaPackage {
 
 		// Obtain other dependent packages
 		BasePackage theBasePackage = (BasePackage)EPackage.Registry.INSTANCE.getEPackage(BasePackage.eNS_URI);
+		RolePackage theRolePackage = (RolePackage)EPackage.Registry.INSTANCE.getEPackage(RolePackage.eNS_URI);
+		OccupancyPackage theOccupancyPackage = (OccupancyPackage)EPackage.Registry.INSTANCE.getEPackage(OccupancyPackage.eNS_URI);
+		LifecyclePackage theLifecyclePackage = (LifecyclePackage)EPackage.Registry.INSTANCE.getEPackage(LifecyclePackage.eNS_URI);
+		KindPackage theKindPackage = (KindPackage)EPackage.Registry.INSTANCE.getEPackage(KindPackage.eNS_URI);
+		RelatedPackage theRelatedPackage = (RelatedPackage)EPackage.Registry.INSTANCE.getEPackage(RelatedPackage.eNS_URI);
+		WorkPackage theWorkPackage = (WorkPackage)EPackage.Registry.INSTANCE.getEPackage(WorkPackage.eNS_URI);
 		EcorePackage theEcorePackage = (EcorePackage)EPackage.Registry.INSTANCE.getEPackage(EcorePackage.eNS_URI);
 
 		// Create type parameters
@@ -1351,8 +1513,20 @@ public class MetaPackageImpl extends EPackageImpl implements MetaPackage {
 
 		// Add supertypes to classes
 		modelElementEClass.getESuperTypes().add(theBasePackage.getNamedElement());
+		modelElementEClass.getESuperTypes().add(theRolePackage.getUndergoer());
+		modelElementEClass.getESuperTypes().add(theOccupancyPackage.getSituated());
+		modelElementEClass.getESuperTypes().add(theLifecyclePackage.getStaged());
+		modelElementEClass.getESuperTypes().add(theKindPackage.getKinded());
+		modelElementEClass.getESuperTypes().add(theRelatedPackage.getRelated());
+		modelElementEClass.getESuperTypes().add(theWorkPackage.getWorkable());
 		annotationEClass.getESuperTypes().add(this.getModelElement());
-		packageEClass.getESuperTypes().add(this.getModelElement());
+		aspectCatalogEClass.getESuperTypes().add(theOccupancyPackage.getDimensionCatalog());
+		abstractPackageEClass.getESuperTypes().add(this.getModelElement());
+		packageCatalogEClass.getESuperTypes().add(this.getAbstractPackage());
+		packageCatalogEClass.getESuperTypes().add(this.getAspectCatalog());
+		packageReferenceEClass.getESuperTypes().add(this.getAbstractPackage());
+		packageEClass.getESuperTypes().add(this.getAbstractPackage());
+		packageEClass.getESuperTypes().add(this.getAspectCatalog());
 		classifierEClass.getESuperTypes().add(this.getModelElement());
 		classEClass.getESuperTypes().add(this.getClassifier());
 		dataTypeEClass.getESuperTypes().add(this.getClassifier());
@@ -1377,13 +1551,27 @@ public class MetaPackageImpl extends EPackageImpl implements MetaPackage {
 		// Initialize classes, features, and operations; add parameters
 		initEClass(modelElementEClass, ModelElement.class, "ModelElement", IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getModelElement_Annotations(), this.getAnnotation(), null, "annotations", null, 0, -1, ModelElement.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		getModelElement_Annotations().getEKeys().add(this.getAnnotation_Source());
 
 		initEClass(annotationEClass, Annotation.class, "Annotation", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEAttribute(getAnnotation_Source(), theEcorePackage.getEString(), "source", null, 0, 1, Annotation.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEReference(getAnnotation_Details(), theBasePackage.getStringToStringMapEntry(), null, "details", null, 0, -1, Annotation.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
+		initEClass(aspectCatalogEClass, AspectCatalog.class, "AspectCatalog", IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+		initEReference(getAspectCatalog_ElementLifecycles(), theLifecyclePackage.getLifecycle(), null, "elementLifecycles", null, 0, -1, AspectCatalog.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getAspectCatalog_Actors(), theRolePackage.getAbstractActor(), null, "actors", null, 0, -1, AspectCatalog.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getAspectCatalog_KindCatalogs(), theKindPackage.getKindCatalog(), null, "kindCatalogs", null, 0, -1, AspectCatalog.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+
+		initEClass(abstractPackageEClass, AbstractPackage.class, "AbstractPackage", IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+		initEReference(getAbstractPackage_PackageCatalog(), this.getPackageCatalog(), this.getPackageCatalog_Packages(), "packageCatalog", null, 0, 1, AbstractPackage.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+
+		initEClass(packageCatalogEClass, PackageCatalog.class, "PackageCatalog", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+		initEReference(getPackageCatalog_Packages(), this.getAbstractPackage(), this.getAbstractPackage_PackageCatalog(), "packages", null, 0, -1, PackageCatalog.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+
+		initEClass(packageReferenceEClass, PackageReference.class, "PackageReference", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+		initEReference(getPackageReference_Target(), this.getAbstractPackage(), null, "target", null, 0, 1, PackageReference.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+
 		initEClass(packageEClass, org.nasdanika.sdk.runtime.models.meta.Package.class, "Package", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-		initEAttribute(getPackage_Namespace(), theEcorePackage.getEString(), "namespace", null, 0, 1, org.nasdanika.sdk.runtime.models.meta.Package.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEAttribute(getPackage_Prefix(), theEcorePackage.getEString(), "prefix", null, 0, 1, org.nasdanika.sdk.runtime.models.meta.Package.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEAttribute(getPackage_Version(), theEcorePackage.getEString(), "version", null, 0, 1, org.nasdanika.sdk.runtime.models.meta.Package.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEReference(getPackage_Classifiers(), this.getClassifier(), null, "classifiers", null, 0, -1, org.nasdanika.sdk.runtime.models.meta.Package.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
@@ -1445,7 +1633,7 @@ public class MetaPackageImpl extends EPackageImpl implements MetaPackage {
 
 		initEClass(classifierReferenceEClass, ClassifierReference.class, "ClassifierReference", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getClassifierReference_Target(), this.getClassifier(), null, "target", null, 0, 1, ClassifierReference.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEAttribute(getClassifierReference_Namespace(), theEcorePackage.getEString(), "namespace", null, 0, 1, ClassifierReference.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEAttribute(getClassifierReference_PackageId(), theEcorePackage.getEString(), "packageId", null, 0, 1, ClassifierReference.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEAttribute(getClassifierReference_ClassifierName(), theEcorePackage.getEString(), "classifierName", null, 0, 1, ClassifierReference.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEReference(getClassifierReference_TypeArguments(), this.getTypeReference(), null, "typeArguments", null, 0, -1, ClassifierReference.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
@@ -1473,6 +1661,7 @@ public class MetaPackageImpl extends EPackageImpl implements MetaPackage {
 		initEClass(objectEClass, org.nasdanika.sdk.runtime.models.meta.Object.class, "Object", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getObject_Type(), this.getClass_(), null, "type", null, 0, 1, org.nasdanika.sdk.runtime.models.meta.Object.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEReference(getObject_Annotations(), this.getAnnotation(), null, "annotations", null, 0, -1, org.nasdanika.sdk.runtime.models.meta.Object.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		getObject_Annotations().getEKeys().add(this.getAnnotation_Source());
 
 		initEOperation(getObject__GetIdentities(), theEcorePackage.getEJavaObject(), "getIdentities", 0, -1, !IS_UNIQUE, IS_ORDERED);
 
@@ -1589,13 +1778,13 @@ public class MetaPackageImpl extends EPackageImpl implements MetaPackage {
 		  (modelElementEClass,
 		   source,
 		   new String[] {
-			   "documentation", "Base of everything. Inherits name, documentation-as-structure and nested\nmarkers from nxcore - markers are what let a Class say which XSD element or\nwhich JDBC table it was loaded from, which is the whole provenance story."
+			   "documentation", "Base of everything. Inherits name, documentation-as-structure and nested\nmarkers from nxcore - markers are what let a Class say which XSD element or\nwhich JDBC table it was loaded from, which is the whole provenance story.\n\nThe aspects of the core model say the rest of what there is to say about a\ndefinition: who answers for it (roles), where and when it holds (occupancies),\nwhether it is a draft, approved or deprecated and who signed it off (stages),\nwhat it is classified as, such as an entity or a value object (kinds), what it\nis related to, such as a synonym in another vocabulary (relationships), and\nwhat there is to do on it (work).\n\nThey are about the definition and not about its instances. A projection of a\nClass emits its features, and not its owners, so what is generated from a\npackage does not depend on them. What they refer to - lifecycles, actors,\ndimensions and kinds - can be kept in the package, or in a catalog of packages."
 		   });
 		addAnnotation
 		  (getModelElement_Annotations(),
 		   source,
 		   new String[] {
-			   "documentation", "Everything a source language expressed that this model does not. Loaders\nput what they cannot map here rather than dropping it silently, so a\nround trip back to the source stays possible even though this model is a\nprojection."
+			   "documentation", "Everything a source language expressed that this model does not. Loaders\nput what they cannot map here rather than dropping it silently, so a\nround trip back to the source stays possible even though this model is a\nprojection.\n\nKeyed by source, so one annotation for each: a source that has more to say\nadds details. The facets that the text syntax keeps here are the exception:\ntwo of one type have one source, and a URI into them leads to the first."
 		   });
 		addAnnotation
 		  (annotationEClass,
@@ -1610,16 +1799,58 @@ public class MetaPackageImpl extends EPackageImpl implements MetaPackage {
 			   "documentation", " URI identifying the owner, e.g. urn:org.nasdanika or the source schema."
 		   });
 		addAnnotation
+		  (aspectCatalogEClass,
+		   source,
+		   new String[] {
+			   "documentation", "What the aspects of elements refer to, kept in one place: a package has its\nown, and packages in a catalog can share those of the catalog. The dimensions\nare those that the occupancies of elements are in, such as jurisdictions."
+		   });
+		addAnnotation
+		  (getAspectCatalog_ElementLifecycles(),
+		   source,
+		   new String[] {
+			   "documentation", "The lifecycles of elements, such as from a draft to approved to deprecated.\nThose that the package or the catalog itself goes through are lifecycles."
+		   });
+		addAnnotation
+		  (getAspectCatalog_Actors(),
+		   source,
+		   new String[] {
+			   "documentation", " Who can be in a role: people, teams, and domains of them."
+		   });
+		addAnnotation
+		  (getAspectCatalog_KindCatalogs(),
+		   source,
+		   new String[] {
+			   "documentation", " What elements are classified as. The kinds of the package or the catalog itself are kinds."
+		   });
+		addAnnotation
+		  (abstractPackageEClass,
+		   source,
+		   new String[] {
+			   "documentation", "What a catalog of packages holds: a package, a catalog, or a reference to\neither.\n\nThe id of a package is its identity: a URI by convention, such as\nhttps://example.org/vocabulary/bank, which is what other packages import and\nwhat a reference to one of its classifiers resolves against. It is a name and\nnot an address, and nothing is fetched from it."
+		   });
+		addAnnotation
+		  (getAbstractPackage_PackageCatalog(),
+		   source,
+		   new String[] {
+			   "documentation", " The catalog that holds this. A package in a file of its own names it there."
+		   });
+		addAnnotation
+		  (packageCatalogEClass,
+		   source,
+		   new String[] {
+			   "documentation", "Packages kept together: those of an enterprise, of a domain, or of one file.\nCatalogs nest.\n\nA catalog is a place and not a namespace. It is not a part of the identity of\nits packages, so a package that moves to another catalog is the same package,\nand references to it hold."
+		   });
+		addAnnotation
+		  (packageReferenceEClass,
+		   source,
+		   new String[] {
+			   "documentation", "A package or a catalog that is defined somewhere else: the vocabulary of\nanother team in the catalog of a program."
+		   });
+		addAnnotation
 		  (packageEClass,
 		   source,
 		   new String[] {
-			   "documentation", "A namespace of classifiers, and the unit of publication - one Package becomes\none npm package and one Maven artifact.\n\nThere are no subpackages, by design: nesting exists in Ecore and XSD but adds\na dimension that neither TypeScript modules nor npm packages need. A loader\nflattens, recording the original path in an Annotation."
-		   });
-		addAnnotation
-		  (getPackage_Namespace(),
-		   source,
-		   new String[] {
-			   "documentation", " Namespace URI - the identity of this package, and what a reference resolves against."
+			   "documentation", "Classifiers that belong together, and the unit of publication - one Package\nbecomes one npm package and one Maven artifact. Its id is its identity.\n\nThere are no subpackages, by design: nesting exists in Ecore and XSD but adds\na dimension that neither TypeScript modules nor npm packages need. A loader\nflattens, recording the original path in an Annotation. Packages are organized\nwith catalogs."
 		   });
 		addAnnotation
 		  (getPackage_Prefix(),
@@ -1650,6 +1881,12 @@ public class MetaPackageImpl extends EPackageImpl implements MetaPackage {
 		   source,
 		   new String[] {
 			   "documentation", "Supertypes as TypeReferences rather than plain references, because a\nsupertype may be parameterized: Repository<Account, string>."
+		   });
+		addAnnotation
+		  (getClass_Operations(),
+		   source,
+		   new String[] {
+			   "documentation", " By position and not by name, because operations can be overloaded."
 		   });
 		addAnnotation
 		  (dataTypeEClass,
@@ -1775,7 +2012,13 @@ public class MetaPackageImpl extends EPackageImpl implements MetaPackage {
 		  (classifierReferenceEClass,
 		   source,
 		   new String[] {
-			   "documentation", "Reference to a Classifier. `target` is set within a model; `namespace` plus\n`classifierName` name one in a package this model does not contain, which is\nwhat lets a package be loaded and projected on its own."
+			   "documentation", "Reference to a Classifier. `target` is set within a model; `packageId` plus\n`classifierName` name one in a package this model does not contain, which is\nwhat lets a package be loaded and projected on its own."
+		   });
+		addAnnotation
+		  (getClassifierReference_PackageId(),
+		   source,
+		   new String[] {
+			   "documentation", " The id of the package. The id of the reference is its own."
 		   });
 		addAnnotation
 		  (getTypeParameterReference_ParameterName(),
