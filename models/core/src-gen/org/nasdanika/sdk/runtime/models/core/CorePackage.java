@@ -11,6 +11,8 @@ import org.nasdanika.sdk.runtime.models.core.document.DocumentPackage;
 
 import org.nasdanika.sdk.runtime.models.core.enterprise.EnterprisePackage;
 
+import org.nasdanika.sdk.runtime.models.core.work.WorkPackage;
+
 /**
  * <!-- begin-user-doc -->
  * The <b>Package</b> for the model.
@@ -27,7 +29,7 @@ import org.nasdanika.sdk.runtime.models.core.enterprise.EnterprisePackage;
  * The outer model: classes that need several of the other models, and the ones to create.
  * 
  * The models below are aspects, and a class takes the ones it needs by extending them. That works
- * for a class of one's own. A text, a folder of texts, a document, a section and a stakeholder are
+ * for a class of one's own. A text, a folder of texts, a document, a section, a stakeholder and work are
  * created and not extended, by readers of formats, by generators and by programs, so somebody has
  * to say once and for all of them which aspects they have. This model says it.
  * 
@@ -1198,6 +1200,394 @@ public interface CorePackage extends EPackage {
 	 */
 	int STAKEHOLDER_OPERATION_COUNT = EnterprisePackage.STAKEHOLDER_OPERATION_COUNT + 0;
 
+	/**
+	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.impl.WorkImpl <em>Work</em>}' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see org.nasdanika.sdk.runtime.models.core.impl.WorkImpl
+	 * @see org.nasdanika.sdk.runtime.models.core.impl.CorePackageImpl#getWork()
+	 * @generated
+	 */
+	int WORK = 5;
+
+	/**
+	 * The feature id for the '<em><b>Id</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK__ID = WorkPackage.WORK__ID;
+
+	/**
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK__DOCUMENTATION = WorkPackage.WORK__DOCUMENTATION;
+
+	/**
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK__DOCUMENTS = WorkPackage.WORK__DOCUMENTS;
+
+	/**
+	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK__MARKERS = WorkPackage.WORK__MARKERS;
+
+	/**
+	 * The feature id for the '<em><b>Icon</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK__ICON = WorkPackage.WORK__ICON;
+
+	/**
+	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK__URIS = WorkPackage.WORK__URIS;
+
+	/**
+	 * The feature id for the '<em><b>Name</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK__NAME = WorkPackage.WORK__NAME;
+
+	/**
+	 * The feature id for the '<em><b>Subject</b></em>' container reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK__SUBJECT = WorkPackage.WORK__SUBJECT;
+
+	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK__WORK = WorkPackage.WORK__WORK;
+
+	/**
+	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK__KINDS = WorkPackage.WORK__KINDS;
+
+	/**
+	 * The feature id for the '<em><b>Access Control</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK__ACCESS_CONTROL = WorkPackage.WORK__ACCESS_CONTROL;
+
+	/**
+	 * The feature id for the '<em><b>Encrypted Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK__ENCRYPTED_FEATURES = WorkPackage.WORK__ENCRYPTED_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Variant Features</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK__VARIANT_FEATURES = WorkPackage.WORK__VARIANT_FEATURES;
+
+	/**
+	 * The feature id for the '<em><b>Signatures</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK__SIGNATURES = WorkPackage.WORK__SIGNATURES;
+
+	/**
+	 * The feature id for the '<em><b>Lifecycles</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK__LIFECYCLES = WorkPackage.WORK__LIFECYCLES;
+
+	/**
+	 * The feature id for the '<em><b>Sojourns</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK__SOJOURNS = WorkPackage.WORK__SOJOURNS;
+
+	/**
+	 * The feature id for the '<em><b>Current</b></em>' reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK__CURRENT = WorkPackage.WORK__CURRENT;
+
+	/**
+	 * The feature id for the '<em><b>Occupancies</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK__OCCUPANCIES = WorkPackage.WORK__OCCUPANCIES;
+
+	/**
+	 * The feature id for the '<em><b>Roles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK__ROLES = WorkPackage.WORK__ROLES;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK__RELATIONSHIPS = WorkPackage.WORK__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Priority</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK__PRIORITY = WorkPackage.WORK__PRIORITY;
+
+	/**
+	 * The feature id for the '<em><b>Deadline</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK__DEADLINE = WorkPackage.WORK__DEADLINE;
+
+	/**
+	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK__DIMENSIONS = WorkPackage.WORK_FEATURE_COUNT + 0;
+
+	/**
+	 * The feature id for the '<em><b>Commodities</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK__COMMODITIES = WorkPackage.WORK_FEATURE_COUNT + 1;
+
+	/**
+	 * The feature id for the '<em><b>Accounts</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK__ACCOUNTS = WorkPackage.WORK_FEATURE_COUNT + 2;
+
+	/**
+	 * The feature id for the '<em><b>Sources</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK__SOURCES = WorkPackage.WORK_FEATURE_COUNT + 3;
+
+	/**
+	 * The feature id for the '<em><b>Currency</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK__CURRENCY = WorkPackage.WORK_FEATURE_COUNT + 4;
+
+	/**
+	 * The feature id for the '<em><b>Entry Lifecycles</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK__ENTRY_LIFECYCLES = WorkPackage.WORK_FEATURE_COUNT + 5;
+
+	/**
+	 * The feature id for the '<em><b>Actors</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK__ACTORS = WorkPackage.WORK_FEATURE_COUNT + 6;
+
+	/**
+	 * The number of structural features of the '<em>Work</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK_FEATURE_COUNT = WorkPackage.WORK_FEATURE_COUNT + 7;
+
+	/**
+	 * The operation id for the '<em>Collect</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK___COLLECT__OBJECT_EREFERENCE_ELIST = WorkPackage.WORK___COLLECT__OBJECT_EREFERENCE_ELIST;
+
+	/**
+	 * The operation id for the '<em>Get Referrers</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK___GET_REFERRERS__EREFERENCE = WorkPackage.WORK___GET_REFERRERS__EREFERENCE;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK___GET_DOCUMENTATION_TEXT = WorkPackage.WORK___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK___SET_DOCUMENTATION__STRING = WorkPackage.WORK___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK___GET_ALL_WORK = WorkPackage.WORK___GET_ALL_WORK;
+
+	/**
+	 * The operation id for the '<em>Is Within Deadline</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK___IS_WITHIN_DEADLINE = WorkPackage.WORK___IS_WITHIN_DEADLINE;
+
+	/**
+	 * The operation id for the '<em>Get Stage</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK___GET_STAGE = WorkPackage.WORK___GET_STAGE;
+
+	/**
+	 * The operation id for the '<em>Get Start</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK___GET_START = WorkPackage.WORK___GET_START;
+
+	/**
+	 * The operation id for the '<em>Get End</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK___GET_END = WorkPackage.WORK___GET_END;
+
+	/**
+	 * The operation id for the '<em>Get Dependencies</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK___GET_DEPENDENCIES = WorkPackage.WORK___GET_DEPENDENCIES;
+
+	/**
+	 * The operation id for the '<em>Balance</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK___BALANCE__STRING_COMMODITY_LOCALDATE = WorkPackage.WORK_OPERATION_COUNT + 0;
+
+	/**
+	 * The number of operations of the '<em>Work</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK_OPERATION_COUNT = WorkPackage.WORK_OPERATION_COUNT + 1;
+
 
 	/**
 	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.core.TextDocument <em>Text Document</em>}'.
@@ -1248,6 +1638,16 @@ public interface CorePackage extends EPackage {
 	 * @generated
 	 */
 	EClass getStakeholder();
+
+	/**
+	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.core.Work <em>Work</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for class '<em>Work</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.core.Work
+	 * @generated
+	 */
+	EClass getWork();
 
 	/**
 	 * Returns the factory that creates the instances of the model.
@@ -1321,6 +1721,16 @@ public interface CorePackage extends EPackage {
 		 * @generated
 		 */
 		EClass STAKEHOLDER = eINSTANCE.getStakeholder();
+
+		/**
+		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.core.impl.WorkImpl <em>Work</em>}' class.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @see org.nasdanika.sdk.runtime.models.core.impl.WorkImpl
+		 * @see org.nasdanika.sdk.runtime.models.core.impl.CorePackageImpl#getWork()
+		 * @generated
+		 */
+		EClass WORK = eINSTANCE.getWork();
 
 	}
 

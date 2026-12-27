@@ -14,6 +14,7 @@ import org.nasdanika.sdk.runtime.models.core.util.OccupancyEPackageProvider;
 import org.nasdanika.sdk.runtime.models.core.util.RelatedEPackageProvider;
 import org.nasdanika.sdk.runtime.models.core.util.RoleEPackageProvider;
 import org.nasdanika.sdk.runtime.models.core.util.SealEPackageProvider;
+import org.nasdanika.sdk.runtime.models.core.util.WorkEPackageProvider;
 
 module org.nasdanika.sdk.runtime.models.core {
 	
@@ -77,6 +78,10 @@ module org.nasdanika.sdk.runtime.models.core {
 	exports org.nasdanika.sdk.runtime.models.core.accounting.impl;
 	exports org.nasdanika.sdk.runtime.models.core.accounting.util;
 	
+	exports org.nasdanika.sdk.runtime.models.core.work;
+	exports org.nasdanika.sdk.runtime.models.core.work.impl;
+	exports org.nasdanika.sdk.runtime.models.core.work.util;
+	
 	requires transitive org.eclipse.emf.common;
 	requires transitive org.eclipse.emf.ecore;
 	requires java.scripting;
@@ -96,6 +101,7 @@ module org.nasdanika.sdk.runtime.models.core {
 		RoleEPackageProvider, 
 		SealEPackageProvider, 
 		AccountingEPackageProvider, 
+		WorkEPackageProvider, 
 		KindEPackageProvider;
 	
 }

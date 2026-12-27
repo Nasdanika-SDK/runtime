@@ -17,6 +17,12 @@ Definitions published together, in a file that others refer to.
 Change::
 Something that is to be different in the objects that a selector finds: a plan until it is applied (<<changes>>).
 
+Deadline::
+The last day that work may end on, whatever its plan is (<<work>>).
+
+Dependency::
+A relationship that says when work can happen: after other work ends, or while it is under way (<<work>>).
+
 Dimension::
 An axis that a region is measured along: calendar time, a jurisdiction, a version (<<occupancy>>).
 
@@ -70,3 +76,9 @@ What was made from a viewpoint for some elements, such as a document (<<views>>)
 
 Viewpoint::
 A way of looking that answers concerns of stakeholders.
+
+Work::
+Something to do on an element. It is made of other work, and is a project, a phase or a task by its kind (<<work>>).
+
+Workable::
+An element that there can be work on (<<work>>).

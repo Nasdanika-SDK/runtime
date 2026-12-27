@@ -38,6 +38,8 @@ import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
 
 import org.nasdanika.sdk.runtime.models.core.seal.SealedElement;
 
+import org.nasdanika.sdk.runtime.models.core.work.Workable;
+
 import org.nasdanika.sdk.runtime.models.diagram.Connectable;
 import org.nasdanika.sdk.runtime.models.diagram.Connection;
 import org.nasdanika.sdk.runtime.models.diagram.Diagram;
@@ -237,6 +239,10 @@ public class PresentationAdapterFactory extends AdapterFactoryImpl {
 			@Override
 			public Adapter caseSourceCatalog(SourceCatalog object) {
 				return createSourceCatalogAdapter();
+			}
+			@Override
+			public Adapter caseWorkable(Workable object) {
+				return createWorkableAdapter();
 			}
 			@Override
 			public Adapter caseLedger(Ledger object) {
@@ -755,6 +761,20 @@ public class PresentationAdapterFactory extends AdapterFactoryImpl {
 	 * @generated
 	 */
 	public Adapter createSourceCatalogAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.work.Workable <em>Workable</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.work.Workable
+	 * @generated
+	 */
+	public Adapter createWorkableAdapter() {
 		return null;
 	}
 

@@ -78,6 +78,11 @@ import org.nasdanika.sdk.runtime.models.core.seal.SealedElement;
 import org.nasdanika.sdk.runtime.models.core.seal.Signature;
 import org.nasdanika.sdk.runtime.models.core.seal.VariantFeature;
 
+import org.nasdanika.sdk.runtime.models.core.work.AbstractWork;
+import org.nasdanika.sdk.runtime.models.core.work.Work;
+import org.nasdanika.sdk.runtime.models.core.work.WorkPackage;
+import org.nasdanika.sdk.runtime.models.core.work.Workable;
+
 import org.nasdanika.sdk.runtime.models.diagram.DiagramElement;
 import org.nasdanika.sdk.runtime.models.diagram.DiagramPackage;
 
@@ -105,6 +110,7 @@ import org.nasdanika.sdk.runtime.models.diagram.DiagramPackage;
  *   <li>{@link org.nasdanika.sdk.runtime.models.diagram.impl.DiagramElementImpl#getCommodities <em>Commodities</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.diagram.impl.DiagramElementImpl#getAccounts <em>Accounts</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.diagram.impl.DiagramElementImpl#getSources <em>Sources</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.diagram.impl.DiagramElementImpl#getWork <em>Work</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.diagram.impl.DiagramElementImpl#getCurrency <em>Currency</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.diagram.impl.DiagramElementImpl#getEntryLifecycles <em>Entry Lifecycles</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.diagram.impl.DiagramElementImpl#getActors <em>Actors</em>}</li>
@@ -311,6 +317,16 @@ public abstract class DiagramElementImpl extends NamedElementImpl implements Dia
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
+	@SuppressWarnings("unchecked")
+	public EList<AbstractWork> getWork() {
+		return (EList<AbstractWork>)eDynamicGet(DiagramPackage.DIAGRAM_ELEMENT__WORK, WorkPackage.Literals.WORKABLE__WORK, true, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
 	public Commodity getCurrency() {
 		return (Commodity)eDynamicGet(DiagramPackage.DIAGRAM_ELEMENT__CURRENCY, AccountingPackage.Literals.LEDGER__CURRENCY, true, true);
 	}
@@ -387,6 +403,15 @@ public abstract class DiagramElementImpl extends NamedElementImpl implements Dia
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
+	public EList<Work> getAllWork() {
+		return org.nasdanika.sdk.runtime.models.core.util.WorkSupport.getAllWork(this);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
 	@SuppressWarnings("unchecked")
 	@Override
 	public NotificationChain eInverseAdd(InternalEObject otherEnd, int featureID, NotificationChain msgs) {
@@ -401,6 +426,8 @@ public abstract class DiagramElementImpl extends NamedElementImpl implements Dia
 				return ((InternalEList<InternalEObject>)(InternalEList<?>)getAccounts()).basicAdd(otherEnd, msgs);
 			case DiagramPackage.DIAGRAM_ELEMENT__SOURCES:
 				return ((InternalEList<InternalEObject>)(InternalEList<?>)getSources()).basicAdd(otherEnd, msgs);
+			case DiagramPackage.DIAGRAM_ELEMENT__WORK:
+				return ((InternalEList<InternalEObject>)(InternalEList<?>)getWork()).basicAdd(otherEnd, msgs);
 		}
 		return super.eInverseAdd(otherEnd, featureID, msgs);
 	}
@@ -441,6 +468,8 @@ public abstract class DiagramElementImpl extends NamedElementImpl implements Dia
 				return ((InternalEList<?>)getAccounts()).basicRemove(otherEnd, msgs);
 			case DiagramPackage.DIAGRAM_ELEMENT__SOURCES:
 				return ((InternalEList<?>)getSources()).basicRemove(otherEnd, msgs);
+			case DiagramPackage.DIAGRAM_ELEMENT__WORK:
+				return ((InternalEList<?>)getWork()).basicRemove(otherEnd, msgs);
 			case DiagramPackage.DIAGRAM_ELEMENT__ENTRY_LIFECYCLES:
 				return ((InternalEList<?>)getEntryLifecycles()).basicRemove(otherEnd, msgs);
 			case DiagramPackage.DIAGRAM_ELEMENT__ACTORS:
@@ -492,6 +521,8 @@ public abstract class DiagramElementImpl extends NamedElementImpl implements Dia
 				return getAccounts();
 			case DiagramPackage.DIAGRAM_ELEMENT__SOURCES:
 				return getSources();
+			case DiagramPackage.DIAGRAM_ELEMENT__WORK:
+				return getWork();
 			case DiagramPackage.DIAGRAM_ELEMENT__CURRENCY:
 				if (resolve) return getCurrency();
 				return basicGetCurrency();
@@ -575,6 +606,10 @@ public abstract class DiagramElementImpl extends NamedElementImpl implements Dia
 				getSources().clear();
 				getSources().addAll((Collection<? extends AbstractSource>)newValue);
 				return;
+			case DiagramPackage.DIAGRAM_ELEMENT__WORK:
+				getWork().clear();
+				getWork().addAll((Collection<? extends AbstractWork>)newValue);
+				return;
 			case DiagramPackage.DIAGRAM_ELEMENT__CURRENCY:
 				setCurrency((Commodity)newValue);
 				return;
@@ -651,6 +686,9 @@ public abstract class DiagramElementImpl extends NamedElementImpl implements Dia
 			case DiagramPackage.DIAGRAM_ELEMENT__SOURCES:
 				getSources().clear();
 				return;
+			case DiagramPackage.DIAGRAM_ELEMENT__WORK:
+				getWork().clear();
+				return;
 			case DiagramPackage.DIAGRAM_ELEMENT__CURRENCY:
 				setCurrency((Commodity)null);
 				return;
@@ -710,6 +748,8 @@ public abstract class DiagramElementImpl extends NamedElementImpl implements Dia
 				return !getAccounts().isEmpty();
 			case DiagramPackage.DIAGRAM_ELEMENT__SOURCES:
 				return !getSources().isEmpty();
+			case DiagramPackage.DIAGRAM_ELEMENT__WORK:
+				return !getWork().isEmpty();
 			case DiagramPackage.DIAGRAM_ELEMENT__CURRENCY:
 				return basicGetCurrency() != null;
 			case DiagramPackage.DIAGRAM_ELEMENT__ENTRY_LIFECYCLES:
@@ -807,6 +847,12 @@ public abstract class DiagramElementImpl extends NamedElementImpl implements Dia
 				default: return -1;
 			}
 		}
+		if (baseClass == Workable.class) {
+			switch (derivedFeatureID) {
+				case DiagramPackage.DIAGRAM_ELEMENT__WORK: return WorkPackage.WORKABLE__WORK;
+				default: return -1;
+			}
+		}
 		if (baseClass == Ledger.class) {
 			switch (derivedFeatureID) {
 				case DiagramPackage.DIAGRAM_ELEMENT__CURRENCY: return AccountingPackage.LEDGER__CURRENCY;
@@ -901,6 +947,12 @@ public abstract class DiagramElementImpl extends NamedElementImpl implements Dia
 				default: return -1;
 			}
 		}
+		if (baseClass == Workable.class) {
+			switch (baseFeatureID) {
+				case WorkPackage.WORKABLE__WORK: return DiagramPackage.DIAGRAM_ELEMENT__WORK;
+				default: return -1;
+			}
+		}
 		if (baseClass == Ledger.class) {
 			switch (baseFeatureID) {
 				case AccountingPackage.LEDGER__CURRENCY: return DiagramPackage.DIAGRAM_ELEMENT__CURRENCY;
@@ -979,6 +1031,12 @@ public abstract class DiagramElementImpl extends NamedElementImpl implements Dia
 				default: return -1;
 			}
 		}
+		if (baseClass == Workable.class) {
+			switch (baseOperationID) {
+				case WorkPackage.WORKABLE___GET_ALL_WORK: return DiagramPackage.DIAGRAM_ELEMENT___GET_ALL_WORK;
+				default: return -1;
+			}
+		}
 		if (baseClass == Ledger.class) {
 			switch (baseOperationID) {
 				case AccountingPackage.LEDGER___BALANCE__STRING_COMMODITY_LOCALDATE: return DiagramPackage.DIAGRAM_ELEMENT___BALANCE__STRING_COMMODITY_LOCALDATE;
@@ -998,6 +1056,8 @@ public abstract class DiagramElementImpl extends NamedElementImpl implements Dia
 		switch (operationID) {
 			case DiagramPackage.DIAGRAM_ELEMENT___BALANCE__STRING_COMMODITY_LOCALDATE:
 				return balance((String)arguments.get(0), (Commodity)arguments.get(1), (LocalDate)arguments.get(2));
+			case DiagramPackage.DIAGRAM_ELEMENT___GET_ALL_WORK:
+				return getAllWork();
 		}
 		return super.eInvoke(operationID, arguments);
 	}

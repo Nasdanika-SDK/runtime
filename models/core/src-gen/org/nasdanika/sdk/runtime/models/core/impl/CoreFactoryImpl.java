@@ -61,6 +61,7 @@ public class CoreFactoryImpl extends EFactoryImpl implements CoreFactory {
 			case CorePackage.DOCUMENT: return createDocument();
 			case CorePackage.SECTION: return createSection();
 			case CorePackage.STAKEHOLDER: return createStakeholder();
+			case CorePackage.WORK: return createWork();
 			default:
 				throw new IllegalArgumentException("The class '" + eClass.getName() + "' is not a valid classifier");
 		}
@@ -114,6 +115,16 @@ public class CoreFactoryImpl extends EFactoryImpl implements CoreFactory {
 	public Stakeholder createStakeholder() {
 		StakeholderImpl stakeholder = new StakeholderImpl();
 		return stakeholder;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public Work createWork() {
+		WorkImpl work = new WorkImpl();
+		return work;
 	}
 
 	/**

@@ -1,0 +1,216 @@
+// Defaults for previewing this file on its own; index.adoc and the Maven build set these
+ifndef::booktests[:booktests: ../../../test/java/org/nasdanika/sdk/runtime/models/core/book]
+ifndef::imagesdir[:imagesdir: ../../../../target/figures]
+
+[#work]
+== Work: what there is to do
+
+A tracker knows what there is to do, and not what it is about.
+The thing it is about is a link in a description, or a name that somebody typed, and the thing itself knows nothing of the work.
+So "what is open on this system?" is answered by a search, and by luck.
+
+In the work model, work is contained in what it is on, which is *workable*.
+What is there to do on this element, and what is this work about, are then two directions of one reference.
+
+It is the smaller of the two models of this part, because most of what a tracker does is in the nano-models:
+
+[cols="1,2,2",options="header"]
+|===
+| In a tracker | Here | From
+
+| Type: epic, story, task
+| A kind, from a catalog of your own
+| <<kinds>>
+
+| Status and workflow
+| A stage of a lifecycle, with the history
+| <<stages>>
+
+| Start and end date
+| An occupancy on the calendar
+| <<occupancy>>
+
+| Due date
+| A deadline, apart from the plan
+| <<work-deadline>>
+
+| Assignee, reviewer, watchers
+| Roles
+| <<roles>>
+
+| Links
+| Relationships
+| <<relationships>>
+
+| Estimate and time spent
+| Entries in accounts
+| <<accounting>>
+|===
+
+What is left is containment, a priority, a deadline, and what a dependency says about a plan.
+
+.The work model
+image::work.svg["Workable contains abstract work, which refers to it as its subject. Work and WorkReference extend AbstractWork. Work is workable too, extends kind.Kinded, lifecycle.Staged, occupancy.Situated, role.Undergoer and related.Related, and has a priority and a deadline. WorkReference refers to work. Dependency extends related.Relationship and has a constraint and a lag.",pdfwidth=90%]
+
+=== Work is made of work
+
+Work is workable itself, so a project is work that contains work.
+How deep it goes, and what the levels are called, is up to you.
+
+.A breakdown (`WorkTests.java`)
+[source,java]
+----
+include::{booktests}/WorkTests.java[tag=breakdown,indent=0]
+----
+<1> The work in the project at any depth, each before its parts.
+<2> What the work is on. For a part of other work, it is that work.
+
+.A work item (`WorkTests.java`)
+[source,java]
+----
+include::{booktests}/WorkTests.java[tag=work,indent=0]
+----
+<1> `Work` of the work package is abstract. The one to create is in the core model (<<together>>), and it is a ledger too, for what it takes.
+<2> A phase, a work package, an epic: kinds are data, so the breakdown of a method and that of a team can be in one model.
+<3> Any workable element will do. An account is one, and so is an element of a diagram.
+
+=== A plan, and the plan before it
+
+.Two plans (`WorkTests.java`)
+[source,java]
+----
+include::{booktests}/WorkTests.java[tag=plan,indent=0]
+----
+<1> An occupancy with an extent on the calendar. Both days are included.
+<2> The project has no plan of its own, so its days are those of its parts.
+<3> A plan that changes is a new occupancy that supersedes the old one, and the old one stays. The first of them is the baseline.
+
+The plan says when work is to happen, and the stages say when it did.
+A stay in _in progress_ starts on the day the work started, so planned and actual dates are not four attributes that somebody has to keep in step.
+
+A plan can be relative to the work above it, and is then a template:
+
+.A plan that moves (`WorkTests.java`)
+[source,java]
+----
+include::{booktests}/WorkTests.java[tag=template,indent=0]
+----
+<1> ISO-8601 periods, from the start of the nearest work above that has a start of its own. The first day is `P0D`.
+<2> Moving the project moved its parts.
+
+[#work-deadline]
+=== A deadline is not a plan
+
+A plan says when the work is to end, and a deadline says when it has to.
+The first is changed by those who do the work, and the second comes from somebody else: a contract, a regulation, a promise.
+
+.A plan that misses a deadline (`WorkTests.java`)
+[source,java]
+----
+include::{booktests}/WorkTests.java[tag=deadline,indent=0]
+----
+<1> The last day the work may end on. It is a date, and does not move when the plan or the project does.
+<2> The new plan is five days too long. With one date for both, moving the end would have moved the deadline, and nobody would know.
+<3> All the late work in the project. Work is late if it, or any of its parts, is planned to end after the deadline of the work.
+
+=== What has to happen first
+
+.A dependency (`WorkTests.java`)
+[source,java]
+----
+include::{booktests}/WorkTests.java[tag=dependency,indent=0]
+----
+<1> The usual constraint, finish to start: the portal starts after the interfaces are done.
+<2> By the second plan they are done on the 20th of November, and the portal starts on the 16th.
+<3> A way out: start when the interfaces are two weeks under way.
+
+The four constraints are those of every scheduling tool: finish to start, start to start, finish to finish and start to finish.
+The model checks a plan and does not make one.
+Moving work until everything fits is scheduling, and is left to whoever knows what can move.
+
+A dependency is a relationship (<<relationships>>).
+One that says nothing about dates is a plain relationship, and it can lead to any element:
+
+.What work affects without being on it (`WorkTests.java`)
+[source,java]
+----
+include::{booktests}/WorkTests.java[tag=affects,indent=0]
+----
+<1> Any model element, in any model. It does not have to be workable.
+
+=== Who does what
+
+A RACI matrix has the work down, the actors across, and letters in the cells: responsible, accountable, consulted, informed.
+The letters are names of roles, so there is nothing to add to the role model.
+
+.Two people and a work item (`WorkTests.java`)
+[source,java]
+----
+include::{booktests}/WorkTests.java[tag=raci,indent=0]
+----
+<1> The method `role` is the one of <<roles>>.
+
+.A cell of the matrix (`WorkTests.java`)
+[source,java]
+----
+include::{booktests}/WorkTests.java[tag=letters,indent=0]
+----
+<1> Who is in the role on a date. An assignment that ended before it does not count, and remains as the history.
+
+That exactly one actor is accountable is a rule of the method and not of the model.
+It takes one line to check.
+
+=== The same work in two places
+
+A project is cut by who builds, and again by what is released when.
+Work is contained in one place, and a reference puts it in another.
+
+.A release (`WorkTests.java`)
+[source,java]
+----
+include::{booktests}/WorkTests.java[tag=reference,indent=0]
+----
+<1> The work stays in the delivery phase, and is listed in the release.
+<2> A reference is not followed. What the work takes and when it is are counted where the work is, so nothing is counted twice.
+
+=== What a project takes
+
+The work of the core model is a ledger, of the accounting model that is the subject of the next chapter.
+An estimate and the time spent are entries, in two accounts, so that they can be compared.
+
+.An account of a work item (`WorkTests.java`)
+[source,java]
+----
+include::{booktests}/WorkTests.java[tag=book,indent=0]
+----
+<1> Accounts with the same id add up, whichever work item they are in.
+
+.An estimate that rolls up (`WorkTests.java`)
+[source,java]
+----
+include::{booktests}/WorkTests.java[tag=takes,indent=0]
+----
+<1> Dollars next to hours: a subscription, a license, materials.
+<2> The hours of the project are those of its parts.
+<3> Hours at 140 dollars, and the 1200. Tokens of an assistant would be one more commodity with a rate.
+
+=== A project, from the first principles to the handover
+
+The module `tests/work` of the runtime repository generates a made-up project: a portal where the customers of an insurer follow their claims.
+Its architecture follows the phases of the TOGAF ADM as far as a project of that size needs them, from the preliminary phase through the business, data, application and technology architectures to opportunities and solutions, where the work is cut into work packages.
+The work packages go to four delivery teams.
+
+Nasdanika Explorer shows the breakdown as a tree.
+Each work item has a view with its parts, a chart of the plan by week, a RACI matrix, what it needs and what waits for it, and its estimate next to what it took so far.
+Each actor has a view of the work they have a role in.
+
+The handover slipped into January, on purpose, so it misses its deadline, and one work package still starts before it.
+The project says so, and so does the work package.
+
+=== What is not in it
+
+* *Scheduling* [.planned]#PLANNED#. Dates computed from dependencies and effort, and the critical path.
+* *Loaders* [.planned]#PLANNED#. Work read from a spreadsheet, a diagram or a tracker.
+* *A percentage.* How far work is follows from its parts and from what was booked.
+
+The reference of the package is <<work-reference>>.

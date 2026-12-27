@@ -11,11 +11,11 @@ Accounting has a way to keep counts that check themselves, and it is centuries o
 A count that does not add up says where to look.
 
 The accounting model is a model of its own, built on the nano-models as yours would be.
-Where an entry is, on the calendar and on other dimensions, is occupancy (<<occupancy>>), where it is in its life is a stage (<<stages>>), who answers for an account is a role (<<roles>>), whether an account is an asset or an expense is a kind (<<kinds>>), and an amount can be computed by an evaluator (<<elements>>).
+Where an entry is, on the calendar and on other dimensions, is occupancy (<<occupancy>>), where it is in its life is a stage (<<stages>>), who answers for an account is a role (<<roles>>), whether an account is an asset or an expense is a kind (<<kinds>>), what there is to do on a ledger is work (<<work>>), and an amount can be computed by an evaluator (<<elements>>).
 What the model adds is ledgers, accounts, commodities and entries.
 
 .Ledgers and accounts
-image::ledgers.svg["Ledger extends occupancy.DimensionCatalog and role.Undergoer, refers to its currency, a commodity, and contains entry lifecycles and actors. Ledger and Account are account catalogs, which contain abstract accounts. Account extends occupancy.Situated, role.Undergoer and kind.Kinded, refers to the commodities it may hold, and has a normal balance. AccountReference refers to an account.",pdfwidth=90%]
+image::ledgers.svg["Ledger extends occupancy.DimensionCatalog, role.Undergoer and work.Workable, refers to its currency, a commodity, and contains entry lifecycles and actors. Ledger and Account are account catalogs, which contain abstract accounts. Account extends occupancy.Situated, role.Undergoer, kind.Kinded and work.Workable, refers to the commodities it may hold, and has a normal balance. AccountReference refers to an account.",pdfwidth=90%]
 
 === A ledger
 
@@ -70,7 +70,7 @@ A trade is one with legs in two commodities, dollars out and shares in, and it b
 === Entries
 
 .Entries
-image::entries.svg["Dated extends occupancy.Situated and has a date. Entry is dated, extends lifecycle.Staged, and refers to a source, a commodity and a counterparty. Assertion has a balance and a balance evaluator. Transaction has an amount and an amount evaluator, and refers to its correspondents, other transactions. TransactionAssertion is both. EntryContainer contains entries. CompositeAssertion is an assertion and an entry container, and Statement, which has a number, is a composite assertion. CompositeTransaction is a transaction and an entry container.",pdfwidth=100%]
+image::entries.svg["Dated extends occupancy.Situated and has a date. Entry is dated, extends lifecycle.Staged and work.Workable, and refers to a source, a commodity and a counterparty. Assertion has a balance and a balance evaluator. Transaction has an amount and an amount evaluator, and refers to its correspondents, other transactions. TransactionAssertion is both. EntryContainer contains entries. CompositeAssertion is an assertion and an entry container, and Statement, which has a number, is a composite assertion. CompositeTransaction is a transaction and an entry container.",pdfwidth=100%]
 
 An entry is a record in an account.
 A *transaction* moves an amount, and an *assertion* states a balance at the end of a day.
@@ -179,6 +179,23 @@ The numbers are made up, and the shape is the point.
 Retries and latency are commodities of their own, booked in the same way, and a price per million tokens is a conversion to dollars.
 The account hierarchy is the system: an agent, its tools and the models it calls, with balances that roll up.
 
+=== Work on the books
+
+Books are kept, which is work: a period is closed, a transaction is reconciled, a receipt is found.
+A ledger, an account and an entry are workable (<<work>>), so what there is to do is kept with what it is about.
+
+.Closing a month (`WorkTests.java`)
+[source,java]
+----
+include::{booktests}/WorkTests.java[tag=books,indent=0]
+----
+<1> Work on the statement.
+<2> Work on one line of it, which has to be done first.
+<3> The work is a ledger inside this one, so the time it takes rolls up: what it costs to keep the books is in the books.
+<4> The balance of an account is that of its entries. The time spent on them is not money in the bank.
+
+The methods `work` and `book` are those of <<work>>.
+
 === In many files
 
 Containment is resolving in the accounting model, and each contained element has a resolving container reference, so a ledger can be kept in many files (<<nano-models>>).
@@ -226,6 +243,5 @@ The ledger is a folder on your own disk, read by a program that needs a JDK and 
 * *Distributions* [.planned]#PLANNED#. An amount that is a distribution and not a number, computed by running the evaluators many times with random inputs and collecting the results.
 * *Recomputing* [.planned]#PLANNED#. An evaluated amount is computed each time it is read. Recomputing only what changed, as a spreadsheet does, needs to know what each evaluator read.
 * *Occupancy from the container* [.planned]#PLANNED#. A call takes the date of its run, and nothing else. Taking the rest of the occupancy of the container, refined, belongs to the occupancy model (<<looking-ahead>>), and not to accounting.
-* *Work* [.planned]#PLANNED#. Painting a house is work with accounts for materials and labor, and a budget for each.
 
 The reference of the package is <<accounting-reference>>.

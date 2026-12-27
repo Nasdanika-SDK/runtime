@@ -55,6 +55,11 @@ import org.nasdanika.sdk.runtime.models.core.seal.SealedElement;
 import org.nasdanika.sdk.runtime.models.core.seal.Signature;
 import org.nasdanika.sdk.runtime.models.core.seal.VariantFeature;
 
+import org.nasdanika.sdk.runtime.models.core.work.AbstractWork;
+import org.nasdanika.sdk.runtime.models.core.work.Work;
+import org.nasdanika.sdk.runtime.models.core.work.WorkPackage;
+import org.nasdanika.sdk.runtime.models.core.work.Workable;
+
 /**
  * <!-- begin-user-doc -->
  * An implementation of the model object '<em><b>Entry</b></em>'.
@@ -72,6 +77,7 @@ import org.nasdanika.sdk.runtime.models.core.seal.VariantFeature;
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.EntryImpl#getLifecycles <em>Lifecycles</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.EntryImpl#getSojourns <em>Sojourns</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.EntryImpl#getCurrent <em>Current</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.EntryImpl#getWork <em>Work</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.EntryImpl#getContainer <em>Container</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.EntryImpl#getSource <em>Source</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.EntryImpl#getCommodity <em>Commodity</em>}</li>
@@ -225,6 +231,16 @@ public abstract class EntryImpl extends NamedElementImpl implements Entry {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
+	@SuppressWarnings("unchecked")
+	public EList<AbstractWork> getWork() {
+		return (EList<AbstractWork>)eDynamicGet(AccountingPackage.ENTRY__WORK, WorkPackage.Literals.WORKABLE__WORK, true, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
 	public EntryContainer getContainer() {
 		return (EntryContainer)eDynamicGet(AccountingPackage.ENTRY__CONTAINER, AccountingPackage.Literals.ENTRY__CONTAINER, true, true);
 	}
@@ -370,6 +386,15 @@ public abstract class EntryImpl extends NamedElementImpl implements Entry {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
+	public EList<Work> getAllWork() {
+		return org.nasdanika.sdk.runtime.models.core.util.WorkSupport.getAllWork(this);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
 	public LocalDate getEffectiveDate() {
 		return org.nasdanika.sdk.runtime.models.core.util.AccountingSupport.getEffectiveDate(this);
 	}
@@ -394,6 +419,8 @@ public abstract class EntryImpl extends NamedElementImpl implements Entry {
 		switch (featureID) {
 			case AccountingPackage.ENTRY__OCCUPANCIES:
 				return ((InternalEList<InternalEObject>)(InternalEList<?>)getOccupancies()).basicAdd(otherEnd, msgs);
+			case AccountingPackage.ENTRY__WORK:
+				return ((InternalEList<InternalEObject>)(InternalEList<?>)getWork()).basicAdd(otherEnd, msgs);
 			case AccountingPackage.ENTRY__CONTAINER:
 				if (eInternalContainer() != null)
 					msgs = eBasicRemoveFromContainer(msgs);
@@ -422,6 +449,8 @@ public abstract class EntryImpl extends NamedElementImpl implements Entry {
 				return ((InternalEList<?>)getSignatures()).basicRemove(otherEnd, msgs);
 			case AccountingPackage.ENTRY__SOJOURNS:
 				return ((InternalEList<?>)getSojourns()).basicRemove(otherEnd, msgs);
+			case AccountingPackage.ENTRY__WORK:
+				return ((InternalEList<?>)getWork()).basicRemove(otherEnd, msgs);
 			case AccountingPackage.ENTRY__CONTAINER:
 				return basicSetContainer(null, msgs);
 		}
@@ -468,6 +497,8 @@ public abstract class EntryImpl extends NamedElementImpl implements Entry {
 				return getSojourns();
 			case AccountingPackage.ENTRY__CURRENT:
 				return getCurrent();
+			case AccountingPackage.ENTRY__WORK:
+				return getWork();
 			case AccountingPackage.ENTRY__CONTAINER:
 				if (resolve) return getContainer();
 				return basicGetContainer();
@@ -524,6 +555,10 @@ public abstract class EntryImpl extends NamedElementImpl implements Entry {
 				getSojourns().clear();
 				getSojourns().addAll((Collection<? extends Sojourn>)newValue);
 				return;
+			case AccountingPackage.ENTRY__WORK:
+				getWork().clear();
+				getWork().addAll((Collection<? extends AbstractWork>)newValue);
+				return;
 			case AccountingPackage.ENTRY__CONTAINER:
 				setContainer((EntryContainer)newValue);
 				return;
@@ -572,6 +607,9 @@ public abstract class EntryImpl extends NamedElementImpl implements Entry {
 			case AccountingPackage.ENTRY__SOJOURNS:
 				getSojourns().clear();
 				return;
+			case AccountingPackage.ENTRY__WORK:
+				getWork().clear();
+				return;
 			case AccountingPackage.ENTRY__CONTAINER:
 				setContainer((EntryContainer)null);
 				return;
@@ -614,6 +652,8 @@ public abstract class EntryImpl extends NamedElementImpl implements Entry {
 				return !getSojourns().isEmpty();
 			case AccountingPackage.ENTRY__CURRENT:
 				return !getCurrent().isEmpty();
+			case AccountingPackage.ENTRY__WORK:
+				return !getWork().isEmpty();
 			case AccountingPackage.ENTRY__CONTAINER:
 				return basicGetContainer() != null;
 			case AccountingPackage.ENTRY__SOURCE:
@@ -667,6 +707,12 @@ public abstract class EntryImpl extends NamedElementImpl implements Entry {
 				default: return -1;
 			}
 		}
+		if (baseClass == Workable.class) {
+			switch (derivedFeatureID) {
+				case AccountingPackage.ENTRY__WORK: return WorkPackage.WORKABLE__WORK;
+				default: return -1;
+			}
+		}
 		return super.eBaseStructuralFeatureID(derivedFeatureID, baseClass);
 	}
 
@@ -711,6 +757,12 @@ public abstract class EntryImpl extends NamedElementImpl implements Entry {
 				default: return -1;
 			}
 		}
+		if (baseClass == Workable.class) {
+			switch (baseFeatureID) {
+				case WorkPackage.WORKABLE__WORK: return AccountingPackage.ENTRY__WORK;
+				default: return -1;
+			}
+		}
 		return super.eDerivedStructuralFeatureID(baseFeatureID, baseClass);
 	}
 
@@ -748,6 +800,12 @@ public abstract class EntryImpl extends NamedElementImpl implements Entry {
 				default: return -1;
 			}
 		}
+		if (baseClass == Workable.class) {
+			switch (baseOperationID) {
+				case WorkPackage.WORKABLE___GET_ALL_WORK: return AccountingPackage.ENTRY___GET_ALL_WORK;
+				default: return -1;
+			}
+		}
 		return super.eDerivedOperationID(baseOperationID, baseClass);
 	}
 
@@ -765,6 +823,8 @@ public abstract class EntryImpl extends NamedElementImpl implements Entry {
 				return getStage();
 			case AccountingPackage.ENTRY___GET_EFFECTIVE_COMMODITY:
 				return getEffectiveCommodity();
+			case AccountingPackage.ENTRY___GET_ALL_WORK:
+				return getAllWork();
 			case AccountingPackage.ENTRY___GET_EFFECTIVE_DATE:
 				return getEffectiveDate();
 			case AccountingPackage.ENTRY___GET_EFFECTIVE_OCCUPANCY:

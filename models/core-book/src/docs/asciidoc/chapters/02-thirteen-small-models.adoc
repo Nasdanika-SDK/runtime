@@ -1,15 +1,15 @@
 [#nano-models]
 == Thirteen small models
 
-The core module has thirteen models, each in a file of its own and in a package of its own, one that puts them together, and one built on them: accounting.
+The core module has thirteen models, each in a file of its own and in a package of its own, two built on them, work and accounting, and one that puts them together.
 I call them nano-models: one concern, small enough to read at once, needed by nearly every other model, and needing nothing that the module does not have.
 A model with other dependencies or fewer users is a module of its own.
 
 .The models of the core module, and what each builds on
-image::models.svg["Fifteen packages. base is at the bottom. related, change, example and enterprise are on base. occupancy is on related and change. role and kind are on occupancy, iam on role, seal on iam and lifecycle on seal. document is on enterprise and chart on document. core is on iam and document. accounting is on lifecycle and kind.",pdfwidth=66%]
+image::models.svg["Sixteen packages. base is at the bottom. related, change, example and enterprise are on base. occupancy is on related and change. role and kind are on occupancy, iam on role, seal on iam and lifecycle on seal. document is on enterprise and chart on document. work is on lifecycle, kind and role, and accounting on work. core is on accounting and document.",pdfwidth=66%]
 
 They depend on each other in one direction, so there is an order to read them in and no cycle to untangle.
-It is also the order of the chapters.
+It is also the order of the chapters, except that `core` comes before the two models that it is partly built on, since most of it does not need them.
 
 [cols="1,4,1",options="header"]
 |===
@@ -68,8 +68,12 @@ It is also the order of the chapters.
 | <<examples>>
 
 | `core`
-| Which text, which section and which stakeholder do I create?
+| Which text, which section, which stakeholder and which work do I create?
 | <<together>>
+
+| `work`
+| What is there to do on it, in what order, and who does it?
+| <<work>>
 
 | `accounting`
 | What does it add up to, and does it?
@@ -114,6 +118,9 @@ Each model has a class or an interface that others extend, the aspect, and the c
 
 | <<example-Exemplified,Exemplified>>
 | Examples
+
+| <<work-Workable,Workable>>
+| Work: what there is to do on it
 |===
 
 An aspect costs nothing until it is used.
@@ -167,6 +174,9 @@ What acts on the structure is another matter, and it is uneven.
 
 | `chart`
 | The `chart` module next to the SVG model draws charts as SVG, and the `document` module puts them in documents written as AsciiDoc. Other formats are [.planned]#PLANNED#.
+
+| `work`
+| Plans that roll up and move, dependencies checked against the plan, and who is in a role on a date. Nothing schedules [.planned]#PLANNED#.
 
 | `accounting`
 | Dates, balances, roll-ups, conversions, reconciliation of statements, and amounts computed by evaluators.

@@ -15,6 +15,8 @@ import org.nasdanika.sdk.runtime.models.core.occupancy.DimensionCatalog;
 import org.nasdanika.sdk.runtime.models.core.role.AbstractActor;
 import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
 
+import org.nasdanika.sdk.runtime.models.core.work.Workable;
+
 /**
  * <!-- begin-user-doc -->
  * A representation of the model object '<em><b>Ledger</b></em>'.
@@ -40,7 +42,7 @@ import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
  * @model
  * @generated
  */
-public interface Ledger extends DimensionCatalog, CommodityCatalog, AccountCatalog, SourceCatalog, Undergoer {
+public interface Ledger extends DimensionCatalog, CommodityCatalog, AccountCatalog, SourceCatalog, Undergoer, Workable {
 	/**
 	 * Returns the value of the '<em><b>Currency</b></em>' reference.
 	 * <!-- begin-user-doc -->
@@ -106,10 +108,11 @@ public interface Ledger extends DimensionCatalog, CommodityCatalog, AccountCatal
 	 * <!-- begin-model-doc -->
 	 * *
 	 * The balance in a commodity on a date of the accounts with an id, in this ledger and in the
-	 * ledgers inside it at any depth, such as the elements of a diagram, with their sub-accounts and
-	 * the accounts referenced from them. So the running cost of a system includes that of its
-	 * parts, if both have an account with the same id. An account that is reached twice is counted
-	 * once, and the balance is zero if there is no such account.
+	 * ledgers inside it at any depth, such as the elements of a diagram and the work on accounts and
+	 * entries, with their sub-accounts and the accounts referenced from them. So the running cost of
+	 * a system includes that of its parts, and the hours of a project those of its tasks, if both
+	 * have an account with the same id. An account that is reached twice is counted once, and the
+	 * balance is zero if there is no such account.
 	 * 
 	 * Without an id it is the balance of all accounts, which is zero for a ledger where every
 	 * movement has both legs. Without a commodity it is in the currency of this ledger, or of the
@@ -117,7 +120,7 @@ public interface Ledger extends DimensionCatalog, CommodityCatalog, AccountCatal
 	 * are left out; a null date takes all of them. Other commodities are not converted: for that,
 	 * there is AccountingSupport.value.
 	 * <!-- end-model-doc -->
-	 * @model unique="false" accountIdUnique="false" commodityUnique="false" dateDataType="org.nasdanika.sdk.runtime.models.core.accounting.LocalDate" dateUnique="false"
+	 * @model unique="false" accountIdUnique="false" commodityUnique="false" dateDataType="org.nasdanika.sdk.runtime.models.core.occupancy.LocalDate" dateUnique="false"
 	 * @generated
 	 */
 	BigDecimal balance(String accountId, Commodity commodity, LocalDate date);

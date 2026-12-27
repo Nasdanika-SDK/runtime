@@ -34,6 +34,15 @@ import org.nasdanika.sdk.runtime.models.core.base.Evaluator
 import org.nasdanika.sdk.runtime.models.core.base.ModelElement
 import org.nasdanika.sdk.runtime.models.core.base.NamedElement
 
+/** A day, written as an ISO-8601 date such as 2026-11-30. */
+type LocalDate wraps java.time.LocalDate
+create {
+	if (it === null) null else java.time.LocalDate.parse(it.trim)
+}
+convert {
+	if (it === null) null else it.toString
+}
+
 /**
  * What a region is measured along: a dimension, or a reference to one in a catalog.
  */

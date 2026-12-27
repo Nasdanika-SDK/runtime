@@ -36,6 +36,8 @@ import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
 
 import org.nasdanika.sdk.runtime.models.core.seal.SealedElement;
 
+import org.nasdanika.sdk.runtime.models.core.work.Workable;
+
 import org.nasdanika.sdk.runtime.models.diagram.*;
 
 /**
@@ -125,6 +127,7 @@ public class DiagramSwitch<T> extends Switch<T> {
 				if (result == null) result = caseCommodityCatalog(diagramElement);
 				if (result == null) result = caseAccountCatalog(diagramElement);
 				if (result == null) result = caseSourceCatalog(diagramElement);
+				if (result == null) result = caseWorkable(diagramElement);
 				if (result == null) result = caseNamedElement(diagramElement);
 				if (result == null) result = caseStringIdentity(diagramElement);
 				if (result == null) result = caseDocumented(diagramElement);
@@ -152,6 +155,7 @@ public class DiagramSwitch<T> extends Switch<T> {
 				if (result == null) result = caseCommodityCatalog(diagram);
 				if (result == null) result = caseAccountCatalog(diagram);
 				if (result == null) result = caseSourceCatalog(diagram);
+				if (result == null) result = caseWorkable(diagram);
 				if (result == null) result = caseNamedElement(diagram);
 				if (result == null) result = caseStringIdentity(diagram);
 				if (result == null) result = caseDocumented(diagram);
@@ -179,6 +183,7 @@ public class DiagramSwitch<T> extends Switch<T> {
 				if (result == null) result = caseCommodityCatalog(layer);
 				if (result == null) result = caseAccountCatalog(layer);
 				if (result == null) result = caseSourceCatalog(layer);
+				if (result == null) result = caseWorkable(layer);
 				if (result == null) result = caseNamedElement(layer);
 				if (result == null) result = caseStringIdentity(layer);
 				if (result == null) result = caseDocumented(layer);
@@ -206,6 +211,7 @@ public class DiagramSwitch<T> extends Switch<T> {
 				if (result == null) result = caseCommodityCatalog(connectable);
 				if (result == null) result = caseAccountCatalog(connectable);
 				if (result == null) result = caseSourceCatalog(connectable);
+				if (result == null) result = caseWorkable(connectable);
 				if (result == null) result = caseNamedElement(connectable);
 				if (result == null) result = caseStringIdentity(connectable);
 				if (result == null) result = caseDocumented(connectable);
@@ -234,6 +240,7 @@ public class DiagramSwitch<T> extends Switch<T> {
 				if (result == null) result = caseCommodityCatalog(node);
 				if (result == null) result = caseAccountCatalog(node);
 				if (result == null) result = caseSourceCatalog(node);
+				if (result == null) result = caseWorkable(node);
 				if (result == null) result = caseNamedElement(node);
 				if (result == null) result = caseStringIdentity(node);
 				if (result == null) result = caseDocumented(node);
@@ -262,6 +269,7 @@ public class DiagramSwitch<T> extends Switch<T> {
 				if (result == null) result = caseCommodityCatalog(port);
 				if (result == null) result = caseAccountCatalog(port);
 				if (result == null) result = caseSourceCatalog(port);
+				if (result == null) result = caseWorkable(port);
 				if (result == null) result = caseNamedElement(port);
 				if (result == null) result = caseStringIdentity(port);
 				if (result == null) result = caseDocumented(port);
@@ -289,6 +297,7 @@ public class DiagramSwitch<T> extends Switch<T> {
 				if (result == null) result = caseCommodityCatalog(connection);
 				if (result == null) result = caseAccountCatalog(connection);
 				if (result == null) result = caseSourceCatalog(connection);
+				if (result == null) result = caseWorkable(connection);
 				if (result == null) result = caseNamedElement(connection);
 				if (result == null) result = caseStringIdentity(connection);
 				if (result == null) result = caseDocumented(connection);
@@ -318,6 +327,7 @@ public class DiagramSwitch<T> extends Switch<T> {
 				if (result == null) result = caseCommodityCatalog(label);
 				if (result == null) result = caseAccountCatalog(label);
 				if (result == null) result = caseSourceCatalog(label);
+				if (result == null) result = caseWorkable(label);
 				if (result == null) result = caseNamedElement(label);
 				if (result == null) result = caseStringIdentity(label);
 				if (result == null) result = caseDocumented(label);
@@ -763,6 +773,21 @@ public class DiagramSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseSourceCatalog(SourceCatalog object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Workable</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Workable</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseWorkable(Workable object) {
 		return null;
 	}
 

@@ -2,6 +2,8 @@
  */
 package org.nasdanika.sdk.runtime.models.core.occupancy.impl;
 
+import java.time.LocalDate;
+
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EDataType;
 import org.eclipse.emf.ecore.EObject;
@@ -81,6 +83,8 @@ public class OccupancyFactoryImpl extends EFactoryImpl implements OccupancyFacto
 		switch (eDataType.getClassifierID()) {
 			case OccupancyPackage.INDETERMINACY:
 				return createIndeterminacyFromString(eDataType, initialValue);
+			case OccupancyPackage.LOCAL_DATE:
+				return createLocalDateFromString(eDataType, initialValue);
 			default:
 				throw new IllegalArgumentException("The datatype '" + eDataType.getName() + "' is not a valid classifier");
 		}
@@ -96,6 +100,8 @@ public class OccupancyFactoryImpl extends EFactoryImpl implements OccupancyFacto
 		switch (eDataType.getClassifierID()) {
 			case OccupancyPackage.INDETERMINACY:
 				return convertIndeterminacyToString(eDataType, instanceValue);
+			case OccupancyPackage.LOCAL_DATE:
+				return convertLocalDateToString(eDataType, instanceValue);
 			default:
 				throw new IllegalArgumentException("The datatype '" + eDataType.getName() + "' is not a valid classifier");
 		}
@@ -209,6 +215,56 @@ public class OccupancyFactoryImpl extends EFactoryImpl implements OccupancyFacto
 	 */
 	public String convertIndeterminacyToString(EDataType eDataType, Object instanceValue) {
 		return instanceValue == null ? null : instanceValue.toString();
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public LocalDate createLocalDate(final String it) {
+		LocalDate _xifexpression = null;
+		if ((it == null)) {
+			_xifexpression = null;
+		}
+		else {
+			_xifexpression = LocalDate.parse(it.trim());
+		}
+		return _xifexpression;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public LocalDate createLocalDateFromString(EDataType eDataType, String initialValue) {
+		return createLocalDate(initialValue);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public String convertLocalDate(final LocalDate it) {
+		String _xifexpression = null;
+		if ((it == null)) {
+			_xifexpression = null;
+		}
+		else {
+			_xifexpression = it.toString();
+		}
+		return _xifexpression;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public String convertLocalDateToString(EDataType eDataType, Object instanceValue) {
+		return convertLocalDate((LocalDate)instanceValue);
 	}
 
 	/**

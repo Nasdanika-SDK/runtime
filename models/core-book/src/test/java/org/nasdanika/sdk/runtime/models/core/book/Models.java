@@ -20,6 +20,7 @@ import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyPackage;
 import org.nasdanika.sdk.runtime.models.core.related.RelatedPackage;
 import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
 import org.nasdanika.sdk.runtime.models.core.seal.SealPackage;
+import org.nasdanika.sdk.runtime.models.core.work.WorkPackage;
 
 /**
  * The models of the book, in the order of its chapters.
@@ -27,8 +28,8 @@ import org.nasdanika.sdk.runtime.models.core.seal.SealPackage;
 final class Models {
 
 	/**
-	 * The models of the core module: the thirteen nano-models, the core model on top of them, and the
-	 * accounting model, which is built on them too.
+	 * The models of the core module: the thirteen nano-models, work and accounting, which are built on
+	 * them, and the core model on top.
 	 */
 	static final List<EPackage> CORE = List.of(
 			BasePackage.eINSTANCE,
@@ -44,8 +45,9 @@ final class Models {
 			DocumentPackage.eINSTANCE,
 			ChartPackage.eINSTANCE,
 			ExamplePackage.eINSTANCE,
-			CorePackage.eINSTANCE,
-			AccountingPackage.eINSTANCE);
+			WorkPackage.eINSTANCE,
+			AccountingPackage.eINSTANCE,
+			CorePackage.eINSTANCE);
 
 	/** With the example model. */
 	static final List<EPackage> ALL = all();

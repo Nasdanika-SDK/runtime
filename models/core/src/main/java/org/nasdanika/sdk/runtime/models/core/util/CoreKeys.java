@@ -10,6 +10,7 @@ import org.nasdanika.sdk.runtime.models.core.kind.KindPackage;
 import org.nasdanika.sdk.runtime.models.core.lifecycle.LifecyclePackage;
 import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyPackage;
 import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
+import org.nasdanika.sdk.runtime.models.core.work.WorkPackage;
 
 /**
  * The keys that the Xcore files of this module declare with {@code keys ^id}, and that Xcore leaves
@@ -23,6 +24,11 @@ import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
  * register the packages and when {@link KeySupport} or {@link AccountingSupport} is first used. A
  * reference that has keys already is left alone, so the bridge does nothing once Xcore generates
  * them, and can then be deleted. The list must follow the Xcore files, and a test checks it.
+ *
+ * <p>Reported as <a href="https://github.com/eclipse-emf/org.eclipse.emf/issues/127">EMF issue
+ * 127</a> and fixed for Xcore 1.40: the references are linked after the used GenPackages are known.
+ * After upgrading, check that the generated package classes add the keys, then delete this class and
+ * its calls. KeyTests keeps checking the keys.
  */
 final class CoreKeys {
 
@@ -54,7 +60,8 @@ final class CoreKeys {
 				KindPackage.Literals.KIND_CATALOG__KINDS,
 				KindPackage.Literals.KIND_CATALOG__CATALOGS,
 				RolePackage.Literals.ROLE_ASSIGNMENT__ACTORS,
-				RolePackage.Literals.ACTOR_DOMAIN__ACTORS)) {
+				RolePackage.Literals.ACTOR_DOMAIN__ACTORS,
+				WorkPackage.Literals.WORKABLE__WORK)) {
 			if (reference.getEKeys().isEmpty()) {
 				reference.getEKeys().add(id);
 			}

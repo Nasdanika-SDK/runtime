@@ -2,8 +2,11 @@
  */
 package org.nasdanika.sdk.runtime.models.core.occupancy.impl;
 
+import java.time.LocalDate;
+
 import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.EDataType;
 import org.eclipse.emf.ecore.EEnum;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
@@ -122,6 +125,13 @@ public class OccupancyPackageImpl extends EPackageImpl implements OccupancyPacka
 	 * @generated
 	 */
 	private EEnum indeterminacyEEnum = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EDataType localDateEDataType = null;
 
 	/**
 	 * Creates an instance of the model <b>Package</b>, registered with
@@ -482,6 +492,15 @@ public class OccupancyPackageImpl extends EPackageImpl implements OccupancyPacka
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
+	public EDataType getLocalDate() {
+		return localDateEDataType;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
 	public OccupancyFactory getOccupancyFactory() {
 		return (OccupancyFactory)getEFactoryInstance();
 	}
@@ -549,6 +568,9 @@ public class OccupancyPackageImpl extends EPackageImpl implements OccupancyPacka
 
 		// Create enums
 		indeterminacyEEnum = createEEnum(INDETERMINACY);
+
+		// Create data types
+		localDateEDataType = createEDataType(LOCAL_DATE);
 	}
 
 	/**
@@ -649,6 +671,9 @@ public class OccupancyPackageImpl extends EPackageImpl implements OccupancyPacka
 		addEEnumLiteral(indeterminacyEEnum, Indeterminacy.NOW);
 		addEEnumLiteral(indeterminacyEEnum, Indeterminacy.UNKNOWN);
 
+		// Initialize data types
+		initEDataType(localDateEDataType, LocalDate.class, "LocalDate", IS_SERIALIZABLE, !IS_GENERATED_INSTANCE_CLASS);
+
 		// Create resource
 		createResource(eNS_URI);
 
@@ -678,6 +703,14 @@ public class OccupancyPackageImpl extends EPackageImpl implements OccupancyPacka
 			   "operationReflection", "true",
 			   "importOrganizing", "true",
 			   "basePackage", "org.nasdanika.sdk.runtime.models.core"
+		   });
+		addAnnotation
+		  (localDateEDataType,
+		   source,
+		   new String[] {
+			   "documentation", "* A day, written as an ISO-8601 date such as 2026-11-30.",
+			   "create", "<%java.time.LocalDate%> _xifexpression = null;\nif ((it == null))\n{\n\t_xifexpression = null;\n}\nelse\n{\n\t_xifexpression = <%java.time.LocalDate%>.parse(it.trim());\n}\nreturn _xifexpression;",
+			   "convert", "<%java.lang.String%> _xifexpression = null;\nif ((it == null))\n{\n\t_xifexpression = null;\n}\nelse\n{\n\t_xifexpression = it.toString();\n}\nreturn _xifexpression;"
 		   });
 		addAnnotation
 		  (abstractDimensionEClass,

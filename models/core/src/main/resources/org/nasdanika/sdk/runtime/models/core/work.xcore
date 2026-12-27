@@ -1,0 +1,195 @@
+/*
+ * Work: what there is to do, on what, in what order, and who does it.
+ *
+ * Work is on something. Reconciling is work on a transaction, closing is work on a period, and
+ * writing a decision down is work on a system. So work is contained in what it is on, which is
+ * workable, and "what is there to do on this element" and "what is this work about" are questions
+ * to the model, and not a link in a tracker.
+ *
+ * Work is workable too, so work is made of work, to any depth: a work breakdown structure, with
+ * phases, deliverables and work packages, or epics, stories and tasks.
+ *
+ * The model is small, because the other nano-models do most of what a tracker does:
+ *   - Kind: what sort of work it is, such as an epic, a story or a work package. Kinds are data, so
+ *     every organization has its own.
+ *   - Lifecycle: where the work is - planned, in progress, done - and how it got there. The history
+ *     is what happened, and its dates are the actual ones.
+ *   - Occupancy: when the work is planned to start and to end, and where it holds. A plan that
+ *     changes is a new occupancy, and the old one stays as the baseline.
+ *   - Role: who is responsible, accountable, consulted and informed, and since when. A RACI matrix
+ *     is the work down, the actors across, and the names of the roles in the cells.
+ *   - Related: what the work depends on, and what it affects without being on it.
+ *   - Accounting, which is built on this model: what the work takes. The work of the core model is
+ *     a ledger, so estimates and time spent are entries in accounts, and not two numbers.
+ *
+ * What is left for this model is the containment, the priority, the deadline, and the constraint
+ * that a dependency puts on a plan.
+ *
+ * Work is abstract here, and the one to create is in the core model.
+ */
+@Ecore(nsURI="https://runtime.sdk.nasdanika.org/models/core/work", nsPrefix="org.nasdanika.sdk.runtime.models.core.work")
+@GenModel(
+    modelDirectory="/org.nasdanika.sdk.runtime.models.core/src-gen",
+    featureDelegation="Dynamic",
+    complianceLevel="25",
+    suppressGenModelAnnotations="false",
+    copyrightFields="false",
+    operationReflection="true",
+    importOrganizing="true"
+)
+package org.nasdanika.sdk.runtime.models.core.work
+
+import org.nasdanika.sdk.runtime.models.core.base.NamedElement
+import org.nasdanika.sdk.runtime.models.core.base.StringIdentity
+import org.nasdanika.sdk.runtime.models.core.kind.Kinded
+import org.nasdanika.sdk.runtime.models.core.lifecycle.Stage
+import org.nasdanika.sdk.runtime.models.core.lifecycle.Staged
+import org.nasdanika.sdk.runtime.models.core.occupancy.LocalDate
+import org.nasdanika.sdk.runtime.models.core.occupancy.Situated
+import org.nasdanika.sdk.runtime.models.core.related.Related
+import org.nasdanika.sdk.runtime.models.core.related.Relationship
+import org.nasdanika.sdk.runtime.models.core.role.Undergoer
+
+annotation "http://www.eclipse.org/emf/2002/Ecore" as Ecore
+annotation "http://www.eclipse.org/emf/2002/GenModel" as GenModel
+annotation "urn:org.nasdanika" as Nasdanika
+
+/**
+ * Something there can be work on: an account, an entry, an element of a diagram, a policy, or work
+ * itself.
+ */
+interface Workable extends StringIdentity {
+
+	/** What there is to do on this element, and what has been done. */
+	contains resolving AbstractWork[] work opposite subject keys ^id
+
+	/**
+	 * The work on this element and the work it is made of, at any depth: each work before its
+	 * parts, in the order they are kept. References to work that is somewhere else are not followed.
+	 */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.WorkSupport.getAllWork(this);")
+	op Work[] getAllWork()
+
+}
+
+/**
+ * What a list of work holds: work, or a reference to work that is somewhere else.
+ */
+abstract class AbstractWork extends NamedElement {
+
+	/**
+	 * What the work is on: an element, or the work this is a part of. Work in a file of its own
+	 * names it there.
+	 */
+	container resolving Workable subject opposite work
+
+}
+
+/**
+ * Something to do. Work made of other work is a project, a phase, an epic or a work package, and
+ * its kind says which. A change to work is recorded in the aspects: a new stage, a new occupancy, a
+ * new assignment of a role.
+ */
+abstract class Work extends AbstractWork, Workable, Kinded, Staged, Situated, Undergoer, Related {
+
+	/** What to do first: smaller is more important. Unset means that nobody has said. */
+	Integer priority
+
+	/**
+	 * The last day the work may end on, whatever the plan is: a date from a contract, a regulation or
+	 * a promise. A new plan does not move it, and neither does the start of the work above. Null if
+	 * there is none.
+	 */
+	LocalDate deadline
+
+	/**
+	 * Whether the work ends by its deadline, as planned: neither the work nor any of its parts is
+	 * planned to end after it. True if there is no deadline, and if no end is known, since there is
+	 * nothing to object to. What happened, and not what was planned, is in the history of the stages.
+	 */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.WorkSupport.isWithinDeadline(this);")
+	op boolean isWithinDeadline()
+
+	/** The current stage, or the first of them if the work is in several lifecycles. Null before the first sojourn. */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.WorkSupport.getStage(this);")
+	op Stage getStage()
+
+	/**
+	 * The day the work is planned to start: the start of its current occupancy on the calendar, or
+	 * the earliest start of its parts if it has no start of its own. Null if there is no plan.
+	 */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.WorkSupport.getStart(this);")
+	op LocalDate getStart()
+
+	/**
+	 * The last day of the work by the plan: the end of its current occupancy on the calendar, or
+	 * the latest end of its parts if it has no end of its own. Null if there is no plan, and if the
+	 * plan does not say.
+	 */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.WorkSupport.getEnd(this);")
+	op LocalDate getEnd()
+
+	/** The relationships of this work that are dependencies: what has to happen before it can. */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.WorkSupport.getDependencies(this);")
+	op Dependency[] getDependencies()
+
+}
+
+/**
+ * Work that is somewhere else, used in this place: the work of another team in the plan of a
+ * program. It says that the work belongs in this list too. What the work takes, and when it is, is
+ * counted where the work is, and not here.
+ */
+class WorkReference extends AbstractWork {
+
+	refers Work target
+
+}
+
+/**
+ * What a dependency says about a plan. The first part is about the work that is depended on, and
+ * the second about the work that depends on it.
+ */
+enum TemporalConstraint {
+
+	/** This work starts after the other one ends. The usual one. */
+	FINISH_TO_START
+
+	/** This work starts when the other one starts, or later. */
+	START_TO_START
+
+	/** This work ends when the other one ends, or later. */
+	FINISH_TO_FINISH
+
+	/** This work ends when the other one starts, or later, as a shift ends when the next one is there. */
+	START_TO_FINISH
+
+}
+
+/**
+ * A dependency of the work that contains it on its target, which is work or a reference to work. A
+ * relationship that says nothing about a plan, such as "duplicates" or "affects", is a plain
+ * relationship, to any element.
+ */
+class Dependency extends Relationship {
+
+	TemporalConstraint constraint
+
+	/**
+	 * How long after what the constraint says, as an ISO-8601 period: P2D for two days later, and
+	 * -P1W for up to a week earlier. Unset is no time at all.
+	 */
+	String lag
+
+	/** The work the target is, or the work it refers to. Null if it is not work. */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.WorkSupport.getPredecessor(this);")
+	op Work getPredecessor()
+
+	/**
+	 * Whether the plan of the work that contains this dependency is as the constraint says. True if
+	 * one of the dates is not known, since there is nothing to object to.
+	 */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.WorkSupport.isSatisfied(this);")
+	op boolean isSatisfied()
+
+}

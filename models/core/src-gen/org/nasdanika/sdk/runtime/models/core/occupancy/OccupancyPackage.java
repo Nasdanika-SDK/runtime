@@ -4,6 +4,7 @@ package org.nasdanika.sdk.runtime.models.core.occupancy;
 
 import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.EDataType;
 import org.eclipse.emf.ecore.EEnum;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
@@ -1576,6 +1577,16 @@ public interface OccupancyPackage extends EPackage {
 	 */
 	int INDETERMINACY = 11;
 
+	/**
+	 * The meta object id for the '<em>Local Date</em>' data type.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see java.time.LocalDate
+	 * @see org.nasdanika.sdk.runtime.models.core.occupancy.impl.OccupancyPackageImpl#getLocalDate()
+	 * @generated
+	 */
+	int LOCAL_DATE = 12;
+
 
 	/**
 	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.core.occupancy.AbstractDimension <em>Abstract Dimension</em>}'.
@@ -1918,6 +1929,21 @@ public interface OccupancyPackage extends EPackage {
 	EEnum getIndeterminacy();
 
 	/**
+	 * Returns the meta object for data type '{@link java.time.LocalDate <em>Local Date</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+     * <!-- begin-model-doc -->
+     * * A day, written as an ISO-8601 date such as 2026-11-30.
+     * <!-- end-model-doc -->
+	 * @return the meta object for data type '<em>Local Date</em>'.
+	 * @see java.time.LocalDate
+	 * @model instanceClass="java.time.LocalDate"
+	 *        annotation="http://www.eclipse.org/emf/2002/GenModel create='&lt;%java.time.LocalDate%&gt; _xifexpression = null;\nif ((it == null))\n{\n\t_xifexpression = null;\n}\nelse\n{\n\t_xifexpression = &lt;%java.time.LocalDate%&gt;.parse(it.trim());\n}\nreturn _xifexpression;' convert='&lt;%java.lang.String%&gt; _xifexpression = null;\nif ((it == null))\n{\n\t_xifexpression = null;\n}\nelse\n{\n\t_xifexpression = it.toString();\n}\nreturn _xifexpression;'"
+	 * @generated
+	 */
+	EDataType getLocalDate();
+
+	/**
 	 * Returns the factory that creates the instances of the model.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2219,6 +2245,16 @@ public interface OccupancyPackage extends EPackage {
 		 * @generated
 		 */
 		EEnum INDETERMINACY = eINSTANCE.getIndeterminacy();
+
+		/**
+		 * The meta object literal for the '<em>Local Date</em>' data type.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @see java.time.LocalDate
+		 * @see org.nasdanika.sdk.runtime.models.core.occupancy.impl.OccupancyPackageImpl#getLocalDate()
+		 * @generated
+		 */
+		EDataType LOCAL_DATE = eINSTANCE.getLocalDate();
 
 	}
 

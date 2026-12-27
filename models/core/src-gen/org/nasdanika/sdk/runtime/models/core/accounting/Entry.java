@@ -9,6 +9,8 @@ import org.nasdanika.sdk.runtime.models.core.lifecycle.Staged;
 
 import org.nasdanika.sdk.runtime.models.core.role.AbstractActor;
 
+import org.nasdanika.sdk.runtime.models.core.work.Workable;
+
 /**
  * <!-- begin-user-doc -->
  * A representation of the model object '<em><b>Entry</b></em>'.
@@ -37,7 +39,7 @@ import org.nasdanika.sdk.runtime.models.core.role.AbstractActor;
  * @model abstract="true"
  * @generated
  */
-public interface Entry extends NamedElement, Dated, Staged {
+public interface Entry extends NamedElement, Dated, Staged, Workable {
 	/**
 	 * Returns the value of the '<em><b>Container</b></em>' container reference.
 	 * It is bidirectional and its opposite is '{@link org.nasdanika.sdk.runtime.models.core.accounting.EntryContainer#getEntries <em>Entries</em>}'.

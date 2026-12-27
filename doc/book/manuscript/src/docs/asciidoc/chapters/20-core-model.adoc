@@ -200,8 +200,13 @@ The core module has a nano-model for each of these, in a package of its own (<<p
 | `example` | What does it look like when it is right, and when it is wrong?
 |===
 
-One more model is built on these, and is the package `core` itself.
-A text, a folder of texts, a document, a section and a stakeholder are created by programs, and nobody extends them to add an owner.
+Two more are built on these.
+`work` says what there is to do on an element, in what order, and who does it: a work breakdown structure whose items have kinds, plans, deadlines, stages, dependencies and a RACI matrix.
+`accounting` says what it adds up to: ledgers with accounts and entries, for money, hours or tokens.
+An account can have work on it, and work is a ledger, so what a project takes is booked where it is spent, and rolls up.
+
+And one puts them together, the package `core` itself.
+A text, a folder of texts, a document, a section, a stakeholder and work are created by programs, and nobody extends them to add an owner.
 So `core` has a class for each, with roles, occupancies and stages, and with the access rules and signatures that stages bring.
 These are the ones to create, with `CoreFactory`; the classes that they specialize are abstract.
 

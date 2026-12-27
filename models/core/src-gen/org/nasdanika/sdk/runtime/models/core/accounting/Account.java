@@ -14,6 +14,8 @@ import org.nasdanika.sdk.runtime.models.core.occupancy.Situated;
 
 import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
 
+import org.nasdanika.sdk.runtime.models.core.work.Workable;
+
 /**
  * <!-- begin-user-doc -->
  * A representation of the model object '<em><b>Account</b></em>'.
@@ -39,7 +41,7 @@ import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
  * @model
  * @generated
  */
-public interface Account extends AbstractAccount, AccountCatalog, EntryContainer, Situated, Undergoer, Kinded {
+public interface Account extends AbstractAccount, AccountCatalog, EntryContainer, Situated, Undergoer, Kinded, Workable {
 	/**
 	 * Returns the value of the '<em><b>Commodities</b></em>' reference list.
 	 * The list contents are of type {@link org.nasdanika.sdk.runtime.models.core.accounting.Commodity}.
@@ -151,7 +153,7 @@ public interface Account extends AbstractAccount, AccountCatalog, EntryContainer
 	 * The balance in a commodity on a date, with the sub-accounts and the accounts referenced from
 	 * here rolled up. Transactions dated after the date are left out; a null date takes all of them.
 	 * <!-- end-model-doc -->
-	 * @model unique="false" commodityUnique="false" dateDataType="org.nasdanika.sdk.runtime.models.core.accounting.LocalDate" dateUnique="false"
+	 * @model unique="false" commodityUnique="false" dateDataType="org.nasdanika.sdk.runtime.models.core.occupancy.LocalDate" dateUnique="false"
 	 * @generated
 	 */
 	BigDecimal balance(Commodity commodity, LocalDate date);

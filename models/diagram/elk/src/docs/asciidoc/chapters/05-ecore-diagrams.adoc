@@ -78,7 +78,7 @@ include::{booktests}/EcoreDiagrams.java[tag=package,indent=0]
 image::diagram-package.png[The diagram package,pdfwidth=100%,width=860]
 
 The ten classes of the package are in the _diagram_ container; the three classes of the runtime's `base` model that it uses, in _base_; and `EObject`, the type of `semanticElements`, in _ecore_.
-The other containers have one class each: the aspects of the core model that a diagram element has, such as `Undergoer` for those who answer for it, and `Ledger` for what it costs.
+The other containers have one class each: the aspects of the core model that a diagram element has, such as `Undergoer` for those who answer for it, `Workable` for what there is to do on it, and `Ledger` for what it costs.
 Generalizations rise from the subclasses into shared ports, and the two pairs of opposites, `source` and `outgoingConnections`, `target` and `incomingConnections`, are one connection each, labeled at both ends.
 
 === The class context diagram

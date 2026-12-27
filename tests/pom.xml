@@ -22,5 +22,6 @@
 		<module>telemetry</module>
 		<module>cli</module>
 		<module>accounting</module>
+		<module>work</module>
 	</modules>	
 </project>

@@ -35,6 +35,8 @@ import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
 
 import org.nasdanika.sdk.runtime.models.core.seal.SealedElement;
 
+import org.nasdanika.sdk.runtime.models.core.work.Workable;
+
 import org.nasdanika.sdk.runtime.models.diagram.Connectable;
 import org.nasdanika.sdk.runtime.models.diagram.Diagram;
 import org.nasdanika.sdk.runtime.models.diagram.DiagramElement;
@@ -121,6 +123,7 @@ public class DrawioSwitch<T> extends Switch<T> {
 				if (result == null) result = caseCommodityCatalog(document);
 				if (result == null) result = caseAccountCatalog(document);
 				if (result == null) result = caseSourceCatalog(document);
+				if (result == null) result = caseWorkable(document);
 				if (result == null) result = caseNamedElement(document);
 				if (result == null) result = caseStringIdentity(document);
 				if (result == null) result = caseDocumented(document);
@@ -157,6 +160,7 @@ public class DrawioSwitch<T> extends Switch<T> {
 				if (result == null) result = caseCommodityCatalog(page);
 				if (result == null) result = caseAccountCatalog(page);
 				if (result == null) result = caseSourceCatalog(page);
+				if (result == null) result = caseWorkable(page);
 				if (result == null) result = caseNamedElement(page);
 				if (result == null) result = caseStringIdentity(page);
 				if (result == null) result = caseDocumented(page);
@@ -194,6 +198,7 @@ public class DrawioSwitch<T> extends Switch<T> {
 				if (result == null) result = caseCommodityCatalog(layer);
 				if (result == null) result = caseAccountCatalog(layer);
 				if (result == null) result = caseSourceCatalog(layer);
+				if (result == null) result = caseWorkable(layer);
 				if (result == null) result = caseNamedElement(layer);
 				if (result == null) result = caseStringIdentity(layer);
 				if (result == null) result = caseDocumented(layer);
@@ -225,6 +230,7 @@ public class DrawioSwitch<T> extends Switch<T> {
 				if (result == null) result = caseCommodityCatalog(node);
 				if (result == null) result = caseAccountCatalog(node);
 				if (result == null) result = caseSourceCatalog(node);
+				if (result == null) result = caseWorkable(node);
 				if (result == null) result = caseNamedElement(node);
 				if (result == null) result = caseStringIdentity(node);
 				if (result == null) result = caseDocumented(node);
@@ -255,6 +261,7 @@ public class DrawioSwitch<T> extends Switch<T> {
 				if (result == null) result = caseCommodityCatalog(connection);
 				if (result == null) result = caseAccountCatalog(connection);
 				if (result == null) result = caseSourceCatalog(connection);
+				if (result == null) result = caseWorkable(connection);
 				if (result == null) result = caseNamedElement(connection);
 				if (result == null) result = caseStringIdentity(connection);
 				if (result == null) result = caseDocumented(connection);
@@ -1388,6 +1395,21 @@ public class DrawioSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseSourceCatalog(SourceCatalog object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Workable</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Workable</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseWorkable(Workable object) {
 		return null;
 	}
 

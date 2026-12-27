@@ -24,6 +24,8 @@ import org.nasdanika.sdk.runtime.models.core.related.Related;
 
 import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
 
+import org.nasdanika.sdk.runtime.models.core.work.Workable;
+
 /**
  * <!-- begin-user-doc -->
  * A representation of the model object '<em><b>Element</b></em>'.
@@ -34,7 +36,8 @@ import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
  * annotations, layout options and semantic mappings, and for what a source notation carries and
  * the model does not (same composability technique as the document model).
  * 
- * An element is also a ledger, so what it takes, such as tokens or dollars, can be booked to it.
+ * An element is also a ledger, so what it takes, such as tokens or dollars, can be booked to it, and
+ * it is workable, so what there is to do on it can be kept with it.
  * <!-- end-model-doc -->
  *
  * <p>
@@ -49,7 +52,7 @@ import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
  * @model abstract="true"
  * @generated
  */
-public interface DiagramElement extends NamedElement, StringIdentity, Attributed, Undergoer, Situated, AccessControlled, Staged, Kinded, Related, Ledger {
+public interface DiagramElement extends NamedElement, StringIdentity, Attributed, Undergoer, Situated, AccessControlled, Staged, Kinded, Related, Ledger, Workable {
 	/**
 	 * Returns the value of the '<em><b>Semantic Elements</b></em>' reference list.
 	 * The list contents are of type {@link org.eclipse.emf.ecore.EObject}.

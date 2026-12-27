@@ -38,6 +38,11 @@ import org.nasdanika.sdk.runtime.models.core.role.Role;
 import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
 import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
 
+import org.nasdanika.sdk.runtime.models.core.work.AbstractWork;
+import org.nasdanika.sdk.runtime.models.core.work.Work;
+import org.nasdanika.sdk.runtime.models.core.work.WorkPackage;
+import org.nasdanika.sdk.runtime.models.core.work.Workable;
+
 /**
  * <!-- begin-user-doc -->
  * An implementation of the model object '<em><b>Ledger</b></em>'.
@@ -50,6 +55,7 @@ import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.LedgerImpl#getAccounts <em>Accounts</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.LedgerImpl#getSources <em>Sources</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.LedgerImpl#getRoles <em>Roles</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.LedgerImpl#getWork <em>Work</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.LedgerImpl#getCurrency <em>Currency</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.LedgerImpl#getEntryLifecycles <em>Entry Lifecycles</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.LedgerImpl#getActors <em>Actors</em>}</li>
@@ -122,6 +128,16 @@ public class LedgerImpl extends DimensionCatalogImpl implements Ledger {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
+	@SuppressWarnings("unchecked")
+	public EList<AbstractWork> getWork() {
+		return (EList<AbstractWork>)eDynamicGet(AccountingPackage.LEDGER__WORK, WorkPackage.Literals.WORKABLE__WORK, true, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
 	public Commodity getCurrency() {
 		return (Commodity)eDynamicGet(AccountingPackage.LEDGER__CURRENCY, AccountingPackage.Literals.LEDGER__CURRENCY, true, true);
 	}
@@ -178,6 +194,15 @@ public class LedgerImpl extends DimensionCatalogImpl implements Ledger {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
+	public EList<Work> getAllWork() {
+		return org.nasdanika.sdk.runtime.models.core.util.WorkSupport.getAllWork(this);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
 	@SuppressWarnings("unchecked")
 	@Override
 	public NotificationChain eInverseAdd(InternalEObject otherEnd, int featureID, NotificationChain msgs) {
@@ -188,6 +213,8 @@ public class LedgerImpl extends DimensionCatalogImpl implements Ledger {
 				return ((InternalEList<InternalEObject>)(InternalEList<?>)getAccounts()).basicAdd(otherEnd, msgs);
 			case AccountingPackage.LEDGER__SOURCES:
 				return ((InternalEList<InternalEObject>)(InternalEList<?>)getSources()).basicAdd(otherEnd, msgs);
+			case AccountingPackage.LEDGER__WORK:
+				return ((InternalEList<InternalEObject>)(InternalEList<?>)getWork()).basicAdd(otherEnd, msgs);
 		}
 		return super.eInverseAdd(otherEnd, featureID, msgs);
 	}
@@ -208,6 +235,8 @@ public class LedgerImpl extends DimensionCatalogImpl implements Ledger {
 				return ((InternalEList<?>)getSources()).basicRemove(otherEnd, msgs);
 			case AccountingPackage.LEDGER__ROLES:
 				return ((InternalEList<?>)getRoles()).basicRemove(otherEnd, msgs);
+			case AccountingPackage.LEDGER__WORK:
+				return ((InternalEList<?>)getWork()).basicRemove(otherEnd, msgs);
 			case AccountingPackage.LEDGER__ENTRY_LIFECYCLES:
 				return ((InternalEList<?>)getEntryLifecycles()).basicRemove(otherEnd, msgs);
 			case AccountingPackage.LEDGER__ACTORS:
@@ -232,6 +261,8 @@ public class LedgerImpl extends DimensionCatalogImpl implements Ledger {
 				return getSources();
 			case AccountingPackage.LEDGER__ROLES:
 				return getRoles();
+			case AccountingPackage.LEDGER__WORK:
+				return getWork();
 			case AccountingPackage.LEDGER__CURRENCY:
 				if (resolve) return getCurrency();
 				return basicGetCurrency();
@@ -268,6 +299,10 @@ public class LedgerImpl extends DimensionCatalogImpl implements Ledger {
 				getRoles().clear();
 				getRoles().addAll((Collection<? extends Role>)newValue);
 				return;
+			case AccountingPackage.LEDGER__WORK:
+				getWork().clear();
+				getWork().addAll((Collection<? extends AbstractWork>)newValue);
+				return;
 			case AccountingPackage.LEDGER__CURRENCY:
 				setCurrency((Commodity)newValue);
 				return;
@@ -303,6 +338,9 @@ public class LedgerImpl extends DimensionCatalogImpl implements Ledger {
 			case AccountingPackage.LEDGER__ROLES:
 				getRoles().clear();
 				return;
+			case AccountingPackage.LEDGER__WORK:
+				getWork().clear();
+				return;
 			case AccountingPackage.LEDGER__CURRENCY:
 				setCurrency((Commodity)null);
 				return;
@@ -332,6 +370,8 @@ public class LedgerImpl extends DimensionCatalogImpl implements Ledger {
 				return !getSources().isEmpty();
 			case AccountingPackage.LEDGER__ROLES:
 				return !getRoles().isEmpty();
+			case AccountingPackage.LEDGER__WORK:
+				return !getWork().isEmpty();
 			case AccountingPackage.LEDGER__CURRENCY:
 				return basicGetCurrency() != null;
 			case AccountingPackage.LEDGER__ENTRY_LIFECYCLES:
@@ -373,6 +413,12 @@ public class LedgerImpl extends DimensionCatalogImpl implements Ledger {
 				default: return -1;
 			}
 		}
+		if (baseClass == Workable.class) {
+			switch (derivedFeatureID) {
+				case AccountingPackage.LEDGER__WORK: return WorkPackage.WORKABLE__WORK;
+				default: return -1;
+			}
+		}
 		return super.eBaseStructuralFeatureID(derivedFeatureID, baseClass);
 	}
 
@@ -407,7 +453,49 @@ public class LedgerImpl extends DimensionCatalogImpl implements Ledger {
 				default: return -1;
 			}
 		}
+		if (baseClass == Workable.class) {
+			switch (baseFeatureID) {
+				case WorkPackage.WORKABLE__WORK: return AccountingPackage.LEDGER__WORK;
+				default: return -1;
+			}
+		}
 		return super.eDerivedStructuralFeatureID(baseFeatureID, baseClass);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public int eDerivedOperationID(int baseOperationID, Class<?> baseClass) {
+		if (baseClass == CommodityCatalog.class) {
+			switch (baseOperationID) {
+				default: return -1;
+			}
+		}
+		if (baseClass == AccountCatalog.class) {
+			switch (baseOperationID) {
+				default: return -1;
+			}
+		}
+		if (baseClass == SourceCatalog.class) {
+			switch (baseOperationID) {
+				default: return -1;
+			}
+		}
+		if (baseClass == Undergoer.class) {
+			switch (baseOperationID) {
+				default: return -1;
+			}
+		}
+		if (baseClass == Workable.class) {
+			switch (baseOperationID) {
+				case WorkPackage.WORKABLE___GET_ALL_WORK: return AccountingPackage.LEDGER___GET_ALL_WORK;
+				default: return -1;
+			}
+		}
+		return super.eDerivedOperationID(baseOperationID, baseClass);
 	}
 
 	/**
@@ -420,6 +508,8 @@ public class LedgerImpl extends DimensionCatalogImpl implements Ledger {
 		switch (operationID) {
 			case AccountingPackage.LEDGER___BALANCE__STRING_COMMODITY_LOCALDATE:
 				return balance((String)arguments.get(0), (Commodity)arguments.get(1), (LocalDate)arguments.get(2));
+			case AccountingPackage.LEDGER___GET_ALL_WORK:
+				return getAllWork();
 		}
 		return super.eInvoke(operationID, arguments);
 	}

@@ -45,7 +45,7 @@ public interface CompositeAssertion extends Assertion, EntryContainer {
 	 * <!-- begin-model-doc -->
 	 * * The first day.
 	 * <!-- end-model-doc -->
-	 * @model kind="operation" dataType="org.nasdanika.sdk.runtime.models.core.accounting.LocalDate" unique="false"
+	 * @model kind="operation" dataType="org.nasdanika.sdk.runtime.models.core.occupancy.LocalDate" unique="false"
 	 * @generated
 	 */
 	LocalDate getStart();

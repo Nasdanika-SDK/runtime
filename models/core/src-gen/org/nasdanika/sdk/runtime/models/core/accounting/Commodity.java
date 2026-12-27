@@ -132,7 +132,7 @@ public interface Commodity extends AbstractCommodity {
 	 * The conversion to a target that holds on a date: the latest one at or before the date, or
 	 * the earliest one if there is none before it. Null if there is no conversion to the target.
 	 * <!-- end-model-doc -->
-	 * @model unique="false" targetUnique="false" dateDataType="org.nasdanika.sdk.runtime.models.core.accounting.LocalDate" dateUnique="false"
+	 * @model unique="false" targetUnique="false" dateDataType="org.nasdanika.sdk.runtime.models.core.occupancy.LocalDate" dateUnique="false"
 	 * @generated
 	 */
 	Conversion getConversion(Commodity target, LocalDate date);
@@ -145,7 +145,7 @@ public interface Commodity extends AbstractCommodity {
 	 * A quantity of this commodity in a target commodity, on a date. The quantity itself if the
 	 * target is this commodity, and null if there is no conversion.
 	 * <!-- end-model-doc -->
-	 * @model unique="false" quantityUnique="false" targetUnique="false" dateDataType="org.nasdanika.sdk.runtime.models.core.accounting.LocalDate" dateUnique="false"
+	 * @model unique="false" quantityUnique="false" targetUnique="false" dateDataType="org.nasdanika.sdk.runtime.models.core.occupancy.LocalDate" dateUnique="false"
 	 * @generated
 	 */
 	BigDecimal convert(BigDecimal quantity, Commodity target, LocalDate date);

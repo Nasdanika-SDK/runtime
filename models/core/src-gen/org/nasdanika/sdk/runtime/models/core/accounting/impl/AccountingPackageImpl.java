@@ -2,11 +2,8 @@
  */
 package org.nasdanika.sdk.runtime.models.core.accounting.impl;
 
-import java.time.LocalDate;
-
 import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
-import org.eclipse.emf.ecore.EDataType;
 import org.eclipse.emf.ecore.EEnum;
 import org.eclipse.emf.ecore.EOperation;
 import org.eclipse.emf.ecore.EPackage;
@@ -61,6 +58,8 @@ import org.nasdanika.sdk.runtime.models.core.related.RelatedPackage;
 import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
 
 import org.nasdanika.sdk.runtime.models.core.seal.SealPackage;
+
+import org.nasdanika.sdk.runtime.models.core.work.WorkPackage;
 
 /**
  * <!-- begin-user-doc -->
@@ -252,13 +251,6 @@ public class AccountingPackageImpl extends EPackageImpl implements AccountingPac
 	private EEnum normalBalanceEEnum = null;
 
 	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
-	private EDataType localDateEDataType = null;
-
-	/**
 	 * Creates an instance of the model <b>Package</b>, registered with
 	 * {@link org.eclipse.emf.ecore.EPackage.Registry EPackage.Registry} by the package
 	 * package URI value.
@@ -307,6 +299,7 @@ public class AccountingPackageImpl extends EPackageImpl implements AccountingPac
 		// Initialize simple dependencies
 		OccupancyPackage.eINSTANCE.eClass();
 		RolePackage.eINSTANCE.eClass();
+		WorkPackage.eINSTANCE.eClass();
 		BasePackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();
 		LifecyclePackage.eINSTANCE.eClass();
@@ -1082,15 +1075,6 @@ public class AccountingPackageImpl extends EPackageImpl implements AccountingPac
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public EDataType getLocalDate() {
-		return localDateEDataType;
-	}
-
-	/**
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @generated
-	 */
 	public AccountingFactory getAccountingFactory() {
 		return (AccountingFactory)getEFactoryInstance();
 	}
@@ -1223,9 +1207,6 @@ public class AccountingPackageImpl extends EPackageImpl implements AccountingPac
 
 		// Create enums
 		normalBalanceEEnum = createEEnum(NORMAL_BALANCE);
-
-		// Create data types
-		localDateEDataType = createEDataType(LOCAL_DATE);
 	}
 
 	/**
@@ -1254,6 +1235,7 @@ public class AccountingPackageImpl extends EPackageImpl implements AccountingPac
 		// Obtain other dependent packages
 		OccupancyPackage theOccupancyPackage = (OccupancyPackage)EPackage.Registry.INSTANCE.getEPackage(OccupancyPackage.eNS_URI);
 		RolePackage theRolePackage = (RolePackage)EPackage.Registry.INSTANCE.getEPackage(RolePackage.eNS_URI);
+		WorkPackage theWorkPackage = (WorkPackage)EPackage.Registry.INSTANCE.getEPackage(WorkPackage.eNS_URI);
 		LifecyclePackage theLifecyclePackage = (LifecyclePackage)EPackage.Registry.INSTANCE.getEPackage(LifecyclePackage.eNS_URI);
 		EcorePackage theEcorePackage = (EcorePackage)EPackage.Registry.INSTANCE.getEPackage(EcorePackage.eNS_URI);
 		BasePackage theBasePackage = (BasePackage)EPackage.Registry.INSTANCE.getEPackage(BasePackage.eNS_URI);
@@ -1269,6 +1251,7 @@ public class AccountingPackageImpl extends EPackageImpl implements AccountingPac
 		ledgerEClass.getESuperTypes().add(this.getAccountCatalog());
 		ledgerEClass.getESuperTypes().add(this.getSourceCatalog());
 		ledgerEClass.getESuperTypes().add(theRolePackage.getUndergoer());
+		ledgerEClass.getESuperTypes().add(theWorkPackage.getWorkable());
 		datedEClass.getESuperTypes().add(theOccupancyPackage.getSituated());
 		commodityCatalogEClass.getESuperTypes().add(theBasePackage.getStringIdentity());
 		abstractCommodityEClass.getESuperTypes().add(theBasePackage.getNamedElement());
@@ -1286,6 +1269,7 @@ public class AccountingPackageImpl extends EPackageImpl implements AccountingPac
 		accountEClass.getESuperTypes().add(theOccupancyPackage.getSituated());
 		accountEClass.getESuperTypes().add(theRolePackage.getUndergoer());
 		accountEClass.getESuperTypes().add(theKindPackage.getKinded());
+		accountEClass.getESuperTypes().add(theWorkPackage.getWorkable());
 		accountReferenceEClass.getESuperTypes().add(this.getAbstractAccount());
 		sourceCatalogEClass.getESuperTypes().add(theBasePackage.getStringIdentity());
 		abstractSourceEClass.getESuperTypes().add(theBasePackage.getNamedElement());
@@ -1297,6 +1281,7 @@ public class AccountingPackageImpl extends EPackageImpl implements AccountingPac
 		entryEClass.getESuperTypes().add(theBasePackage.getNamedElement());
 		entryEClass.getESuperTypes().add(this.getDated());
 		entryEClass.getESuperTypes().add(theLifecyclePackage.getStaged());
+		entryEClass.getESuperTypes().add(theWorkPackage.getWorkable());
 		assertionEClass.getESuperTypes().add(this.getEntry());
 		transactionEClass.getESuperTypes().add(this.getEntry());
 		transactionAssertionEClass.getESuperTypes().add(this.getTransaction());
@@ -1316,12 +1301,12 @@ public class AccountingPackageImpl extends EPackageImpl implements AccountingPac
 		EOperation op = initEOperation(getLedger__Balance__String_Commodity_LocalDate(), theEcorePackage.getEBigDecimal(), "balance", 0, 1, !IS_UNIQUE, IS_ORDERED);
 		addEParameter(op, theEcorePackage.getEString(), "accountId", 0, 1, !IS_UNIQUE, IS_ORDERED);
 		addEParameter(op, this.getCommodity(), "commodity", 0, 1, !IS_UNIQUE, IS_ORDERED);
-		addEParameter(op, this.getLocalDate(), "date", 0, 1, !IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, theOccupancyPackage.getLocalDate(), "date", 0, 1, !IS_UNIQUE, IS_ORDERED);
 
 		initEClass(datedEClass, Dated.class, "Dated", IS_ABSTRACT, IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-		initEAttribute(getDated_Date(), this.getLocalDate(), "date", null, 0, 1, Dated.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEAttribute(getDated_Date(), theOccupancyPackage.getLocalDate(), "date", null, 0, 1, Dated.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
-		initEOperation(getDated__GetEffectiveDate(), this.getLocalDate(), "getEffectiveDate", 0, 1, !IS_UNIQUE, IS_ORDERED);
+		initEOperation(getDated__GetEffectiveDate(), theOccupancyPackage.getLocalDate(), "getEffectiveDate", 0, 1, !IS_UNIQUE, IS_ORDERED);
 
 		initEOperation(getDated__GetEffectiveOccupancy(), theOccupancyPackage.getOccupancy(), "getEffectiveOccupancy", 0, 1, !IS_UNIQUE, IS_ORDERED);
 
@@ -1339,12 +1324,12 @@ public class AccountingPackageImpl extends EPackageImpl implements AccountingPac
 
 		op = initEOperation(getCommodity__GetConversion__Commodity_LocalDate(), this.getConversion(), "getConversion", 0, 1, !IS_UNIQUE, IS_ORDERED);
 		addEParameter(op, this.getCommodity(), "target", 0, 1, !IS_UNIQUE, IS_ORDERED);
-		addEParameter(op, this.getLocalDate(), "date", 0, 1, !IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, theOccupancyPackage.getLocalDate(), "date", 0, 1, !IS_UNIQUE, IS_ORDERED);
 
 		op = initEOperation(getCommodity__Convert__BigDecimal_Commodity_LocalDate(), theEcorePackage.getEBigDecimal(), "convert", 0, 1, !IS_UNIQUE, IS_ORDERED);
 		addEParameter(op, theEcorePackage.getEBigDecimal(), "quantity", 0, 1, !IS_UNIQUE, IS_ORDERED);
 		addEParameter(op, this.getCommodity(), "target", 0, 1, !IS_UNIQUE, IS_ORDERED);
-		addEParameter(op, this.getLocalDate(), "date", 0, 1, !IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, theOccupancyPackage.getLocalDate(), "date", 0, 1, !IS_UNIQUE, IS_ORDERED);
 
 		initEClass(commodityGroupEClass, CommodityGroup.class, "CommodityGroup", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 
@@ -1375,7 +1360,7 @@ public class AccountingPackageImpl extends EPackageImpl implements AccountingPac
 
 		op = initEOperation(getAccount__Balance__Commodity_LocalDate(), theEcorePackage.getEBigDecimal(), "balance", 0, 1, !IS_UNIQUE, IS_ORDERED);
 		addEParameter(op, this.getCommodity(), "commodity", 0, 1, !IS_UNIQUE, IS_ORDERED);
-		addEParameter(op, this.getLocalDate(), "date", 0, 1, !IS_UNIQUE, IS_ORDERED);
+		addEParameter(op, theOccupancyPackage.getLocalDate(), "date", 0, 1, !IS_UNIQUE, IS_ORDERED);
 
 		initEClass(accountReferenceEClass, AccountReference.class, "AccountReference", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getAccountReference_Target(), this.getAccount(), null, "target", null, 0, 1, AccountReference.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
@@ -1434,7 +1419,7 @@ public class AccountingPackageImpl extends EPackageImpl implements AccountingPac
 
 		initEOperation(getCompositeAssertion__GetOpening(), this.getAssertion(), "getOpening", 0, 1, !IS_UNIQUE, IS_ORDERED);
 
-		initEOperation(getCompositeAssertion__GetStart(), this.getLocalDate(), "getStart", 0, 1, !IS_UNIQUE, IS_ORDERED);
+		initEOperation(getCompositeAssertion__GetStart(), theOccupancyPackage.getLocalDate(), "getStart", 0, 1, !IS_UNIQUE, IS_ORDERED);
 
 		initEOperation(getCompositeAssertion__GetDiscrepancy(), theEcorePackage.getEBigDecimal(), "getDiscrepancy", 0, 1, !IS_UNIQUE, IS_ORDERED);
 
@@ -1449,9 +1434,6 @@ public class AccountingPackageImpl extends EPackageImpl implements AccountingPac
 		initEEnum(normalBalanceEEnum, NormalBalance.class, "NormalBalance");
 		addEEnumLiteral(normalBalanceEEnum, NormalBalance.DEBIT);
 		addEEnumLiteral(normalBalanceEEnum, NormalBalance.CREDIT);
-
-		// Initialize data types
-		initEDataType(localDateEDataType, LocalDate.class, "LocalDate", IS_SERIALIZABLE, !IS_GENERATED_INSTANCE_CLASS);
 
 		// Create resource
 		createResource(eNS_URI);
@@ -1475,7 +1457,7 @@ public class AccountingPackageImpl extends EPackageImpl implements AccountingPac
 		  (this,
 		   source,
 		   new String[] {
-			   "documentation", "Accounting: ledgers of accounts, and entries in commodities that add up to balances.\n\nAccounting is a foundational model. Metrics are accounting: time spent at a step, tokens burned,\nstorage used, errors and retries are amounts booked to the components that spent them. An\nevaluation of an AI system is accounting too: retries, tokens in and out, and latency are booked\nat the points of a design space where they were measured, such as a large model and a small\none, and the balances at those points are what is compared. An architecture element is a ledger\nwith roll-ups: its build cost and running cost are the balances of its accounts, and the\nbalances of its parts roll up to it. Personal finances are the same model at the size of a\nhousehold, which is easy to check.\n\nA ledger contains commodities, accounts and sources. An account contains entries: transactions,\nwhich move amounts, and assertions, which state balances. Composite entries contain entries. A\nstatement is a composite assertion: it states the closing balance, and contains the opening\nbalance and the transactions. A year is a composite assertion that contains statements and\nstates nothing. A composite transaction is one amount made of parts, such as a receipt made of\nline items, or a request made of calls.\n\nThe other nano-models do the rest:\n  - Occupancy: an entry has a date, and can have occupancies too, for what a date does not say:\n    the point of a design space it was measured at, or a date relative to the start of the\n    composite entry that contains it, such as P14D. The date wins over the occupancies on the\n    calendar.\n  - Lifecycle: an entry is staged - scheduled, estimated, imported, reviewed, reconciled - with\n    the history of how it got there. Entries at future dates in the scheduled and estimated\n    stages are a forecast, and a budget.\n  - Role: who answers for an account, such as its owners.\n  - Kind: what an account is classified as, such as an asset or a liability.\n  - Base: an amount or a balance can be computed by an evaluator, as a cell of a spreadsheet is\n    computed by its formula.\n\nContained elements are resolving and know their containers, so that a ledger can be kept in many\nfiles: an account in a file of its own, each statement in a file of its own, and so on down to\none file per transaction. A file loaded alone, such as the statement that a leg of a paycheck\nis in, names its container, so its entries know their account. A statement is loaded when it is\nread.\n\nReferences are by id. Every list of contained elements is keyed by id, so a reference in a file\nreads @accounts[id=\'checking\'] and not @accounts.0, and survives elements added, removed and\nreordered by hand. An id is required, and unique among the elements of its list: EMF resolves a\nfragment whose id is missing or shared to the first element that matches, which is the wrong\nelement and no error. AccountingSupport.identify sets the missing ids, and KeySupport.check\nreports the missing and the shared ones.\n\nRules:\n  - Amounts are signed. Debits are positive and credits are negative, so the legs of a balanced\n    transaction add up to zero in each commodity. Assets and expenses have positive balances,\n    income and liabilities negative ones. The normal balance of an account says how to show it.\n  - An entry is a record. A correction is a new entry, and the old one moves to another stage.\n  - A transaction can have one leg. The legs on other accounts can be added later, which is how\n    staged reconciliation works.\n  - What is booked is the transactions that contain no transactions: the parts of a composite\n    transaction are booked, and the composite is what they are checked against.\n  - An assertion states the balance at the end of its day. The opening balance of November is\n    stated on the 31st of October.",
+			   "documentation", "Accounting: ledgers of accounts, and entries in commodities that add up to balances.\n\nAccounting is a foundational model. Metrics are accounting: time spent at a step, tokens burned,\nstorage used, errors and retries are amounts booked to the components that spent them. An\nevaluation of an AI system is accounting too: retries, tokens in and out, and latency are booked\nat the points of a design space where they were measured, such as a large model and a small\none, and the balances at those points are what is compared. An architecture element is a ledger\nwith roll-ups: its build cost and running cost are the balances of its accounts, and the\nbalances of its parts roll up to it. Personal finances are the same model at the size of a\nhousehold, which is easy to check.\n\nA ledger contains commodities, accounts and sources. An account contains entries: transactions,\nwhich move amounts, and assertions, which state balances. Composite entries contain entries. A\nstatement is a composite assertion: it states the closing balance, and contains the opening\nbalance and the transactions. A year is a composite assertion that contains statements and\nstates nothing. A composite transaction is one amount made of parts, such as a receipt made of\nline items, or a request made of calls.\n\nThe other nano-models do the rest:\n  - Occupancy: an entry has a date, and can have occupancies too, for what a date does not say:\n    the point of a design space it was measured at, or a date relative to the start of the\n    composite entry that contains it, such as P14D. The date wins over the occupancies on the\n    calendar.\n  - Lifecycle: an entry is staged - scheduled, estimated, imported, reviewed, reconciled - with\n    the history of how it got there. Entries at future dates in the scheduled and estimated\n    stages are a forecast, and a budget.\n  - Role: who answers for an account, such as its owners.\n  - Kind: what an account is classified as, such as an asset or a liability.\n  - Work: what there is to do on a ledger, an account or an entry, such as reconciling a\n    transaction or closing a period. The work of the core model is a ledger itself, so what\n    the work takes is booked to it, and rolls up to the ledger that the work is in.\n  - Base: an amount or a balance can be computed by an evaluator, as a cell of a spreadsheet is\n    computed by its formula.\n\nContained elements are resolving and know their containers, so that a ledger can be kept in many\nfiles: an account in a file of its own, each statement in a file of its own, and so on down to\none file per transaction. A file loaded alone, such as the statement that a leg of a paycheck\nis in, names its container, so its entries know their account. A statement is loaded when it is\nread.\n\nReferences are by id. Every list of contained elements is keyed by id, so a reference in a file\nreads @accounts[id=\'checking\'] and not @accounts.0, and survives elements added, removed and\nreordered by hand. An id is required, and unique among the elements of its list: EMF resolves a\nfragment whose id is missing or shared to the first element that matches, which is the wrong\nelement and no error. AccountingSupport.identify sets the missing ids, and KeySupport.check\nreports the missing and the shared ones.\n\nRules:\n  - Amounts are signed. Debits are positive and credits are negative, so the legs of a balanced\n    transaction add up to zero in each commodity. Assets and expenses have positive balances,\n    income and liabilities negative ones. The normal balance of an account says how to show it.\n  - An entry is a record. A correction is a new entry, and the old one moves to another stage.\n  - A transaction can have one leg. The legs on other accounts can be added later, which is how\n    staged reconciliation works.\n  - What is booked is the transactions that contain no transactions: the parts of a composite\n    transaction are booked, and the composite is what they are checked against.\n  - An assertion states the balance at the end of its day. The opening balance of November is\n    stated on the 31st of October.",
 			   "modelDirectory", "/org.nasdanika.sdk.runtime.models.core/src-gen",
 			   "featureDelegation", "Dynamic",
 			   "complianceLevel", "25",
@@ -1484,14 +1466,6 @@ public class AccountingPackageImpl extends EPackageImpl implements AccountingPac
 			   "operationReflection", "true",
 			   "importOrganizing", "true",
 			   "basePackage", "org.nasdanika.sdk.runtime.models.core"
-		   });
-		addAnnotation
-		  (localDateEDataType,
-		   source,
-		   new String[] {
-			   "documentation", "* A day, written as an ISO-8601 date such as 2026-11-30.",
-			   "create", "<%java.time.LocalDate%> _xifexpression = null;\nif ((it == null))\n{\n\t_xifexpression = null;\n}\nelse\n{\n\t_xifexpression = <%java.time.LocalDate%>.parse(it.trim());\n}\nreturn _xifexpression;",
-			   "convert", "<%java.lang.String%> _xifexpression = null;\nif ((it == null))\n{\n\t_xifexpression = null;\n}\nelse\n{\n\t_xifexpression = it.toString();\n}\nreturn _xifexpression;"
 		   });
 		addAnnotation
 		  (ledgerEClass,
@@ -1503,7 +1477,7 @@ public class AccountingPackageImpl extends EPackageImpl implements AccountingPac
 		  (getLedger__Balance__String_Commodity_LocalDate(),
 		   source,
 		   new String[] {
-			   "documentation", "*\nThe balance in a commodity on a date of the accounts with an id, in this ledger and in the\nledgers inside it at any depth, such as the elements of a diagram, with their sub-accounts and\nthe accounts referenced from them. So the running cost of a system includes that of its\nparts, if both have an account with the same id. An account that is reached twice is counted\nonce, and the balance is zero if there is no such account.\n\nWithout an id it is the balance of all accounts, which is zero for a ledger where every\nmovement has both legs. Without a commodity it is in the currency of this ledger, or of the\nnearest one around it that has one, and null if none has. Transactions dated after the date\nare left out; a null date takes all of them. Other commodities are not converted: for that,\nthere is AccountingSupport.value.",
+			   "documentation", "*\nThe balance in a commodity on a date of the accounts with an id, in this ledger and in the\nledgers inside it at any depth, such as the elements of a diagram and the work on accounts and\nentries, with their sub-accounts and the accounts referenced from them. So the running cost of\na system includes that of its parts, and the hours of a project those of its tasks, if both\nhave an account with the same id. An account that is reached twice is counted once, and the\nbalance is zero if there is no such account.\n\nWithout an id it is the balance of all accounts, which is zero for a ledger where every\nmovement has both legs. Without a commodity it is in the currency of this ledger, or of the\nnearest one around it that has one, and null if none has. Transactions dated after the date\nare left out; a null date takes all of them. Other commodities are not converted: for that,\nthere is AccountingSupport.value.",
 			   "body", "return org.nasdanika.sdk.runtime.models.core.util.AccountingSupport.balance(this, accountId, commodity, date);"
 		   });
 		addAnnotation

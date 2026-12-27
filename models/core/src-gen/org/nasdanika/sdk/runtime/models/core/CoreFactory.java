@@ -67,6 +67,15 @@ public interface CoreFactory extends EFactory {
 	Stakeholder createStakeholder();
 
 	/**
+	 * Returns a new object of class '<em>Work</em>'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return a new object of class '<em>Work</em>'.
+	 * @generated
+	 */
+	Work createWork();
+
+	/**
 	 * Returns the package supported by this factory.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->

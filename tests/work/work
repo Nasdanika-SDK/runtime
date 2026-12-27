@@ -1,0 +1,5 @@
+#!/bin/sh
+# Runs Nasdanika Explorer over the demo project from this module's target directory, after "mvn package".
+#   ./work              the demo project, generated in memory
+#   ./work DIRECTORY    a project saved in DIRECTORY, such as target/demo-project after "mvn test"
+exec java -jar "$(dirname "$0")"/target/work-*.jar "$@"

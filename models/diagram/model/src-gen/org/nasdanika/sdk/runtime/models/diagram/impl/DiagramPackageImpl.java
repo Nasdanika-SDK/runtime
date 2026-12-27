@@ -30,6 +30,8 @@ import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
 
 import org.nasdanika.sdk.runtime.models.core.seal.SealPackage;
 
+import org.nasdanika.sdk.runtime.models.core.work.WorkPackage;
+
 import org.nasdanika.sdk.runtime.models.diagram.Bounds;
 import org.nasdanika.sdk.runtime.models.diagram.Connectable;
 import org.nasdanika.sdk.runtime.models.diagram.Connection;
@@ -176,6 +178,7 @@ public class DiagramPackageImpl extends EPackageImpl implements DiagramPackage {
 		KindPackage.eINSTANCE.eClass();
 		RelatedPackage.eINSTANCE.eClass();
 		AccountingPackage.eINSTANCE.eClass();
+		WorkPackage.eINSTANCE.eClass();
 		SealPackage.eINSTANCE.eClass();
 		ChangePackage.eINSTANCE.eClass();
 
@@ -535,6 +538,7 @@ public class DiagramPackageImpl extends EPackageImpl implements DiagramPackage {
 		KindPackage theKindPackage = (KindPackage)EPackage.Registry.INSTANCE.getEPackage(KindPackage.eNS_URI);
 		RelatedPackage theRelatedPackage = (RelatedPackage)EPackage.Registry.INSTANCE.getEPackage(RelatedPackage.eNS_URI);
 		AccountingPackage theAccountingPackage = (AccountingPackage)EPackage.Registry.INSTANCE.getEPackage(AccountingPackage.eNS_URI);
+		WorkPackage theWorkPackage = (WorkPackage)EPackage.Registry.INSTANCE.getEPackage(WorkPackage.eNS_URI);
 
 		// Create type parameters
 
@@ -552,6 +556,7 @@ public class DiagramPackageImpl extends EPackageImpl implements DiagramPackage {
 		diagramElementEClass.getESuperTypes().add(theKindPackage.getKinded());
 		diagramElementEClass.getESuperTypes().add(theRelatedPackage.getRelated());
 		diagramElementEClass.getESuperTypes().add(theAccountingPackage.getLedger());
+		diagramElementEClass.getESuperTypes().add(theWorkPackage.getWorkable());
 		diagramEClass.getESuperTypes().add(this.getDiagramElement());
 		layerEClass.getESuperTypes().add(this.getDiagramElement());
 		connectableEClass.getESuperTypes().add(this.getDiagramElement());
@@ -633,7 +638,7 @@ public class DiagramPackageImpl extends EPackageImpl implements DiagramPackage {
 		  (diagramElementEClass,
 		   source,
 		   new String[] {
-			   "documentation", "Attributes, from the base model\'s Attributed mixin, are generic string key/value pairs: the carrier for\nannotations, layout options and semantic mappings, and for what a source notation carries and\nthe model does not (same composability technique as the document model).\n\nAn element is also a ledger, so what it takes, such as tokens or dollars, can be booked to it."
+			   "documentation", "Attributes, from the base model\'s Attributed mixin, are generic string key/value pairs: the carrier for\nannotations, layout options and semantic mappings, and for what a source notation carries and\nthe model does not (same composability technique as the document model).\n\nAn element is also a ledger, so what it takes, such as tokens or dollars, can be booked to it, and\nit is workable, so what there is to do on it can be kept with it."
 		   });
 		addAnnotation
 		  (getDiagramElement_SemanticElements(),

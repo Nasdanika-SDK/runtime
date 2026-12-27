@@ -30,6 +30,8 @@ import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
 
 import org.nasdanika.sdk.runtime.models.core.seal.SealedElement;
 
+import org.nasdanika.sdk.runtime.models.core.work.Workable;
+
 /**
  * <!-- begin-user-doc -->
  * The <b>Switch</b> for the model's inheritance hierarchy.
@@ -95,6 +97,7 @@ public class AccountingSwitch<T> extends Switch<T> {
 				if (result == null) result = caseAccountCatalog(ledger);
 				if (result == null) result = caseSourceCatalog(ledger);
 				if (result == null) result = caseUndergoer(ledger);
+				if (result == null) result = caseWorkable(ledger);
 				if (result == null) result = caseNamedElement(ledger);
 				if (result == null) result = caseModelElement(ledger);
 				if (result == null) result = caseNamed(ledger);
@@ -219,6 +222,7 @@ public class AccountingSwitch<T> extends Switch<T> {
 				if (result == null) result = caseSituated(account);
 				if (result == null) result = caseUndergoer(account);
 				if (result == null) result = caseKinded(account);
+				if (result == null) result = caseWorkable(account);
 				if (result == null) result = caseNamedElement(account);
 				if (result == null) result = caseModelElement(account);
 				if (result == null) result = caseNamed(account);
@@ -321,6 +325,7 @@ public class AccountingSwitch<T> extends Switch<T> {
 				if (result == null) result = caseNamedElement(entry);
 				if (result == null) result = caseDated(entry);
 				if (result == null) result = caseStaged(entry);
+				if (result == null) result = caseWorkable(entry);
 				if (result == null) result = caseModelElement(entry);
 				if (result == null) result = caseNamed(entry);
 				if (result == null) result = caseSituated(entry);
@@ -340,6 +345,7 @@ public class AccountingSwitch<T> extends Switch<T> {
 				if (result == null) result = caseNamedElement(assertion);
 				if (result == null) result = caseDated(assertion);
 				if (result == null) result = caseStaged(assertion);
+				if (result == null) result = caseWorkable(assertion);
 				if (result == null) result = caseModelElement(assertion);
 				if (result == null) result = caseNamed(assertion);
 				if (result == null) result = caseSituated(assertion);
@@ -359,6 +365,7 @@ public class AccountingSwitch<T> extends Switch<T> {
 				if (result == null) result = caseNamedElement(transaction);
 				if (result == null) result = caseDated(transaction);
 				if (result == null) result = caseStaged(transaction);
+				if (result == null) result = caseWorkable(transaction);
 				if (result == null) result = caseModelElement(transaction);
 				if (result == null) result = caseNamed(transaction);
 				if (result == null) result = caseSituated(transaction);
@@ -380,6 +387,7 @@ public class AccountingSwitch<T> extends Switch<T> {
 				if (result == null) result = caseNamedElement(transactionAssertion);
 				if (result == null) result = caseDated(transactionAssertion);
 				if (result == null) result = caseStaged(transactionAssertion);
+				if (result == null) result = caseWorkable(transactionAssertion);
 				if (result == null) result = caseModelElement(transactionAssertion);
 				if (result == null) result = caseNamed(transactionAssertion);
 				if (result == null) result = caseSituated(transactionAssertion);
@@ -401,6 +409,7 @@ public class AccountingSwitch<T> extends Switch<T> {
 				if (result == null) result = caseNamedElement(compositeAssertion);
 				if (result == null) result = caseDated(compositeAssertion);
 				if (result == null) result = caseStaged(compositeAssertion);
+				if (result == null) result = caseWorkable(compositeAssertion);
 				if (result == null) result = caseModelElement(compositeAssertion);
 				if (result == null) result = caseNamed(compositeAssertion);
 				if (result == null) result = caseSituated(compositeAssertion);
@@ -423,6 +432,7 @@ public class AccountingSwitch<T> extends Switch<T> {
 				if (result == null) result = caseNamedElement(statement);
 				if (result == null) result = caseDated(statement);
 				if (result == null) result = caseStaged(statement);
+				if (result == null) result = caseWorkable(statement);
 				if (result == null) result = caseModelElement(statement);
 				if (result == null) result = caseNamed(statement);
 				if (result == null) result = caseSituated(statement);
@@ -444,6 +454,7 @@ public class AccountingSwitch<T> extends Switch<T> {
 				if (result == null) result = caseNamedElement(compositeTransaction);
 				if (result == null) result = caseDated(compositeTransaction);
 				if (result == null) result = caseStaged(compositeTransaction);
+				if (result == null) result = caseWorkable(compositeTransaction);
 				if (result == null) result = caseModelElement(compositeTransaction);
 				if (result == null) result = caseNamed(compositeTransaction);
 				if (result == null) result = caseSituated(compositeTransaction);
@@ -967,6 +978,21 @@ public class AccountingSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseUndergoer(Undergoer object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Workable</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Workable</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseWorkable(Workable object) {
 		return null;
 	}
 

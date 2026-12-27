@@ -30,6 +30,8 @@ import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
 
 import org.nasdanika.sdk.runtime.models.core.seal.SealPackage;
 
+import org.nasdanika.sdk.runtime.models.core.work.WorkPackage;
+
 import org.nasdanika.sdk.runtime.models.diagram.DiagramPackage;
 
 import org.nasdanika.sdk.runtime.models.presentation.Cell;
@@ -219,6 +221,7 @@ public class PresentationPackageImpl extends EPackageImpl implements Presentatio
 		KindPackage.eINSTANCE.eClass();
 		RelatedPackage.eINSTANCE.eClass();
 		AccountingPackage.eINSTANCE.eClass();
+		WorkPackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();
 		ChangePackage.eINSTANCE.eClass();
 

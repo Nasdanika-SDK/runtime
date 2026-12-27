@@ -80,7 +80,7 @@ The runtime is one Maven reactor in one Git repository, released as one unit wit
 | none (only `java.base`)
 
 | `models/core`
-| Identity, documentation as structure, provenance markers, evaluators; and nano-models for relationships, changes, time, kinds, roles, access, signatures, lifecycles, stakeholders and views, documents, charts and examples
+| Identity, documentation as structure, provenance markers, evaluators; and nano-models for relationships, changes, time, kinds, roles, access, signatures, lifecycles, stakeholders and views, documents, charts, examples, work and accounting
 | none
 
 | `models/meta`

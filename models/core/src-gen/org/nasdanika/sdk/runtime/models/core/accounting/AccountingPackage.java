@@ -4,7 +4,6 @@ package org.nasdanika.sdk.runtime.models.core.accounting;
 
 import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
-import org.eclipse.emf.ecore.EDataType;
 import org.eclipse.emf.ecore.EEnum;
 import org.eclipse.emf.ecore.EOperation;
 import org.eclipse.emf.ecore.EPackage;
@@ -55,6 +54,9 @@ import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyPackage;
  *     stages are a forecast, and a budget.
  *   - Role: who answers for an account, such as its owners.
  *   - Kind: what an account is classified as, such as an asset or a liability.
+ *   - Work: what there is to do on a ledger, an account or an entry, such as reconciling a
+ *     transaction or closing a period. The work of the core model is a ledger itself, so what
+ *     the work takes is booked to it, and rolls up to the ledger that the work is in.
  *   - Base: an amount or a balance can be computed by an evaluator, as a cell of a spreadsheet is
  *     computed by its formula.
  * 
@@ -241,13 +243,22 @@ public interface AccountingPackage extends EPackage {
 	int LEDGER__ROLES = OccupancyPackage.DIMENSION_CATALOG_FEATURE_COUNT + 3;
 
 	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LEDGER__WORK = OccupancyPackage.DIMENSION_CATALOG_FEATURE_COUNT + 4;
+
+	/**
 	 * The feature id for the '<em><b>Currency</b></em>' reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int LEDGER__CURRENCY = OccupancyPackage.DIMENSION_CATALOG_FEATURE_COUNT + 4;
+	int LEDGER__CURRENCY = OccupancyPackage.DIMENSION_CATALOG_FEATURE_COUNT + 5;
 
 	/**
 	 * The feature id for the '<em><b>Entry Lifecycles</b></em>' containment reference list.
@@ -256,7 +267,7 @@ public interface AccountingPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int LEDGER__ENTRY_LIFECYCLES = OccupancyPackage.DIMENSION_CATALOG_FEATURE_COUNT + 5;
+	int LEDGER__ENTRY_LIFECYCLES = OccupancyPackage.DIMENSION_CATALOG_FEATURE_COUNT + 6;
 
 	/**
 	 * The feature id for the '<em><b>Actors</b></em>' containment reference list.
@@ -265,7 +276,7 @@ public interface AccountingPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int LEDGER__ACTORS = OccupancyPackage.DIMENSION_CATALOG_FEATURE_COUNT + 6;
+	int LEDGER__ACTORS = OccupancyPackage.DIMENSION_CATALOG_FEATURE_COUNT + 7;
 
 	/**
 	 * The number of structural features of the '<em>Ledger</em>' class.
@@ -274,7 +285,7 @@ public interface AccountingPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int LEDGER_FEATURE_COUNT = OccupancyPackage.DIMENSION_CATALOG_FEATURE_COUNT + 7;
+	int LEDGER_FEATURE_COUNT = OccupancyPackage.DIMENSION_CATALOG_FEATURE_COUNT + 8;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -313,13 +324,22 @@ public interface AccountingPackage extends EPackage {
 	int LEDGER___SET_DOCUMENTATION__STRING = OccupancyPackage.DIMENSION_CATALOG___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LEDGER___GET_ALL_WORK = OccupancyPackage.DIMENSION_CATALOG_OPERATION_COUNT + 0;
+
+	/**
 	 * The operation id for the '<em>Balance</em>' operation.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int LEDGER___BALANCE__STRING_COMMODITY_LOCALDATE = OccupancyPackage.DIMENSION_CATALOG_OPERATION_COUNT + 0;
+	int LEDGER___BALANCE__STRING_COMMODITY_LOCALDATE = OccupancyPackage.DIMENSION_CATALOG_OPERATION_COUNT + 1;
 
 	/**
 	 * The number of operations of the '<em>Ledger</em>' class.
@@ -328,7 +348,7 @@ public interface AccountingPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int LEDGER_OPERATION_COUNT = OccupancyPackage.DIMENSION_CATALOG_OPERATION_COUNT + 1;
+	int LEDGER_OPERATION_COUNT = OccupancyPackage.DIMENSION_CATALOG_OPERATION_COUNT + 2;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.accounting.Dated <em>Dated</em>}' class.
@@ -1592,13 +1612,22 @@ public interface AccountingPackage extends EPackage {
 	int ACCOUNT__KINDS = ABSTRACT_ACCOUNT_FEATURE_COUNT + 4;
 
 	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ACCOUNT__WORK = ABSTRACT_ACCOUNT_FEATURE_COUNT + 5;
+
+	/**
 	 * The feature id for the '<em><b>Commodities</b></em>' reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ACCOUNT__COMMODITIES = ABSTRACT_ACCOUNT_FEATURE_COUNT + 5;
+	int ACCOUNT__COMMODITIES = ABSTRACT_ACCOUNT_FEATURE_COUNT + 6;
 
 	/**
 	 * The feature id for the '<em><b>Normal Balance</b></em>' attribute.
@@ -1607,7 +1636,7 @@ public interface AccountingPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACCOUNT__NORMAL_BALANCE = ABSTRACT_ACCOUNT_FEATURE_COUNT + 6;
+	int ACCOUNT__NORMAL_BALANCE = ABSTRACT_ACCOUNT_FEATURE_COUNT + 7;
 
 	/**
 	 * The number of structural features of the '<em>Account</em>' class.
@@ -1616,7 +1645,7 @@ public interface AccountingPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACCOUNT_FEATURE_COUNT = ABSTRACT_ACCOUNT_FEATURE_COUNT + 7;
+	int ACCOUNT_FEATURE_COUNT = ABSTRACT_ACCOUNT_FEATURE_COUNT + 8;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -1664,13 +1693,22 @@ public interface AccountingPackage extends EPackage {
 	int ACCOUNT___GET_ALL_ENTRIES = ABSTRACT_ACCOUNT_OPERATION_COUNT + 0;
 
 	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ACCOUNT___GET_ALL_WORK = ABSTRACT_ACCOUNT_OPERATION_COUNT + 1;
+
+	/**
 	 * The operation id for the '<em>Get Ledger</em>' operation.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ACCOUNT___GET_LEDGER = ABSTRACT_ACCOUNT_OPERATION_COUNT + 1;
+	int ACCOUNT___GET_LEDGER = ABSTRACT_ACCOUNT_OPERATION_COUNT + 2;
 
 	/**
 	 * The operation id for the '<em>Get Default Commodity</em>' operation.
@@ -1679,7 +1717,7 @@ public interface AccountingPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACCOUNT___GET_DEFAULT_COMMODITY = ABSTRACT_ACCOUNT_OPERATION_COUNT + 2;
+	int ACCOUNT___GET_DEFAULT_COMMODITY = ABSTRACT_ACCOUNT_OPERATION_COUNT + 3;
 
 	/**
 	 * The operation id for the '<em>Get Effective Normal Balance</em>' operation.
@@ -1688,7 +1726,7 @@ public interface AccountingPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACCOUNT___GET_EFFECTIVE_NORMAL_BALANCE = ABSTRACT_ACCOUNT_OPERATION_COUNT + 3;
+	int ACCOUNT___GET_EFFECTIVE_NORMAL_BALANCE = ABSTRACT_ACCOUNT_OPERATION_COUNT + 4;
 
 	/**
 	 * The operation id for the '<em>Balance</em>' operation.
@@ -1697,7 +1735,7 @@ public interface AccountingPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACCOUNT___BALANCE__COMMODITY_LOCALDATE = ABSTRACT_ACCOUNT_OPERATION_COUNT + 4;
+	int ACCOUNT___BALANCE__COMMODITY_LOCALDATE = ABSTRACT_ACCOUNT_OPERATION_COUNT + 5;
 
 	/**
 	 * The number of operations of the '<em>Account</em>' class.
@@ -1706,7 +1744,7 @@ public interface AccountingPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ACCOUNT_OPERATION_COUNT = ABSTRACT_ACCOUNT_OPERATION_COUNT + 5;
+	int ACCOUNT_OPERATION_COUNT = ABSTRACT_ACCOUNT_OPERATION_COUNT + 6;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.AccountReferenceImpl <em>Account Reference</em>}' class.
@@ -2734,13 +2772,22 @@ public interface AccountingPackage extends EPackage {
 	int ENTRY__CURRENT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 8;
 
 	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENTRY__WORK = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 9;
+
+	/**
 	 * The feature id for the '<em><b>Container</b></em>' container reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ENTRY__CONTAINER = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 9;
+	int ENTRY__CONTAINER = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 10;
 
 	/**
 	 * The feature id for the '<em><b>Source</b></em>' reference.
@@ -2749,7 +2796,7 @@ public interface AccountingPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENTRY__SOURCE = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 10;
+	int ENTRY__SOURCE = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 11;
 
 	/**
 	 * The feature id for the '<em><b>Commodity</b></em>' reference.
@@ -2758,7 +2805,7 @@ public interface AccountingPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENTRY__COMMODITY = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 11;
+	int ENTRY__COMMODITY = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 12;
 
 	/**
 	 * The feature id for the '<em><b>Counterparty</b></em>' reference.
@@ -2767,7 +2814,7 @@ public interface AccountingPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENTRY__COUNTERPARTY = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 12;
+	int ENTRY__COUNTERPARTY = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 13;
 
 	/**
 	 * The number of structural features of the '<em>Entry</em>' class.
@@ -2776,7 +2823,7 @@ public interface AccountingPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENTRY_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 13;
+	int ENTRY_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 14;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -2833,13 +2880,22 @@ public interface AccountingPackage extends EPackage {
 	int ENTRY___GET_EFFECTIVE_OCCUPANCY = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 1;
 
 	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENTRY___GET_ALL_WORK = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 2;
+
+	/**
 	 * The operation id for the '<em>Get Account</em>' operation.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ENTRY___GET_ACCOUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 2;
+	int ENTRY___GET_ACCOUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 3;
 
 	/**
 	 * The operation id for the '<em>Get Stage</em>' operation.
@@ -2848,7 +2904,7 @@ public interface AccountingPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENTRY___GET_STAGE = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 3;
+	int ENTRY___GET_STAGE = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 4;
 
 	/**
 	 * The operation id for the '<em>Get Effective Commodity</em>' operation.
@@ -2857,7 +2913,7 @@ public interface AccountingPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENTRY___GET_EFFECTIVE_COMMODITY = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 4;
+	int ENTRY___GET_EFFECTIVE_COMMODITY = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 5;
 
 	/**
 	 * The number of operations of the '<em>Entry</em>' class.
@@ -2866,7 +2922,7 @@ public interface AccountingPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ENTRY_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 5;
+	int ENTRY_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 6;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.AssertionImpl <em>Assertion</em>}' class.
@@ -3023,6 +3079,15 @@ public interface AccountingPackage extends EPackage {
 	int ASSERTION__CURRENT = ENTRY__CURRENT;
 
 	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ASSERTION__WORK = ENTRY__WORK;
+
+	/**
 	 * The feature id for the '<em><b>Container</b></em>' container reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3138,6 +3203,15 @@ public interface AccountingPackage extends EPackage {
 	 * @ordered
 	 */
 	int ASSERTION___GET_EFFECTIVE_OCCUPANCY = ENTRY___GET_EFFECTIVE_OCCUPANCY;
+
+	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ASSERTION___GET_ALL_WORK = ENTRY___GET_ALL_WORK;
 
 	/**
 	 * The operation id for the '<em>Get Account</em>' operation.
@@ -3339,6 +3413,15 @@ public interface AccountingPackage extends EPackage {
 	int TRANSACTION__CURRENT = ENTRY__CURRENT;
 
 	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TRANSACTION__WORK = ENTRY__WORK;
+
+	/**
 	 * The feature id for the '<em><b>Container</b></em>' container reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3463,6 +3546,15 @@ public interface AccountingPackage extends EPackage {
 	 * @ordered
 	 */
 	int TRANSACTION___GET_EFFECTIVE_OCCUPANCY = ENTRY___GET_EFFECTIVE_OCCUPANCY;
+
+	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TRANSACTION___GET_ALL_WORK = ENTRY___GET_ALL_WORK;
 
 	/**
 	 * The operation id for the '<em>Get Account</em>' operation.
@@ -3673,6 +3765,15 @@ public interface AccountingPackage extends EPackage {
 	int TRANSACTION_ASSERTION__CURRENT = TRANSACTION__CURRENT;
 
 	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TRANSACTION_ASSERTION__WORK = TRANSACTION__WORK;
+
+	/**
 	 * The feature id for the '<em><b>Container</b></em>' container reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3815,6 +3916,15 @@ public interface AccountingPackage extends EPackage {
 	 * @ordered
 	 */
 	int TRANSACTION_ASSERTION___GET_EFFECTIVE_OCCUPANCY = TRANSACTION___GET_EFFECTIVE_OCCUPANCY;
+
+	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TRANSACTION_ASSERTION___GET_ALL_WORK = TRANSACTION___GET_ALL_WORK;
 
 	/**
 	 * The operation id for the '<em>Get Account</em>' operation.
@@ -4034,6 +4144,15 @@ public interface AccountingPackage extends EPackage {
 	int COMPOSITE_ASSERTION__CURRENT = ASSERTION__CURRENT;
 
 	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int COMPOSITE_ASSERTION__WORK = ASSERTION__WORK;
+
+	/**
 	 * The feature id for the '<em><b>Container</b></em>' container reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -4158,6 +4277,15 @@ public interface AccountingPackage extends EPackage {
 	 * @ordered
 	 */
 	int COMPOSITE_ASSERTION___GET_EFFECTIVE_OCCUPANCY = ASSERTION___GET_EFFECTIVE_OCCUPANCY;
+
+	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int COMPOSITE_ASSERTION___GET_ALL_WORK = ASSERTION___GET_ALL_WORK;
 
 	/**
 	 * The operation id for the '<em>Get Account</em>' operation.
@@ -4395,6 +4523,15 @@ public interface AccountingPackage extends EPackage {
 	int STATEMENT__CURRENT = COMPOSITE_ASSERTION__CURRENT;
 
 	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int STATEMENT__WORK = COMPOSITE_ASSERTION__WORK;
+
+	/**
 	 * The feature id for the '<em><b>Container</b></em>' container reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -4528,6 +4665,15 @@ public interface AccountingPackage extends EPackage {
 	 * @ordered
 	 */
 	int STATEMENT___GET_EFFECTIVE_OCCUPANCY = COMPOSITE_ASSERTION___GET_EFFECTIVE_OCCUPANCY;
+
+	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int STATEMENT___GET_ALL_WORK = COMPOSITE_ASSERTION___GET_ALL_WORK;
 
 	/**
 	 * The operation id for the '<em>Get Account</em>' operation.
@@ -4765,6 +4911,15 @@ public interface AccountingPackage extends EPackage {
 	int COMPOSITE_TRANSACTION__CURRENT = TRANSACTION__CURRENT;
 
 	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int COMPOSITE_TRANSACTION__WORK = TRANSACTION__WORK;
+
+	/**
 	 * The feature id for the '<em><b>Container</b></em>' container reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -4900,6 +5055,15 @@ public interface AccountingPackage extends EPackage {
 	int COMPOSITE_TRANSACTION___GET_EFFECTIVE_OCCUPANCY = TRANSACTION___GET_EFFECTIVE_OCCUPANCY;
 
 	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int COMPOSITE_TRANSACTION___GET_ALL_WORK = TRANSACTION___GET_ALL_WORK;
+
+	/**
 	 * The operation id for the '<em>Get Account</em>' operation.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -4980,16 +5144,6 @@ public interface AccountingPackage extends EPackage {
 	 * @generated
 	 */
 	int NORMAL_BALANCE = 25;
-
-	/**
-	 * The meta object id for the '<em>Local Date</em>' data type.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-	 * @see java.time.LocalDate
-	 * @see org.nasdanika.sdk.runtime.models.core.accounting.impl.AccountingPackageImpl#getLocalDate()
-	 * @generated
-	 */
-	int LOCAL_DATE = 26;
 
 
 	/**
@@ -5860,21 +6014,6 @@ public interface AccountingPackage extends EPackage {
 	EEnum getNormalBalance();
 
 	/**
-	 * Returns the meta object for data type '{@link java.time.LocalDate <em>Local Date</em>}'.
-	 * <!-- begin-user-doc -->
-	 * <!-- end-user-doc -->
-     * <!-- begin-model-doc -->
-     * * A day, written as an ISO-8601 date such as 2026-11-30.
-     * <!-- end-model-doc -->
-	 * @return the meta object for data type '<em>Local Date</em>'.
-	 * @see java.time.LocalDate
-	 * @model instanceClass="java.time.LocalDate"
-	 *        annotation="http://www.eclipse.org/emf/2002/GenModel create='&lt;%java.time.LocalDate%&gt; _xifexpression = null;\nif ((it == null))\n{\n\t_xifexpression = null;\n}\nelse\n{\n\t_xifexpression = &lt;%java.time.LocalDate%&gt;.parse(it.trim());\n}\nreturn _xifexpression;' convert='&lt;%java.lang.String%&gt; _xifexpression = null;\nif ((it == null))\n{\n\t_xifexpression = null;\n}\nelse\n{\n\t_xifexpression = it.toString();\n}\nreturn _xifexpression;'"
-	 * @generated
-	 */
-	EDataType getLocalDate();
-
-	/**
 	 * Returns the factory that creates the instances of the model.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -6612,16 +6751,6 @@ public interface AccountingPackage extends EPackage {
 		 * @generated
 		 */
 		EEnum NORMAL_BALANCE = eINSTANCE.getNormalBalance();
-
-		/**
-		 * The meta object literal for the '<em>Local Date</em>' data type.
-		 * <!-- begin-user-doc -->
-		 * <!-- end-user-doc -->
-		 * @see java.time.LocalDate
-		 * @see org.nasdanika.sdk.runtime.models.core.accounting.impl.AccountingPackageImpl#getLocalDate()
-		 * @generated
-		 */
-		EDataType LOCAL_DATE = eINSTANCE.getLocalDate();
 
 	}
 

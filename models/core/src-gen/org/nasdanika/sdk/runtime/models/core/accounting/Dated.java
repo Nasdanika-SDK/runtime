@@ -43,7 +43,7 @@ public interface Dated extends Situated {
 	 * @return the value of the '<em>Date</em>' attribute.
 	 * @see #setDate(LocalDate)
 	 * @see org.nasdanika.sdk.runtime.models.core.accounting.AccountingPackage#getDated_Date()
-	 * @model unique="false" dataType="org.nasdanika.sdk.runtime.models.core.accounting.LocalDate"
+	 * @model unique="false" dataType="org.nasdanika.sdk.runtime.models.core.occupancy.LocalDate"
 	 * @generated
 	 */
 	LocalDate getDate();
@@ -67,7 +67,7 @@ public interface Dated extends Situated {
 	 * composite assertion it is the last day; for an entry with neither, the date of the composite
 	 * transaction it is a part of. Null if there is nothing to go by.
 	 * <!-- end-model-doc -->
-	 * @model kind="operation" dataType="org.nasdanika.sdk.runtime.models.core.accounting.LocalDate" unique="false"
+	 * @model kind="operation" dataType="org.nasdanika.sdk.runtime.models.core.occupancy.LocalDate" unique="false"
 	 * @generated
 	 */
 	LocalDate getEffectiveDate();

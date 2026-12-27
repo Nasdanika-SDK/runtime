@@ -302,6 +302,15 @@ public interface DrawioPackage extends EPackage {
 	int DOCUMENT__SOURCES = PresentationPackage.PRESENTATION__SOURCES;
 
 	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT__WORK = PresentationPackage.PRESENTATION__WORK;
+
+	/**
 	 * The feature id for the '<em><b>Currency</b></em>' reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -471,6 +480,15 @@ public interface DrawioPackage extends EPackage {
 	 * @ordered
 	 */
 	int DOCUMENT___SET_DOCUMENTATION__STRING = PresentationPackage.PRESENTATION___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT___GET_ALL_WORK = PresentationPackage.PRESENTATION___GET_ALL_WORK;
 
 	/**
 	 * The operation id for the '<em>Balance</em>' operation.
@@ -736,6 +754,15 @@ public interface DrawioPackage extends EPackage {
 	int PAGE__SOURCES = PresentationPackage.SLIDE__SOURCES;
 
 	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAGE__WORK = PresentationPackage.SLIDE__WORK;
+
+	/**
 	 * The feature id for the '<em><b>Currency</b></em>' reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -923,6 +950,15 @@ public interface DrawioPackage extends EPackage {
 	 * @ordered
 	 */
 	int PAGE___SET_DOCUMENTATION__STRING = PresentationPackage.SLIDE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAGE___GET_ALL_WORK = PresentationPackage.SLIDE___GET_ALL_WORK;
 
 	/**
 	 * The operation id for the '<em>Balance</em>' operation.
@@ -1233,6 +1269,15 @@ public interface DrawioPackage extends EPackage {
 	int LAYER__SOURCES = DiagramPackage.LAYER__SOURCES;
 
 	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LAYER__WORK = DiagramPackage.LAYER__WORK;
+
+	/**
 	 * The feature id for the '<em><b>Currency</b></em>' reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1384,6 +1429,15 @@ public interface DrawioPackage extends EPackage {
 	 * @ordered
 	 */
 	int LAYER___SET_DOCUMENTATION__STRING = DiagramPackage.LAYER___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LAYER___GET_ALL_WORK = DiagramPackage.LAYER___GET_ALL_WORK;
 
 	/**
 	 * The operation id for the '<em>Balance</em>' operation.
@@ -1621,6 +1675,15 @@ public interface DrawioPackage extends EPackage {
 	int NODE__SOURCES = DiagramPackage.NODE__SOURCES;
 
 	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NODE__WORK = DiagramPackage.NODE__WORK;
+
+	/**
 	 * The feature id for the '<em><b>Currency</b></em>' reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1808,6 +1871,15 @@ public interface DrawioPackage extends EPackage {
 	 * @ordered
 	 */
 	int NODE___SET_DOCUMENTATION__STRING = DiagramPackage.NODE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NODE___GET_ALL_WORK = DiagramPackage.NODE___GET_ALL_WORK;
 
 	/**
 	 * The operation id for the '<em>Balance</em>' operation.
@@ -2045,6 +2117,15 @@ public interface DrawioPackage extends EPackage {
 	int CONNECTION__SOURCES = DiagramPackage.CONNECTION__SOURCES;
 
 	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTION__WORK = DiagramPackage.CONNECTION__WORK;
+
+	/**
 	 * The feature id for the '<em><b>Currency</b></em>' reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2214,6 +2295,15 @@ public interface DrawioPackage extends EPackage {
 	 * @ordered
 	 */
 	int CONNECTION___SET_DOCUMENTATION__STRING = DiagramPackage.CONNECTION___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTION___GET_ALL_WORK = DiagramPackage.CONNECTION___GET_ALL_WORK;
 
 	/**
 	 * The operation id for the '<em>Balance</em>' operation.

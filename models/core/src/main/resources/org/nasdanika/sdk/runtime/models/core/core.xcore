@@ -2,7 +2,7 @@
  * The outer model: classes that need several of the other models, and the ones to create.
  *
  * The models below are aspects, and a class takes the ones it needs by extending them. That works
- * for a class of one's own. A text, a folder of texts, a document, a section and a stakeholder are
+ * for a class of one's own. A text, a folder of texts, a document, a section, a stakeholder and work are
  * created and not extended, by readers of formats, by generators and by programs, so somebody has
  * to say once and for all of them which aspects they have. This model says it.
  *
@@ -25,6 +25,7 @@
 )
 package org.nasdanika.sdk.runtime.models.core
 
+import org.nasdanika.sdk.runtime.models.core.accounting.Ledger
 import org.nasdanika.sdk.runtime.models.core.iam.AccessControlled
 import org.nasdanika.sdk.runtime.models.core.occupancy.Situated
 import org.nasdanika.sdk.runtime.models.core.role.Undergoer
@@ -71,5 +72,15 @@ class Section extends org.nasdanika.sdk.runtime.models.core.document.Section, Un
  * regulator. Its occupancies say where and when it has the interest.
  */
 class Stakeholder extends org.nasdanika.sdk.runtime.models.core.enterprise.Stakeholder, Undergoer, Situated, Staged {
+
+}
+
+/*
+ * Work that is a ledger: what it takes, such as hours of people, tokens of assistants and materials,
+ * is booked to its accounts, and what its parts take rolls up. An estimate is an entry too, in
+ * an account of its own, so that the two can be compared. The ledger of a project has the calendar,
+ * the actors and the commodities that its parts refer to.
+ */
+class Work extends org.nasdanika.sdk.runtime.models.core.work.Work, Ledger {
 
 }

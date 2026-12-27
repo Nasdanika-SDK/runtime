@@ -36,6 +36,8 @@ import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
 
 import org.nasdanika.sdk.runtime.models.core.seal.SealedElement;
 
+import org.nasdanika.sdk.runtime.models.core.work.Workable;
+
 import org.nasdanika.sdk.runtime.models.diagram.Connectable;
 import org.nasdanika.sdk.runtime.models.diagram.Connection;
 import org.nasdanika.sdk.runtime.models.diagram.Diagram;
@@ -120,6 +122,7 @@ public class PresentationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseCommodityCatalog(presentation);
 				if (result == null) result = caseAccountCatalog(presentation);
 				if (result == null) result = caseSourceCatalog(presentation);
+				if (result == null) result = caseWorkable(presentation);
 				if (result == null) result = caseNamedElement(presentation);
 				if (result == null) result = caseStringIdentity(presentation);
 				if (result == null) result = caseDocumented(presentation);
@@ -148,6 +151,7 @@ public class PresentationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseCommodityCatalog(slide);
 				if (result == null) result = caseAccountCatalog(slide);
 				if (result == null) result = caseSourceCatalog(slide);
+				if (result == null) result = caseWorkable(slide);
 				if (result == null) result = caseNamedElement(slide);
 				if (result == null) result = caseStringIdentity(slide);
 				if (result == null) result = caseDocumented(slide);
@@ -177,6 +181,7 @@ public class PresentationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseCommodityCatalog(masterSlide);
 				if (result == null) result = caseAccountCatalog(masterSlide);
 				if (result == null) result = caseSourceCatalog(masterSlide);
+				if (result == null) result = caseWorkable(masterSlide);
 				if (result == null) result = caseNamedElement(masterSlide);
 				if (result == null) result = caseStringIdentity(masterSlide);
 				if (result == null) result = caseDocumented(masterSlide);
@@ -212,6 +217,7 @@ public class PresentationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseCommodityCatalog(shape);
 				if (result == null) result = caseAccountCatalog(shape);
 				if (result == null) result = caseSourceCatalog(shape);
+				if (result == null) result = caseWorkable(shape);
 				if (result == null) result = caseNamedElement(shape);
 				if (result == null) result = caseStringIdentity(shape);
 				if (result == null) result = caseDocumented(shape);
@@ -242,6 +248,7 @@ public class PresentationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseCommodityCatalog(groupShape);
 				if (result == null) result = caseAccountCatalog(groupShape);
 				if (result == null) result = caseSourceCatalog(groupShape);
+				if (result == null) result = caseWorkable(groupShape);
 				if (result == null) result = caseNamedElement(groupShape);
 				if (result == null) result = caseStringIdentity(groupShape);
 				if (result == null) result = caseDocumented(groupShape);
@@ -272,6 +279,7 @@ public class PresentationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseCommodityCatalog(textShape);
 				if (result == null) result = caseAccountCatalog(textShape);
 				if (result == null) result = caseSourceCatalog(textShape);
+				if (result == null) result = caseWorkable(textShape);
 				if (result == null) result = caseNamedElement(textShape);
 				if (result == null) result = caseStringIdentity(textShape);
 				if (result == null) result = caseDocumented(textShape);
@@ -314,6 +322,7 @@ public class PresentationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseCommodityCatalog(imageShape);
 				if (result == null) result = caseAccountCatalog(imageShape);
 				if (result == null) result = caseSourceCatalog(imageShape);
+				if (result == null) result = caseWorkable(imageShape);
 				if (result == null) result = caseNamedElement(imageShape);
 				if (result == null) result = caseStringIdentity(imageShape);
 				if (result == null) result = caseDocumented(imageShape);
@@ -344,6 +353,7 @@ public class PresentationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseCommodityCatalog(mediaShape);
 				if (result == null) result = caseAccountCatalog(mediaShape);
 				if (result == null) result = caseSourceCatalog(mediaShape);
+				if (result == null) result = caseWorkable(mediaShape);
 				if (result == null) result = caseNamedElement(mediaShape);
 				if (result == null) result = caseStringIdentity(mediaShape);
 				if (result == null) result = caseDocumented(mediaShape);
@@ -374,6 +384,7 @@ public class PresentationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseCommodityCatalog(tableShape);
 				if (result == null) result = caseAccountCatalog(tableShape);
 				if (result == null) result = caseSourceCatalog(tableShape);
+				if (result == null) result = caseWorkable(tableShape);
 				if (result == null) result = caseNamedElement(tableShape);
 				if (result == null) result = caseStringIdentity(tableShape);
 				if (result == null) result = caseDocumented(tableShape);
@@ -414,6 +425,7 @@ public class PresentationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseCommodityCatalog(connectorShape);
 				if (result == null) result = caseAccountCatalog(connectorShape);
 				if (result == null) result = caseSourceCatalog(connectorShape);
+				if (result == null) result = caseWorkable(connectorShape);
 				if (result == null) result = caseNamedElement(connectorShape);
 				if (result == null) result = caseStringIdentity(connectorShape);
 				if (result == null) result = caseDocumented(connectorShape);
@@ -934,6 +946,21 @@ public class PresentationSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseSourceCatalog(SourceCatalog object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Workable</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Workable</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseWorkable(Workable object) {
 		return null;
 	}
 

@@ -278,6 +278,15 @@ public interface PresentationPackage extends EPackage {
 	int PRESENTATION__SOURCES = DiagramPackage.DIAGRAM__SOURCES;
 
 	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PRESENTATION__WORK = DiagramPackage.DIAGRAM__WORK;
+
+	/**
 	 * The feature id for the '<em><b>Currency</b></em>' reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -402,6 +411,15 @@ public interface PresentationPackage extends EPackage {
 	 * @ordered
 	 */
 	int PRESENTATION___SET_DOCUMENTATION__STRING = DiagramPackage.DIAGRAM___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PRESENTATION___GET_ALL_WORK = DiagramPackage.DIAGRAM___GET_ALL_WORK;
 
 	/**
 	 * The operation id for the '<em>Balance</em>' operation.
@@ -639,6 +657,15 @@ public interface PresentationPackage extends EPackage {
 	int SLIDE__SOURCES = DiagramPackage.DIAGRAM__SOURCES;
 
 	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SLIDE__WORK = DiagramPackage.DIAGRAM__WORK;
+
+	/**
 	 * The feature id for the '<em><b>Currency</b></em>' reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -754,6 +781,15 @@ public interface PresentationPackage extends EPackage {
 	 * @ordered
 	 */
 	int SLIDE___SET_DOCUMENTATION__STRING = DiagramPackage.DIAGRAM___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SLIDE___GET_ALL_WORK = DiagramPackage.DIAGRAM___GET_ALL_WORK;
 
 	/**
 	 * The operation id for the '<em>Balance</em>' operation.
@@ -991,6 +1027,15 @@ public interface PresentationPackage extends EPackage {
 	int MASTER_SLIDE__SOURCES = SLIDE__SOURCES;
 
 	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MASTER_SLIDE__WORK = SLIDE__WORK;
+
+	/**
 	 * The feature id for the '<em><b>Currency</b></em>' reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1106,6 +1151,15 @@ public interface PresentationPackage extends EPackage {
 	 * @ordered
 	 */
 	int MASTER_SLIDE___SET_DOCUMENTATION__STRING = SLIDE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MASTER_SLIDE___GET_ALL_WORK = SLIDE___GET_ALL_WORK;
 
 	/**
 	 * The operation id for the '<em>Balance</em>' operation.
@@ -1380,6 +1434,15 @@ public interface PresentationPackage extends EPackage {
 	int SHAPE__SOURCES = DiagramPackage.NODE__SOURCES;
 
 	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SHAPE__WORK = DiagramPackage.NODE__WORK;
+
+	/**
 	 * The feature id for the '<em><b>Currency</b></em>' reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1540,6 +1603,15 @@ public interface PresentationPackage extends EPackage {
 	 * @ordered
 	 */
 	int SHAPE___SET_DOCUMENTATION__STRING = DiagramPackage.NODE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SHAPE___GET_ALL_WORK = DiagramPackage.NODE___GET_ALL_WORK;
 
 	/**
 	 * The operation id for the '<em>Balance</em>' operation.
@@ -1777,6 +1849,15 @@ public interface PresentationPackage extends EPackage {
 	int GROUP_SHAPE__SOURCES = SHAPE__SOURCES;
 
 	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int GROUP_SHAPE__WORK = SHAPE__WORK;
+
+	/**
 	 * The feature id for the '<em><b>Currency</b></em>' reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1937,6 +2018,15 @@ public interface PresentationPackage extends EPackage {
 	 * @ordered
 	 */
 	int GROUP_SHAPE___SET_DOCUMENTATION__STRING = SHAPE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int GROUP_SHAPE___GET_ALL_WORK = SHAPE___GET_ALL_WORK;
 
 	/**
 	 * The operation id for the '<em>Balance</em>' operation.
@@ -2174,6 +2264,15 @@ public interface PresentationPackage extends EPackage {
 	int TEXT_SHAPE__SOURCES = SHAPE__SOURCES;
 
 	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TEXT_SHAPE__WORK = SHAPE__WORK;
+
+	/**
 	 * The feature id for the '<em><b>Currency</b></em>' reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2343,6 +2442,15 @@ public interface PresentationPackage extends EPackage {
 	 * @ordered
 	 */
 	int TEXT_SHAPE___SET_DOCUMENTATION__STRING = SHAPE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TEXT_SHAPE___GET_ALL_WORK = SHAPE___GET_ALL_WORK;
 
 	/**
 	 * The operation id for the '<em>Balance</em>' operation.
@@ -2735,6 +2843,15 @@ public interface PresentationPackage extends EPackage {
 	int IMAGE_SHAPE__SOURCES = SHAPE__SOURCES;
 
 	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int IMAGE_SHAPE__WORK = SHAPE__WORK;
+
+	/**
 	 * The feature id for the '<em><b>Currency</b></em>' reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2913,6 +3030,15 @@ public interface PresentationPackage extends EPackage {
 	 * @ordered
 	 */
 	int IMAGE_SHAPE___SET_DOCUMENTATION__STRING = SHAPE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int IMAGE_SHAPE___GET_ALL_WORK = SHAPE___GET_ALL_WORK;
 
 	/**
 	 * The operation id for the '<em>Balance</em>' operation.
@@ -3150,6 +3276,15 @@ public interface PresentationPackage extends EPackage {
 	int MEDIA_SHAPE__SOURCES = SHAPE__SOURCES;
 
 	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MEDIA_SHAPE__WORK = SHAPE__WORK;
+
+	/**
 	 * The feature id for the '<em><b>Currency</b></em>' reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3328,6 +3463,15 @@ public interface PresentationPackage extends EPackage {
 	 * @ordered
 	 */
 	int MEDIA_SHAPE___SET_DOCUMENTATION__STRING = SHAPE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MEDIA_SHAPE___GET_ALL_WORK = SHAPE___GET_ALL_WORK;
 
 	/**
 	 * The operation id for the '<em>Balance</em>' operation.
@@ -3565,6 +3709,15 @@ public interface PresentationPackage extends EPackage {
 	int TABLE_SHAPE__SOURCES = SHAPE__SOURCES;
 
 	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TABLE_SHAPE__WORK = SHAPE__WORK;
+
+	/**
 	 * The feature id for the '<em><b>Currency</b></em>' reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3734,6 +3887,15 @@ public interface PresentationPackage extends EPackage {
 	 * @ordered
 	 */
 	int TABLE_SHAPE___SET_DOCUMENTATION__STRING = SHAPE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TABLE_SHAPE___GET_ALL_WORK = SHAPE___GET_ALL_WORK;
 
 	/**
 	 * The operation id for the '<em>Balance</em>' operation.
@@ -4072,6 +4234,15 @@ public interface PresentationPackage extends EPackage {
 	int CONNECTOR_SHAPE__SOURCES = DiagramPackage.CONNECTION__SOURCES;
 
 	/**
+	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTOR_SHAPE__WORK = DiagramPackage.CONNECTION__WORK;
+
+	/**
 	 * The feature id for the '<em><b>Currency</b></em>' reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -4187,6 +4358,15 @@ public interface PresentationPackage extends EPackage {
 	 * @ordered
 	 */
 	int CONNECTOR_SHAPE___SET_DOCUMENTATION__STRING = DiagramPackage.CONNECTION___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get All Work</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTOR_SHAPE___GET_ALL_WORK = DiagramPackage.CONNECTION___GET_ALL_WORK;
 
 	/**
 	 * The operation id for the '<em>Balance</em>' operation.

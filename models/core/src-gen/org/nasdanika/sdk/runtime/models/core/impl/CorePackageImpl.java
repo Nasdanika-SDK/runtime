@@ -15,6 +15,9 @@ import org.nasdanika.sdk.runtime.models.core.DocumentCatalog;
 import org.nasdanika.sdk.runtime.models.core.Section;
 import org.nasdanika.sdk.runtime.models.core.Stakeholder;
 import org.nasdanika.sdk.runtime.models.core.TextDocument;
+import org.nasdanika.sdk.runtime.models.core.Work;
+
+import org.nasdanika.sdk.runtime.models.core.accounting.AccountingPackage;
 
 import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
@@ -26,6 +29,8 @@ import org.nasdanika.sdk.runtime.models.core.enterprise.EnterprisePackage;
 
 import org.nasdanika.sdk.runtime.models.core.iam.IamPackage;
 
+import org.nasdanika.sdk.runtime.models.core.kind.KindPackage;
+
 import org.nasdanika.sdk.runtime.models.core.lifecycle.LifecyclePackage;
 
 import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyPackage;
@@ -35,6 +40,8 @@ import org.nasdanika.sdk.runtime.models.core.related.RelatedPackage;
 import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
 
 import org.nasdanika.sdk.runtime.models.core.seal.SealPackage;
+
+import org.nasdanika.sdk.runtime.models.core.work.WorkPackage;
 
 /**
  * <!-- begin-user-doc -->
@@ -77,6 +84,13 @@ public class CorePackageImpl extends EPackageImpl implements CorePackage {
 	 * @generated
 	 */
 	private EClass stakeholderEClass = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EClass workEClass = null;
 
 	/**
 	 * Creates an instance of the model <b>Package</b>, registered with
@@ -133,8 +147,11 @@ public class CorePackageImpl extends EPackageImpl implements CorePackage {
 		SealPackage.eINSTANCE.eClass();
 		DocumentPackage.eINSTANCE.eClass();
 		EnterprisePackage.eINSTANCE.eClass();
-		EcorePackage.eINSTANCE.eClass();
+		WorkPackage.eINSTANCE.eClass();
+		AccountingPackage.eINSTANCE.eClass();
+		KindPackage.eINSTANCE.eClass();
 		RelatedPackage.eINSTANCE.eClass();
+		EcorePackage.eINSTANCE.eClass();
 		ChangePackage.eINSTANCE.eClass();
 
 		// Create package meta-data objects
@@ -201,6 +218,15 @@ public class CorePackageImpl extends EPackageImpl implements CorePackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
+	public EClass getWork() {
+		return workEClass;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
 	public CoreFactory getCoreFactory() {
 		return (CoreFactory)getEFactoryInstance();
 	}
@@ -233,6 +259,8 @@ public class CorePackageImpl extends EPackageImpl implements CorePackage {
 		sectionEClass = createEClass(SECTION);
 
 		stakeholderEClass = createEClass(STAKEHOLDER);
+
+		workEClass = createEClass(WORK);
 	}
 
 	/**
@@ -266,6 +294,8 @@ public class CorePackageImpl extends EPackageImpl implements CorePackage {
 		LifecyclePackage theLifecyclePackage = (LifecyclePackage)EPackage.Registry.INSTANCE.getEPackage(LifecyclePackage.eNS_URI);
 		DocumentPackage theDocumentPackage = (DocumentPackage)EPackage.Registry.INSTANCE.getEPackage(DocumentPackage.eNS_URI);
 		EnterprisePackage theEnterprisePackage = (EnterprisePackage)EPackage.Registry.INSTANCE.getEPackage(EnterprisePackage.eNS_URI);
+		WorkPackage theWorkPackage = (WorkPackage)EPackage.Registry.INSTANCE.getEPackage(WorkPackage.eNS_URI);
+		AccountingPackage theAccountingPackage = (AccountingPackage)EPackage.Registry.INSTANCE.getEPackage(AccountingPackage.eNS_URI);
 
 		// Create type parameters
 
@@ -294,6 +324,8 @@ public class CorePackageImpl extends EPackageImpl implements CorePackage {
 		stakeholderEClass.getESuperTypes().add(theRolePackage.getUndergoer());
 		stakeholderEClass.getESuperTypes().add(theOccupancyPackage.getSituated());
 		stakeholderEClass.getESuperTypes().add(theLifecyclePackage.getStaged());
+		workEClass.getESuperTypes().add(theWorkPackage.getWork());
+		workEClass.getESuperTypes().add(theAccountingPackage.getLedger());
 
 		// Initialize classes, features, and operations; add parameters
 		initEClass(textDocumentEClass, TextDocument.class, "TextDocument", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
@@ -305,6 +337,8 @@ public class CorePackageImpl extends EPackageImpl implements CorePackage {
 		initEClass(sectionEClass, Section.class, "Section", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 
 		initEClass(stakeholderEClass, Stakeholder.class, "Stakeholder", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+
+		initEClass(workEClass, Work.class, "Work", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 
 		// Create resource
 		createResource(eNS_URI);
@@ -328,7 +362,7 @@ public class CorePackageImpl extends EPackageImpl implements CorePackage {
 		  (this,
 		   source,
 		   new String[] {
-			   "documentation", "The outer model: classes that need several of the other models, and the ones to create.\n\nThe models below are aspects, and a class takes the ones it needs by extending them. That works\nfor a class of one\'s own. A text, a folder of texts, a document, a section and a stakeholder are\ncreated and not extended, by readers of formats, by generators and by programs, so somebody has\nto say once and for all of them which aspects they have. This model says it.\n\nRules:\n  - A class is here only if it adds something. There is no NamedElement here: what has a name\n    extends the one of the base model.\n  - What is specialized here is abstract where it comes from, so there is one class to create.\n  - An aspect can be added later without breaking anybody, and cannot be taken away. All classes\n    have stages: a document can be a draft. Stages bring signatures and access control with them.",
+			   "documentation", "The outer model: classes that need several of the other models, and the ones to create.\n\nThe models below are aspects, and a class takes the ones it needs by extending them. That works\nfor a class of one\'s own. A text, a folder of texts, a document, a section, a stakeholder and work are\ncreated and not extended, by readers of formats, by generators and by programs, so somebody has\nto say once and for all of them which aspects they have. This model says it.\n\nRules:\n  - A class is here only if it adds something. There is no NamedElement here: what has a name\n    extends the one of the base model.\n  - What is specialized here is abstract where it comes from, so there is one class to create.\n  - An aspect can be added later without breaking anybody, and cannot be taken away. All classes\n    have stages: a document can be a draft. Stages bring signatures and access control with them.",
 			   "modelDirectory", "/org.nasdanika.sdk.runtime.models.core/src-gen",
 			   "featureDelegation", "Dynamic",
 			   "complianceLevel", "25",
@@ -367,6 +401,12 @@ public class CorePackageImpl extends EPackageImpl implements CorePackage {
 		   source,
 		   new String[] {
 			   "documentation", "A stakeholder with those who speak for it: a representative of the customers, a contact at the\nregulator. Its occupancies say where and when it has the interest."
+		   });
+		addAnnotation
+		  (workEClass,
+		   source,
+		   new String[] {
+			   "documentation", "Work that is a ledger: what it takes, such as hours of people, tokens of assistants and materials,\nis booked to its accounts, and what its parts take rolls up. An estimate is an entry too, in\nan account of its own, so that the two can be compared. The ledger of a project has the calendar,\nthe actors and the commodities that its parts refer to."
 		   });
 	}
 

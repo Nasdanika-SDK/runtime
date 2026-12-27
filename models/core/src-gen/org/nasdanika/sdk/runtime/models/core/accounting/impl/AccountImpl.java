@@ -41,6 +41,11 @@ import org.nasdanika.sdk.runtime.models.core.role.Role;
 import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
 import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
 
+import org.nasdanika.sdk.runtime.models.core.work.AbstractWork;
+import org.nasdanika.sdk.runtime.models.core.work.Work;
+import org.nasdanika.sdk.runtime.models.core.work.WorkPackage;
+import org.nasdanika.sdk.runtime.models.core.work.Workable;
+
 /**
  * <!-- begin-user-doc -->
  * An implementation of the model object '<em><b>Account</b></em>'.
@@ -54,6 +59,7 @@ import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.AccountImpl#getOccupancies <em>Occupancies</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.AccountImpl#getRoles <em>Roles</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.AccountImpl#getKinds <em>Kinds</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.AccountImpl#getWork <em>Work</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.AccountImpl#getCommodities <em>Commodities</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.accounting.impl.AccountImpl#getNormalBalance <em>Normal Balance</em>}</li>
  * </ul>
@@ -146,6 +152,16 @@ public class AccountImpl extends AbstractAccountImpl implements Account {
 	 * @generated
 	 */
 	@SuppressWarnings("unchecked")
+	public EList<AbstractWork> getWork() {
+		return (EList<AbstractWork>)eDynamicGet(AccountingPackage.ACCOUNT__WORK, WorkPackage.Literals.WORKABLE__WORK, true, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@SuppressWarnings("unchecked")
 	public EList<Commodity> getCommodities() {
 		return (EList<Commodity>)eDynamicGet(AccountingPackage.ACCOUNT__COMMODITIES, AccountingPackage.Literals.ACCOUNT__COMMODITIES, true, true);
 	}
@@ -227,6 +243,15 @@ public class AccountImpl extends AbstractAccountImpl implements Account {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
+	public EList<Work> getAllWork() {
+		return org.nasdanika.sdk.runtime.models.core.util.WorkSupport.getAllWork(this);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
 	public EList<Entry> getAllEntries() {
 		return org.nasdanika.sdk.runtime.models.core.util.AccountingSupport.getAllEntries(this);
 	}
@@ -246,6 +271,8 @@ public class AccountImpl extends AbstractAccountImpl implements Account {
 				return ((InternalEList<InternalEObject>)(InternalEList<?>)getEntries()).basicAdd(otherEnd, msgs);
 			case AccountingPackage.ACCOUNT__OCCUPANCIES:
 				return ((InternalEList<InternalEObject>)(InternalEList<?>)getOccupancies()).basicAdd(otherEnd, msgs);
+			case AccountingPackage.ACCOUNT__WORK:
+				return ((InternalEList<InternalEObject>)(InternalEList<?>)getWork()).basicAdd(otherEnd, msgs);
 		}
 		return super.eInverseAdd(otherEnd, featureID, msgs);
 	}
@@ -268,6 +295,8 @@ public class AccountImpl extends AbstractAccountImpl implements Account {
 				return ((InternalEList<?>)getRoles()).basicRemove(otherEnd, msgs);
 			case AccountingPackage.ACCOUNT__KINDS:
 				return ((InternalEList<?>)getKinds()).basicRemove(otherEnd, msgs);
+			case AccountingPackage.ACCOUNT__WORK:
+				return ((InternalEList<?>)getWork()).basicRemove(otherEnd, msgs);
 		}
 		return super.eInverseRemove(otherEnd, featureID, msgs);
 	}
@@ -290,6 +319,8 @@ public class AccountImpl extends AbstractAccountImpl implements Account {
 				return getRoles();
 			case AccountingPackage.ACCOUNT__KINDS:
 				return getKinds();
+			case AccountingPackage.ACCOUNT__WORK:
+				return getWork();
 			case AccountingPackage.ACCOUNT__COMMODITIES:
 				return getCommodities();
 			case AccountingPackage.ACCOUNT__NORMAL_BALANCE:
@@ -327,6 +358,10 @@ public class AccountImpl extends AbstractAccountImpl implements Account {
 				getKinds().clear();
 				getKinds().addAll((Collection<? extends AbstractKind>)newValue);
 				return;
+			case AccountingPackage.ACCOUNT__WORK:
+				getWork().clear();
+				getWork().addAll((Collection<? extends AbstractWork>)newValue);
+				return;
 			case AccountingPackage.ACCOUNT__COMMODITIES:
 				getCommodities().clear();
 				getCommodities().addAll((Collection<? extends Commodity>)newValue);
@@ -361,6 +396,9 @@ public class AccountImpl extends AbstractAccountImpl implements Account {
 			case AccountingPackage.ACCOUNT__KINDS:
 				getKinds().clear();
 				return;
+			case AccountingPackage.ACCOUNT__WORK:
+				getWork().clear();
+				return;
 			case AccountingPackage.ACCOUNT__COMMODITIES:
 				getCommodities().clear();
 				return;
@@ -389,6 +427,8 @@ public class AccountImpl extends AbstractAccountImpl implements Account {
 				return !getRoles().isEmpty();
 			case AccountingPackage.ACCOUNT__KINDS:
 				return !getKinds().isEmpty();
+			case AccountingPackage.ACCOUNT__WORK:
+				return !getWork().isEmpty();
 			case AccountingPackage.ACCOUNT__COMMODITIES:
 				return !getCommodities().isEmpty();
 			case AccountingPackage.ACCOUNT__NORMAL_BALANCE:
@@ -434,6 +474,12 @@ public class AccountImpl extends AbstractAccountImpl implements Account {
 				default: return -1;
 			}
 		}
+		if (baseClass == Workable.class) {
+			switch (derivedFeatureID) {
+				case AccountingPackage.ACCOUNT__WORK: return WorkPackage.WORKABLE__WORK;
+				default: return -1;
+			}
+		}
 		return super.eBaseStructuralFeatureID(derivedFeatureID, baseClass);
 	}
 
@@ -474,6 +520,12 @@ public class AccountImpl extends AbstractAccountImpl implements Account {
 				default: return -1;
 			}
 		}
+		if (baseClass == Workable.class) {
+			switch (baseFeatureID) {
+				case WorkPackage.WORKABLE__WORK: return AccountingPackage.ACCOUNT__WORK;
+				default: return -1;
+			}
+		}
 		return super.eDerivedStructuralFeatureID(baseFeatureID, baseClass);
 	}
 
@@ -510,6 +562,12 @@ public class AccountImpl extends AbstractAccountImpl implements Account {
 				default: return -1;
 			}
 		}
+		if (baseClass == Workable.class) {
+			switch (baseOperationID) {
+				case WorkPackage.WORKABLE___GET_ALL_WORK: return AccountingPackage.ACCOUNT___GET_ALL_WORK;
+				default: return -1;
+			}
+		}
 		return super.eDerivedOperationID(baseOperationID, baseClass);
 	}
 
@@ -529,6 +587,8 @@ public class AccountImpl extends AbstractAccountImpl implements Account {
 				return getEffectiveNormalBalance();
 			case AccountingPackage.ACCOUNT___BALANCE__COMMODITY_LOCALDATE:
 				return balance((Commodity)arguments.get(0), (LocalDate)arguments.get(1));
+			case AccountingPackage.ACCOUNT___GET_ALL_WORK:
+				return getAllWork();
 			case AccountingPackage.ACCOUNT___GET_ALL_ENTRIES:
 				return getAllEntries();
 		}

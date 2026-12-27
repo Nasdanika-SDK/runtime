@@ -52,6 +52,9 @@ import org.nasdanika.sdk.runtime.models.core.occupancy.Indeterminacy;
 import org.nasdanika.sdk.runtime.models.core.occupancy.Occupancy;
 import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyFactory;
 import org.nasdanika.sdk.runtime.models.core.occupancy.Situated;
+import org.nasdanika.sdk.runtime.models.core.work.AbstractWork;
+import org.nasdanika.sdk.runtime.models.core.work.Work;
+import org.nasdanika.sdk.runtime.models.core.work.Workable;
 
 /**
  * Operations of the accounting model, and what programs that read and write ledgers need besides:
@@ -64,7 +67,7 @@ import org.nasdanika.sdk.runtime.models.core.occupancy.Situated;
  * {@code iso8601}, of an occupancy that no other occupancy of the element supersedes. An extent
  * that names no dimension is taken to be on the calendar. The value of a coordinate is an ISO-8601
  * date, a date and time whose date is taken, or an ISO-8601 period such as {@code P14D}, which is
- * relative to the start of the nearest composite assertion or account above the element. A
+ * relative to the start of the nearest composite assertion, account or work above the element. A
  * coordinate that is {@link Indeterminacy#NOW now} is today.
  *
  * <h2>Evaluators</h2>
@@ -150,7 +153,8 @@ public final class AccountingSupport {
 		return ret;
 	}
 
-	private static Extent calendarExtent(Situated situated) {
+	/** The extent on the calendar of the first current occupancy that has one, or null. */
+	static Extent calendarExtent(Situated situated) {
 		for (Occupancy occupancy: current(situated)) {
 			for (Extent extent: occupancy.getExtents()) {
 				if (isCalendar(extent.getDimension())) {
@@ -187,7 +191,7 @@ public final class AccountingSupport {
 		return extent.getStart() == null ? null : getOccupancyStart(situated);
 	}
 
-	private static LocalDate resolve(Coordinate coordinate, EObject element) {
+	static LocalDate resolve(Coordinate coordinate, EObject element) {
 		if (coordinate.getIndeterminacy() == Indeterminacy.NOW) {
 			return LocalDate.now();
 		}
@@ -207,11 +211,12 @@ public final class AccountingSupport {
 		}
 	}
 
-	/** What a relative date is relative to: the start of the nearest composite assertion or account above the element. */
+	/** What a relative date is relative to: the start of the nearest composite assertion, account or work above the element that has one. */
 	private static LocalDate base(EObject element) {
 		for (EObject container = element.eContainer(); container != null; container = container.eContainer()) {
 			LocalDate start = container instanceof CompositeAssertion composite ? composite.getStart()
 					: container instanceof Account account ? getOccupancyStart(account)
+					: container instanceof Work work ? getOccupancyStart(work)
 					: null;
 			if (start != null) {
 				return start;
@@ -286,7 +291,7 @@ public final class AccountingSupport {
 		return occupancy;
 	}
 
-	private static Coordinate coordinate(String value) {
+	static Coordinate coordinate(String value) {
 		Coordinate coordinate = OccupancyFactory.eINSTANCE.createCoordinate();
 		coordinate.setValue(value);
 		return coordinate;
@@ -590,8 +595,29 @@ public final class AccountingSupport {
 			}
 		}
 		for (EObject child: element.eContents()) {
-			if (!(child instanceof AbstractAccount)) {
+			if (child instanceof Account account) {
+				collectWork(account, accountId, accumulator, visited, searched);
+			} else if (!(child instanceof AbstractAccount)) {
 				collect(child, accountId, accumulator, visited, searched);
+			}
+		}
+	}
+
+	/** The ledgers inside an account: the work on it, on its sub-accounts and on its entries. */
+	private static void collectWork(Workable workable, String accountId, List<Transaction> accumulator, Set<Account> visited, Set<Account> searched) {
+		for (AbstractWork work: workable.getWork()) {
+			collect(work, accountId, accumulator, visited, searched);
+		}
+		if (workable instanceof Account account) {
+			for (AbstractAccount child: account.getAccounts()) {
+				if (child instanceof Account a) {
+					collectWork(a, accountId, accumulator, visited, searched);
+				}
+			}
+		}
+		if (workable instanceof EntryContainer container) {
+			for (Entry entry: container.getEntries()) {
+				collectWork(entry, accountId, accumulator, visited, searched);
 			}
 		}
 	}

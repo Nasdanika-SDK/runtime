@@ -1,8 +1,8 @@
 = Core Model: A Nasdanika Zephyr Book
 Pavel Vlasov
 :doctype: book
-:description: Thirteen small EMF models that others extend, one that puts them together, and accounting, built on them: identity, documentation and provenance, relationships, changes, time, kinds, responsibility, access, signatures, stages, stakeholders, documents, charts, examples, and ledgers. Each with an overview, a class diagram and a reference generated from the model.
-:keywords: EMF, Ecore, Xcore, core model, nano-models, access control, roles, lifecycle, signatures, provenance, documentation, accounting, ledger, Nasdanika
+:description: Thirteen small EMF models that others extend, work and accounting, built on them, and one that puts them together: identity, documentation and provenance, relationships, changes, time, kinds, responsibility, access, signatures, stages, stakeholders, documents, charts, examples, projects, and ledgers. Each with an overview, a class diagram and a reference generated from the model.
+:keywords: EMF, Ecore, Xcore, core model, nano-models, access control, roles, lifecycle, signatures, provenance, documentation, work breakdown structure, RACI, accounting, ledger, Nasdanika
 :lang: en
 :sectnums:
 :sectnumlevels: 2
@@ -89,9 +89,11 @@ include::chapters/17-together.adoc[]
 = Built on Them
 
 [partintro]
-A model of its own on top of the nano-models, as yours would be: accounting, for the money of a household and for the tokens of an AI system.
+Two models of their own on top of the nano-models, as yours would be: work, for what there is to do and who does it, and accounting, for the money of a household and for the tokens of an AI system.
 
-include::chapters/18-accounting.adoc[]
+include::chapters/18-work.adoc[]
+
+include::chapters/19-accounting.adoc[]
 
 [#beyond]
 = Your Models
@@ -99,9 +101,9 @@ include::chapters/18-accounting.adoc[]
 [partintro]
 A reference such as the one in this book, for a model of your own, and what comes next for these.
 
-include::chapters/19-references.adoc[]
+include::chapters/20-references.adoc[]
 
-include::chapters/20-looking-ahead.adoc[]
+include::chapters/21-looking-ahead.adoc[]
 
 [#reference,toclevels=1]
 = Reference
@@ -135,9 +137,11 @@ include::{reference}/chart.adoc[leveloffset=+1]
 
 include::{reference}/example.adoc[leveloffset=+1]
 
-include::{reference}/core.adoc[leveloffset=+1]
+include::{reference}/work.adoc[leveloffset=+1]
 
 include::{reference}/accounting.adoc[leveloffset=+1]
+
+include::{reference}/core.adoc[leveloffset=+1]
 
 include::appendices/a-building.adoc[]
 

@@ -21,6 +21,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestFactory;
 import org.junit.jupiter.api.io.TempDir;
 import org.nasdanika.sdk.runtime.common.NasdanikaResourceSet;
+import org.nasdanika.sdk.runtime.models.core.CoreFactory;
+import org.nasdanika.sdk.runtime.models.core.Work;
 import org.nasdanika.sdk.runtime.models.core.accounting.Account;
 import org.nasdanika.sdk.runtime.models.core.accounting.AccountCatalog;
 import org.nasdanika.sdk.runtime.models.core.accounting.AccountReference;
@@ -201,6 +203,24 @@ public class AspectTests {
 
 		diagram.setCurrency(null);
 		assertThat(assistant.balance("run", null, null)).isNull();
+	}
+
+	/** What there is to do on an element is kept with it, and what the work takes is a cost of the element. */
+	@Test
+	public void workIsOnAnElement() {
+		Diagram diagram = DiagramFactory.eINSTANCE.createDiagram();
+		Commodity hours = commodity("hours", 0);
+		diagram.setCurrency(hours);
+		Node database = node(diagram, "database");
+		Work migrate = CoreFactory.eINSTANCE.createWork();
+		migrate.setId("migrate");
+		database.getWork().add(migrate);
+		book(account(migrate, "build"), "week-1", "30");
+		book(account(database, "build"), "setup", "10");
+
+		assertThat(migrate.getSubject()).isSameAs(database);
+		assertThat(database.getAllWork()).containsExactly(migrate);
+		assertThat(diagram.balance("build", null, null)).isEqualByComparingTo("40");
 	}
 
 	private static Commodity commodity(String id, int fractionDigits) {

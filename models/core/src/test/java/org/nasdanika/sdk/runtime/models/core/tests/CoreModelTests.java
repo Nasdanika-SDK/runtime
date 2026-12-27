@@ -38,6 +38,7 @@ import org.nasdanika.sdk.runtime.models.core.role.Role;
 import org.nasdanika.sdk.runtime.models.core.role.RoleFactory;
 import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
 import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
+import org.nasdanika.sdk.runtime.models.core.work.WorkPackage;
 
 /**
  * The core model: what its classes add to those they specialize, and the rules in the header of
@@ -47,7 +48,7 @@ class CoreModelTests {
 
 	/** The packages with a class that the core model specializes, or once had one of their own. */
 	private static final List<EPackage> INNER = List.of(BasePackage.eINSTANCE, EnterprisePackage.eINSTANCE, DocumentPackage.eINSTANCE,
-			RolePackage.eINSTANCE, IamPackage.eINSTANCE);
+			RolePackage.eINSTANCE, IamPackage.eINSTANCE, WorkPackage.eINSTANCE);
 
 	private static Stream<EClass> classes(EPackage ePackage) {
 		return ePackage.getEClassifiers().stream().filter(EClass.class::isInstance).map(EClass.class::cast);

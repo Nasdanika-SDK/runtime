@@ -32,6 +32,8 @@ import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
 
 import org.nasdanika.sdk.runtime.models.core.seal.SealedElement;
 
+import org.nasdanika.sdk.runtime.models.core.work.Workable;
+
 /**
  * <!-- begin-user-doc -->
  * The <b>Adapter Factory</b> for the model.
@@ -223,6 +225,10 @@ public class AccountingAdapterFactory extends AdapterFactoryImpl {
 			@Override
 			public Adapter caseUndergoer(Undergoer object) {
 				return createUndergoerAdapter();
+			}
+			@Override
+			public Adapter caseWorkable(Workable object) {
+				return createWorkableAdapter();
 			}
 			@Override
 			public Adapter caseSituated(Situated object) {
@@ -737,6 +743,20 @@ public class AccountingAdapterFactory extends AdapterFactoryImpl {
 	 * @generated
 	 */
 	public Adapter createUndergoerAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.work.Workable <em>Workable</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.work.Workable
+	 * @generated
+	 */
+	public Adapter createWorkableAdapter() {
 		return null;
 	}
 
