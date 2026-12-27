@@ -27,6 +27,8 @@ import org.nasdanika.sdk.runtime.models.core.document.DocumentPackage;
 
 import org.nasdanika.sdk.runtime.models.core.enterprise.EnterprisePackage;
 
+import org.nasdanika.sdk.runtime.models.core.flow.FlowPackage;
+
 import org.nasdanika.sdk.runtime.models.core.iam.IamPackage;
 
 import org.nasdanika.sdk.runtime.models.core.kind.KindPackage;
@@ -153,6 +155,7 @@ public class CorePackageImpl extends EPackageImpl implements CorePackage {
 		RelatedPackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();
 		ChangePackage.eINSTANCE.eClass();
+		FlowPackage.eINSTANCE.eClass();
 
 		// Create package meta-data objects
 		theCorePackage.createPackageContents();

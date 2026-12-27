@@ -13,6 +13,7 @@ import org.nasdanika.sdk.runtime.models.core.chart.ChartPackage;
 import org.nasdanika.sdk.runtime.models.core.document.DocumentPackage;
 import org.nasdanika.sdk.runtime.models.core.enterprise.EnterprisePackage;
 import org.nasdanika.sdk.runtime.models.core.example.ExamplePackage;
+import org.nasdanika.sdk.runtime.models.core.flow.FlowPackage;
 import org.nasdanika.sdk.runtime.models.core.iam.IamPackage;
 import org.nasdanika.sdk.runtime.models.core.kind.KindPackage;
 import org.nasdanika.sdk.runtime.models.core.lifecycle.LifecyclePackage;
@@ -28,8 +29,8 @@ import org.nasdanika.sdk.runtime.models.core.work.WorkPackage;
 final class Models {
 
 	/**
-	 * The models of the core module: the thirteen nano-models, work and accounting, which are built on
-	 * them, and the core model on top.
+	 * The models of the core module: the thirteen nano-models, flow, work and accounting, which are
+	 * built on them, and the core model on top.
 	 */
 	static final List<EPackage> CORE = List.of(
 			BasePackage.eINSTANCE,
@@ -45,6 +46,7 @@ final class Models {
 			DocumentPackage.eINSTANCE,
 			ChartPackage.eINSTANCE,
 			ExamplePackage.eINSTANCE,
+			FlowPackage.eINSTANCE,
 			WorkPackage.eINSTANCE,
 			AccountingPackage.eINSTANCE,
 			CorePackage.eINSTANCE);

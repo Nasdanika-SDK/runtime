@@ -46,11 +46,13 @@ import org.nasdanika.sdk.runtime.models.core.related.RelatedPackage;
  *   - Role: who is responsible, accountable, consulted and informed, and since when. A RACI matrix
  *     is the work down, the actors across, and the names of the roles in the cells.
  *   - Related: what the work depends on, and what it affects without being on it.
+ *   - Flow, which this model is built on: how such work is done every time. Work that is not a one-off
+ *     refers to the step it is an instance of.
  *   - Accounting, which is built on this model: what the work takes. The work of the core model is
  *     a ledger, so estimates and time spent are entries in accounts, and not two numbers.
  * 
- * What is left for this model is the containment, the priority, the deadline, and the constraint
- * that a dependency puts on a plan.
+ * What is left for this model is the containment, the priority, the deadline, the constraint that a
+ * dependency puts on a plan, and what the work was given and what it made.
  * 
  * Work is abstract here, and the one to create is in the core model.
  * <!-- end-model-doc -->
@@ -493,13 +495,22 @@ public interface WorkPackage extends EPackage {
 	int WORK__RELATIONSHIPS = ABSTRACT_WORK_FEATURE_COUNT + 11;
 
 	/**
+	 * The feature id for the '<em><b>Definition</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK__DEFINITION = ABSTRACT_WORK_FEATURE_COUNT + 12;
+
+	/**
 	 * The feature id for the '<em><b>Priority</b></em>' attribute.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int WORK__PRIORITY = ABSTRACT_WORK_FEATURE_COUNT + 12;
+	int WORK__PRIORITY = ABSTRACT_WORK_FEATURE_COUNT + 13;
 
 	/**
 	 * The feature id for the '<em><b>Deadline</b></em>' attribute.
@@ -508,7 +519,7 @@ public interface WorkPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int WORK__DEADLINE = ABSTRACT_WORK_FEATURE_COUNT + 13;
+	int WORK__DEADLINE = ABSTRACT_WORK_FEATURE_COUNT + 14;
 
 	/**
 	 * The number of structural features of the '<em>Work</em>' class.
@@ -517,7 +528,7 @@ public interface WorkPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int WORK_FEATURE_COUNT = ABSTRACT_WORK_FEATURE_COUNT + 14;
+	int WORK_FEATURE_COUNT = ABSTRACT_WORK_FEATURE_COUNT + 15;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -610,13 +621,31 @@ public interface WorkPackage extends EPackage {
 	int WORK___GET_DEPENDENCIES = ABSTRACT_WORK_OPERATION_COUNT + 5;
 
 	/**
+	 * The operation id for the '<em>Get Inputs</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK___GET_INPUTS = ABSTRACT_WORK_OPERATION_COUNT + 6;
+
+	/**
+	 * The operation id for the '<em>Get Outputs</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK___GET_OUTPUTS = ABSTRACT_WORK_OPERATION_COUNT + 7;
+
+	/**
 	 * The number of operations of the '<em>Work</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int WORK_OPERATION_COUNT = ABSTRACT_WORK_OPERATION_COUNT + 6;
+	int WORK_OPERATION_COUNT = ABSTRACT_WORK_OPERATION_COUNT + 8;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.work.impl.WorkReferenceImpl <em>Reference</em>}' class.
@@ -945,6 +974,169 @@ public interface WorkPackage extends EPackage {
 	int DEPENDENCY_OPERATION_COUNT = RelatedPackage.RELATIONSHIP_OPERATION_COUNT + 2;
 
 	/**
+	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.work.impl.PayloadImpl <em>Payload</em>}' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see org.nasdanika.sdk.runtime.models.core.work.impl.PayloadImpl
+	 * @see org.nasdanika.sdk.runtime.models.core.work.impl.WorkPackageImpl#getPayload()
+	 * @generated
+	 */
+	int PAYLOAD = 5;
+
+	/**
+	 * The feature id for the '<em><b>Id</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAYLOAD__ID = RelatedPackage.RELATIONSHIP__ID;
+
+	/**
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAYLOAD__DOCUMENTATION = RelatedPackage.RELATIONSHIP__DOCUMENTATION;
+
+	/**
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAYLOAD__DOCUMENTS = RelatedPackage.RELATIONSHIP__DOCUMENTS;
+
+	/**
+	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAYLOAD__MARKERS = RelatedPackage.RELATIONSHIP__MARKERS;
+
+	/**
+	 * The feature id for the '<em><b>Icon</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAYLOAD__ICON = RelatedPackage.RELATIONSHIP__ICON;
+
+	/**
+	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAYLOAD__URIS = RelatedPackage.RELATIONSHIP__URIS;
+
+	/**
+	 * The feature id for the '<em><b>Source</b></em>' container reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAYLOAD__SOURCE = RelatedPackage.RELATIONSHIP__SOURCE;
+
+	/**
+	 * The feature id for the '<em><b>Target</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAYLOAD__TARGET = RelatedPackage.RELATIONSHIP__TARGET;
+
+	/**
+	 * The feature id for the '<em><b>Name</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAYLOAD__NAME = RelatedPackage.RELATIONSHIP__NAME;
+
+	/**
+	 * The feature id for the '<em><b>Output</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAYLOAD__OUTPUT = RelatedPackage.RELATIONSHIP_FEATURE_COUNT + 0;
+
+	/**
+	 * The feature id for the '<em><b>Port</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAYLOAD__PORT = RelatedPackage.RELATIONSHIP_FEATURE_COUNT + 1;
+
+	/**
+	 * The number of structural features of the '<em>Payload</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAYLOAD_FEATURE_COUNT = RelatedPackage.RELATIONSHIP_FEATURE_COUNT + 2;
+
+	/**
+	 * The operation id for the '<em>Collect</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAYLOAD___COLLECT__OBJECT_EREFERENCE_ELIST = RelatedPackage.RELATIONSHIP___COLLECT__OBJECT_EREFERENCE_ELIST;
+
+	/**
+	 * The operation id for the '<em>Get Referrers</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAYLOAD___GET_REFERRERS__EREFERENCE = RelatedPackage.RELATIONSHIP___GET_REFERRERS__EREFERENCE;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAYLOAD___GET_DOCUMENTATION_TEXT = RelatedPackage.RELATIONSHIP___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAYLOAD___SET_DOCUMENTATION__STRING = RelatedPackage.RELATIONSHIP___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The number of operations of the '<em>Payload</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAYLOAD_OPERATION_COUNT = RelatedPackage.RELATIONSHIP_OPERATION_COUNT + 0;
+
+	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.work.TemporalConstraint <em>Temporal Constraint</em>}' enum.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -952,7 +1144,7 @@ public interface WorkPackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.core.work.impl.WorkPackageImpl#getTemporalConstraint()
 	 * @generated
 	 */
-	int TEMPORAL_CONSTRAINT = 5;
+	int TEMPORAL_CONSTRAINT = 6;
 
 
 	/**
@@ -1016,6 +1208,17 @@ public interface WorkPackage extends EPackage {
 	 * @generated
 	 */
 	EClass getWork();
+
+	/**
+	 * Returns the meta object for the reference '{@link org.nasdanika.sdk.runtime.models.core.work.Work#getDefinition <em>Definition</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the reference '<em>Definition</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.core.work.Work#getDefinition()
+	 * @see #getWork()
+	 * @generated
+	 */
+	EReference getWork_Definition();
 
 	/**
 	 * Returns the meta object for the attribute '{@link org.nasdanika.sdk.runtime.models.core.work.Work#getPriority <em>Priority</em>}'.
@@ -1090,6 +1293,26 @@ public interface WorkPackage extends EPackage {
 	EOperation getWork__GetDependencies();
 
 	/**
+	 * Returns the meta object for the '{@link org.nasdanika.sdk.runtime.models.core.work.Work#getInputs() <em>Get Inputs</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Get Inputs</em>' operation.
+	 * @see org.nasdanika.sdk.runtime.models.core.work.Work#getInputs()
+	 * @generated
+	 */
+	EOperation getWork__GetInputs();
+
+	/**
+	 * Returns the meta object for the '{@link org.nasdanika.sdk.runtime.models.core.work.Work#getOutputs() <em>Get Outputs</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Get Outputs</em>' operation.
+	 * @see org.nasdanika.sdk.runtime.models.core.work.Work#getOutputs()
+	 * @generated
+	 */
+	EOperation getWork__GetOutputs();
+
+	/**
 	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.core.work.WorkReference <em>Reference</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1161,6 +1384,38 @@ public interface WorkPackage extends EPackage {
 	 * @generated
 	 */
 	EOperation getDependency__IsSatisfied();
+
+	/**
+	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.core.work.Payload <em>Payload</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for class '<em>Payload</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.core.work.Payload
+	 * @generated
+	 */
+	EClass getPayload();
+
+	/**
+	 * Returns the meta object for the attribute '{@link org.nasdanika.sdk.runtime.models.core.work.Payload#isOutput <em>Output</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Output</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.core.work.Payload#isOutput()
+	 * @see #getPayload()
+	 * @generated
+	 */
+	EAttribute getPayload_Output();
+
+	/**
+	 * Returns the meta object for the reference '{@link org.nasdanika.sdk.runtime.models.core.work.Payload#getPort <em>Port</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the reference '<em>Port</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.core.work.Payload#getPort()
+	 * @see #getPayload()
+	 * @generated
+	 */
+	EReference getPayload_Port();
 
 	/**
 	 * Returns the meta object for enum '{@link org.nasdanika.sdk.runtime.models.core.work.TemporalConstraint <em>Temporal Constraint</em>}'.
@@ -1250,6 +1505,14 @@ public interface WorkPackage extends EPackage {
 		EClass WORK = eINSTANCE.getWork();
 
 		/**
+		 * The meta object literal for the '<em><b>Definition</b></em>' reference feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference WORK__DEFINITION = eINSTANCE.getWork_Definition();
+
+		/**
 		 * The meta object literal for the '<em><b>Priority</b></em>' attribute feature.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
@@ -1304,6 +1567,22 @@ public interface WorkPackage extends EPackage {
 		 * @generated
 		 */
 		EOperation WORK___GET_DEPENDENCIES = eINSTANCE.getWork__GetDependencies();
+
+		/**
+		 * The meta object literal for the '<em><b>Get Inputs</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation WORK___GET_INPUTS = eINSTANCE.getWork__GetInputs();
+
+		/**
+		 * The meta object literal for the '<em><b>Get Outputs</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation WORK___GET_OUTPUTS = eINSTANCE.getWork__GetOutputs();
 
 		/**
 		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.core.work.impl.WorkReferenceImpl <em>Reference</em>}' class.
@@ -1364,6 +1643,32 @@ public interface WorkPackage extends EPackage {
 		 * @generated
 		 */
 		EOperation DEPENDENCY___IS_SATISFIED = eINSTANCE.getDependency__IsSatisfied();
+
+		/**
+		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.core.work.impl.PayloadImpl <em>Payload</em>}' class.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @see org.nasdanika.sdk.runtime.models.core.work.impl.PayloadImpl
+		 * @see org.nasdanika.sdk.runtime.models.core.work.impl.WorkPackageImpl#getPayload()
+		 * @generated
+		 */
+		EClass PAYLOAD = eINSTANCE.getPayload();
+
+		/**
+		 * The meta object literal for the '<em><b>Output</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute PAYLOAD__OUTPUT = eINSTANCE.getPayload_Output();
+
+		/**
+		 * The meta object literal for the '<em><b>Port</b></em>' reference feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference PAYLOAD__PORT = eINSTANCE.getPayload_Port();
 
 		/**
 		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.core.work.TemporalConstraint <em>Temporal Constraint</em>}' enum.

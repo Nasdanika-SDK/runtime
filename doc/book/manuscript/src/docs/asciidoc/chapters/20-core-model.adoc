@@ -200,7 +200,8 @@ The core module has a nano-model for each of these, in a package of its own (<<p
 | `example` | What does it look like when it is right, and when it is wrong?
 |===
 
-Two more are built on these.
+Three more are built on these.
+`flow` says how something is done every time: activities, what leads from one to another, what each needs and gives, and which position does it. It can be checked before anybody starts, and work can be made from it. It describes what people, teams and programs do, and is not to be confused with the flows of items of <<flows>>, though its ports are those of an operator.
 `work` says what there is to do on an element, in what order, and who does it: a work breakdown structure whose items have kinds, plans, deadlines, stages, dependencies and a RACI matrix.
 `accounting` says what it adds up to: ledgers with accounts and entries, for money, hours or tokens.
 An account can have work on it, and work is a ledger, so what a project takes is booked where it is spent, and rolls up.

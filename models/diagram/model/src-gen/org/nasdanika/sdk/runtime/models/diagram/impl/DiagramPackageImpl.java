@@ -16,6 +16,8 @@ import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 import org.nasdanika.sdk.runtime.models.core.change.ChangePackage;
 
+import org.nasdanika.sdk.runtime.models.core.flow.FlowPackage;
+
 import org.nasdanika.sdk.runtime.models.core.iam.IamPackage;
 
 import org.nasdanika.sdk.runtime.models.core.kind.KindPackage;
@@ -181,6 +183,7 @@ public class DiagramPackageImpl extends EPackageImpl implements DiagramPackage {
 		WorkPackage.eINSTANCE.eClass();
 		SealPackage.eINSTANCE.eClass();
 		ChangePackage.eINSTANCE.eClass();
+		FlowPackage.eINSTANCE.eClass();
 
 		// Create package meta-data objects
 		theDiagramPackage.createPackageContents();

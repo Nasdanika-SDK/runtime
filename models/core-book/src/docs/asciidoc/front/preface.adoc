@@ -10,11 +10,11 @@ The questions are the same for a policy, a system, a contract and a course, and 
 This book is about thirteen small models that answer them once.
 A model of your own extends the ones it needs, and then says only what is particular to it.
 One more model puts them together for what nobody defines and everybody creates: a text, a section, a stakeholder.
-Two are built on them: work, and accounting.
+Three are built on them: flow, work, and accounting.
 
 The first part of the book is the why.
 The second takes the models one at a time, each with an overview, a class diagram and a policy that gains one more thing.
-The third is the two that are built on them.
+The third is the three that are built on them.
 The fourth is about models of your own: how to get a reference such as the one in this book, and what comes next.
 The fifth is the reference: every class, generated from the models.
 

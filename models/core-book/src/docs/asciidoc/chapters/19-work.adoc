@@ -12,7 +12,7 @@ So "what is open on this system?" is answered by a search, and by luck.
 In the work model, work is contained in what it is on, which is *workable*.
 What is there to do on this element, and what is this work about, are then two directions of one reference.
 
-It is the smaller of the two models of this part, because most of what a tracker does is in the nano-models:
+Like the flow model, it is small, because most of what a tracker does is in the nano-models:
 
 [cols="1,2,2",options="header"]
 |===
@@ -42,15 +42,23 @@ It is the smaller of the two models of this part, because most of what a tracker
 | Relationships
 | <<relationships>>
 
+| Template, checklist
+| A flow that the work is made from
+| <<flow>>
+
+| Attachments
+| What it was given and what it made
+| <<work-payloads>>
+
 | Estimate and time spent
 | Entries in accounts
 | <<accounting>>
 |===
 
-What is left is containment, a priority, a deadline, and what a dependency says about a plan.
+What is left is containment, a priority, a deadline, what a dependency says about a plan, and what the work was given and what it made.
 
 .The work model
-image::work.svg["Workable contains abstract work, which refers to it as its subject. Work and WorkReference extend AbstractWork. Work is workable too, extends kind.Kinded, lifecycle.Staged, occupancy.Situated, role.Undergoer and related.Related, and has a priority and a deadline. WorkReference refers to work. Dependency extends related.Relationship and has a constraint and a lag.",pdfwidth=90%]
+image::work.svg["Workable contains abstract work, which refers to it as its subject. Work and WorkReference extend AbstractWork. Work is workable too, extends kind.Kinded, lifecycle.Staged, occupancy.Situated, role.Undergoer and related.Related, has a priority and a deadline, and refers to its definition, an activity of a flow. WorkReference refers to work. Dependency extends related.Relationship and has a constraint and a lag. Payload extends it too, and refers to a port.",pdfwidth=90%]
 
 === Work is made of work
 
@@ -88,7 +96,7 @@ include::{booktests}/WorkTests.java[tag=plan,indent=0]
 The plan says when work is to happen, and the stages say when it did.
 A stay in _in progress_ starts on the day the work started, so planned and actual dates are not four attributes that somebody has to keep in step.
 
-A plan can be relative to the work above it, and is then a template:
+A plan can be relative to the work above it, and then moves with it:
 
 .A plan that moves (`WorkTests.java`)
 [source,java]
@@ -137,6 +145,20 @@ One that says nothing about dates is a plain relationship, and it can lead to an
 include::{booktests}/WorkTests.java[tag=affects,indent=0]
 ----
 <1> Any model element, in any model. It does not have to be workable.
+
+[#work-payloads]
+=== What it was given, and what it made
+
+.A policy to review, and a report about it (`WorkTests.java`)
+[source,java]
+----
+include::{booktests}/WorkTests.java[tag=payloads,indent=0]
+----
+<1> A relationship to the thing itself, wherever it is. A name such as "attachment 3" would be a copy of it, or a link.
+<2> What the next work needs is what this one made, so both lead to one object.
+
+The last argument is a port, for work that is made from a flow.
+The flow says there which inputs are needed, so work can be asked what it still waits for (<<flow>>).
 
 === Who does what
 
@@ -199,6 +221,7 @@ include::{booktests}/WorkTests.java[tag=takes,indent=0]
 The module `tests/work` of the runtime repository generates a made-up project: a portal where the customers of an insurer follow their claims.
 Its architecture follows the phases of the TOGAF ADM as far as a project of that size needs them, from the preliminary phase through the business, data, application and technology architectures to opportunities and solutions, where the work is cut into work packages.
 The work packages go to four delivery teams.
+The phases and their steps are not typed in: they come from a flow, which the end of <<flow>> is about.
 
 Nasdanika Explorer shows the breakdown as a tree.
 Each work item has a view with its parts, a chart of the plan by week, a RACI matrix, what it needs and what waits for it, and its estimate next to what it took so far.

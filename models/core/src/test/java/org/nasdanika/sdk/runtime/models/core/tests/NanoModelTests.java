@@ -567,7 +567,7 @@ class NanoModelTests {
 				.filter(provides -> provides.service().equals(EPackage.class.getName()))
 				.flatMap(provides -> provides.providers().stream())
 				.toList();
-		assertThat(providers).hasSize(16); // The thirteen nano-models, work and accounting, which are built on them, and the core model on top
+		assertThat(providers).hasSize(17); // The thirteen nano-models, flow, work and accounting, which are built on them, and the core model on top
 
 		assertThat(providers).allSatisfy(provider -> {
 			EPackage ePackage = (EPackage) Class.forName(provider).getMethod("provider").invoke(null);

@@ -111,6 +111,10 @@ public class WorkAdapterFactory extends AdapterFactoryImpl {
 				return createDependencyAdapter();
 			}
 			@Override
+			public Adapter casePayload(Payload object) {
+				return createPayloadAdapter();
+			}
+			@Override
 			public Adapter caseReferrable(Referrable object) {
 				return createReferrableAdapter();
 			}
@@ -257,6 +261,20 @@ public class WorkAdapterFactory extends AdapterFactoryImpl {
 	 * @generated
 	 */
 	public Adapter createDependencyAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.work.Payload <em>Payload</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.work.Payload
+	 * @generated
+	 */
+	public Adapter createPayloadAdapter() {
 		return null;
 	}
 

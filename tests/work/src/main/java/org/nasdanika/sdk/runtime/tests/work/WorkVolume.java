@@ -12,22 +12,25 @@ import java.util.Optional;
 import org.eclipse.emf.ecore.EObject;
 import org.nasdanika.sdk.runtime.models.core.Work;
 import org.nasdanika.sdk.runtime.models.core.base.Named;
+import org.nasdanika.sdk.runtime.models.core.flow.Flow;
 import org.nasdanika.sdk.runtime.models.core.role.AbstractActor;
 import org.nasdanika.sdk.runtime.models.core.role.ActorDomain;
+import org.nasdanika.sdk.runtime.models.core.util.FlowSupport;
 import org.nasdanika.sdk.runtime.models.core.work.AbstractWork;
 import org.nasdanika.sdk.runtime.models.core.work.WorkReference;
 import org.nasdanika.sdk.runtime.volume.GenericVolume;
 
 /**
  * A project as a read-only generic volume: its work breakdown structure as folders, work that has
- * no parts as files, and its actors in a folder of their own. The content at a path is the element
- * of the model itself.
+ * no parts as files, its actors in a folder of their own, and the flow that it is made from, if it
+ * is made from one, in another. The content at a path is the element of the model itself.
  *
  * <pre>
  * 8 Delivery                                      a phase
  * 8 Delivery/8.2 Claims service                   a work package
  * 8 Delivery/8.2 Claims service/8.2.1 Status of a claim   a task
  * Actors/Delivery teams/Portal team               an actor
+ * Flow/B. Business architecture/Business vocabulary   a step of the flow the project is made from
  * </pre>
  *
  * The numbers are the codes of a work breakdown structure: where a work item is in the plan, and
@@ -37,6 +40,9 @@ public class WorkVolume implements GenericVolume<Object>, GenericVolume.Linked {
 
 	/** The folder of the actors of the project. */
 	public static final String ACTORS = "Actors";
+
+	/** The folder of the flow that the project is made from. */
+	public static final String FLOW = "Flow";
 
 	/**
 	 * A folder that is not an element of the model: the actors of a project.
@@ -131,7 +137,8 @@ public class WorkVolume implements GenericVolume<Object>, GenericVolume.Linked {
 	private static Entry entry(String path, Object content) {
 		Entry.Kind kind = content instanceof WorkReference ? Entry.Kind.LINK
 				: content instanceof Work work && !work.getWork().isEmpty() || content instanceof Actors
-						|| content instanceof ActorDomain domain && !domain.getActors().isEmpty() ? Entry.Kind.DIRECTORY
+						|| content instanceof ActorDomain domain && !domain.getActors().isEmpty()
+						|| content instanceof Flow flow && !flow.getActivities().isEmpty() ? Entry.Kind.DIRECTORY
 				: Entry.Kind.FILE;
 		return new Entry(path, kind, -1, null, null);
 	}
@@ -149,7 +156,7 @@ public class WorkVolume implements GenericVolume<Object>, GenericVolume.Linked {
 		return Optional.of(content);
 	}
 
-	/** What is in a folder, by label: the parts of work with their codes, and after those of the project its actors. */
+	/** What is in a folder, by label: the parts of work with their codes, and after those of the project its actors and its flow. */
 	private Map<String, Object> children(Object content) {
 		Map<String, Object> ret = new LinkedHashMap<>();
 		switch (content) {
@@ -160,9 +167,13 @@ public class WorkVolume implements GenericVolume<Object>, GenericVolume.Linked {
 				if (work == project && !work.getActors().isEmpty()) {
 					ret.put(ACTORS, new Actors(work));
 				}
+				if (work == project && work.getDefinition() != null) {
+					ret.put(FLOW, FlowSupport.resolve(work.getDefinition()));
+				}
 			}
 			case Actors actors -> actors(actors.project().getActors(), ret);
 			case ActorDomain domain -> actors(domain.getActors(), ret);
+			case Flow flow -> flow.getActivities().forEach(activity -> ret.put(segment(activity.getName()), activity));
 			default -> { }
 		}
 		return ret;

@@ -10,10 +10,13 @@ import java.util.stream.Stream;
 
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.resource.ResourceSet;
+import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.nasdanika.sdk.runtime.models.core.Work;
+import org.nasdanika.sdk.runtime.models.core.flow.Flow;
 import org.nasdanika.sdk.runtime.models.core.util.AccountingSupport;
+import org.nasdanika.sdk.runtime.models.core.util.FlowSupport;
 import org.nasdanika.sdk.runtime.models.core.util.WorkSupport;
 
 /**
@@ -44,13 +47,15 @@ class WorkFilesTests {
 					"project.xmi",
 					"kinds-of-work.xmi",
 					"lifecycle-of-work.xmi",
+					"architecture-to-delivery.xmi",
 					"preliminary.xmi",
 					"a-architecture-vision.xmi",
 					"b-business-architecture/work.xmi",
 					"b-business-architecture/claim-processes.xmi",
 					"c-data-architecture.xmi",
 					"c-application-architecture.xmi",
-					"d-technology-architecture.xmi",
+					"d-technology-architecture/work.xmi",
+					"d-technology-architecture/hosting-options-compared.xmi",
 					"e-opportunities-and-solutions/work.xmi",
 					"e-opportunities-and-solutions/transition-architectures/work.xmi",
 					"e-opportunities-and-solutions/transition-architectures/release-1-follow-a-claim.xmi",
@@ -72,6 +77,18 @@ class WorkFilesTests {
 		assertThat(WorkSupport.conflicts(loaded)).hasSize(1);
 		assertThat(AccountingSupport.value(loaded, DemoProject.ACTUAL, loaded.getCurrency(), null))
 				.isEqualByComparingTo(AccountingSupport.value(project, DemoProject.ACTUAL, project.getCurrency(), null));
+	}
+
+	/** The files of the project name the steps of the flow by their ids, in a file of its own. */
+	@Test
+	void theFlowIsInAFileThatOtherProjectsCanUse() {
+		Work loaded = WorkFiles.load(DIRECTORY);
+		Flow flow = (Flow) loaded.getDefinition();
+		assertThat(flow.eResource().getURI().lastSegment()).isEqualTo("architecture-to-delivery.xmi");
+		assertThat(FlowSupport.check(flow)).isEmpty();
+		assertThat(loaded.getAllWork()).filteredOn(work -> work.getDefinition() != null).hasSize(31)
+				.allSatisfy(work -> assertThat(EcoreUtil.isAncestor(flow, work.getDefinition())).as(work.getName()).isTrue());
+		assertThat(FlowSupport.instantiate(flow).getAllWork()).hasSize(31);
 	}
 
 	/** What a team gets is one file, and the file leads to the rest. */

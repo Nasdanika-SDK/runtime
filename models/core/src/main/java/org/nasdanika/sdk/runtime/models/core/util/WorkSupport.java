@@ -9,6 +9,7 @@ import org.eclipse.emf.common.util.BasicEList;
 import org.eclipse.emf.common.util.ECollections;
 import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.ecore.EObject;
+import org.nasdanika.sdk.runtime.models.core.flow.Port;
 import org.nasdanika.sdk.runtime.models.core.lifecycle.Stage;
 import org.nasdanika.sdk.runtime.models.core.occupancy.AbstractDimension;
 import org.nasdanika.sdk.runtime.models.core.occupancy.Coordinate;
@@ -20,9 +21,11 @@ import org.nasdanika.sdk.runtime.models.core.role.AbstractActor;
 import org.nasdanika.sdk.runtime.models.core.role.ActorReference;
 import org.nasdanika.sdk.runtime.models.core.role.Role;
 import org.nasdanika.sdk.runtime.models.core.role.RoleAssignment;
+import org.nasdanika.sdk.runtime.models.core.role.RoleFactory;
 import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
 import org.nasdanika.sdk.runtime.models.core.work.AbstractWork;
 import org.nasdanika.sdk.runtime.models.core.work.Dependency;
+import org.nasdanika.sdk.runtime.models.core.work.Payload;
 import org.nasdanika.sdk.runtime.models.core.work.TemporalConstraint;
 import org.nasdanika.sdk.runtime.models.core.work.Work;
 import org.nasdanika.sdk.runtime.models.core.work.WorkFactory;
@@ -229,6 +232,45 @@ public final class WorkSupport {
 		return ret;
 	}
 
+	// --- What goes in and what comes out -------------------------------------------------------
+
+	public static EList<Payload> getInputs(Work work) {
+		return payloads(work, false);
+	}
+
+	public static EList<Payload> getOutputs(Work work) {
+		return payloads(work, true);
+	}
+
+	private static EList<Payload> payloads(Work work, boolean output) {
+		EList<Payload> ret = new BasicEList<>();
+		for (Relationship relationship: work.getRelationships()) {
+			if (relationship instanceof Payload payload && payload.isOutput() == output) {
+				ret.add(payload);
+			}
+		}
+		return ECollections.unmodifiableEList(ret);
+	}
+
+	/** Gives something to work. The port is an input of its definition, or null. */
+	public static Payload addInput(Work work, EObject element, Port port) {
+		return payload(work, element, port, false);
+	}
+
+	/** Records something that work made. The port is an output or an error of its definition, or null. */
+	public static Payload addOutput(Work work, EObject element, Port port) {
+		return payload(work, element, port, true);
+	}
+
+	private static Payload payload(Work work, EObject element, Port port, boolean output) {
+		Payload payload = WorkFactory.eINSTANCE.createPayload();
+		payload.setTarget(element);
+		payload.setPort(port);
+		payload.setOutput(output);
+		work.getRelationships().add(payload);
+		return payload;
+	}
+
 	// --- Roles ---------------------------------------------------------------------------------
 
 	/**
@@ -256,6 +298,45 @@ public final class WorkSupport {
 			}
 		}
 		return ret;
+	}
+
+	/**
+	 * Finds somebody for a position: puts actors in the place of an actor in the roles of work and
+	 * of all of its parts, as references. Work that is made from a flow has the positions of the
+	 * flow in its roles, such as a Java developer, and this replaces one of them with those who are
+	 * going to do it. It is for work that has not started: after that, a change of who does it is a
+	 * new assignment, and the old one stays.
+	 */
+	public static void staff(Work work, AbstractActor position, AbstractActor... actors) {
+		for (Work candidate: withParts(work)) {
+			for (Role role: candidate.getRoles()) {
+				for (RoleAssignment assignment: role.getAssignments()) {
+					staff(assignment.getActors(), position, actors);
+				}
+			}
+		}
+	}
+
+	private static void staff(EList<AbstractActor> assigned, AbstractActor position, AbstractActor... actors) {
+		for (int i = 0; i < assigned.size(); ++i) {
+			if (resolve(assigned.get(i)) == position) {
+				assigned.remove(i);
+				for (AbstractActor actor: actors) {
+					if (assigned.stream().noneMatch(other -> resolve(other) == actor)) {
+						assigned.add(i++, reference(actor));
+					}
+				}
+				return;
+			}
+		}
+	}
+
+	/** A reference to an actor, with the id of the actor. */
+	static ActorReference reference(AbstractActor actor) {
+		ActorReference reference = RoleFactory.eINSTANCE.createActorReference();
+		reference.setId(actor.getId());
+		reference.setTarget(actor);
+		return reference;
 	}
 
 	private static AbstractActor resolve(AbstractActor actor) {

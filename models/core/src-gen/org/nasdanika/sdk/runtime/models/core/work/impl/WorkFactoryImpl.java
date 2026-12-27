@@ -59,6 +59,7 @@ public class WorkFactoryImpl extends EFactoryImpl implements WorkFactory {
 		switch (eClass.getClassifierID()) {
 			case WorkPackage.WORK_REFERENCE: return createWorkReference();
 			case WorkPackage.DEPENDENCY: return createDependency();
+			case WorkPackage.PAYLOAD: return createPayload();
 			default:
 				throw new IllegalArgumentException("The class '" + eClass.getName() + "' is not a valid classifier");
 		}
@@ -112,6 +113,16 @@ public class WorkFactoryImpl extends EFactoryImpl implements WorkFactory {
 	public Dependency createDependency() {
 		DependencyImpl dependency = new DependencyImpl();
 		return dependency;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public Payload createPayload() {
+		PayloadImpl payload = new PayloadImpl();
+		return payload;
 	}
 
 	/**

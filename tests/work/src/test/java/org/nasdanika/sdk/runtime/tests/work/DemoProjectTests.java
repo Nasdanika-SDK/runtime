@@ -11,11 +11,18 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.nasdanika.sdk.runtime.models.core.Work;
 import org.nasdanika.sdk.runtime.models.core.accounting.Commodity;
+import org.nasdanika.sdk.runtime.models.core.flow.Activity;
+import org.nasdanika.sdk.runtime.models.core.flow.Flow;
+import org.nasdanika.sdk.runtime.models.core.flow.Port;
+import org.nasdanika.sdk.runtime.models.core.kind.KindCatalog;
+import org.nasdanika.sdk.runtime.models.core.kind.KindReference;
 import org.nasdanika.sdk.runtime.models.core.role.ActorDomain;
 import org.nasdanika.sdk.runtime.models.core.util.AccountingSupport;
+import org.nasdanika.sdk.runtime.models.core.util.FlowSupport;
 import org.nasdanika.sdk.runtime.models.core.util.KeySupport;
 import org.nasdanika.sdk.runtime.models.core.util.WorkSupport;
 import org.nasdanika.sdk.runtime.models.core.work.Dependency;
+import org.nasdanika.sdk.runtime.models.core.work.Payload;
 import org.nasdanika.sdk.runtime.models.core.work.WorkReference;
 
 /**
@@ -148,6 +155,72 @@ class DemoProjectTests {
 	@Test
 	void everyElementHasAnId() {
 		assertThat(KeySupport.check(project)).isEmpty();
+		assertThat(KeySupport.check(project.getDefinition())).isEmpty();
+	}
+
+	// --- The flow ------------------------------------------------------------------------------
+
+	static Activity step(String path) {
+		return (Activity) volume.content(path);
+	}
+
+	@Test
+	void everyPhaseGetsWhatItNeeds() {
+		assertThat(FlowSupport.check((Flow) project.getDefinition())).isEmpty();
+	}
+
+	/** A phase that is taken out is missed by the ones after it, before there is a project. */
+	@Test
+	void aPhaseThatIsTakenOutIsMissed() {
+		Flow flow = ArchitectureFlow.create((KindCatalog) ((KindReference) project.getKinds().getFirst()).getTarget().eContainer());
+		flow.getActivities().removeIf(phase -> "c-data-architecture".equals(phase.getId()));
+		assertThat(FlowSupport.check(flow)).containsExactly(
+				"A transition from B. Business architecture to C. Data architecture leads out of Architecture to delivery",
+				"E. Opportunities and solutions needs 'Architecture', and nothing in Architecture to delivery leads to it");
+	}
+
+	@Test
+	void theArchitectureIsMadeFromTheFlowAndTheWorkPackagesAreNot() {
+		Activity processes = step("Flow/B. Business architecture/Business processes");
+		assertThat(work("3 B. Business architecture/3.1 Claim processes").getDefinition()).isSameAs(processes);
+		assertThat(project.getAllWork()).filteredOn(work -> work.getDefinition() == null).allSatisfy(work ->
+			assertThat(volume.path(work)).matches("8 Delivery/.*|.*Release \\d.*"));
+		assertThat(all()).allSatisfy(work -> assertThat(work.getKinds()).as(work.getName()).hasSize(1));
+	}
+
+	/** Threats were accepted, so there is no work for changes of the design. */
+	@Test
+	void whatIsNotExpectedIsInTheFlowAndNotInTheProject() {
+		Activity changes = step("Flow/C. Application architecture/Changes to the design");
+		assertThat(all()).noneMatch(work -> work.getDefinition() == changes);
+		assertThat(work("5 C. Application architecture").getWork()).hasSize(3);
+	}
+
+	/** What a step asks for is a part of it, and nothing waits for it but the step. */
+	@Test
+	void theCheckAgainstThePoliciesIsAPartOfWhatCallsIt() {
+		Work policies = work("6 D. Technology architecture/6.1 Hosting options compared/6.1.1 Check against the policies");
+		assertThat(policies.getDefinition()).isSameAs(step("Flow/D. Technology architecture/Check against the policies"));
+		assertThat(WorkSupport.actors(policies, "Responsible", DemoProject.AS_OF)).extracting(actor -> actor.getId()).containsExactly("assistant");
+	}
+
+	@Test
+	void nobodyInTheProjectIsAPosition() {
+		Flow flow = (Flow) project.getDefinition();
+		assertThat(all()).allSatisfy(work -> {
+			for (String role: DemoProject.RACI) {
+				assertThat(WorkSupport.actors(work, role, null)).as(work.getName()).doesNotContainAnyElementsOf(flow.getActors());
+			}
+		});
+	}
+
+	@Test
+	void theHandoverHasTheWorkPackagesAndWaitsForTheReleases() {
+		Work handover = work("7 E. Opportunities and solutions/7.4 Handover to the delivery teams");
+		assertThat(handover.getInputs()).extracting(Payload::getTarget).containsExactlyElementsOf(work("8 Delivery").getWork());
+		assertThat(FlowSupport.missing(handover)).extracting(Port::getName).containsExactly("Releases");
+		assertThat(handover.getDependencies()).extracting(dependency -> dependency.getPredecessor().getName())
+				.containsExactly("Work packages and estimates", "Transition architectures");
 	}
 
 	static BigDecimal dollars(Work work, String account) {

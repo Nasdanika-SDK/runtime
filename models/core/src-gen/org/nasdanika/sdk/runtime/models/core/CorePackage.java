@@ -1391,6 +1391,15 @@ public interface CorePackage extends EPackage {
 	int WORK__RELATIONSHIPS = WorkPackage.WORK__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Definition</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK__DEFINITION = WorkPackage.WORK__DEFINITION;
+
+	/**
 	 * The feature id for the '<em><b>Priority</b></em>' attribute.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1569,6 +1578,24 @@ public interface CorePackage extends EPackage {
 	 * @ordered
 	 */
 	int WORK___GET_DEPENDENCIES = WorkPackage.WORK___GET_DEPENDENCIES;
+
+	/**
+	 * The operation id for the '<em>Get Inputs</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK___GET_INPUTS = WorkPackage.WORK___GET_INPUTS;
+
+	/**
+	 * The operation id for the '<em>Get Outputs</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK___GET_OUTPUTS = WorkPackage.WORK___GET_OUTPUTS;
 
 	/**
 	 * The operation id for the '<em>Balance</em>' operation.

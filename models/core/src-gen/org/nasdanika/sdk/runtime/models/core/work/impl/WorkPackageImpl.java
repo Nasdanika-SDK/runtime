@@ -16,6 +16,8 @@ import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 
 import org.nasdanika.sdk.runtime.models.core.change.ChangePackage;
 
+import org.nasdanika.sdk.runtime.models.core.flow.FlowPackage;
+
 import org.nasdanika.sdk.runtime.models.core.iam.IamPackage;
 
 import org.nasdanika.sdk.runtime.models.core.kind.KindPackage;
@@ -32,6 +34,7 @@ import org.nasdanika.sdk.runtime.models.core.seal.SealPackage;
 
 import org.nasdanika.sdk.runtime.models.core.work.AbstractWork;
 import org.nasdanika.sdk.runtime.models.core.work.Dependency;
+import org.nasdanika.sdk.runtime.models.core.work.Payload;
 import org.nasdanika.sdk.runtime.models.core.work.TemporalConstraint;
 import org.nasdanika.sdk.runtime.models.core.work.Work;
 import org.nasdanika.sdk.runtime.models.core.work.WorkFactory;
@@ -80,6 +83,13 @@ public class WorkPackageImpl extends EPackageImpl implements WorkPackage {
 	 * @generated
 	 */
 	private EClass dependencyEClass = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EClass payloadEClass = null;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -144,6 +154,7 @@ public class WorkPackageImpl extends EPackageImpl implements WorkPackage {
 		IamPackage.eINSTANCE.eClass();
 		SealPackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();
+		FlowPackage.eINSTANCE.eClass();
 		ChangePackage.eINSTANCE.eClass();
 
 		// Create package meta-data objects
@@ -219,8 +230,17 @@ public class WorkPackageImpl extends EPackageImpl implements WorkPackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
+	public EReference getWork_Definition() {
+		return (EReference)workEClass.getEStructuralFeatures().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
 	public EAttribute getWork_Priority() {
-		return (EAttribute)workEClass.getEStructuralFeatures().get(0);
+		return (EAttribute)workEClass.getEStructuralFeatures().get(1);
 	}
 
 	/**
@@ -229,7 +249,7 @@ public class WorkPackageImpl extends EPackageImpl implements WorkPackage {
 	 * @generated
 	 */
 	public EAttribute getWork_Deadline() {
-		return (EAttribute)workEClass.getEStructuralFeatures().get(1);
+		return (EAttribute)workEClass.getEStructuralFeatures().get(2);
 	}
 
 	/**
@@ -275,6 +295,24 @@ public class WorkPackageImpl extends EPackageImpl implements WorkPackage {
 	 */
 	public EOperation getWork__GetDependencies() {
 		return workEClass.getEOperations().get(4);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EOperation getWork__GetInputs() {
+		return workEClass.getEOperations().get(5);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EOperation getWork__GetOutputs() {
+		return workEClass.getEOperations().get(6);
 	}
 
 	/**
@@ -345,6 +383,33 @@ public class WorkPackageImpl extends EPackageImpl implements WorkPackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
+	public EClass getPayload() {
+		return payloadEClass;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EAttribute getPayload_Output() {
+		return (EAttribute)payloadEClass.getEStructuralFeatures().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EReference getPayload_Port() {
+		return (EReference)payloadEClass.getEStructuralFeatures().get(1);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
 	public EEnum getTemporalConstraint() {
 		return temporalConstraintEEnum;
 	}
@@ -385,6 +450,7 @@ public class WorkPackageImpl extends EPackageImpl implements WorkPackage {
 		createEReference(abstractWorkEClass, ABSTRACT_WORK__SUBJECT);
 
 		workEClass = createEClass(WORK);
+		createEReference(workEClass, WORK__DEFINITION);
 		createEAttribute(workEClass, WORK__PRIORITY);
 		createEAttribute(workEClass, WORK__DEADLINE);
 		createEOperation(workEClass, WORK___IS_WITHIN_DEADLINE);
@@ -392,6 +458,8 @@ public class WorkPackageImpl extends EPackageImpl implements WorkPackage {
 		createEOperation(workEClass, WORK___GET_START);
 		createEOperation(workEClass, WORK___GET_END);
 		createEOperation(workEClass, WORK___GET_DEPENDENCIES);
+		createEOperation(workEClass, WORK___GET_INPUTS);
+		createEOperation(workEClass, WORK___GET_OUTPUTS);
 
 		workReferenceEClass = createEClass(WORK_REFERENCE);
 		createEReference(workReferenceEClass, WORK_REFERENCE__TARGET);
@@ -401,6 +469,10 @@ public class WorkPackageImpl extends EPackageImpl implements WorkPackage {
 		createEAttribute(dependencyEClass, DEPENDENCY__LAG);
 		createEOperation(dependencyEClass, DEPENDENCY___GET_PREDECESSOR);
 		createEOperation(dependencyEClass, DEPENDENCY___IS_SATISFIED);
+
+		payloadEClass = createEClass(PAYLOAD);
+		createEAttribute(payloadEClass, PAYLOAD__OUTPUT);
+		createEReference(payloadEClass, PAYLOAD__PORT);
 
 		// Create enums
 		temporalConstraintEEnum = createEEnum(TEMPORAL_CONSTRAINT);
@@ -436,6 +508,7 @@ public class WorkPackageImpl extends EPackageImpl implements WorkPackage {
 		OccupancyPackage theOccupancyPackage = (OccupancyPackage)EPackage.Registry.INSTANCE.getEPackage(OccupancyPackage.eNS_URI);
 		RolePackage theRolePackage = (RolePackage)EPackage.Registry.INSTANCE.getEPackage(RolePackage.eNS_URI);
 		RelatedPackage theRelatedPackage = (RelatedPackage)EPackage.Registry.INSTANCE.getEPackage(RelatedPackage.eNS_URI);
+		FlowPackage theFlowPackage = (FlowPackage)EPackage.Registry.INSTANCE.getEPackage(FlowPackage.eNS_URI);
 		EcorePackage theEcorePackage = (EcorePackage)EPackage.Registry.INSTANCE.getEPackage(EcorePackage.eNS_URI);
 
 		// Create type parameters
@@ -454,6 +527,7 @@ public class WorkPackageImpl extends EPackageImpl implements WorkPackage {
 		workEClass.getESuperTypes().add(theRelatedPackage.getRelated());
 		workReferenceEClass.getESuperTypes().add(this.getAbstractWork());
 		dependencyEClass.getESuperTypes().add(theRelatedPackage.getRelationship());
+		payloadEClass.getESuperTypes().add(theRelatedPackage.getRelationship());
 
 		// Initialize classes, features, and operations; add parameters
 		initEClass(workableEClass, Workable.class, "Workable", IS_ABSTRACT, IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
@@ -465,6 +539,7 @@ public class WorkPackageImpl extends EPackageImpl implements WorkPackage {
 		initEReference(getAbstractWork_Subject(), this.getWorkable(), this.getWorkable_Work(), "subject", null, 0, 1, AbstractWork.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		initEClass(workEClass, Work.class, "Work", IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+		initEReference(getWork_Definition(), theFlowPackage.getAbstractActivity(), null, "definition", null, 0, 1, Work.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEAttribute(getWork_Priority(), theEcorePackage.getEIntegerObject(), "priority", null, 0, 1, Work.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEAttribute(getWork_Deadline(), theOccupancyPackage.getLocalDate(), "deadline", null, 0, 1, Work.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
@@ -478,6 +553,10 @@ public class WorkPackageImpl extends EPackageImpl implements WorkPackage {
 
 		initEOperation(getWork__GetDependencies(), this.getDependency(), "getDependencies", 0, -1, !IS_UNIQUE, IS_ORDERED);
 
+		initEOperation(getWork__GetInputs(), this.getPayload(), "getInputs", 0, -1, !IS_UNIQUE, IS_ORDERED);
+
+		initEOperation(getWork__GetOutputs(), this.getPayload(), "getOutputs", 0, -1, !IS_UNIQUE, IS_ORDERED);
+
 		initEClass(workReferenceEClass, WorkReference.class, "WorkReference", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getWorkReference_Target(), this.getWork(), null, "target", null, 0, 1, WorkReference.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
@@ -488,6 +567,10 @@ public class WorkPackageImpl extends EPackageImpl implements WorkPackage {
 		initEOperation(getDependency__GetPredecessor(), this.getWork(), "getPredecessor", 0, 1, !IS_UNIQUE, IS_ORDERED);
 
 		initEOperation(getDependency__IsSatisfied(), theEcorePackage.getEBoolean(), "isSatisfied", 0, 1, !IS_UNIQUE, IS_ORDERED);
+
+		initEClass(payloadEClass, Payload.class, "Payload", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+		initEAttribute(getPayload_Output(), theEcorePackage.getEBoolean(), "output", null, 0, 1, Payload.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getPayload_Port(), theFlowPackage.getPort(), null, "port", null, 0, 1, Payload.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		// Initialize enums and add enum literals
 		initEEnum(temporalConstraintEEnum, TemporalConstraint.class, "TemporalConstraint");
@@ -518,7 +601,7 @@ public class WorkPackageImpl extends EPackageImpl implements WorkPackage {
 		  (this,
 		   source,
 		   new String[] {
-			   "documentation", "Work: what there is to do, on what, in what order, and who does it.\n\nWork is on something. Reconciling is work on a transaction, closing is work on a period, and\nwriting a decision down is work on a system. So work is contained in what it is on, which is\nworkable, and \"what is there to do on this element\" and \"what is this work about\" are questions\nto the model, and not a link in a tracker.\n\nWork is workable too, so work is made of work, to any depth: a work breakdown structure, with\nphases, deliverables and work packages, or epics, stories and tasks.\n\nThe model is small, because the other nano-models do most of what a tracker does:\n  - Kind: what sort of work it is, such as an epic, a story or a work package. Kinds are data, so\n    every organization has its own.\n  - Lifecycle: where the work is - planned, in progress, done - and how it got there. The history\n    is what happened, and its dates are the actual ones.\n  - Occupancy: when the work is planned to start and to end, and where it holds. A plan that\n    changes is a new occupancy, and the old one stays as the baseline.\n  - Role: who is responsible, accountable, consulted and informed, and since when. A RACI matrix\n    is the work down, the actors across, and the names of the roles in the cells.\n  - Related: what the work depends on, and what it affects without being on it.\n  - Accounting, which is built on this model: what the work takes. The work of the core model is\n    a ledger, so estimates and time spent are entries in accounts, and not two numbers.\n\nWhat is left for this model is the containment, the priority, the deadline, and the constraint\nthat a dependency puts on a plan.\n\nWork is abstract here, and the one to create is in the core model.",
+			   "documentation", "Work: what there is to do, on what, in what order, and who does it.\n\nWork is on something. Reconciling is work on a transaction, closing is work on a period, and\nwriting a decision down is work on a system. So work is contained in what it is on, which is\nworkable, and \"what is there to do on this element\" and \"what is this work about\" are questions\nto the model, and not a link in a tracker.\n\nWork is workable too, so work is made of work, to any depth: a work breakdown structure, with\nphases, deliverables and work packages, or epics, stories and tasks.\n\nThe model is small, because the other nano-models do most of what a tracker does:\n  - Kind: what sort of work it is, such as an epic, a story or a work package. Kinds are data, so\n    every organization has its own.\n  - Lifecycle: where the work is - planned, in progress, done - and how it got there. The history\n    is what happened, and its dates are the actual ones.\n  - Occupancy: when the work is planned to start and to end, and where it holds. A plan that\n    changes is a new occupancy, and the old one stays as the baseline.\n  - Role: who is responsible, accountable, consulted and informed, and since when. A RACI matrix\n    is the work down, the actors across, and the names of the roles in the cells.\n  - Related: what the work depends on, and what it affects without being on it.\n  - Flow, which this model is built on: how such work is done every time. Work that is not a one-off\n    refers to the step it is an instance of.\n  - Accounting, which is built on this model: what the work takes. The work of the core model is\n    a ledger, so estimates and time spent are entries in accounts, and not two numbers.\n\nWhat is left for this model is the containment, the priority, the deadline, the constraint that a\ndependency puts on a plan, and what the work was given and what it made.\n\nWork is abstract here, and the one to create is in the core model.",
 			   "modelDirectory", "/org.nasdanika.sdk.runtime.models.core/src-gen",
 			   "featureDelegation", "Dynamic",
 			   "complianceLevel", "25",
@@ -601,6 +684,26 @@ public class WorkPackageImpl extends EPackageImpl implements WorkPackage {
 			   "body", "return org.nasdanika.sdk.runtime.models.core.util.WorkSupport.getDependencies(this);"
 		   });
 		addAnnotation
+		  (getWork__GetInputs(),
+		   source,
+		   new String[] {
+			   "documentation", "* What the work was given: the relationships that are payloads, and not outputs.",
+			   "body", "return org.nasdanika.sdk.runtime.models.core.util.WorkSupport.getInputs(this);"
+		   });
+		addAnnotation
+		  (getWork__GetOutputs(),
+		   source,
+		   new String[] {
+			   "documentation", "* What the work made: the relationships that are payloads and outputs.",
+			   "body", "return org.nasdanika.sdk.runtime.models.core.util.WorkSupport.getOutputs(this);"
+		   });
+		addAnnotation
+		  (getWork_Definition(),
+		   source,
+		   new String[] {
+			   "documentation", "*\nWhat this work is an instance of: a flow, or a step of one. It says how such work is done, who\ndoes it, what it needs and what can come out of it. Unset for work that is done once."
+		   });
+		addAnnotation
 		  (getWork_Priority(),
 		   source,
 		   new String[] {
@@ -673,6 +776,24 @@ public class WorkPackageImpl extends EPackageImpl implements WorkPackage {
 		   source,
 		   new String[] {
 			   "documentation", "*\nHow long after what the constraint says, as an ISO-8601 period: P2D for two days later, and\n-P1W for up to a week earlier. Unset is no time at all."
+		   });
+		addAnnotation
+		  (payloadEClass,
+		   source,
+		   new String[] {
+			   "documentation", "*\nWhat work was given, or what it made. Its target is the thing itself: a document, a claim, or\nother work. It needs no definition, so work that is done once has inputs and outputs too."
+		   });
+		addAnnotation
+		  (getPayload_Output(),
+		   source,
+		   new String[] {
+			   "documentation", "* Whether the work made it. If not, the work was given it."
+		   });
+		addAnnotation
+		  (getPayload_Port(),
+		   source,
+		   new String[] {
+			   "documentation", "* Which port of the definition of the work this is at, if there is a definition."
 		   });
 	}
 

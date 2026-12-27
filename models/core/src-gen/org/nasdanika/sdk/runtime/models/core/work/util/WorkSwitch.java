@@ -158,6 +158,18 @@ public class WorkSwitch<T> extends Switch<T> {
 				if (result == null) result = defaultCase(theEObject);
 				return result;
 			}
+			case WorkPackage.PAYLOAD: {
+				Payload payload = (Payload)theEObject;
+				T result = casePayload(payload);
+				if (result == null) result = caseRelationship(payload);
+				if (result == null) result = caseModelElement(payload);
+				if (result == null) result = caseStringIdentity(payload);
+				if (result == null) result = caseDocumented(payload);
+				if (result == null) result = caseMarked(payload);
+				if (result == null) result = caseReferrable(payload);
+				if (result == null) result = defaultCase(theEObject);
+				return result;
+			}
 			default: return defaultCase(theEObject);
 		}
 	}
@@ -234,6 +246,21 @@ public class WorkSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseDependency(Dependency object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Payload</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Payload</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T casePayload(Payload object) {
 		return null;
 	}
 

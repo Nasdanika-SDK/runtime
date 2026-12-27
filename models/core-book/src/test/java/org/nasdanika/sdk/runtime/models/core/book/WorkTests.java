@@ -8,8 +8,10 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
+import org.example.policy.Policy;
 import org.junit.jupiter.api.Test;
 import org.nasdanika.sdk.runtime.models.core.CoreFactory;
+import org.nasdanika.sdk.runtime.models.core.Document;
 import org.nasdanika.sdk.runtime.models.core.Work;
 import org.nasdanika.sdk.runtime.models.core.accounting.Account;
 import org.nasdanika.sdk.runtime.models.core.accounting.AccountingFactory;
@@ -188,6 +190,20 @@ class WorkTests {
 		// end::reference[]
 	}
 
+	@Test
+	void whatWorkIsGivenAndWhatItMakes() {
+		Policy policy = Retention.policy();
+		Document report = CoreFactory.eINSTANCE.createDocument();
+		// tag::payloads[]
+		WorkSupport.addInput(design, policy, null); // <1>
+		WorkSupport.addOutput(design, report, null);
+		WorkSupport.addInput(build, report, null); // <2>
+
+		assertThat(build.getInputs().getFirst().getTarget())
+				.isSameAs(design.getOutputs().getFirst().getTarget());
+		// end::payloads[]
+		assertThat(design.getDependencies()).isEmpty();
+	}
 
 	/** Hours at a rate, in dollars. */
 	static Commodity hours(Ledger ledger) {

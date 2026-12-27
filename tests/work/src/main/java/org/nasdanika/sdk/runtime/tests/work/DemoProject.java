@@ -18,6 +18,8 @@ import org.nasdanika.sdk.runtime.models.core.accounting.AccountingFactory;
 import org.nasdanika.sdk.runtime.models.core.accounting.Commodity;
 import org.nasdanika.sdk.runtime.models.core.accounting.Conversion;
 import org.nasdanika.sdk.runtime.models.core.accounting.Transaction;
+import org.nasdanika.sdk.runtime.models.core.flow.Flow;
+import org.nasdanika.sdk.runtime.models.core.flow.Port;
 import org.nasdanika.sdk.runtime.models.core.kind.Kind;
 import org.nasdanika.sdk.runtime.models.core.kind.KindCatalog;
 import org.nasdanika.sdk.runtime.models.core.kind.KindFactory;
@@ -32,14 +34,13 @@ import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyFactory;
 import org.nasdanika.sdk.runtime.models.core.role.AbstractActor;
 import org.nasdanika.sdk.runtime.models.core.role.Actor;
 import org.nasdanika.sdk.runtime.models.core.role.ActorDomain;
-import org.nasdanika.sdk.runtime.models.core.role.ActorReference;
-import org.nasdanika.sdk.runtime.models.core.role.Role;
-import org.nasdanika.sdk.runtime.models.core.role.RoleAssignment;
 import org.nasdanika.sdk.runtime.models.core.role.RoleFactory;
 import org.nasdanika.sdk.runtime.models.core.util.AccountingSupport;
+import org.nasdanika.sdk.runtime.models.core.util.FlowSupport;
 import org.nasdanika.sdk.runtime.models.core.util.KeySupport;
 import org.nasdanika.sdk.runtime.models.core.util.WorkSupport;
 import org.nasdanika.sdk.runtime.models.core.work.AbstractWork;
+import org.nasdanika.sdk.runtime.models.core.work.Dependency;
 import org.nasdanika.sdk.runtime.models.core.work.TemporalConstraint;
 import org.nasdanika.sdk.runtime.models.core.work.WorkFactory;
 import org.nasdanika.sdk.runtime.models.core.work.WorkReference;
@@ -47,15 +48,19 @@ import org.nasdanika.sdk.runtime.models.core.work.WorkReference;
 /**
  * A made-up software project of a made-up insurer: a portal where customers follow their claims.
  *
- * <p>The architecture part follows the phases of the TOGAF ADM as far as a project of this size
- * needs them: preliminary, vision, the business, data, application and technology architectures,
- * and opportunities and solutions, where the work is cut into work packages and grouped into
- * transition architectures. The work packages are then handed to delivery teams. Migration planning
- * and governance of the implementation are left out.
+ * <p>The architecture part is made from {@link ArchitectureFlow}, which follows the phases of the
+ * TOGAF ADM as far as a project of this size needs them: preliminary, vision, the business, data,
+ * application and technology architectures, and opportunities and solutions, where the work is cut
+ * into work packages and grouped into transition architectures. The work packages are then handed to
+ * delivery teams. Migration planning and governance of the implementation are left out.
  *
  * <ul>
  * <li>The work breakdown structure is work that contains work, and its kinds say what is a phase, a
- * deliverable, a task and a work package.</li>
+ * deliverable, a task and a work package. The phases, their steps, who does them and what waits for
+ * what come from the flow.</li>
+ * <li>The project says the rest: people and teams for the positions of the flow, names of steps that
+ * are about claims, dates, and where a step starts before what it waits for has ended. The work
+ * packages are its own, and the flow does not have them.</li>
  * <li>Each work item has a plan, and a history of stages: planned, in progress, done.</li>
  * <li>Actors are the business, the architects, an assistant, and four delivery teams. RACI is four
  * roles on each work item, and exactly one actor is accountable for each.</li>
@@ -96,7 +101,6 @@ public final class DemoProject {
 	private Lifecycle lifecycle;
 
 	private Kind projectKind;
-	private Kind phase;
 	private Kind deliverable;
 	private Kind task;
 	private Kind workPackage;
@@ -118,17 +122,20 @@ public final class DemoProject {
 
 	private Work build() {
 		definitions();
-		project = CoreFactory.eINSTANCE.createWork();
-		project.setName("Claims Portal");
-		project.setId("claims-portal");
+		Flow flow = ArchitectureFlow.create((KindCatalog) projectKind.eContainer());
+		project = FlowSupport.instantiate(flow);
+		rename(project, "Claims Portal");
 		project.setDocumentation("""
 				A portal where the customers of an insurer report claims and follow them, made up for the \
 				demo of the work model. The architecture follows the phases of the TOGAF ADM from the \
 				preliminary phase to opportunities and solutions, and hands work packages to delivery teams. \
 				The contract for the old site ends with April, which is the deadline.""");
 		project.setDeadline(date("2027-04-30"));
-		kind(project, projectKind);
 		project.getLifecycles().add(lifecycle);
+		for (var work: project.getAllWork()) {
+			work.getLifecycles().add(lifecycle);
+			moved((Work) work, planned, PLANNED_ON);
+		}
 		calendar = OccupancyFactory.eINSTANCE.createDimension();
 		calendar.setName("Calendar");
 		calendar.setId("calendar");
@@ -136,7 +143,7 @@ public final class DemoProject {
 		project.getDimensions().add(calendar);
 		commodities();
 		actors();
-		raci(project, "A:sponsor R:lead C:claims,security I:portal,integration,data-team,platform");
+		staff(flow);
 		moved(project, inProgress, date("2026-09-07"));
 
 		preliminary();
@@ -147,6 +154,7 @@ public final class DemoProject {
 		technology();
 		Work solutions = solutions();
 		delivery(data, applications, solutions);
+		overlaps();
 
 		// Ids for what has none yet, so that references are by id
 		AccountingSupport.identify(project);
@@ -155,81 +163,129 @@ public final class DemoProject {
 		return project;
 	}
 
+	/** Finds an actor of the project for each position of the flow. */
+	private void staff(Flow flow) {
+		for (AbstractActor position: List.copyOf(flow.getActors())) {
+			AbstractActor[] found = switch (position.getId()) {
+				case "experts" -> new AbstractActor[] { actors.get("claims") };
+				case "teams" -> new AbstractActor[] { actors.get("portal"), actors.get("integration"), actors.get("data-team") };
+				case "operations" -> new AbstractActor[] { actors.get("platform") };
+				default -> new AbstractActor[] { actors.get(position.getId()) };
+			};
+			WorkSupport.staff(project, position, found);
+		}
+	}
+
+	/**
+	 * By the flow a step starts when what it waits for is done. The project does not have the time,
+	 * and starts some of them earlier: a planner calls it fast tracking.
+	 */
+	private void overlaps() {
+		Work business = find(project, "B. Business architecture");
+		Work data = find(project, "C. Data architecture");
+		Work applications = find(project, "C. Application architecture");
+		Work technology = find(project, "D. Technology architecture");
+		Work solutions = find(project, "E. Opportunities and solutions");
+		overlap(data, business, "P14D");
+		overlap(technology, applications, "P21D");
+		overlap(find(project, "Delivery"), solutions, null); // For customer identity
+		Work entities = find(data, "Entities and where they are mastered");
+		overlap(find(data, "Classification and retention"), entities, "P7D");
+		overlap(find(data, "History of claims to migrate"), entities, "P10D");
+		overlap(find(applications, "Interfaces to the claims system"), find(applications, "Systems and containers"), "P9D");
+		overlap(find(technology, "Environments and pipelines"), find(technology, "Hosting options compared"), "P7D");
+		Work packages = find(solutions, "Work packages and estimates");
+		overlap(packages, find(solutions, "Gap analysis"), "P2D");
+		overlap(find(solutions, "Transition architectures"), packages, "P5D");
+	}
+
+	/** Work starts some time after other work starts, and not after it ends. */
+	private static void overlap(Work work, Work predecessor, String lag) {
+		Dependency dependency = work.getDependencies().stream().filter(candidate -> candidate.getPredecessor() == predecessor).findFirst().orElseThrow();
+		dependency.setConstraint(TemporalConstraint.START_TO_START);
+		dependency.setLag(lag);
+	}
+
 	// --- Phases --------------------------------------------------------------------------------
 
 	private void preliminary() {
-		Work phase = phase("Preliminary", "A:sponsor R:lead C:security I:owner",
+		Work phase = phase("Preliminary",
 				"Who does what, by which principles, and with which tools: what has to be settled before there is an architecture.");
-		task(phase, "Scope and stakeholders", "2026-09-07", "2026-09-09", "A:sponsor R:lead C:owner", 16, 14, architectHour);
-		task(phase, "Architecture principles", "2026-09-10", "2026-09-15", "A:lead R:lead C:security,sponsor", 24, 22, architectHour);
-		task(phase, "Model repository and tools", "2026-09-14", "2026-09-18", "A:lead R:assistant,lead I:portal,integration,data-team,platform", 24, 31, architectHour);
+		task(phase, "Scope and stakeholders", "2026-09-07", "2026-09-09", 16, 14, architectHour);
+		task(phase, "Architecture principles", "2026-09-10", "2026-09-15", 24, 22, architectHour);
+		task(phase, "Model repository and tools", "2026-09-14", "2026-09-18", 24, 31, architectHour);
 		finish(phase);
 	}
 
 	private void vision() {
-		Work phase = phase("A. Architecture vision", "A:sponsor R:lead C:owner,claims I:security",
+		Work phase = phase("A. Architecture vision",
 				"What the portal is for, how anybody will know that it works, and a sketch that everybody can agree on.");
-		task(phase, "Concerns of customers and claims handlers", "2026-09-21", "2026-09-25", "A:owner R:owner,lead C:claims", 30, 34, businessHour);
-		task(phase, "Goals and measures", "2026-09-24", "2026-09-29", "A:sponsor R:owner C:lead", 16, 16, businessHour);
-		task(phase, "Solution sketch", "2026-09-28", "2026-10-02", "A:lead R:lead C:owner,security I:sponsor", 32, 30, architectHour);
+		rename(find(phase, "Concerns of stakeholders"), "Concerns of customers and claims handlers");
+		task(phase, "Concerns of customers and claims handlers", "2026-09-21", "2026-09-25", 30, 34, businessHour);
+		task(phase, "Goals and measures", "2026-09-24", "2026-09-29", 16, 16, businessHour);
+		task(phase, "Solution sketch", "2026-09-28", "2026-10-02", 32, 30, architectHour);
 		finish(phase);
 	}
 
 	private void business() {
-		Work phase = phase("B. Business architecture", "A:owner R:lead C:claims I:sponsor",
+		Work phase = phase("B. Business architecture",
 				"How a claim is reported, assessed and paid today, and what changes for whom.");
-		Work processes = deliverable(phase, "Claim processes", "A:owner R:lead C:claims");
-		task(processes, "Current process with the claims department", "2026-10-05", "2026-10-13", "A:lead R:lead C:claims", 40, 46, architectHour);
-		Work target = task(processes, "Target process", "2026-10-14", "2026-10-21", "A:owner R:lead C:claims,owner", 40, 38, architectHour);
+		Work processes = rename(find(phase, "Business processes"), "Claim processes");
+		rename(find(processes, "Current process"), "Current process with the claims department");
+		task(processes, "Current process with the claims department", "2026-10-05", "2026-10-13", 40, 46, architectHour);
+		Work target = task(processes, "Target process", "2026-10-14", "2026-10-21", 40, 38, architectHour);
 		tokens(target, "Drafts of the process model", 3_000_000, 4_150_000);
-		task(phase, "Business vocabulary", "2026-10-12", "2026-10-23", "A:owner R:assistant,lead C:claims I:data", 32, 27, architectHour);
+		task(phase, "Business vocabulary", "2026-10-12", "2026-10-23", 32, 27, architectHour);
 		finish(phase);
 	}
 
 	private Work data() {
-		Work phase = phase("C. Data architecture", "A:lead R:data C:claims,security I:integration,data-team",
+		Work phase = phase("C. Data architecture",
 				"What the portal knows about a claim, a policy and a customer, where each of them is mastered, and who may see it.");
-		task(phase, "Entities and where they are mastered", "2026-10-19", "2026-10-30", "A:data R:data C:claims I:integration", 56, 61, architectHour);
-		task(phase, "Classification and retention", "2026-10-26", "2026-11-03", "A:security R:data C:security I:owner", 24, 24, architectHour);
-		task(phase, "History of claims to migrate", "2026-10-29", "2026-11-06", "A:data R:data C:data-team", 32, 40, architectHour);
+		task(phase, "Entities and where they are mastered", "2026-10-19", "2026-10-30", 56, 61, architectHour);
+		task(phase, "Classification and retention", "2026-10-26", "2026-11-03", 24, 24, architectHour);
+		raci(rename(find(phase, "History to migrate"), "History of claims to migrate"), "A:data R:data C:data-team");
+		task(phase, "History of claims to migrate", "2026-10-29", "2026-11-06", 32, 40, architectHour);
 		finish(phase);
 		return phase;
 	}
 
 	private Work applications() {
-		Work phase = phase("C. Application architecture", "A:lead R:lead C:security,portal,integration I:owner",
+		Work phase = phase("C. Application architecture",
 				"The portal, the services behind it and what they exchange with the claims system.");
-		Work containers = task(phase, "Systems and containers", "2026-10-26", "2026-11-06", "A:lead R:lead C:portal,integration I:owner", 48, 52, architectHour);
+		Work containers = task(phase, "Systems and containers", "2026-10-26", "2026-11-06", 48, 52, architectHour);
 		tokens(containers, "Diagrams checked against the model", 5_000_000, 6_700_000);
-		task(phase, "Interfaces to the claims system", "2026-11-04", "2026-11-13", "A:lead R:integration,lead C:data", 48, 44, architectHour);
-		task(phase, "Threats and controls", "2026-11-09", "2026-11-20", "A:security R:security C:lead,platform I:sponsor", 40, 47, architectHour);
+		raci(rename(find(phase, "Interfaces"), "Interfaces to the claims system"), "A:lead R:integration,lead C:data");
+		task(phase, "Interfaces to the claims system", "2026-11-04", "2026-11-13", 48, 44, architectHour);
+		task(phase, "Threats and controls", "2026-11-09", "2026-11-20", 40, 47, architectHour);
 		finish(phase);
 		return phase;
 	}
 
 	private void technology() {
-		Work phase = phase("D. Technology architecture", "A:lead R:platform,lead C:security I:portal,integration,data-team",
+		Work phase = phase("D. Technology architecture",
 				"What it all runs on, and what running it costs.");
-		Work options = task(phase, "Hosting options compared", "2026-11-16", "2026-11-25", "A:lead R:platform C:security,lead I:sponsor", 40, 36, architectHour);
-		tokens(options, "Comparison of options against the policies", 4_000_000, 3_300_000);
-		task(phase, "Environments and pipelines", "2026-11-23", "2026-12-04", "A:platform R:platform C:lead I:portal,integration,data-team", 48, 55, developerHour);
+		Work options = task(phase, "Hosting options compared", "2026-11-16", "2026-11-25", 40, 36, architectHour);
+		Work policies = task(options, "Check against the policies", "2026-11-18", "2026-11-20", 2, 1, architectHour); // The options call it
+		tokens(policies, "Comparison of options against the policies", 4_000_000, 3_300_000);
+		task(phase, "Environments and pipelines", "2026-11-23", "2026-12-04", 48, 55, developerHour);
 		finish(phase);
 	}
 
 	private Work solutions() {
-		Work phase = phase("E. Opportunities and solutions", "A:lead R:lead C:owner,portal,integration,data-team,platform I:sponsor",
+		Work phase = phase("E. Opportunities and solutions",
 				"The gaps between what is there and what was designed, cut into work packages, and grouped into transition architectures that each are of use to somebody.");
-		task(phase, "Gap analysis", "2026-12-07", "2026-12-11", "A:lead R:lead,data C:portal,integration", 32, 30, architectHour);
-		Work packages = task(phase, "Work packages and estimates", "2026-12-09", "2026-12-16", "A:lead R:lead,portal,integration,data-team,platform C:owner", 40, 49, architectHour);
+		task(phase, "Gap analysis", "2026-12-07", "2026-12-11", 32, 30, architectHour);
+		Work packages = task(phase, "Work packages and estimates", "2026-12-09", "2026-12-16", 40, 49, architectHour);
 		tokens(packages, "Drafts of the work packages from the models", 6_000_000, 7_900_000);
 
-		Work transitions = item(phase, "Transition architectures", deliverable, "2026-12-14", "2026-12-18", "A:owner R:lead C:sponsor I:portal,integration,data-team,platform");
+		Work transitions = planned(phase, "Transition architectures", "2026-12-14", "2026-12-18");
 		estimate(transitions, 24, architectHour);
 		moved(transitions, inProgress, date("2026-12-15"));
 		actual(transitions, 18, architectHour, date("2026-12-15"), AS_OF);
 		replan(transitions, "2026-12-14", "2027-01-08");
 
-		Work handover = item(phase, "Handover to the delivery teams", task, "2026-12-17", "2026-12-18", "A:lead R:lead C:portal,integration,data-team,platform I:owner,sponsor");
+		Work handover = planned(phase, "Handover to the delivery teams", "2026-12-17", "2026-12-18");
 		handover.setDocumentation("""
 				Each team gets its work package: the elements of the models it is about, its interfaces, the \
 				decisions behind it, what it depends on, and what says that it is done. The teams were \
@@ -238,8 +294,6 @@ public final class DemoProject {
 		estimate(handover, 12, architectHour);
 		// It slipped: the sponsor asked for a second look at the releases. The plan of December stays as the baseline
 		replan(handover, "2027-01-11", "2027-01-12");
-		WorkSupport.depend(handover, packages);
-		WorkSupport.depend(handover, transitions);
 		moved(phase, inProgress, date("2026-12-07"));
 		return phase;
 	}
@@ -248,13 +302,13 @@ public final class DemoProject {
 
 	private void delivery(Work data, Work applications, Work solutions) {
 		Work handover = find(solutions, "Handover to the delivery teams");
-		Work delivery = phase("Delivery", "A:sponsor R:portal,integration,data-team,platform C:lead,security I:claims",
+		Work delivery = phase("Delivery",
 				"The work packages, each with the team that is responsible for it. The architects stay on, as consulted.");
 		moved(delivery, inProgress, date("2026-12-07"));
 
 		Work identity = workPackage(delivery, "Customer identity", "A:platform R:platform C:security I:portal",
 				"Customers sign in, and see their own claims only. It started before the handover, because the release of everything else waits for it.");
-		Work provider = task(identity, "Identity provider", "2026-12-07", "2026-12-18", "A:platform R:platform C:security", 40, 63, developerHour);
+		Work provider = done(item(identity, "Identity provider", task, "2026-12-07", "2026-12-18", "A:platform R:platform C:security"), 40, 63, developerHour);
 		Work consent = item(identity, "Consent and access rules", task, "2026-12-21", "2027-01-08", "A:security R:platform,security I:portal");
 		estimate(consent, 40, developerHour);
 		moved(consent, inProgress, date("2026-12-21"));
@@ -287,6 +341,13 @@ public final class DemoProject {
 		WorkSupport.depend(follow, load, TemporalConstraint.FINISH_TO_FINISH, null);
 		WorkSupport.depend(report, follow);
 
+		// What was made of the architecture, and is to be handed over when the releases are settled
+		Work packages = find(solutions, "Work packages and estimates");
+		for (AbstractWork part: delivery.getWork()) {
+			WorkSupport.addOutput(packages, part, port(FlowSupport.resolve(packages.getDefinition()).getOutputs(), "work-packages"));
+			WorkSupport.addInput(handover, part, port(FlowSupport.resolve(handover.getDefinition()).getInputs(), "work-packages"));
+		}
+
 		// A second breakdown of the same work, by release
 		Work transitions = find(solutions, "Transition architectures");
 		release(transitions, "Release 1: follow a claim", "A customer signs in and sees where a claim is.", identity, status, migration, follow);
@@ -311,14 +372,22 @@ public final class DemoProject {
 
 	// --- Work ----------------------------------------------------------------------------------
 
-	private Work phase(String name, String raci, String documentation) {
-		Work work = item(project, name, phase, null, null, raci);
+	/** A phase of the flow, and what it is about in this project. */
+	private Work phase(String name, String documentation) {
+		Work work = find(project, name);
 		work.setDocumentation(documentation);
 		return work;
 	}
 
-	private Work deliverable(Work parent, String name, String raci) {
-		return item(parent, name, deliverable, null, null, raci);
+	/** A name of the project in the place of the one the flow has. */
+	private static Work rename(Work work, String name) {
+		work.setName(name);
+		work.setId(slug(name));
+		return work;
+	}
+
+	private static Port port(List<Port> ports, String id) {
+		return ports.stream().filter(port -> id.equals(port.getId())).findFirst().orElseThrow();
 	}
 
 	private Work workPackage(Work parent, String name, String raci, String documentation) {
@@ -328,13 +397,23 @@ public final class DemoProject {
 		return work;
 	}
 
-	/** A task that is done, on the days of its plan. */
-	private Work task(Work parent, String name, String start, String end, String raci, int estimate, int actual, Commodity hour) {
-		Work work = item(parent, name, task, start, end, raci);
+	/** A step of the flow with the days it is planned for. */
+	private Work planned(Work parent, String name, String start, String end) {
+		Work work = find(parent, name);
+		WorkSupport.plan(work, calendar, start, end);
+		return work;
+	}
+
+	/** A step of the flow that is done, on the days of its plan. */
+	private Work task(Work parent, String name, String start, String end, int estimate, int actual, Commodity hour) {
+		return done(planned(parent, name, start, end), estimate, actual, hour);
+	}
+
+	private Work done(Work work, int estimate, int actual, Commodity hour) {
 		estimate(work, estimate, hour);
-		actual(work, actual, hour, date(start), date(end));
-		moved(work, inProgress, date(start));
-		moved(work, done, date(end));
+		actual(work, actual, hour, work.getStart(), work.getEnd());
+		moved(work, inProgress, work.getStart());
+		moved(work, done, work.getEnd());
 		return work;
 	}
 
@@ -367,7 +446,7 @@ public final class DemoProject {
 		moved(work, inProgress, work.getStart());
 		moved(work, done, work.getEnd());
 		for (AbstractWork part: work.getWork()) {
-			if (part instanceof Work w && !w.getWork().isEmpty()) {
+			if (part instanceof Work w && !w.getWork().isEmpty() && w.getStage() == planned) {
 				finish((Work) part);
 			}
 		}
@@ -405,25 +484,10 @@ public final class DemoProject {
 		return LocalDate.parse(date);
 	}
 
-	/** Roles by their letters and the ids of the actors in them, such as "A:sponsor R:lead,data". */
+	/** Who does it, in the place of what the flow says, if it does. */
 	private void raci(Work work, String assignments) {
-		for (String part: assignments.split(" ")) {
-			Role role = RoleFactory.eINSTANCE.createRole();
-			role.setName(RACI.stream().filter(name -> name.charAt(0) == part.charAt(0)).findFirst().orElseThrow());
-			RoleAssignment assignment = RoleFactory.eINSTANCE.createRoleAssignment();
-			for (String id: part.substring(2).split(",")) {
-				ActorReference reference = RoleFactory.eINSTANCE.createActorReference();
-				reference.setId(id);
-				AbstractActor actor = actors.get(id);
-				if (actor == null) {
-					throw new IllegalArgumentException("No actor " + id);
-				}
-				reference.setTarget(actor);
-				assignment.getActors().add(reference);
-			}
-			role.getAssignments().add(assignment);
-			work.getRoles().add(role);
-		}
+		work.getRoles().clear();
+		work.getRoles().addAll(ArchitectureFlow.raci(assignments, actors));
 	}
 
 	// --- What it takes -------------------------------------------------------------------------
@@ -487,7 +551,7 @@ public final class DemoProject {
 		KindCatalog kinds = KindFactory.eINSTANCE.createKindCatalog();
 		kinds.setName("Kinds of work");
 		projectKind = kind(kinds, "Project");
-		phase = kind(kinds, "Phase");
+		kind(kinds, "Phase");
 		deliverable = kind(kinds, "Deliverable");
 		task = kind(kinds, "Task");
 		workPackage = kind(kinds, "Work package");

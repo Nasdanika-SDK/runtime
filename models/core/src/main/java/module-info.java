@@ -8,6 +8,7 @@ import org.nasdanika.sdk.runtime.models.core.util.ChartEPackageProvider;
 import org.nasdanika.sdk.runtime.models.core.util.DocumentEPackageProvider;
 import org.nasdanika.sdk.runtime.models.core.util.EnterpriseEPackageProvider;
 import org.nasdanika.sdk.runtime.models.core.util.ExampleEPackageProvider;
+import org.nasdanika.sdk.runtime.models.core.util.FlowEPackageProvider;
 import org.nasdanika.sdk.runtime.models.core.util.IamEPackageProvider;
 import org.nasdanika.sdk.runtime.models.core.util.LifecycleEPackageProvider;
 import org.nasdanika.sdk.runtime.models.core.util.OccupancyEPackageProvider;
@@ -78,6 +79,10 @@ module org.nasdanika.sdk.runtime.models.core {
 	exports org.nasdanika.sdk.runtime.models.core.accounting.impl;
 	exports org.nasdanika.sdk.runtime.models.core.accounting.util;
 	
+	exports org.nasdanika.sdk.runtime.models.core.flow;
+	exports org.nasdanika.sdk.runtime.models.core.flow.impl;
+	exports org.nasdanika.sdk.runtime.models.core.flow.util;
+	
 	exports org.nasdanika.sdk.runtime.models.core.work;
 	exports org.nasdanika.sdk.runtime.models.core.work.impl;
 	exports org.nasdanika.sdk.runtime.models.core.work.util;
@@ -102,6 +107,7 @@ module org.nasdanika.sdk.runtime.models.core {
 		SealEPackageProvider, 
 		AccountingEPackageProvider, 
 		WorkEPackageProvider, 
+		FlowEPackageProvider, 
 		KindEPackageProvider;
 	
 }

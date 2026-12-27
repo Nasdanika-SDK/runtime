@@ -23,18 +23,28 @@ import org.nasdanika.sdk.runtime.models.core.Work;
 import org.nasdanika.sdk.runtime.models.core.accounting.Commodity;
 import org.nasdanika.sdk.runtime.models.core.base.Documented;
 import org.nasdanika.sdk.runtime.models.core.base.Named;
+import org.nasdanika.sdk.runtime.models.core.flow.AbstractActivity;
+import org.nasdanika.sdk.runtime.models.core.flow.Activity;
+import org.nasdanika.sdk.runtime.models.core.flow.Call;
+import org.nasdanika.sdk.runtime.models.core.flow.Flow;
+import org.nasdanika.sdk.runtime.models.core.flow.Port;
+import org.nasdanika.sdk.runtime.models.core.flow.Transition;
 import org.nasdanika.sdk.runtime.models.core.kind.AbstractKind;
 import org.nasdanika.sdk.runtime.models.core.kind.Kind;
 import org.nasdanika.sdk.runtime.models.core.kind.KindReference;
+import org.nasdanika.sdk.runtime.models.core.kind.Kinded;
 import org.nasdanika.sdk.runtime.models.core.lifecycle.Sojourn;
 import org.nasdanika.sdk.runtime.models.core.lifecycle.Stage;
 import org.nasdanika.sdk.runtime.models.core.occupancy.Occupancy;
 import org.nasdanika.sdk.runtime.models.core.role.AbstractActor;
 import org.nasdanika.sdk.runtime.models.core.role.ActorDomain;
+import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
 import org.nasdanika.sdk.runtime.models.core.util.AccountingSupport;
+import org.nasdanika.sdk.runtime.models.core.util.FlowSupport;
 import org.nasdanika.sdk.runtime.models.core.util.WorkSupport;
 import org.nasdanika.sdk.runtime.models.core.work.AbstractWork;
 import org.nasdanika.sdk.runtime.models.core.work.Dependency;
+import org.nasdanika.sdk.runtime.models.core.work.Payload;
 import org.nasdanika.sdk.runtime.models.core.work.WorkReference;
 import org.nasdanika.sdk.runtime.widget.Badge;
 import org.nasdanika.sdk.runtime.widget.ItemList;
@@ -49,7 +59,8 @@ import org.nasdanika.sdk.runtime.widget.Widget;
  * The views of a project in the explorer. Work has one view at every level, from the project to a
  * task: its plan and progress, its parts, a RACI matrix, what it depends on and what waits for it,
  * its estimate and what it took so far, and its history. An actor has a view of the work they have
- * a role in. The views name no format, so the view in the terminal is also a page of Markdown, a
+ * a role in. A step of the flow that the project is made from has a view of what it needs, what can
+ * come out of it, what that leads to, and the work that was made from it. The views name no format, so the view in the terminal is also a page of Markdown, a
  * status report.
  *
  * @param <C> The type of the context the views render into
@@ -88,6 +99,7 @@ public final class WorkViews<C> {
 			case WorkVolume.Actors actors -> actors(WorkVolume.ACTORS, actors.project().getActors());
 			case ActorDomain domain when !domain.getActors().isEmpty() -> actors(domain.getName(), domain.getActors());
 			case AbstractActor actor -> actor(actor);
+			case AbstractActivity activity -> activity(activity);
 			default -> text.text("No view for " + content);
 		};
 	}
@@ -140,6 +152,8 @@ public final class WorkViews<C> {
 					badge("Stage", w -> name(w.getStage()), w -> variant(w.getStage()), 2),
 					column("Starts", w -> day(w.getStart()), 2))))));
 		}
+		payloads("What it was given", work.getInputs(), body);
+		payloads("What it made", work.getOutputs(), body);
 		effort(work, body);
 		if (!work.getSojourns().isEmpty()) {
 			body.add(section.section(text.text("History"), List.of(table(work.getSojourns(), List.of(
@@ -160,6 +174,15 @@ public final class WorkViews<C> {
 		}
 		if (work.getDeadline() != null) {
 			facts.add(text.text("Deadline: " + day(work.getDeadline()) + margin(work)));
+		}
+		if (work.getDefinition() != null) {
+			facts.add(text.text("Made from: " + place(work.getDefinition())));
+			if (work.getStage() == null || "Planned".equals(work.getStage().getName())) {
+				List<String> missing = FlowSupport.missing(work).stream().map(Port::getName).toList();
+				if (!missing.isEmpty()) {
+					facts.add(text.text("Waits for: " + String.join(", ", missing)));
+				}
+			}
 		}
 		List<Work> tasks = tasks(work);
 		if (!tasks.isEmpty()) {
@@ -262,8 +285,8 @@ public final class WorkViews<C> {
 		return table(rows, columns);
 	}
 
-	/** The letters of the roles that an actor has in work, such as RA. */
-	String letters(Work work, AbstractActor actor) {
+	/** The letters of the roles that an actor has in work or in a step of a flow, such as RA. */
+	String letters(Undergoer work, AbstractActor actor) {
 		StringBuilder letters = new StringBuilder();
 		for (String role: DemoProject.RACI) {
 			if (WorkSupport.actors(work, role, asOf).contains(actor)) {
@@ -324,6 +347,133 @@ public final class WorkViews<C> {
 				}
 			}
 		}
+	}
+
+	private void payloads(String title, List<Payload> payloads, List<Widget<?, C>> body) {
+		if (!payloads.isEmpty()) {
+			body.add(section.section(text.text(title), List.of(table(payloads, List.of(
+					column("As", payload -> payload.getPort() == null ? "" : payload.getPort().getName(), 3),
+					column("", payload -> payload.getTarget() instanceof AbstractWork work ? title(work)
+							: payload.getTarget() instanceof Named named ? named.getName() : "", 7))))));
+		}
+	}
+
+	// --- Flow ----------------------------------------------------------------------------------
+
+	/** A step of the flow, at every level: the flow itself is one. */
+	private Widget<?, C> activity(AbstractActivity element) {
+		Activity activity = FlowSupport.resolve(element);
+		List<Widget<?, C>> body = new ArrayList<>();
+		documentation(activity, body);
+		List<Widget<?, C>> facts = new ArrayList<>();
+		facts.add(text.text("Kind: " + kinds(activity)));
+		List<String> instances = allWork().stream().filter(work -> work.getDefinition() == element).map(WorkViews::title).toList();
+		facts.add(text.text("In this project: " + (instances.isEmpty() ? "none, which is not expected to happen" : String.join(", ", instances))));
+		body.add(list.list(false, facts));
+
+		if (activity instanceof Flow flow) {
+			List<String> problems = FlowSupport.check(flow);
+			if (!problems.isEmpty()) {
+				body.add(section.section(text.text("Problems"), problems.stream().<Widget<?, C>>map(problem -> badge.badge(problem, Variant.DANGER)).toList()));
+			}
+			body.add(section.section(text.text("Steps"), List.of(table(flow.getActivities(), List.of(
+					column("Step", AbstractActivity::getName, 5),
+					column("Needs", step -> ports(FlowSupport.resolve(step).getInputs()), 5),
+					column("Then", step -> next(step), 6))))));
+		}
+		if (!activity.getInputs().isEmpty()) {
+			body.add(section.section(text.text("Needs"), List.of(table(activity.getInputs(), List.of(
+					column("Input", Port::getName, 3),
+					column("What", WorkViews::what, 3),
+					column("From", input -> from(element, input), 4))))));
+		}
+		List<Port> outcomes = new ArrayList<>(activity.getOutputs());
+		outcomes.addAll(activity.getErrors());
+		if (!outcomes.isEmpty()) {
+			body.add(section.section(text.text("Outcomes"), List.of(table(outcomes, List.of(
+					badge("Outcome", Port::getName, outcome -> outcome == activity.getOutputs().getFirst() ? Variant.SUCCESS : Variant.WARNING, 3),
+					column("What", WorkViews::what, 3),
+					column("Then", outcome -> to(element, outcome), 4))))));
+		}
+		List<Activity> rows = new ArrayList<>();
+		rows.add(activity);
+		if (activity instanceof Flow flow) {
+			flow.getActivities().forEach(step -> rows.add(FlowSupport.resolve(step)));
+		}
+		body.add(section.section(text.text("RACI, by position"), List.of(positions(rows))));
+		return section.section(text.text(activity.getName()), body);
+	}
+
+	private Widget<?, C> positions(List<Activity> rows) {
+		List<Column<Activity>> columns = new ArrayList<>();
+		columns.add(column("Step", row -> row == rows.getFirst() ? "All of it" : row.getName(), 24));
+		if (project.getDefinition() instanceof Flow flow) {
+			for (AbstractActor position: flow.getActors()) {
+				if (rows.stream().anyMatch(row -> !letters(row, position).isEmpty())) {
+					columns.add(column(position.getId(), row -> letters(row, position), position.getId().length() + 2));
+				}
+			}
+		}
+		return table(rows, columns);
+	}
+
+	/** Where a step leads, with the outcome it takes, if there is one. */
+	private static String next(AbstractActivity step) {
+		List<String> ret = new ArrayList<>();
+		for (Transition transition: FlowSupport.outgoing(step)) {
+			String target = transition.getTarget() == step.eContainer() ? "done" : ((AbstractActivity) transition.getTarget()).getName();
+			ret.add(transition instanceof Call ? "asks " + target
+					: transition.isExpected() ? target
+					: "if " + transition.getSourcePort().getName().toLowerCase(Locale.ROOT) + ": " + target);
+		}
+		return String.join("; ", ret);
+	}
+
+	/** What an outcome of a step leads to. */
+	private static String to(AbstractActivity step, Port outcome) {
+		List<String> ret = new ArrayList<>();
+		for (Transition transition: FlowSupport.outgoing(step)) {
+			if (outcome == transition.getSourcePort()) {
+				ret.add(transition.getTarget() == step.eContainer() ? "the end of " + ((AbstractActivity) transition.getTarget()).getName()
+						: ((AbstractActivity) transition.getTarget()).getName());
+			}
+		}
+		return String.join(", ", ret);
+	}
+
+	/** The steps that an input comes from, or the flow the step is in. */
+	private static String from(AbstractActivity step, Port input) {
+		List<String> ret = new ArrayList<>();
+		if (step.eContainer() instanceof Flow flow) {
+			for (Transition transition: FlowSupport.inside(flow)) {
+				Port port = transition.getTargetPort();
+				if (transition.getTarget() == step && port != null && (port == input || port.eContainer() == input)) {
+					String source = transition.getSource() == flow ? "the start of " + flow.getName() : ((AbstractActivity) transition.getSource()).getName();
+					ret.add(source + (port == input ? "" : " (" + port.getName().toLowerCase(Locale.ROOT) + ")"));
+				}
+			}
+		}
+		for (Transition transition: FlowSupport.outgoing(step)) {
+			if (transition instanceof Call call && call.getReplyPort() == input) {
+				ret.add(((AbstractActivity) call.getTarget()).getName() + ", which it asks");
+			}
+		}
+		return String.join("; ", ret);
+	}
+
+	private static String ports(List<Port> ports) {
+		return String.join(", ", ports.stream().map(Port::getName).toList());
+	}
+
+	/** What goes through a port: its parts, or its type, if it has them. */
+	private static String what(Port port) {
+		return port.getType() == null ? ports(port.getParts())
+				: port.getType().getName() + (port.getUpperBound() == 1 ? "" : ", any number");
+	}
+
+	/** A step with the flow it is in. */
+	private static String place(AbstractActivity activity) {
+		return activity.getName() + (activity.eContainer() instanceof Flow flow ? ", in " + flow.getName() : "");
 	}
 
 	// --- Actors --------------------------------------------------------------------------------
@@ -505,7 +655,7 @@ public final class WorkViews<C> {
 		};
 	}
 
-	private static String kinds(Work work) {
+	private static String kinds(Kinded work) {
 		List<String> names = new ArrayList<>();
 		for (AbstractKind kind: work.getKinds()) {
 			Kind target = kind instanceof KindReference reference ? reference.getTarget() : (Kind) kind;

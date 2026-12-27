@@ -1,0 +1,189 @@
+/*
+ * Flow: how something is done every time, step by step.
+ *
+ * Work is done once: this release, this claim, by these people and by this day. A flow is what such
+ * work has in common, so it is to work what a class is to an object. Work can refer to the
+ * activity it is an instance of, and a flow knows nothing of its instances.
+ *
+ * A flow is made of activities. A transition says that one is done and another goes on. A call says
+ * that one needs a result from another and waits for it. Work that is made from a flow has the
+ * activities of the flow and what they call as its parts, and the transitions as dependencies.
+ *
+ * What goes into an activity and what comes out of it are ports, with a type where there is one. A
+ * port is optional: a transition can lead from activity to activity, as an arrow does on a
+ * drawing. Ports are those of an operator of the runtime, and take the place of other things:
+ *   - Outputs are alternatives, so a decision is an activity with several of them, and not a gateway.
+ *   - An activity starts when it has all the inputs it needs, which is a join.
+ *   - A transition from an error is what to do if the activity fails.
+ *   - The inputs and the outputs of a flow are where it starts and where it ends.
+ *
+ * The model is small, because the other nano-models do most of what a process model does:
+ *   - Kind: what sort of step it is, such as a review, an approval or a call of a service. What
+ *     executes a step, if something does, can be found by its kinds.
+ *   - Role: who does it. The actors of a flow are positions, such as a Java developer, and work
+ *     made from it has people, teams and agents in their place.
+ *   - Related: what a step needs besides its inputs, such as a system or a tool.
+ *
+ * What is left for this model is the activities, their ports, and what leads from one to another.
+ */
+@Ecore(nsURI="https://runtime.sdk.nasdanika.org/models/core/flow", nsPrefix="org.nasdanika.sdk.runtime.models.core.flow")
+@GenModel(
+    modelDirectory="/org.nasdanika.sdk.runtime.models.core/src-gen",
+    featureDelegation="Dynamic",
+    complianceLevel="25",
+    suppressGenModelAnnotations="false",
+    copyrightFields="false",
+    operationReflection="true",
+    importOrganizing="true"
+)
+package org.nasdanika.sdk.runtime.models.core.flow
+
+import org.eclipse.emf.ecore.EClassifier
+import org.nasdanika.sdk.runtime.models.core.base.Attributed
+import org.nasdanika.sdk.runtime.models.core.base.Evaluator
+import org.nasdanika.sdk.runtime.models.core.base.NamedElement
+import org.nasdanika.sdk.runtime.models.core.kind.Kinded
+import org.nasdanika.sdk.runtime.models.core.related.Related
+import org.nasdanika.sdk.runtime.models.core.related.Relationship
+import org.nasdanika.sdk.runtime.models.core.role.AbstractActor
+import org.nasdanika.sdk.runtime.models.core.role.Undergoer
+
+annotation "http://www.eclipse.org/emf/2002/Ecore" as Ecore
+annotation "http://www.eclipse.org/emf/2002/GenModel" as GenModel
+annotation "urn:org.nasdanika" as Nasdanika
+
+/**
+ * What goes into an activity, or what comes out of it: a claim, an approval, a set of interfaces.
+ */
+class Port extends NamedElement {
+
+	/** What goes through the port: a class of a model, or a data type. Unset means that nobody has said, which is the usual start. */
+	refers EClassifier ^type
+
+	/** The fewest values. An activity does not start without an input whose lower bound is 1 or more, and starts without one whose is 0. */
+	int lowerBound = "1"
+
+	/** The most values, and -1 for any number of them. */
+	int upperBound = "1"
+
+	/**
+	 * What goes together through the port, where that is several things and there is no type that
+	 * says so. The outputs of an activity are alternatives, so three deliverables of one step are
+	 * one output with three parts.
+	 */
+	contains Port[] parts keys ^id
+
+}
+
+/**
+ * What a flow is made of: an activity, or a use of one that is somewhere else. What it leads to is
+ * among its relationships. A relationship that is not a transition says something else, such as
+ * which system it needs.
+ */
+abstract class AbstractActivity extends NamedElement, Related {
+
+	/** The relationships that are transitions, calls included. */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.FlowSupport.getTransitions(this);")
+	op Transition[] getTransitions()
+
+}
+
+/**
+ * Something that is done: a step, which its kinds say more about. Its roles are who does it, every
+ * time. Its attributes are its configuration, where something executes it.
+ */
+class Activity extends AbstractActivity, Kinded, Undergoer, Attributed {
+
+	/** What goes in. All that are needed have to be there. */
+	contains Port[] inputs keys ^id
+
+	/** What can come out: alternatives, of which one happens, such as approved and rejected. The first is the expected one. */
+	contains Port[] outputs keys ^id
+
+	/** What comes out if the activity fails. */
+	contains Port[] errors keys ^id
+
+}
+
+/**
+ * A use of an activity that is defined somewhere else, in a catalog or in another flow. It has a
+ * name and transitions of its own, and the ports and roles of its target.
+ */
+class ActivityReference extends AbstractActivity {
+
+	refers Activity target
+
+}
+
+/**
+ * Activities published together, in a file that others refer to.
+ */
+class ActivityCatalog extends NamedElement {
+
+	contains resolving AbstractActivity[] activities keys ^id
+
+	/**
+	 * Who the roles of the activities name: positions, as a rule, and not people. "Java developer"
+	 * is an actor here, or a domain of actors, and somebody is found for it when there is work.
+	 */
+	contains resolving AbstractActor[] actors keys ^id
+
+}
+
+/**
+ * An activity that is made of activities, to any depth. It starts with those that nothing in it
+ * leads to.
+ *
+ * Transitions of a flow to activities in it carry its inputs to them, and transitions of these
+ * activities to the flow carry its outputs from them.
+ */
+class Flow extends Activity, ActivityCatalog {
+
+}
+
+/**
+ * Its source is done, and its target goes on. The two are activities of one flow, or one of them is
+ * that flow. Several transitions from one port, or from none, all happen. Several that arrive at one
+ * port are alternatives, as from a first draft and from a correction of it.
+ */
+class Transition extends Relationship {
+
+	/**
+	 * The port it leaves by: an output of its source, one of its errors, or a part of either. For a
+	 * transition from a flow into it, an input of the flow. Unset is any outcome.
+	 */
+	refers Port sourcePort
+
+	/**
+	 * The port it arrives at: an input of its target, or a part of one. For a transition to the flow
+	 * it is in, an output or an error of the flow. Unset says what comes after what, and nothing
+	 * about what is passed.
+	 */
+	refers Port targetPort
+
+	/** Whether to go this way. Unset is always. */
+	contains Evaluator condition
+
+	/**
+	 * Whether this happens if everything goes as expected: there is no condition, and the port it
+	 * leaves by, if any, is the first output of its source. A plan is made of these.
+	 */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.FlowSupport.isExpected(this);")
+	op boolean isExpected()
+
+}
+
+/**
+ * Its source needs a result from its target, and waits for it: a review that asks for an opinion.
+ * The target is a part of doing the source, and is not in the way of what comes next. It can be an
+ * activity of the same flow, or of any other flow or catalog.
+ *
+ * A request can leave by an output too. It is not an outcome, so a call without a condition is
+ * expected, whichever output that is.
+ */
+class Call extends Transition {
+
+	/** The input of the source at which the result arrives. */
+	refers Port replyPort
+
+}

@@ -6,6 +6,7 @@ import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EReference;
 import org.nasdanika.sdk.runtime.models.core.accounting.AccountingPackage;
 import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
+import org.nasdanika.sdk.runtime.models.core.flow.FlowPackage;
 import org.nasdanika.sdk.runtime.models.core.kind.KindPackage;
 import org.nasdanika.sdk.runtime.models.core.lifecycle.LifecyclePackage;
 import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyPackage;
@@ -61,6 +62,12 @@ final class CoreKeys {
 				KindPackage.Literals.KIND_CATALOG__CATALOGS,
 				RolePackage.Literals.ROLE_ASSIGNMENT__ACTORS,
 				RolePackage.Literals.ACTOR_DOMAIN__ACTORS,
+				FlowPackage.Literals.PORT__PARTS,
+				FlowPackage.Literals.ACTIVITY__INPUTS,
+				FlowPackage.Literals.ACTIVITY__OUTPUTS,
+				FlowPackage.Literals.ACTIVITY__ERRORS,
+				FlowPackage.Literals.ACTIVITY_CATALOG__ACTIVITIES,
+				FlowPackage.Literals.ACTIVITY_CATALOG__ACTORS,
 				WorkPackage.Literals.WORKABLE__WORK)) {
 			if (reference.getEKeys().isEmpty()) {
 				reference.getEKeys().add(id);

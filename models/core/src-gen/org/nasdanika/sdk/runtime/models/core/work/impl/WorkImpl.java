@@ -20,6 +20,8 @@ import org.eclipse.emf.ecore.util.EcoreEList.UnmodifiableEList;
 
 import org.eclipse.emf.ecore.util.InternalEList;
 
+import org.nasdanika.sdk.runtime.models.core.flow.AbstractActivity;
+
 import org.nasdanika.sdk.runtime.models.core.iam.AccessControlEntry;
 import org.nasdanika.sdk.runtime.models.core.iam.AccessControlled;
 import org.nasdanika.sdk.runtime.models.core.iam.IamPackage;
@@ -57,6 +59,7 @@ import org.nasdanika.sdk.runtime.models.core.seal.VariantFeature;
 
 import org.nasdanika.sdk.runtime.models.core.work.AbstractWork;
 import org.nasdanika.sdk.runtime.models.core.work.Dependency;
+import org.nasdanika.sdk.runtime.models.core.work.Payload;
 import org.nasdanika.sdk.runtime.models.core.work.Work;
 import org.nasdanika.sdk.runtime.models.core.work.WorkPackage;
 import org.nasdanika.sdk.runtime.models.core.work.Workable;
@@ -81,6 +84,7 @@ import org.nasdanika.sdk.runtime.models.core.work.Workable;
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.work.impl.WorkImpl#getOccupancies <em>Occupancies</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.work.impl.WorkImpl#getRoles <em>Roles</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.work.impl.WorkImpl#getRelationships <em>Relationships</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.core.work.impl.WorkImpl#getDefinition <em>Definition</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.work.impl.WorkImpl#getPriority <em>Priority</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.work.impl.WorkImpl#getDeadline <em>Deadline</em>}</li>
  * </ul>
@@ -264,6 +268,33 @@ public abstract class WorkImpl extends AbstractWorkImpl implements Work {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
+	public AbstractActivity getDefinition() {
+		return (AbstractActivity)eDynamicGet(WorkPackage.WORK__DEFINITION, WorkPackage.Literals.WORK__DEFINITION, true, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public AbstractActivity basicGetDefinition() {
+		return (AbstractActivity)eDynamicGet(WorkPackage.WORK__DEFINITION, WorkPackage.Literals.WORK__DEFINITION, false, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public void setDefinition(AbstractActivity newDefinition) {
+		eDynamicSet(WorkPackage.WORK__DEFINITION, WorkPackage.Literals.WORK__DEFINITION, newDefinition);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
 	public Integer getPriority() {
 		return (Integer)eDynamicGet(WorkPackage.WORK__PRIORITY, WorkPackage.Literals.WORK__PRIORITY, true, true);
 	}
@@ -338,6 +369,24 @@ public abstract class WorkImpl extends AbstractWorkImpl implements Work {
 	 */
 	public EList<Dependency> getDependencies() {
 		return org.nasdanika.sdk.runtime.models.core.util.WorkSupport.getDependencies(this);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EList<Payload> getInputs() {
+		return org.nasdanika.sdk.runtime.models.core.util.WorkSupport.getInputs(this);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EList<Payload> getOutputs() {
+		return org.nasdanika.sdk.runtime.models.core.util.WorkSupport.getOutputs(this);
 	}
 
 	/**
@@ -432,6 +481,9 @@ public abstract class WorkImpl extends AbstractWorkImpl implements Work {
 				return getRoles();
 			case WorkPackage.WORK__RELATIONSHIPS:
 				return getRelationships();
+			case WorkPackage.WORK__DEFINITION:
+				if (resolve) return getDefinition();
+				return basicGetDefinition();
 			case WorkPackage.WORK__PRIORITY:
 				return getPriority();
 			case WorkPackage.WORK__DEADLINE:
@@ -493,6 +545,9 @@ public abstract class WorkImpl extends AbstractWorkImpl implements Work {
 				getRelationships().clear();
 				getRelationships().addAll((Collection<? extends Relationship>)newValue);
 				return;
+			case WorkPackage.WORK__DEFINITION:
+				setDefinition((AbstractActivity)newValue);
+				return;
 			case WorkPackage.WORK__PRIORITY:
 				setPriority((Integer)newValue);
 				return;
@@ -544,6 +599,9 @@ public abstract class WorkImpl extends AbstractWorkImpl implements Work {
 			case WorkPackage.WORK__RELATIONSHIPS:
 				getRelationships().clear();
 				return;
+			case WorkPackage.WORK__DEFINITION:
+				setDefinition((AbstractActivity)null);
+				return;
 			case WorkPackage.WORK__PRIORITY:
 				setPriority(PRIORITY_EDEFAULT);
 				return;
@@ -586,6 +644,8 @@ public abstract class WorkImpl extends AbstractWorkImpl implements Work {
 				return !getRoles().isEmpty();
 			case WorkPackage.WORK__RELATIONSHIPS:
 				return !getRelationships().isEmpty();
+			case WorkPackage.WORK__DEFINITION:
+				return basicGetDefinition() != null;
 			case WorkPackage.WORK__PRIORITY:
 				return PRIORITY_EDEFAULT == null ? getPriority() != null : !PRIORITY_EDEFAULT.equals(getPriority());
 			case WorkPackage.WORK__DEADLINE:
@@ -787,6 +847,10 @@ public abstract class WorkImpl extends AbstractWorkImpl implements Work {
 				return getEnd();
 			case WorkPackage.WORK___GET_DEPENDENCIES:
 				return getDependencies();
+			case WorkPackage.WORK___GET_INPUTS:
+				return getInputs();
+			case WorkPackage.WORK___GET_OUTPUTS:
+				return getOutputs();
 			case WorkPackage.WORK___GET_ALL_WORK:
 				return getAllWork();
 		}

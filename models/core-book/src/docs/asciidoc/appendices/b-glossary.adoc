@@ -5,11 +5,17 @@
 Action::
 Something that can be done to an element, such as edit or view. Actions nest, and a grant of one is a grant of those under it (<<access>>).
 
+Activity::
+A step of a flow: something that is done every time (<<flow>>).
+
 Actor::
 A person, a team or a service that is in a role (<<roles>>).
 
 Aspect::
 One concern that a class can take on by extending a class or an interface of a small model, such as having an owner or a stage.
+
+Call::
+A transition to an activity whose result the caller waits for (<<flow>>).
 
 Catalog::
 Definitions published together, in a file that others refer to.
@@ -28,6 +34,9 @@ An axis that a region is measured along: calendar time, a jurisdiction, a versio
 
 Evaluator::
 An expression or a script that is a part of a model.
+
+Flow::
+How something is done every time: activities, and what leads from one to another. Work can be made from it (<<flow>>).
 
 Frame::
 Named columns of equal length, from which tables and charts are made (<<documents>>).
@@ -49,6 +58,12 @@ A small model of one concern, in a file and a package of its own, in a module wi
 
 Occupancy::
 The recorded fact that something is in a region (<<occupancy>>).
+
+Port::
+What goes into an activity or comes out of it: an input, an output or an error (<<flow>>).
+
+Position::
+An actor that a flow names in the place of a person, such as a Java developer. Work has somebody for it (<<flow>>).
 
 Principal::
 One identity, of a person, a service or an agent, that access can be given to (<<access>>).

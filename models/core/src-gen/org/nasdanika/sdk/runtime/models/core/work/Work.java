@@ -6,6 +6,8 @@ import java.time.LocalDate;
 
 import org.eclipse.emf.common.util.EList;
 
+import org.nasdanika.sdk.runtime.models.core.flow.AbstractActivity;
+
 import org.nasdanika.sdk.runtime.models.core.kind.Kinded;
 
 import org.nasdanika.sdk.runtime.models.core.lifecycle.Stage;
@@ -33,6 +35,7 @@ import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
  * The following features are supported:
  * </p>
  * <ul>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.core.work.Work#getDefinition <em>Definition</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.work.Work#getPriority <em>Priority</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.work.Work#getDeadline <em>Deadline</em>}</li>
  * </ul>
@@ -42,6 +45,33 @@ import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
  * @generated
  */
 public interface Work extends AbstractWork, Workable, Kinded, Staged, Situated, Undergoer, Related {
+	/**
+	 * Returns the value of the '<em><b>Definition</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * <!-- begin-model-doc -->
+	 * *
+	 * What this work is an instance of: a flow, or a step of one. It says how such work is done, who
+	 * does it, what it needs and what can come out of it. Unset for work that is done once.
+	 * <!-- end-model-doc -->
+	 * @return the value of the '<em>Definition</em>' reference.
+	 * @see #setDefinition(AbstractActivity)
+	 * @see org.nasdanika.sdk.runtime.models.core.work.WorkPackage#getWork_Definition()
+	 * @model
+	 * @generated
+	 */
+	AbstractActivity getDefinition();
+
+	/**
+	 * Sets the value of the '{@link org.nasdanika.sdk.runtime.models.core.work.Work#getDefinition <em>Definition</em>}' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @param value the new value of the '<em>Definition</em>' reference.
+	 * @see #getDefinition()
+	 * @generated
+	 */
+	void setDefinition(AbstractActivity value);
+
 	/**
 	 * Returns the value of the '<em><b>Priority</b></em>' attribute.
 	 * <!-- begin-user-doc -->
@@ -157,5 +187,27 @@ public interface Work extends AbstractWork, Workable, Kinded, Staged, Situated, 
 	 * @generated
 	 */
 	EList<Dependency> getDependencies();
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * <!-- begin-model-doc -->
+	 * * What the work was given: the relationships that are payloads, and not outputs.
+	 * <!-- end-model-doc -->
+	 * @model kind="operation" unique="false"
+	 * @generated
+	 */
+	EList<Payload> getInputs();
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * <!-- begin-model-doc -->
+	 * * What the work made: the relationships that are payloads and outputs.
+	 * <!-- end-model-doc -->
+	 * @model kind="operation" unique="false"
+	 * @generated
+	 */
+	EList<Payload> getOutputs();
 
 } // Work

@@ -1,0 +1,235 @@
+// Defaults for previewing this file on its own; index.adoc and the Maven build set these
+ifndef::booktests[:booktests: ../../../test/java/org/nasdanika/sdk/runtime/models/core/book]
+ifndef::imagesdir[:imagesdir: ../../../../target/figures]
+
+[#flow]
+== Flow: how it is done every time
+
+Changing a policy takes the same steps each time: somebody drafts, somebody reviews, somebody publishes.
+Where that is written down, it is a page of text, or a drawing.
+Where the work is, there is a list of tasks that somebody typed from memory, without the review.
+
+A *flow* is the page, as a model.
+It is made of activities, and says what leads from one to another, who does each, and what each needs and gives.
+It is to work what a class is to an object: the next chapter is about this one change of this one policy, which is made from the flow, and has dates and people (<<work>>).
+
+Like the work model, it is small because of what is there already:
+
+[cols="1,2,1",options="header"]
+|===
+| In a process notation | Here | From
+
+| Type of a task: manual, service, script
+| A kind, from a catalog of your own
+| <<kinds>>
+
+| Lanes and participants
+| Roles, with positions in them
+| <<roles>>
+
+| Resources, systems, tools
+| Relationships
+| <<relationships>>
+
+| Gateways
+| Outputs that are alternatives, and inputs that are needed
+| <<flow-outcomes>>
+
+| Start and end events
+| Inputs and outputs of the flow
+| <<flow-ends>>
+
+| Error events
+| Errors of an activity, and transitions from them
+| <<flow-outcomes>>
+|===
+
+What is left is the activities, their ports, and two ways to lead from one to another.
+
+.The flow model
+image::flow.svg["AbstractActivity extends related.Related. Activity and ActivityReference extend it. Activity extends kind.Kinded and role.Undergoer, and contains ports: inputs, outputs and errors. A port has a type and bounds, and contains parts. ActivityReference refers to an activity. ActivityCatalog contains activities and actors. Flow is an activity and a catalog. Transition extends related.Relationship, refers to a source port and a target port, and contains a condition. Call extends Transition and refers to a reply port.",pdfwidth=100%]
+
+=== Steps, and what comes next
+
+.Three steps (`FlowTests.java`)
+[source,java]
+----
+include::{booktests}/FlowTests.java[tag=steps,indent=0]
+----
+<1> The draft is done, and the review goes on. It is an arrow on a drawing, and says no more than that.
+
+.A step and a transition (`FlowTests.java`)
+[source,java]
+----
+include::{booktests}/FlowTests.java[tag=step,indent=0]
+----
+<1> A transition is a relationship of the activity it leaves.
+
+A flow is an activity too, so a step can be a flow with steps of its own.
+Start with the steps and the arrows.
+Everything below can be added to a flow that is in use, where it is worth it.
+
+[#flow-outcomes]
+=== A review can say no
+
+What goes into an activity and what comes out of it are its *ports*.
+Outputs are alternatives: one of them happens.
+So a decision is an activity with two outputs, and there is no separate symbol for it.
+
+.Two outcomes and a way back (`FlowTests.java`)
+[source,java]
+----
+include::{booktests}/FlowTests.java[tag=outcomes,indent=0]
+----
+<1> The first output is the expected one.
+<2> Publishing now follows an approval, and not any end of the review.
+<3> A rejection leads to a correction.
+<4> And the correction to another review.
+
+.A port (`FlowTests.java`)
+[source,java]
+----
+include::{booktests}/FlowTests.java[tag=port,indent=0]
+----
+<1> Into one of three lists: inputs, outputs or errors.
+
+An error is an outcome as well, of an activity that failed and did not decide.
+A transition from an error says what to do then, so there is no special transition for it.
+
+.The expected path (`FlowTests.java`)
+[source,java]
+----
+include::{booktests}/FlowTests.java[tag=expected,indent=0]
+----
+
+A transition is expected if it leaves by the first output, or by no port, and has no condition.
+A condition is an evaluator (<<elements>>), for a way that depends on the data: a change of more than one page goes to the board.
+
+Alternatives have a price.
+Three things that come out of one step together are not three outputs, but one output with three *parts*, or one with a type that has them.
+
+=== What a step needs
+
+An activity starts when all the inputs that it needs are there.
+An input with a lower bound of 0 is welcome and not needed.
+Ports have types, which are classes of any EMF model:
+
+.Types, and an input that comes from nowhere (`FlowTests.java`)
+[source,java]
+----
+include::{booktests}/FlowTests.java[tag=inputs,indent=0]
+----
+<1> The policy of this book. Without a type, a port is a name, which is enough to begin with.
+<2> A transition between ports says what is passed.
+<3> The check finds it before there is any work.
+
+That is the reason to have ports.
+A drawing with an input that nobody provides looks like any other drawing, and people find out in the middle of the work.
+
+`check` finds more: an output of the flow that nothing in it makes, a transition that leads out of the flow or to a port of another activity, types that do not fit, and an activity that is never reached.
+Several transitions that arrive at one port are alternatives, such as a first draft and a corrected one, and those from one port all happen.
+
+=== Asking, and waiting for the answer
+
+A transition says: I am done, go on.
+A *call* says: I need this from you, and I wait.
+
+.A review that asks for an opinion (`FlowTests.java`)
+[source,java]
+----
+include::{booktests}/FlowTests.java[tag=call,indent=0]
+----
+<1> The input at which the answer arrives, so the review has now what it was missing.
+
+The difference shows when there is work.
+What follows a step is work next to it, which waits.
+What a step calls is a part of it: the review is not done before the opinion is there, and the time that it takes is time of the review.
+
+[#flow-ends]
+=== Where a flow starts and ends
+
+The ports of a flow are its ends.
+Seen from outside they are what it needs and gives, and from inside, where its first steps get something from, and where its last ones put it.
+
+.From a request to a policy in force (`FlowTests.java`)
+[source,java]
+----
+include::{booktests}/FlowTests.java[tag=ends,indent=0]
+----
+<1> From the flow to an activity in it. The input of the flow is an input of the draft.
+<2> From an activity to the flow it is in. What publishing makes is the output of the flow.
+
+Without such transitions, a flow starts with the activities that nothing leads to.
+A loop has none, so it needs a transition from the flow to the activity it begins with, and `check` says so.
+
+=== A step that others have too
+
+.An activity of a catalog (`FlowTests.java`)
+[source,java]
+----
+include::{booktests}/FlowTests.java[tag=reference,indent=0]
+----
+<1> The ports, the kinds and the roles are those of the catalog. The name and what leads to it are of this flow.
+
+It is the pattern of <<nano-models>>, with a definition, a catalog and a reference.
+A call needs no reference: it can lead to an activity of any catalog.
+
+=== Work from a flow
+
+A flow does not name people.
+It names positions, which are actors of the flow, and somebody is found for them when there is work.
+
+.Positions and a kind (`FlowTests.java`)
+[source,java]
+----
+include::{booktests}/FlowTests.java[tag=positions,indent=0]
+----
+<1> An actor of the role model. A position can be a domain of actors as well.
+<2> The method `kind` is the one of <<work>>, and `role` the one of <<roles>>.
+
+.One change, by two people (`FlowTests.java`)
+[source,java]
+----
+include::{booktests}/FlowTests.java[tag=instance,indent=0]
+----
+<1> Work with a part for each step, with its kinds and roles.
+<2> `Correct` is not there. It becomes work when there is something to correct.
+<3> A transition is a dependency.
+<4> The work knows which step it is, so what the step needs and what can come after it are one question away.
+<5> Nadia for the editor, wherever the editor is, in this work. The flow is as it was.
+
+What comes out is work as any other.
+It has no dates, since the flow does not know them, and it can be changed: another project skips a step, or starts one early.
+
+What a step was given is kept with the work:
+
+.What the review waits for (`FlowTests.java`)
+[source,java]
+----
+include::{booktests}/FlowTests.java[tag=payload,indent=0]
+----
+<1> Inputs that the step needs, and that the work does not have.
+<2> A relationship to the thing itself, at a port. Work without a flow can have inputs and outputs too, without ports.
+
+=== A method, and a project made from it
+
+The project in the module `tests/work` of the runtime repository (<<work>>) is made from a flow.
+The flow has the phases of the TOGAF ADM as far as a project of a modest size needs them, with their steps, positions and ports, and knows nothing of claims or of dates.
+The project finds a team for each position, gives some of the steps names of its own, and starts some of them early.
+Its work packages are not in the flow, since they are what the architecture finds out.
+
+Two things in it are worth a look.
+Threats that are not accepted lead to changes of the design, and back to the threats: that is in the flow, and not in the project, where they were accepted.
+And options for hosting are checked against the policies by an assistant, in a call, so the check is a part of comparing them.
+
+Nasdanika Explorer shows the flow next to the project, and each work item says which step it was made from.
+The same views as Markdown are a description of the method that is generated, and cannot differ from what projects are made from.
+
+=== What is not in it
+
+* *Execution* [.planned]#PLANNED#. Nothing runs a flow. Two ways to do it are ahead, and they are different programs over one model: in memory, where the kind of a step leads to what executes it, and over weeks, where the state is in the work, and the next work is made when a step has its outcome.
+* *Timers, messages and compensation.* A process notation has them, and most descriptions of how something is done do not. Waiting for a date can be a kind of activity.
+* *Exactly one of several inputs,* and other rules between ports, beyond needed and not needed.
+* *Drawings* [.planned]#PLANNED#. A flow read from a diagram, and drawn as one.
+
+The reference of the package is <<flow-reference>>.

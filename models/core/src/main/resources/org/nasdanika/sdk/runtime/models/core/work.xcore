@@ -19,11 +19,13 @@
  *   - Role: who is responsible, accountable, consulted and informed, and since when. A RACI matrix
  *     is the work down, the actors across, and the names of the roles in the cells.
  *   - Related: what the work depends on, and what it affects without being on it.
+ *   - Flow, which this model is built on: how such work is done every time. Work that is not a one-off
+ *     refers to the step it is an instance of.
  *   - Accounting, which is built on this model: what the work takes. The work of the core model is
  *     a ledger, so estimates and time spent are entries in accounts, and not two numbers.
  *
- * What is left for this model is the containment, the priority, the deadline, and the constraint
- * that a dependency puts on a plan.
+ * What is left for this model is the containment, the priority, the deadline, the constraint that a
+ * dependency puts on a plan, and what the work was given and what it made.
  *
  * Work is abstract here, and the one to create is in the core model.
  */
@@ -41,6 +43,8 @@ package org.nasdanika.sdk.runtime.models.core.work
 
 import org.nasdanika.sdk.runtime.models.core.base.NamedElement
 import org.nasdanika.sdk.runtime.models.core.base.StringIdentity
+import org.nasdanika.sdk.runtime.models.core.flow.AbstractActivity
+import org.nasdanika.sdk.runtime.models.core.flow.Port
 import org.nasdanika.sdk.runtime.models.core.kind.Kinded
 import org.nasdanika.sdk.runtime.models.core.lifecycle.Stage
 import org.nasdanika.sdk.runtime.models.core.lifecycle.Staged
@@ -92,6 +96,12 @@ abstract class AbstractWork extends NamedElement {
  */
 abstract class Work extends AbstractWork, Workable, Kinded, Staged, Situated, Undergoer, Related {
 
+	/**
+	 * What this work is an instance of: a flow, or a step of one. It says how such work is done, who
+	 * does it, what it needs and what can come out of it. Unset for work that is done once.
+	 */
+	refers AbstractActivity definition
+
 	/** What to do first: smaller is more important. Unset means that nobody has said. */
 	Integer priority
 
@@ -132,6 +142,14 @@ abstract class Work extends AbstractWork, Workable, Kinded, Staged, Situated, Un
 	/** The relationships of this work that are dependencies: what has to happen before it can. */
 	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.WorkSupport.getDependencies(this);")
 	op Dependency[] getDependencies()
+
+	/** What the work was given: the relationships that are payloads, and not outputs. */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.WorkSupport.getInputs(this);")
+	op Payload[] getInputs()
+
+	/** What the work made: the relationships that are payloads and outputs. */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.WorkSupport.getOutputs(this);")
+	op Payload[] getOutputs()
 
 }
 
@@ -191,5 +209,19 @@ class Dependency extends Relationship {
 	 */
 	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.WorkSupport.isSatisfied(this);")
 	op boolean isSatisfied()
+
+}
+
+/**
+ * What work was given, or what it made. Its target is the thing itself: a document, a claim, or
+ * other work. It needs no definition, so work that is done once has inputs and outputs too.
+ */
+class Payload extends Relationship {
+
+	/** Whether the work made it. If not, the work was given it. */
+	boolean output
+
+	/** Which port of the definition of the work this is at, if there is a definition. */
+	refers Port port
 
 }
