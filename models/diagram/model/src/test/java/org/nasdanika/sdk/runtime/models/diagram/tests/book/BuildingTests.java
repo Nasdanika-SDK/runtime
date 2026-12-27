@@ -12,6 +12,7 @@ import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.junit.jupiter.api.Test;
 import org.nasdanika.sdk.runtime.common.NasdanikaResourceSet;
+import org.nasdanika.sdk.runtime.models.core.util.KeySupport;
 import org.nasdanika.sdk.runtime.models.diagram.Bounds;
 import org.nasdanika.sdk.runtime.models.diagram.Connection;
 import org.nasdanika.sdk.runtime.models.diagram.Diagram;
@@ -21,6 +22,7 @@ import org.nasdanika.sdk.runtime.models.diagram.Connectable;
 import org.nasdanika.sdk.runtime.models.diagram.Node;
 import org.nasdanika.sdk.runtime.models.diagram.Point;
 import org.nasdanika.sdk.runtime.models.diagram.Port;
+import org.nasdanika.sdk.runtime.models.diagram.util.DiagramSupport;
 
 /**
  * Chapters "Building a diagram" and "Diagrams as resources".
@@ -134,8 +136,26 @@ public class BuildingTests {
 		// tag::fragments[]
 		Node ibs = (Node) loaded.getEObject("//@children[id='context']/@children[id='ibs']"); // <1>
 		assertThat(ibs.getName()).isEqualTo("Internet Banking System");
-		assertThat(EcoreUtil.getURI(ibs).fragment()).isEqualTo("//@children.0/@children.1"); // <2>
+		assertThat(EcoreUtil.getURI(ibs).fragment()).isEqualTo(
+				"//@children[id='context']/@children[id='ibs']"); // <2>
 		// end::fragments[]
+	}
+
+	@Test
+	public void testIdentify() throws Exception {
+		// tag::identify[]
+		Diagram diagram = DiagramFactory.eINSTANCE.createDiagram();
+		Node customer = node(null, "Customer", 0, 0, 200, 80);
+		Node portal = node(null, "Portal", 0, 200, 200, 80);
+		Connection uses = connection(null, "Uses", customer, portal);
+		diagram.getChildren().addAll(List.of(customer, portal, uses));
+		assertThat(KeySupport.check(diagram)).hasSize(3); // <1>
+
+		DiagramSupport.identify(diagram);
+		assertThat(portal.getId()).isEqualTo("portal"); // <2>
+		assertThat(uses.getId()).isEqualTo("customer-portal"); // <3>
+		assertThat(KeySupport.check(diagram)).isEmpty();
+		// end::identify[]
 	}
 
 	@Test

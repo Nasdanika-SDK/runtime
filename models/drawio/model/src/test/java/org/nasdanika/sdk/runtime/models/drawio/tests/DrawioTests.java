@@ -11,6 +11,7 @@ import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.junit.jupiter.api.Test;
 import org.nasdanika.sdk.runtime.common.NasdanikaResourceSet;
+import org.nasdanika.sdk.runtime.models.core.util.KeySupport;
 import org.nasdanika.sdk.runtime.models.diagram.DiagramElement;
 import org.nasdanika.sdk.runtime.models.drawio.Connection;
 import org.nasdanika.sdk.runtime.models.drawio.CustomLink;
@@ -88,6 +89,14 @@ public class DrawioTests {
 		Node note = element(document, "note");
 		assertThat(note.getName()).isEqualTo("Drawn after the C4 model's example");
 		assertThat(note.getStyle().containsKey("shape")).isTrue();
+	}
+
+	/** What is loaded can be saved as XMI, JSON or YAML as it is: references there are by id. */
+	@Test
+	public void testIds() {
+		Document document = load(NasdanikaResourceSet.createAndConfigure(), "internet-banking.drawio");
+		assertThat(KeySupport.check(document)).isEmpty();
+		assertThat(EcoreUtil.getURI(element(document, "spa")).fragment()).endsWith("/@children[id='boundary']/@children[id='spa']");
 	}
 
 	@Test

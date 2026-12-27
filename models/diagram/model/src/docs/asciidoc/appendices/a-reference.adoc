@@ -56,7 +56,7 @@ Namespace URI `{nsuri}`, package `org.nasdanika.sdk.runtime.models.diagram`.
 | From | Features
 
 | `StringIdentity`
-| `id`, and `getReferrers(reference)`, from `Referrable`, which finds the objects that refer to this one through a reference, across the resource set.
+| `id`, and `getReferrers(reference)`, from `Referrable`, which finds the objects that refer to this one through a reference, across the resource set. References to children and ports are by `id`, and `DiagramSupport.identify` sets the missing ones (<<resources>>).
 
 | `Named`
 | `name`.

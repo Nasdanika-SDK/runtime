@@ -55,16 +55,27 @@ Every object in a resource has a URI: the resource's URI and a fragment that is 
 include::{booktests}/BuildingTests.java[tag=fragments,indent=0]
 ----
 <1> A path of IDs finds the element, whatever its position.
-<2> The fragment EMF generates for the element uses positions.
+<2> The fragment EMF generates for the element is the same, so what a program writes is like the YAML above. It stays valid when elements are added and moved around in the list.
 
-A fragment by position is valid only as long as nothing is inserted before the element.
-For references that should survive edits, write fragments by ID, as in the YAML above, or reference elements by their `uris`.
+=== Every element needs an ID
+
+An element without an ID cannot be referred to: its fragment is `@children[id=null]`, and leads to the first element of the list that has no ID.
+A connection would then be read with the wrong ends, and nothing would say so.
+A diagram loaded from Draw.io has IDs.
+One that a program makes may not, so give it IDs before saving it:
+
+.Setting the missing IDs
+[source,java]
+----
+include::{booktests}/BuildingTests.java[tag=identify,indent=0]
+----
+<1> `KeySupport` of the core model reports IDs that are missing, and those that two elements of a list share.
+<2> The ID of an element comes from its name. An ID that is there already stays.
+<3> The ID of a connection comes from its ends. When an ID is taken anywhere in the diagram, the new one gets a number, since Draw.io and SVG need IDs that are unique on a page.
 
 ifdef::editor-notes[]
 [IMPORTANT,caption="Editor's note"]
 ====
-The Xcore declares `children` and `ports` with `keys ^id`, which should make EMF generate fragments by ID, as in the hand-written YAML. The generated `DiagramPackageImpl` registers no keys, so `keys ^id` was dropped without a warning; lookup by ID works only because EMF matches `[id='...']` against the attribute by name. The telemetry model's keys, on attributes declared in its own classes, are generated. The difference is that `id` is declared in the core model's `StringIdentity`, in another package; declaring `StringIdentity` as a direct supertype of `DiagramElement` did not change it. Find out whether Xcore resolves keys inherited from another package, and add the keys in code if it does not, then update this section.
-
-The YAML written by `emf-json` also contains both sides of every connection, `outgoingConnections` and `incomingConnections` as well as `source` and `target`, with references by position. Declaring the `Connectable` side `transient` would leave one side in files, the side people write.
+The YAML written by `emf-json` contains both sides of every connection, `outgoingConnections` and `incomingConnections` as well as `source` and `target`. Declaring the `Connectable` side `transient` would leave one side in files, the side people write.
 ====
 endif::[]
