@@ -1,29 +1,12 @@
 package org.nasdanika.sdk.runtime.tests.work;
 
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 
-import org.eclipse.emf.common.util.EList;
-import org.eclipse.emf.ecore.EClassifier;
 import org.nasdanika.sdk.runtime.models.core.CorePackage;
-import org.nasdanika.sdk.runtime.models.core.flow.AbstractActivity;
 import org.nasdanika.sdk.runtime.models.core.flow.Activity;
-import org.nasdanika.sdk.runtime.models.core.flow.Call;
 import org.nasdanika.sdk.runtime.models.core.flow.Flow;
 import org.nasdanika.sdk.runtime.models.core.flow.FlowFactory;
-import org.nasdanika.sdk.runtime.models.core.flow.Port;
-import org.nasdanika.sdk.runtime.models.core.flow.Transition;
-import org.nasdanika.sdk.runtime.models.core.kind.Kind;
 import org.nasdanika.sdk.runtime.models.core.kind.KindCatalog;
-import org.nasdanika.sdk.runtime.models.core.kind.KindFactory;
-import org.nasdanika.sdk.runtime.models.core.kind.KindReference;
-import org.nasdanika.sdk.runtime.models.core.role.AbstractActor;
-import org.nasdanika.sdk.runtime.models.core.role.Actor;
-import org.nasdanika.sdk.runtime.models.core.role.ActorReference;
-import org.nasdanika.sdk.runtime.models.core.role.Role;
-import org.nasdanika.sdk.runtime.models.core.role.RoleAssignment;
-import org.nasdanika.sdk.runtime.models.core.role.RoleFactory;
 import org.nasdanika.sdk.runtime.models.core.util.AccountingSupport;
 
 /**
@@ -39,14 +22,10 @@ import org.nasdanika.sdk.runtime.models.core.util.AccountingSupport;
  * A project has work for it when it happens, and not before. And one step calls another: options are
  * checked against the policies while they are compared, and not after.
  */
-public final class ArchitectureFlow {
-
-	private final Map<String, AbstractActor> positions = new LinkedHashMap<>();
-	private final KindCatalog kinds;
-	private final Flow flow = FlowFactory.eINSTANCE.createFlow();
+public final class ArchitectureFlow extends FlowBuilder {
 
 	private ArchitectureFlow(KindCatalog kinds) {
-		this.kinds = kinds;
+		super(kinds);
 	}
 
 	/** The flow, whose activities are of kinds in a catalog. */
@@ -177,10 +156,7 @@ public final class ArchitectureFlow {
 		Activity policies = step(phase, "Check against the policies", "task", "A:lead R:assistant C:security");
 		Activity environments = step(phase, "Environments and pipelines", "task", "A:operations R:operations C:lead I:teams");
 		pass(phase, "Application architecture", options, "Application architecture");
-		Call call = FlowFactory.eINSTANCE.createCall();
-		call.setTarget(policies);
-		call.setReplyPort(port(options.getInputs(), "Findings"));
-		options.getRelationships().add(call);
+		call(options, policies, "Findings");
 		pass(options, "Hosting", environments, "Hosting");
 		pass(environments, "Environments", phase, "Technology architecture");
 		return phase;
@@ -206,109 +182,6 @@ public final class ArchitectureFlow {
 			type(activity.getInputs(), "Work packages", CorePackage.Literals.WORK);
 		}
 		return phase;
-	}
-
-	// --- Activities ----------------------------------------------------------------------------
-
-	private Flow phase(String name, String raci, String documentation) {
-		return describe(add(flow, FlowFactory.eINSTANCE.createFlow()), name, "phase", raci, documentation);
-	}
-
-	private Activity step(Flow parent, String name, String kind, String raci) {
-		return describe(add(parent, FlowFactory.eINSTANCE.createActivity()), name, kind, raci, null);
-	}
-
-	private static <T extends AbstractActivity> T add(Flow parent, T activity) {
-		parent.getActivities().add(activity);
-		return activity;
-	}
-
-	private <T extends Activity> T describe(T activity, String name, String kind, String raci, String documentation) {
-		activity.setName(name);
-		activity.setId(DemoProject.slug(name));
-		if (documentation != null) {
-			activity.setDocumentation(documentation);
-		}
-		Kind target = kinds.getKinds().stream().filter(candidate -> kind.equals(candidate.getId())).findFirst().orElseThrow();
-		KindReference reference = KindFactory.eINSTANCE.createKindReference();
-		reference.setId(kind);
-		reference.setTarget(target);
-		activity.getKinds().add(reference);
-		activity.getRoles().addAll(raci(raci, positions));
-		return activity;
-	}
-
-	/** Roles by their letters and the ids of the actors in them, such as "A:sponsor R:lead,data". */
-	static List<Role> raci(String assignments, Map<String, AbstractActor> actors) {
-		return List.of(assignments.split(" ")).stream().map(part -> {
-			Role role = RoleFactory.eINSTANCE.createRole();
-			role.setName(DemoProject.RACI.stream().filter(name -> name.charAt(0) == part.charAt(0)).findFirst().orElseThrow());
-			RoleAssignment assignment = RoleFactory.eINSTANCE.createRoleAssignment();
-			for (String id: part.substring(2).split(",")) {
-				AbstractActor actor = actors.get(id);
-				if (actor == null) {
-					throw new IllegalArgumentException("No actor " + id);
-				}
-				ActorReference reference = RoleFactory.eINSTANCE.createActorReference();
-				reference.setId(id);
-				reference.setTarget(actor);
-				assignment.getActors().add(reference);
-			}
-			role.getAssignments().add(assignment);
-			return role;
-		}).toList();
-	}
-
-	private void position(String id, String name, String documentation) {
-		Actor position = RoleFactory.eINSTANCE.createActor();
-		position.setId(id);
-		position.setName(name);
-		if (documentation != null) {
-			position.setDocumentation(documentation);
-		}
-		flow.getActors().add(position);
-		positions.put(id, position);
-	}
-
-	// --- What leads to what --------------------------------------------------------------------
-
-	private static Transition then(Activity source, Activity target) {
-		Transition transition = FlowFactory.eINSTANCE.createTransition();
-		transition.setTarget(target);
-		source.getRelationships().add(transition);
-		return transition;
-	}
-
-	/**
-	 * What one activity gives, another needs. From a flow to an activity in it, it is an input of the
-	 * flow, and from an activity to the flow it is in, an output of the flow. A port of the target can
-	 * be a part of one, such as "Architecture/Data".
-	 */
-	private static void pass(Activity source, String sourcePort, Activity target, String targetPort) {
-		Transition transition = then(source, target);
-		transition.setSourcePort(port(target.eContainer() == source ? source.getInputs() : source.getOutputs(), sourcePort));
-		transition.setTargetPort(port(source.eContainer() == target ? target.getOutputs() : target.getInputs(), targetPort));
-	}
-
-	/** The port with a name, which is added if it is not there. */
-	private static Port port(EList<Port> ports, String path) {
-		int slash = path.indexOf('/');
-		String name = slash == -1 ? path : path.substring(0, slash);
-		Port port = ports.stream().filter(candidate -> name.equals(candidate.getName())).findFirst().orElse(null);
-		if (port == null) {
-			port = FlowFactory.eINSTANCE.createPort();
-			port.setName(name);
-			port.setId(DemoProject.slug(name));
-			ports.add(port);
-		}
-		return slash == -1 ? port : port(port.getParts(), path.substring(slash + 1));
-	}
-
-	/** Says what a port is for: any number of elements of a type. */
-	private static void type(EList<Port> ports, String name, EClassifier type) {
-		Port port = port(ports, name);
-		port.setType(type);
-		port.setUpperBound(-1);
 	}
 
 }

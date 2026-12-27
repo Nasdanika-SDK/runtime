@@ -453,7 +453,7 @@ public final class DemoProject {
 	}
 
 	/** Ends the stay in the current stage, and starts one in the next. */
-	private void moved(Work work, Stage stage, LocalDate on) {
+	static void moved(Work work, Stage stage, LocalDate on) {
 		Date date = Date.from(on.atStartOfDay(ZoneOffset.UTC).toInstant());
 		if (!work.getSojourns().isEmpty()) {
 			work.getSojourns().getLast().setEnd(date);
@@ -471,7 +471,7 @@ public final class DemoProject {
 		work.getKinds().add(reference);
 	}
 
-	private static Work find(Work parent, String name) {
+	static Work find(Work parent, String name) {
 		for (AbstractWork part: parent.getWork()) {
 			if (part instanceof Work work && name.equals(work.getName())) {
 				return work;
@@ -487,7 +487,7 @@ public final class DemoProject {
 	/** Who does it, in the place of what the flow says, if it does. */
 	private void raci(Work work, String assignments) {
 		work.getRoles().clear();
-		work.getRoles().addAll(ArchitectureFlow.raci(assignments, actors));
+		work.getRoles().addAll(FlowBuilder.raci(assignments, actors));
 	}
 
 	// --- What it takes -------------------------------------------------------------------------
@@ -559,15 +559,24 @@ public final class DemoProject {
 		transition = kind(kinds, "Transition architecture");
 		transition.getSpecializes().add(deliverable);
 
-		lifecycle = LifecycleFactory.eINSTANCE.createLifecycle();
+		lifecycle = lifecycle();
+		planned = lifecycle.getStages().get(0);
+		inProgress = lifecycle.getStages().get(1);
+		done = lifecycle.getStages().get(2);
+	}
+
+	/** The stages of work, whatever it is: planned, in progress, done. */
+	static Lifecycle lifecycle() {
+		Lifecycle lifecycle = LifecycleFactory.eINSTANCE.createLifecycle();
 		lifecycle.setName("Lifecycle of work");
-		planned = stage("Planned");
-		inProgress = stage("In progress");
-		done = stage("Done");
+		Stage planned = stage(lifecycle, "Planned");
+		Stage inProgress = stage(lifecycle, "In progress");
+		Stage done = stage(lifecycle, "Done");
 		lifecycle.getInitial().add(planned);
-		transition("Start", planned, inProgress);
-		transition("Finish", inProgress, done);
-		transition("Reopen", done, inProgress);
+		transition(lifecycle, "Start", planned, inProgress);
+		transition(lifecycle, "Finish", inProgress, done);
+		transition(lifecycle, "Reopen", done, inProgress);
+		return lifecycle;
 	}
 
 	private static Kind kind(KindCatalog catalog, String name) {
@@ -578,14 +587,14 @@ public final class DemoProject {
 		return kind;
 	}
 
-	private Stage stage(String name) {
+	private static Stage stage(Lifecycle lifecycle, String name) {
 		Stage stage = LifecycleFactory.eINSTANCE.createStage();
 		stage.setName(name);
 		lifecycle.getStages().add(stage);
 		return stage;
 	}
 
-	private void transition(String name, Stage from, Stage to) {
+	private static void transition(Lifecycle lifecycle, String name, Stage from, Stage to) {
 		Transition transition = LifecycleFactory.eINSTANCE.createTransition();
 		transition.setName(name);
 		transition.getFrom().add(from);

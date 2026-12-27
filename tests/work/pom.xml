@@ -23,6 +23,9 @@
 		or over a project in a directory, such as the one the tests write to target/demo-project:
 
 			java -jar tests/work/target/work-VERSION.jar tests/work/target/demo-project
+
+		With "release" in the place of the directory it is the next release of the runtime, made from
+		a flow that says how the runtime is released. That flow is a draft.
 	</description>
 
 	<dependencyManagement>

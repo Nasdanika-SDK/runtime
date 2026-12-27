@@ -60,8 +60,8 @@ import org.nasdanika.sdk.runtime.widget.Widget;
  * task: its plan and progress, its parts, a RACI matrix, what it depends on and what waits for it,
  * its estimate and what it took so far, and its history. An actor has a view of the work they have
  * a role in. A step of the flow that the project is made from has a view of what it needs, what can
- * come out of it, what that leads to, and the work that was made from it. The views name no format, so the view in the terminal is also a page of Markdown, a
- * status report.
+ * come out of it, what that leads to, and the work that was made from it. The views name no format, so
+ * the view in the terminal is also a page of Markdown, a status report.
  *
  * @param <C> The type of the context the views render into
  */
@@ -183,6 +183,12 @@ public final class WorkViews<C> {
 					facts.add(text.text("Waits for: " + String.join(", ", missing)));
 				}
 			}
+			Activity step = FlowSupport.resolve(work.getDefinition());
+			List<String> known = FlowDocument.known(step);
+			if (!known.isEmpty() && step.getDocumentationText() != null) {
+				facts.add(text.text("How: " + step.getDocumentationText().replaceAll("\\s+", " ").trim()));
+			}
+			known.forEach(line -> facts.add(text.text(line)));
 		}
 		List<Work> tasks = tasks(work);
 		if (!tasks.isEmpty()) {
@@ -369,6 +375,7 @@ public final class WorkViews<C> {
 		facts.add(text.text("Kind: " + kinds(activity)));
 		List<String> instances = allWork().stream().filter(work -> work.getDefinition() == element).map(WorkViews::title).toList();
 		facts.add(text.text("In this project: " + (instances.isEmpty() ? "none, which is not expected to happen" : String.join(", ", instances))));
+		FlowDocument.known(activity).forEach(known -> facts.add(text.text(known)));
 		body.add(list.list(false, facts));
 
 		if (activity instanceof Flow flow) {
@@ -418,7 +425,7 @@ public final class WorkViews<C> {
 	}
 
 	/** Where a step leads, with the outcome it takes, if there is one. */
-	private static String next(AbstractActivity step) {
+	static String next(AbstractActivity step) {
 		List<String> ret = new ArrayList<>();
 		for (Transition transition: FlowSupport.outgoing(step)) {
 			String target = transition.getTarget() == step.eContainer() ? "done" : ((AbstractActivity) transition.getTarget()).getName();
@@ -461,7 +468,7 @@ public final class WorkViews<C> {
 		return String.join("; ", ret);
 	}
 
-	private static String ports(List<Port> ports) {
+	static String ports(List<Port> ports) {
 		return String.join(", ", ports.stream().map(Port::getName).toList());
 	}
 
@@ -655,7 +662,7 @@ public final class WorkViews<C> {
 		};
 	}
 
-	private static String kinds(Kinded work) {
+	static String kinds(Kinded work) {
 		List<String> names = new ArrayList<>();
 		for (AbstractKind kind: work.getKinds()) {
 			Kind target = kind instanceof KindReference reference ? reference.getTarget() : (Kind) kind;

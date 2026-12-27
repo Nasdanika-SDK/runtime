@@ -227,9 +227,9 @@ The same views as Markdown are a description of the method that is generated, an
 
 === What is not in it
 
-* *Execution* [.planned]#PLANNED#. Nothing runs a flow. Two ways to do it are ahead, and they are different programs over one model: in memory, where the kind of a step leads to what executes it, and over weeks, where the state is in the work, and the next work is made when a step has its outcome.
+* *Execution.* Nothing runs a flow, and whether something will is not decided. There are two ways to do it, and they are different programs over one model: in memory, where the kind of a step leads to what executes it, and over weeks, where the state is in the work, and the next work is made when a step has its outcome.
 * *Timers, messages and compensation.* A process notation has them, and most descriptions of how something is done do not. Waiting for a date can be a kind of activity.
 * *Exactly one of several inputs,* and other rules between ports, beyond needed and not needed.
-* *Drawings* [.planned]#PLANNED#. A flow read from a diagram, and drawn as one.
+* *Drawings.* A flow is not read from a diagram, and not drawn as one. That is not decided either.
 
 The reference of the package is <<flow-reference>>.
