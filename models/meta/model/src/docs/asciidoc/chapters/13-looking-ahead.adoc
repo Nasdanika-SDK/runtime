@@ -45,17 +45,17 @@ That is occupancy, and every element of a vocabulary can have it (<<aspects>>).
 An element occupies a region of a space of dimensions, the region being a union of boxes, each a point or a range per dimension, and a dimension that is not mentioned is unconstrained, not unknown.
 Time is one dimension among others, with the best tooling and no special treatment.
 
-In the text syntax a facet will say it, on any element [.planned]#PLANNED#:
+In the text syntax a facet says it, on any element:
 
 [source,text]
 ----
 /** In Quebec, consumer contracts are in French unless the customer asks otherwise. */
-@occupancy.Presence { jurisdiction: "CA-QC" }
+@occupancy.Occupancy { jurisdiction: "CA-QC" }
 string contractLanguage = "fr"
 ----
 
-The bank's vocabulary in <<text-syntax>> says exactly that today, and the reader records the facet as an annotation, with a warning that its type is not available.
-Once it reads the facet into the occupancy of the element, restriction and specialization become transformations from Meta to Meta, testable by comparison like flattening.
+The bank's vocabulary in <<text-syntax>> says exactly that, and the reader makes it an occupancy of the element (<<facets>>).
+Restriction and specialization can then be transformations from Meta to Meta, testable by comparison like flattening [.planned]#PLANNED#.
 
 === Kinds and types
 

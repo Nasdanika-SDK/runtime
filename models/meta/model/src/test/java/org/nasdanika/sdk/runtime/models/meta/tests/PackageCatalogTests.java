@@ -19,6 +19,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.nasdanika.sdk.runtime.models.core.CoreFactory;
 import org.nasdanika.sdk.runtime.models.core.Work;
+import org.nasdanika.sdk.runtime.models.core.base.Marked;
 import org.nasdanika.sdk.runtime.models.core.kind.Kind;
 import org.nasdanika.sdk.runtime.models.core.kind.KindCatalog;
 import org.nasdanika.sdk.runtime.models.core.kind.KindFactory;
@@ -214,23 +215,35 @@ public class PackageCatalogTests {
 		assertThat(EcoreUtil.equals(loaded, bank)).isTrue();
 	}
 
-	/** What the text has no notation for is not lost by saving it. */
+	/** The aspects are written as facets, and what a facet cannot say is not lost by saving it. */
 	@Test
-	public void textDoesNotLoseAspects(@TempDir Path directory) throws IOException {
+	public void textKeepsAspects(@TempDir Path directory) throws IOException {
 		Package plain = pkg("bank", "Account");
 		plain.setDocumentation("The words of a bank.");
 		assertThat(MetaWriter.unwritable(plain)).isEmpty();
 
 		Package bank = governed();
-		assertThat(MetaWriter.unwritable(bank)).containsExactly(
-				"actors", "dimensions", "elementLifecycles", "kindCatalogs", "kinds", "lifecycles", "occupancies", "roles", "sojourns", "work");
+		assertThat(MetaWriter.unwritable(bank)).containsExactly("lifecycles"); // The element refers to them itself
 		Path file = directory.resolve("bank.nmeta");
 		Resource resource = resourceSet().createResource(uri(directory, "bank.nmeta"));
 		resource.getContents().add(bank);
 		assertThatThrownBy(() -> resource.save(null))
 			.isInstanceOf(IOException.class)
-			.hasMessageContaining("The text syntax has no notation for actors, dimensions, elementLifecycles");
+			.hasMessageContaining("There is no way to write all of lifecycles as text");
 		assertThat(Files.exists(file) && Files.size(file) > 0).isFalse();
+
+		Class account = (Class) bank.getClassifiers().getFirst();
+		account.getLifecycles().clear();
+		resource.save(null);
+		Package loaded = (Package) resourceSet().getResource(uri(directory, "bank.nmeta"), true).getContents().getFirst();
+		assertThat(loaded.getClassifiers().getFirst().getCurrent()).extracting(Stage::getName).containsExactly("Approved");
+		loaded.getMarkers().clear(); // Where it was read from
+		loaded.eAllContents().forEachRemaining(element -> {
+			if (element instanceof Marked marked) {
+				marked.getMarkers().clear();
+			}
+		});
+		assertThat(EcoreUtil.equals(loaded, bank)).isTrue();
 
 		resource.getContents().clear();
 		resource.getContents().add(plain);

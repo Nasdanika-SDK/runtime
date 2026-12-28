@@ -121,6 +121,7 @@ include::{examplesdir}/meta/src/main/meta/lending.nmeta[tag=package]
 * The id, a URI, is the package's identity: what other packages import, and what a reference to one of its classes resolves against. The prefix and the version are optional.
 * `import` names another package by its id, under an alias. `library.Book` is then the class `Book` of that package. An id is a name, not an address: nothing is fetched from it.
 * `annotation` declares an alias for an annotation source, so that `+@Nasdanika(icon = "bi-person")+` is an annotation with the source `urn:org.nasdanika` and a detail `icon`.
+* `+@role.Role { ... }+` is a facet. This one says who owns the vocabulary, and facets are explained below.
 
 .Data types and enumerations (`meta/src/main/meta/lending.nmeta`)
 [source,text]
@@ -164,10 +165,14 @@ Types also combine.
 They are rarely needed in a business vocabulary, and they are what lets a Java or TypeScript signature be written down without loss.
 
 An annotation is a bag of strings keyed by its source.
-A facet is typed: `+@occupancy.Presence { jurisdiction: "CA-ON" }+` says where the fine applies, with a class of an occupancy model as the type of what it says.
-A facet is checked against its type when the type is available, and a property the class has no feature for is a warning.
-The type is not available here, so the facet is read without checking, and the warning says so.
-A facet is recorded as an annotation whose source is the URI of its type, and not yet as the aspect it is about [.sketch]#SKETCH#.
+A facet is typed: `+@occupancy.Occupancy { jurisdiction: "CA-ON" }+` says where the fine applies, with a class of the core model as the type of what it says.
+It is how the aspects of an element are written, and the reader makes an object of the class in the aspect that takes it: here an occupancy of the feature `fine`.
+The facets before the `package` line are about the package, or declare what others refer to.
+The circulation desk is an actor and owns the vocabulary, and `jurisdiction` is the dimension of the fine's occupancy.
+Lifecycles and kinds are declared there too.
+
+A facet with something in it that cannot be resolved, such as an actor that nobody has declared, is a warning, and it stays an annotation whose source is the URI of its type.
+So does one whose type is not available.
 
 === Reading and writing text
 
@@ -188,7 +193,7 @@ include::{examplesdir}/meta/src/test/java/org/example/meta/TestMeta.java[tag=tex
 ----
 <1> `library.Book` resolves to a class of another resource, loaded on demand from where the URI map says.
 <2> The target is part of this object, its opposite is the member, and `loanId` identifies it within the list.
-<3> The occupancy facet's type is not available. That is a warning, not an error.
+<3> The facet is an occupancy, in the dimension that the package declares.
 
 A name qualified with an alias becomes a classifier reference with the imported id and the class name.
 Its target is set when the package with that id is available: loaded in the resource set already, by itself or in a catalog of packages, or loadable because the URI converter maps the id to a location.
@@ -299,7 +304,7 @@ The validator is what lets an assistant correct its own drafts before anyone rea
 include::{examplesdir}/meta/src/test/java/org/example/meta/TestMeta.java[tag=text-validate,indent=0]
 ----
 <1> The directory to search, and the directory the reported file names are relative to. `lending.nmeta` imports `library.nmeta`, and no URI map is needed.
-<2> `file:line:column: severity: message`, which a person can read, an assistant can act on, and an editor can show.
+<2> There are none. One reads `file:line:column: severity: message`, which a person can read, an assistant can act on, and an editor can show.
 
 What teaches an assistant all this is an agent skill: a directory of instructions it loads when a task calls for them.
 The skill `nasdanika-meta` is in the runtime's repository, at `models/meta/model/src/main/skill/nasdanika-meta`, and holds the workflow, with the read-back as a step of it, the syntax, tested examples, and the conventions a language reference would not give: a definition for a business reader for every term, a multiplicity that says the business rule, and terms other teams own imported rather than copied.

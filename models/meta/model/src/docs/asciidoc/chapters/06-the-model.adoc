@@ -41,8 +41,9 @@ Every element has the aspects of the core model too:
 They are about the definition and not about its instances: the owner of the class `Account` answers for what the word means, and not for anybody's account.
 An aspect that is not used is not written, and nothing generated from a package depends on one that is.
 
-The text syntax has no notation for aspects yet [.planned]#PLANNED#.
-A package that has them is saved in another format, such as YAML or XMI, and saving it as text is an error, so that they are not lost.
+In the text syntax an aspect is written as a facet, `@role.Role { name: "Owner" }`, and so is what a package keeps for the aspects (<<facets>>).
+There is no facet for `lifecycles`, the lifecycles an element takes part in, nor for a reference to something that has no id or name.
+Saving a package with such a thing as text is an error, so that it is not lost, and other formats, such as YAML and XMI, keep everything.
 
 === Structure
 

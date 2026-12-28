@@ -1,0 +1,23 @@
+/** Offers that run for a while, and who answers for them. */
+@role.ActorDomain {
+    id: "retail"
+    name: "Retail Banking"
+    actors: role.Actor { id: "nadia", name: "Nadia" }
+}
+@occupancy.Dimension { id: "calendar", comparator: "iso8601" }
+package offers id "https://example.org/vocabulary/offers"
+
+import "https://runtime.sdk.nasdanika.org/models/core/occupancy" as occupancy
+import "https://runtime.sdk.nasdanika.org/models/core/role" as role
+
+/** A checking account without fees, for students. */
+@role.Role { name: "Owner", assignments: { actors: retail } }
+@role.Role {
+    name: "Steward"
+    assignments: { actors: nadia, occupancies: { calendar: { start: "2027-01-01" } } }
+}
+@occupancy.Occupancy { calendar: { start: "2027-01-01", end: "2027-06-30" } }
+class StudentOffer {
+    /** The school the student attends. */
+    string[1] school
+}

@@ -37,7 +37,9 @@
 | `package bank id "..." prefix "bank" version "..."` | `Package`, its name, id, prefix and version. `namespace` is read as `id`
 | `import "<package id>" as party` | `party.Name` is a `ClassifierReference` with that package id and classifier name
 | `annotation "<source>" as Nasdanika`, then `@Nasdanika(key = "value")` | `Annotation` with the source and details
-| `@occupancy.Presence { jurisdiction: "CA-QC" }` | A facet, recorded as an `Annotation` for now (<<facets>>)
+| `@occupancy.Occupancy { jurisdiction: "CA-QC" }` | A facet: an occupancy of the element. One that no aspect takes, or that cannot be resolved, is an `Annotation` (<<facets>>)
+| `@role.Role { name: "Owner", assignments: { actors: retail } }` | A role of the element, with a reference to the actor `retail`
+| `@role.Actor { id: "retail" }` before the `package` line | An actor that the package keeps
 | `/** ... */` | The documentation of the element that follows, Markdown
 | `abstract class Name<T> extends A, B { ... }` | `Class`
 | `type Name as string wraps java.util.Currency` | `DataType`, its representation and source type

@@ -15,7 +15,7 @@ Bounded context::
 In Domain-Driven Design, a boundary within which a model and its words have one meaning.
 
 Facet::
-Typed data about an element, which another model defines: a role, an owner, an occupancy. Written `@Type { property: value }` in the text syntax.
+Typed data about an element, which another model defines: a role, an occupancy, a stage. Written `@Type { property: value }` in the text syntax, and read into the aspect of the element that takes the type.
 
 Flattening::
 A transformation of a package into one whose classes declare everything they inherit.

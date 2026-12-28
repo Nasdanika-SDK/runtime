@@ -17,6 +17,8 @@ import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.nasdanika.sdk.runtime.common.NasdanikaResourceSet;
+import org.nasdanika.sdk.runtime.models.core.occupancy.Extent;
+import org.nasdanika.sdk.runtime.models.core.role.ActorReference;
 import org.nasdanika.sdk.runtime.models.meta.Class;            // Shadows java.lang.Class in this file
 import org.nasdanika.sdk.runtime.models.meta.Classifier;
 import org.nasdanika.sdk.runtime.models.meta.ClassifierReference;
@@ -69,16 +71,18 @@ class TestMeta {
 		assertThat(loans.getOpposite()).isSameAs(feature(loan, "member"));
 		assertThat(loans.getKeys()).extracting(Feature::getName).containsExactly("loanId");
 
-		assertThat(resource.getWarnings()).extracting(Resource.Diagnostic::getMessage)  // <3>
-			.containsExactly("Facet type occupancy.Presence is not available, "
-					+ "its properties are not checked");
+		Extent extent = feature(loan, "fine").getOccupancies().getFirst()         // <3>
+			.getExtents().getFirst();
+		assertThat(extent.getDimension()).isSameAs(lending.getDimensions().getFirst());
+		assertThat(extent.getStart().getValue()).isEqualTo("CA-ON");
 		// end::text-load[]
+		assertThat(resource.getWarnings()).isEmpty();
+		assertThat(lending.getRoles().getFirst().getAssignments().getFirst().getActors().getFirst())
+			.isInstanceOfSatisfying(ActorReference.class, owner -> assertThat(owner.getTarget()).isSameAs(lending.getActors().getFirst()));
 
 		assertThat(loan.getDocumentationText()).isEqualTo("A book in a member's hands, until it comes back.");
-		assertThat(loan.getMarkers().getFirst().getPosition()).isEqualTo("34:1");
+		assertThat(loan.getMarkers().getFirst().getPosition()).isEqualTo("38:1");
 		assertThat(loan.getOperations().getFirst().getName()).isEqualTo("fineOn");
-		assertThat(feature(loan, "fine").getAnnotations().getFirst().getSource())
-			.isEqualTo("https://runtime.sdk.nasdanika.org/models/occupancy#Presence");
 		assertThat(MetaGlossary.write(lending))
 			.contains("## Loan")
 			.contains("| book | Book (from library) | required | The book on loan. Defined by the library's vocabulary, not here. |")
@@ -89,10 +93,7 @@ class TestMeta {
 	void validator() {
 		// tag::text-validate[]
 		List<Problem> problems = MetaValidator.validate(TEXT, TEXT);            // <1>
-		assertThat(problems).extracting(Problem::toString).containsExactly(     // <2>
-				"lending.nmeta:51:6: warning: Facet type occupancy.Presence "
-				+ "is not available, its properties are not checked");
-		assertThat(MetaValidator.hasErrors(problems)).isFalse();
+		assertThat(problems).isEmpty();                                         // <2>
 		// end::text-validate[]
 	}
 
@@ -151,6 +152,22 @@ class TestMeta {
 				.getFirst();
 		assertThat(loaded.getClassifiers()).hasSize(2);
 		assertThat(Files.readString(directory.resolve("library.meta.yml"))).contains("International Standard Book Number");
+	}
+
+	/** The owner of the vocabulary and the occupancy of the fine are in every format, not only in the text. */
+	@Test
+	void aspectsInOtherFormats(@TempDir Path directory) throws IOException {
+		Package lending = (Package) vocabularies().getResource(LENDING, true).getContents().getFirst();
+		String text = MetaWriter.write(lending);
+		assertThat(text).contains("@role.Role { name: \"Owner\", assignments: { actors: desk } }");
+		for (String extension: List.of("yml", "json")) {
+			URI uri = URI.createFileURI(directory.resolve("lending." + extension).toString());
+			Resource resource = vocabularies().createResource(uri);
+			resource.getContents().add(EcoreUtil.copy(lending));
+			resource.save(null);
+			Package loaded = (Package) vocabularies().getResource(uri, true).getContents().getFirst();
+			assertThat(MetaWriter.write(loaded)).isEqualTo(text);
+		}
 	}
 
 	@Test

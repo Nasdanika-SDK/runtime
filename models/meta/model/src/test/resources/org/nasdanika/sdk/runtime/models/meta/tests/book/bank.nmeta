@@ -4,10 +4,11 @@
  *
  * Kept by the business and reviewed as a pull request, like the code it is generated into.
  */
+@occupancy.Dimension { id: "jurisdiction", name: "Jurisdiction" }
 package bank id "https://example.org/vocabulary/bank" prefix "bank" version "2026.10.0"
 
 import "https://example.org/vocabulary/party" as party
-import "https://runtime.sdk.nasdanika.org/models/occupancy" as occupancy
+import "https://runtime.sdk.nasdanika.org/models/core/occupancy" as occupancy
 annotation "urn:org.nasdanika" as Nasdanika
 // end::package[]
 
@@ -67,7 +68,7 @@ class Customer {
     refers Account[*] accounts opposite holders
 
     /** In Quebec, consumer contracts are in French unless the customer asks otherwise. */
-    @occupancy.Presence { jurisdiction: "CA-QC" }
+    @occupancy.Occupancy { jurisdiction: "CA-QC" }
     string contractLanguage = "fr"
 }
 // end::customer[]

@@ -49,8 +49,7 @@ public class SkillTests {
 	@Test
 	public void examplesValidate() {
 		List<Problem> problems = MetaValidator.validate(SKILL.resolve("examples"), SKILL);
-		assertThat(problems).extracting(Problem::toString).containsExactly(
-				"examples/bank.nmeta:63:6: warning: Facet type occupancy.Presence is not available, its properties are not checked");
+		assertThat(problems).isEmpty();
 	}
 
 	/**

@@ -33,9 +33,10 @@ import org.nasdanika.sdk.runtime.models.meta.services.MetaKeys;
  * elements are addressed by position, or by their keys where their lists have them.
  *
  * <p>
- * The text has no notation yet for the aspects of elements, such as roles, stages and work, nor for
- * what a package keeps for them, such as actors and lifecycles. Saving a package that has them
- * fails, instead of losing them. The formats that write any model, such as YAML and XMI, keep them.
+ * The aspects of elements, such as roles and occupancies, and what a package keeps for them, such as
+ * actors and dimensions, are written as facets. Saving a package that has something in them that a
+ * facet cannot say fails, instead of losing it. The formats that write any model, such as YAML and
+ * XMI, keep everything.
  *
  * <p>
  * Load, save and unload run in {@link ResourceTelemetry} spans.
@@ -73,8 +74,8 @@ public class MetaResource extends ResourceImpl {
 			}
 			Set<String> unwritable = MetaWriter.unwritable(pkg);
 			if (!unwritable.isEmpty()) {
-				throw new IOException("The text syntax has no notation for " + String.join(", ", unwritable)
-						+ ", which " + getURI() + " would lose. Save the package in another format, such as YAML");
+				throw new IOException("There is no way to write all of " + String.join(", ", unwritable)
+						+ " as text, and " + getURI() + " would lose it. Save the package in another format, such as YAML");
 			}
 			out.write(MetaWriter.write(pkg).getBytes(StandardCharsets.UTF_8));
 		});
@@ -128,7 +129,8 @@ public class MetaResource extends ResourceImpl {
 		return super.getEObject(uriFragment);
 	}
 
-	private static EObject find(Package pkg, String[] segments) {
+	/** A classifier, or a feature or a literal of one, by name. Null if there is none. */
+	static EObject find(Package pkg, String[] segments) {
 		for (Classifier classifier: pkg.getClassifiers()) {
 			if (segments[0].equals(classifier.getName())) {
 				if (segments.length == 1) {

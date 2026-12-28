@@ -1,9 +1,13 @@
 // tag::package[]
 /** What the circulation desk lends, to whom and for how long. */
+@role.Actor { id: "desk", name: "Circulation desk" }
+@role.Role { name: "Owner", assignments: { actors: desk } }
+@occupancy.Dimension { id: "jurisdiction", name: "Jurisdiction" }
 package lending id "https://example.org/vocabulary/lending" version "2026.10.0"
 
 import "https://example.org/vocabulary/library" as library
-import "https://runtime.sdk.nasdanika.org/models/occupancy" as occupancy
+import "https://runtime.sdk.nasdanika.org/models/core/occupancy" as occupancy
+import "https://runtime.sdk.nasdanika.org/models/core/role" as role
 annotation "urn:org.nasdanika" as Nasdanika
 // end::package[]
 
@@ -48,7 +52,7 @@ class Loan {
     LoanStatus[1] status = "ACTIVE"
 
     /** The fine so far, computed rather than stored. Not every jurisdiction allows one. */
-    @occupancy.Presence { jurisdiction: "CA-ON" }
+    @occupancy.Occupancy { jurisdiction: "CA-ON" }
     derived readonly Amount fine
 
     /** The fine as it would stand at the end of a day. */

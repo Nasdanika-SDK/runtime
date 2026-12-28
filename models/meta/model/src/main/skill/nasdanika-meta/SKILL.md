@@ -29,12 +29,12 @@ glossary. Write it for both audiences: precise structure, plain-language definit
 
    ```text
    src/main/meta/bank.nmeta:70:5: error: Unknown type Custmer
-   src/main/meta/bank.nmeta:70:5: warning: Facet type occupancy.Presence is not available, its properties are not checked
+   src/main/meta/bank.nmeta:71:28: warning: Unknown dimension province, so @occupancy.Occupancy stays an annotation
    ```
 
    Fix every error at its line and column, then run again. Report warnings to the user rather
-   than silencing them: a warning about a facet type that is not available is expected until
-   that model is on the build path. A run without errors also writes a glossary for each file,
+   than silencing them: a facet with a name that nothing declares is a typo, or something that
+   the user still has to declare. A run without errors also writes a glossary for each file,
    `target/glossary/<file>.md`. It is generated: change the `.nmeta` file, not the glossary.
 6. **Review** against the conventions below, and summarize what changed in terms of the business:
    terms added, renamed or redefined, and anything you were unsure of.
@@ -93,8 +93,9 @@ Say so when your sources use two words for one thing, or one word for two, and w
   `alias.Name`. If their package is not available, the reference is kept unresolved and the
   file still validates.
 - **Derived values** are `derived readonly`. Operations are signatures only: Meta has no bodies.
-- **Facets** (`@occupancy.Presence { ... }`, `@role.Assignment { ... }`) record ownership,
-  jurisdiction and similar data about an element. Add them only when the user asks.
+- **Facets** (`@occupancy.Occupancy { ... }`, `@role.Role { ... }`) record ownership,
+  jurisdiction and similar data about an element. Add them only when the user asks, and never
+  guess who an owner is.
 
 ## Syntax at a glance
 

@@ -28,6 +28,7 @@ include::{bookresources}/bank.nmeta[tag=package]
 * The package has a name, and its id, a URI, is its identity: what other packages import, and what a reference to one of its classes resolves against. The prefix and the version are optional.
 * `import` names another package by its id, under an alias. `party.Party` is then the class `Party` of that package. An id is a name, not an address: nothing is fetched from it.
 * `annotation` declares an alias for an annotation source, so that `@Nasdanika(icon = "bi-box")` is an annotation with the source `urn:org.nasdanika` and a detail `icon`.
+* `@occupancy.Dimension { ... }` is a facet. This one declares a dimension, so that an element can say where it applies (<<facets>>).
 * A documentation comment, `/** ... */`, is the Markdown documentation of the element that follows it. Other comments are ignored.
 
 Before 2027.2.0 the keyword of the id was `namespace`.
@@ -106,7 +107,7 @@ include::{booktests}/TextSyntaxTests.java[tag=load,indent=0]
 ----
 <1> `party.Party` resolves to a class of another resource, loaded on demand from where the URI map says.
 <2> `Customer[+] holders`: at least one.
-<3> The occupancy facet's type is not available. That is a warning, not an error (<<facets>>).
+<3> Nothing to warn about. What can be is in <<facets>>.
 
 === Federation
 
@@ -127,23 +128,61 @@ Otherwise the reference keeps the id and the name, and the package is read on it
 === Facets
 
 An annotation is a bag of strings keyed by its source.
-A facet is typed: `@occupancy.Presence { jurisdiction: "CA-QC" }` says that the contract language of a customer applies in Quebec, with a class of the occupancy model as the type of what it says.
-Its value is an object literal, with strings, numbers, lists in `[ ]`, nested objects and names of enumeration literals and elements as values.
+A facet is typed: `@occupancy.Occupancy { jurisdiction: "CA-QC" }` says that the contract language of a customer applies in Quebec, with a class of the core model as the type of what it says.
+Its value is an object literal, with a property for a feature of the class.
 
-A facet is checked against its type when the type is available: a property its class has no feature for is a warning.
-When the type is not available, as here, the facet is read without checking, and the warning says so.
+A facet is how the aspects of an element are written (<<aspects>>).
+Its type is imported by the namespace URI of its model, such as `+https://runtime.sdk.nasdanika.org/models/core/occupancy+`, and the reader makes an object of the class and puts it in the aspect that takes it:
 
-A facet is recorded as an annotation, and not yet as the aspect it is about [.sketch]#SKETCH#: its source is the URI of its type, the package id and the class name joined with `#`, its name is the class name, and its properties are details.
-An object value is a nested annotation named after its property, and a list one whose source is `MetaReader.LIST`, with its items keyed by position.
-
-.A facet, as recorded (`TextSyntaxTests.java`)
+.A facet is an occupancy of the element (`TextSyntaxTests.java`)
 [source,java]
 ----
 include::{booktests}/TextSyntaxTests.java[tag=facet,indent=0]
 ----
+<1> The dimension that the package declares, with a facet before its `package` line.
+<2> A point: the extent starts and ends there.
 
-Roles, owners and occupancy are what facets are for: data about an element that another model defines and validates (<<variability-and-occupancy>>).
-The model has aspects for them now (<<aspects>>), and reading such a facet into its aspect is the next step [.planned]#PLANNED#.
+Roles are written the same way.
+A vocabulary of offers says who owns an offer, who looks after its definition and since when, and until when the offer holds:
+
+.Owners and dates (`offers.nmeta`)
+[source,text]
+----
+include::{bookresources}/offers.nmeta[]
+----
+
+.Who answers for an offer (`TextSyntaxTests.java`)
+[source,java]
+----
+include::{booktests}/TextSyntaxTests.java[tag=roles,indent=0]
+----
+<1> An actor is defined once, and a role refers to it.
+<2> An assignment has a time of its own.
+
+The rules are few:
+
+* *Before the `package` line* a facet is about the package, or something the package keeps for the others to refer to: actors, dimensions, lifecycles and catalogs of kinds.
+* *A value* is a string, a number, a name of an enumeration literal, a list in `[ ]` or an object. One value needs no list, and `null` leaves the feature unset. An object is written with its class, `role.Actor { }`, where the feature can have objects of several.
+* *A name* refers to something by its id: in the aspects of the same element, then in the package, then in the catalogs that hold the package (<<package-catalogs>>). It can be qualified, `retail.nadia`, and what another package keeps is qualified with its alias, `people.nadia`. An id that is not an identifier is written as a string, `"nadia-k"`. A relationship can also refer to a class or a feature, `Customer.party`.
+* *A name in place of an actor, a kind or a dimension* makes a reference to it, such as an `ActorReference`.
+* *In an occupancy, a dimension is a property.* Its value is a point, or a range with a `start` and an `end`. A point on a dimension with named positions is one of them. An occupancy is one box, so a second province is a second facet.
+
+A facet is read as a whole or not at all.
+If there is something in it that cannot be resolved, a warning says what, and the facet stays an annotation, with the text of its properties as details:
+
+.A dimension that nobody has declared (`TextSyntaxTests.java`)
+[source,java]
+----
+include::{booktests}/TextSyntaxTests.java[tag=unknown,indent=0]
+----
+
+So a typo is reported, nothing is lost, and a package can be read without the catalog that has its people.
+The source of such an annotation is the URI of the type, the package id and the class name joined with `#`.
+An object value is a nested annotation named after its property, and a list one whose source is `MetaReader.LIST`, with its items keyed by position.
+
+A facet can also have a type that no aspect takes: a class of another vocabulary, or of a model that is not available.
+It is an annotation too.
+When the class is in a vocabulary that is available, the facet is checked against it, and a property the class has no feature for is a warning.
 
 === Problems and provenance
 
@@ -151,9 +190,9 @@ The reader collects what is wrong in the resource's `getErrors()` and `getWarnin
 
 * A syntax error leaves the resource empty.
 * An unknown type, an unknown alias, or an opposite or a key that does not exist is an error, and the resource keeps what could be read, so that a caller catching the exception still sees it.
-* A facet whose type is not available, or a property its type does not have, is a warning.
+* A facet whose type is not available, or with something in it that cannot be resolved, is a warning.
 
-Every package, classifier, feature, operation, parameter and enum literal read from a file gets a core model marker with the file's URI and the `line:column` where its declaration starts.
+Every package, classifier, feature, operation, parameter and enum literal read from a file, and every role, occupancy or other object that a facet makes, gets a core model marker with the file's URI and the `line:column` where its declaration starts.
 When a generated page or a projected schema says something surprising, the marker says which line of which file it came from.
 
 [#validator]
@@ -168,8 +207,7 @@ A resource reports the problems of one file, and a vocabulary is usually several
 include::{booktests}/TextSyntaxTests.java[tag=validate,indent=0]
 ----
 <1> The directory to search, recursively, and the directory the reported file names are relative to.
-<2> `bank.nmeta` imports `party.nmeta`, and no URI map is needed: the files are read together.
-<3> Warnings do not fail a build. What does is up to the caller, and this is what it asks.
+<2> No problems. `bank.nmeta` imports `party.nmeta`, and no URI map is needed: the files are read together.
 
 The files are read twice.
 The first pass learns the id of each package, and the second loads them all in one resource set whose URI map points each id to its file, so an import resolves whichever file is read first.
@@ -188,6 +226,7 @@ include::{booktests}/TextSyntaxTests.java[tag=validate-typo,indent=0]
 ----
 <1> The file, the line and the column of the problem.
 <2> A problem can have consequences, reported with it. Fixing the first error fixes this one too.
+<3> What fails a build is up to the caller, and this is what it asks. Warnings do not.
 
 That format is the point.
 A person can read it, VS Code's problem matchers parse it, and an assistant can read it and go to the line, which is what lets an assistant correct its own drafts (<<ai-assisted-design>>).

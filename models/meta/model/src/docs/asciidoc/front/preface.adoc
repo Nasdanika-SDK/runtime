@@ -45,6 +45,6 @@ Editor's notes record inconsistencies between the model and its documentation fo
 
 This book replaces the model's readme, `models/meta/model/doc/readme.md`, which is deleted. The readme placed Meta in a model tower with floors, which the runtime does not have; this book describes what it has, with the rest as planned. The Xcore's comments still say "nxcore" for the core model.
 
-The example in the header of `Meta.g4` throws `Error`, which it does not declare, so the reader reports an unknown type; the tests declare it. The grammar's header says a facet is attached to its element as a contained object; the core model's `facets` feature is commented out, and the reader records facets as annotations, also those that the model has aspects for (<<facets>>).
+The example in the header of `Meta.g4` throws `Error`, which it does not declare, so the reader reports an unknown type; the tests declare it. The core model's `facets` feature, for an object of any class on any element, is commented out, so a facet that no aspect takes is an annotation (<<facets>>).
 ====
 endif::[]

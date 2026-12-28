@@ -255,24 +255,41 @@ Text blocks are accepted wherever a string is.
 ## Facets
 
 ```nmeta
-import "https://runtime.sdk.nasdanika.org/models/occupancy" as occupancy
+/** What the bank sells, and to whom. */
+@occupancy.Dimension { id: "jurisdiction" }
+@occupancy.Dimension { id: "calendar", comparator: "iso8601" }
+@role.Actor { id: "retail", name: "Retail Banking" }
+package bank id "https://example.org/vocabulary/bank"
+
+import "https://runtime.sdk.nasdanika.org/models/core/occupancy" as occupancy
+import "https://runtime.sdk.nasdanika.org/models/core/role" as role
 
 /** A customer. */
+@role.Role { name: "Owner", assignments: { actors: retail } }
 class Customer {
     /** In Quebec, consumer contracts are in French unless the customer asks otherwise. */
-    @occupancy.Presence { jurisdiction: "CA-QC" }
+    @occupancy.Occupancy { jurisdiction: "CA-QC", calendar: { start: "2027-01-01" } }
     string contractLanguage = "fr"
 }
 ```
 
-`@Type { property: value }` is a typed facet, with a class, usually imported, as its type.
-Values are strings, numbers, `true`/`false`, `null`, lists in `[ ]`, nested objects
-(`{ ... }` or `Type { ... }`), and names of enumeration literals or elements. Commas between
-properties and between list items are optional.
+`@Type { property: value }` is a typed facet: an object of a class of another model, with a
+property for a feature. The core models are imported by the URIs above, and their facets become
+the roles, occupancies and other aspects of the element.
 
-When the facet's type is available, its properties are checked against it. When it is not, the
-build warns that the facet is not checked; that is expected until the model that defines it is
-on the build path.
+- **What facets refer to is declared before the `package` line**: actors, dimensions, lifecycles
+  (`models/core/lifecycle`) and catalogs of kinds (`models/core/kind`), each with an `id`.
+- **Values** are strings, numbers, `true`/`false`, `null`, lists in `[ ]`, objects, and names. One
+  value needs no list. Commas between properties and between list items are optional. An object is
+  `{ ... }`, or `role.Actor { ... }` where the feature can have objects of several classes.
+- **Names** are ids: `retail`, qualified if needed (`retail.nadia`), with the import alias for what
+  another package declares (`people.nadia`), and in quotes when the id is not an identifier
+  (`"nadia-k"`).
+- **In an occupancy a property is a dimension**, and its value a point (`"CA-QC"`) or a range
+  (`{ start: "2027-01-01", end: "2027-06-30" }`). Another place is another facet.
+
+A facet with something in it that cannot be resolved, such as an actor or a dimension that is not
+declared, is a warning, and stays an annotation. So does a facet whose type is not available.
 
 ## Names and keywords
 
@@ -288,4 +305,5 @@ available imported package does not have; duplicate classifiers, features or lit
 `opposite` or `keys` that does not exist; `id` on a reference; `opposite` or `keys` on an
 attribute; a variadic parameter that is not the last; an upper bound below the lower bound.
 
-Warnings: a facet type that is not available; a facet property that its type does not have.
+Warnings: a facet type that is not available; a facet property that its type does not have; a
+name in a facet that nothing declares.

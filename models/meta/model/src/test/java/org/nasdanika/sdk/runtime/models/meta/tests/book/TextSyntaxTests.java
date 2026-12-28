@@ -17,6 +17,12 @@ import org.eclipse.emf.ecore.resource.impl.ResourceSetImpl;
 import org.eclipse.emf.ecore.xmi.impl.XMIResourceFactoryImpl;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.nasdanika.sdk.runtime.models.core.occupancy.Extent;
+import org.nasdanika.sdk.runtime.models.core.occupancy.Occupancy;
+import org.nasdanika.sdk.runtime.models.core.role.ActorReference;
+import org.nasdanika.sdk.runtime.models.core.role.Role;
+import org.nasdanika.sdk.runtime.models.core.role.RoleAssignment;
+import org.nasdanika.sdk.runtime.models.core.util.AccountingSupport;
 import org.nasdanika.sdk.runtime.models.meta.Annotation;
 import org.nasdanika.sdk.runtime.models.meta.Class;            // Shadows java.lang.Class in this file
 import org.nasdanika.sdk.runtime.models.meta.Classifier;
@@ -88,16 +94,14 @@ public class TextSyntaxTests {
 		assertThat(account.getDocumentationText())
 			.isEqualTo("An arrangement under a product, in one currency, through which money moves.");
 
-		assertThat(resource.getWarnings()).extracting(Resource.Diagnostic::getMessage)  // <3>
-			.containsExactly("Facet type occupancy.Presence is not available, "
-					+ "its properties are not checked");
+		assertThat(resource.getWarnings()).isEmpty();                               // <3>
 		// end::load[]
 
 		Reference transactions = (Reference) feature(account, "transactions");
 		assertThat(transactions.isContainment()).isTrue();
 		assertThat(transactions.getKeys()).extracting(Feature::getName).containsExactly("transactionId");
 		assertThat(account.getOperations().getFirst().getName()).isEqualTo("balanceAt");
-		assertThat(customer.getMarkers().getFirst().getPosition()).isEqualTo("55:1");
+		assertThat(customer.getMarkers().getFirst().getPosition()).isEqualTo("56:1");
 		assertThat(customer.getAnnotations().getFirst().getDetails().get("icon")).isEqualTo("bi-person");
 	}
 
@@ -106,11 +110,51 @@ public class TextSyntaxTests {
 		Package bank = (Package) resourceSet().getResource(BANK, true).getContents().getFirst();
 		// tag::facet[]
 		Class customer = (Class) classifier(bank, "Customer");
-		Annotation presence = feature(customer, "contractLanguage").getAnnotations().getFirst();
-		assertThat(presence.getSource())
-			.isEqualTo("https://runtime.sdk.nasdanika.org/models/occupancy#Presence");
-		assertThat(presence.getDetails().get("jurisdiction")).isEqualTo("CA-QC");
+		Occupancy occupancy = feature(customer, "contractLanguage").getOccupancies().getFirst();
+		Extent extent = occupancy.getExtents().getFirst();
+		assertThat(extent.getDimension()).isSameAs(bank.getDimensions().getFirst()); // <1>
+		assertThat(extent.getStart().getValue()).isEqualTo("CA-QC");                 // <2>
+		assertThat(extent.getEnd().getValue()).isEqualTo("CA-QC");
 		// end::facet[]
+		assertThat(feature(customer, "contractLanguage").getAnnotations()).isEmpty();
+	}
+
+	@Test
+	public void roles() {
+		URI uri = URI.createFileURI(BOOK.resolve("offers.nmeta").toAbsolutePath().toString());
+		Resource resource = resourceSet().getResource(uri, true);
+		assertThat(resource.getWarnings()).isEmpty();
+		// tag::roles[]
+		Package offers = (Package) resource.getContents().getFirst();
+		Class studentOffer = (Class) classifier(offers, "StudentOffer");
+		Role owner = studentOffer.getRoles().getFirst();
+		assertThat(owner.getName()).isEqualTo("Owner");
+		ActorReference reference = (ActorReference) owner.getAssignments().getFirst()
+			.getActors().getFirst();
+		assertThat(reference.getTarget()).isSameAs(offers.getActors().getFirst());   // <1>
+
+		RoleAssignment steward = studentOffer.getRoles().get(1).getAssignments().getFirst();
+		assertThat(AccountingSupport.getOccupancyStart(steward)).isEqualTo("2027-01-01"); // <2>
+		// end::roles[]
+		assertThat(MetaWriter.unwritable(offers)).isEmpty();
+	}
+
+	/** The facet of the bank, with a dimension that nobody has declared. */
+	@Test
+	public void unknownDimension(@TempDir Path directory) throws IOException {
+		Path file = directory.resolve("bank.nmeta");
+		Files.writeString(file, Files.readString(BOOK.resolve("bank.nmeta")).replace("jurisdiction: \"CA-QC\"", "province: \"CA-QC\""));
+		// tag::unknown[]
+		Resource resource = resourceSet().getResource(URI.createFileURI(file.toString()), true);
+		assertThat(resource.getWarnings()).extracting(Resource.Diagnostic::getMessage)
+			.containsExactly("Unknown dimension province, "
+					+ "so @occupancy.Occupancy stays an annotation");
+		Class customer = (Class) classifier((Package) resource.getContents().getFirst(), "Customer");
+		Annotation facet = feature(customer, "contractLanguage").getAnnotations().getFirst();
+		assertThat(facet.getSource())
+			.isEqualTo("https://runtime.sdk.nasdanika.org/models/core/occupancy#Occupancy");
+		assertThat(facet.getDetails().get("province")).isEqualTo("CA-QC");
+		// end::unknown[]
 	}
 
 	/**
@@ -166,10 +210,7 @@ public class TextSyntaxTests {
 	public void validateADirectory() {
 		// tag::validate[]
 		List<Problem> problems = MetaValidator.validate(BOOK, BOOK);                // <1>
-		assertThat(problems).extracting(Problem::toString).containsExactly(         // <2>
-				"bank.nmeta:70:6: warning: Facet type occupancy.Presence is not available, "
-				+ "its properties are not checked");
-		assertThat(MetaValidator.hasErrors(problems)).isFalse();                    // <3>
+		assertThat(problems).isEmpty();                                             // <2>
 		// end::validate[]
 	}
 
@@ -184,13 +225,11 @@ public class TextSyntaxTests {
 
 		List<Problem> problems = MetaValidator.validate(meta, directory);
 		assertThat(problems).extracting(Problem::toString).containsExactly(
-				"src/main/meta/bank.nmeta:67:12: error: Unknown type Acount",       // <1>
-				"src/main/meta/bank.nmeta:67:40: error: The opposite of accounts "
-				+ "is in a class that is not available: holders",                   // <2>
-				"src/main/meta/bank.nmeta:70:6: warning: Facet type occupancy.Presence "
-				+ "is not available, its properties are not checked");
+				"src/main/meta/bank.nmeta:68:12: error: Unknown type Acount",       // <1>
+				"src/main/meta/bank.nmeta:68:40: error: The opposite of accounts "
+				+ "is in a class that is not available: holders");                  // <2>
+		assertThat(MetaValidator.hasErrors(problems)).isTrue();                     // <3>
 		// end::validate-typo[]
-		assertThat(MetaValidator.hasErrors(problems)).isTrue();
 	}
 
 	@Test
@@ -199,7 +238,7 @@ public class TextSyntaxTests {
 		Package bank = (Package) resourceSet.getResource(BANK, true).getContents().getFirst();
 		String written = MetaWriter.write(bank);
 		assertThat(written).contains("import \"https://example.org/vocabulary/party\" as party");
-		assertThat(written).contains("    @occupancy.Presence { jurisdiction: \"CA-QC\" }\n");
+		assertThat(written).contains("    @occupancy.Occupancy { jurisdiction: \"CA-QC\" }\n");
 
 		Resource copy = resourceSet.createResource(URI.createURI("copy.nmeta"));
 		copy.load(new ByteArrayInputStream(written.getBytes(StandardCharsets.UTF_8)), null);

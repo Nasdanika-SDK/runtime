@@ -2,9 +2,11 @@ package org.nasdanika.sdk.runtime.models.meta.resource;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
@@ -14,10 +16,7 @@ import java.util.stream.Collectors;
 import org.eclipse.emf.common.util.TreeIterator;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EObject;
-import org.eclipse.emf.ecore.EPackage;
-import org.eclipse.emf.ecore.EReference;
 import org.eclipse.emf.ecore.EStructuralFeature;
-import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 import org.nasdanika.sdk.runtime.models.meta.Annotation;
 import org.nasdanika.sdk.runtime.models.meta.Attribute;
 import org.nasdanika.sdk.runtime.models.meta.Class;            // Shadows java.lang.Class in this file
@@ -28,7 +27,6 @@ import org.nasdanika.sdk.runtime.models.meta.Enum;             // Shadows java.l
 import org.nasdanika.sdk.runtime.models.meta.EnumLiteral;
 import org.nasdanika.sdk.runtime.models.meta.Feature;
 import org.nasdanika.sdk.runtime.models.meta.IntersectionTypeReference;
-import org.nasdanika.sdk.runtime.models.meta.MetaPackage;
 import org.nasdanika.sdk.runtime.models.meta.ModelElement;
 import org.nasdanika.sdk.runtime.models.meta.OpaqueTypeReference;
 import org.nasdanika.sdk.runtime.models.meta.Operation;
@@ -55,8 +53,9 @@ import org.nasdanika.sdk.runtime.models.meta.WildcardTypeReference;
  * what was written and writing it again gives the same text.
  *
  * <p>
- * The aspects of elements, such as roles and stages, have no notation and are left out.
- * {@link #unwritable(Package)} says which a package has.
+ * The aspects of elements, such as roles and occupancies, are written as facets, after the
+ * annotations. What a facet cannot say is left out, and {@link #unwritable(Package)} says whether
+ * there is any.
  */
 public class MetaWriter {
 
@@ -78,57 +77,66 @@ public class MetaWriter {
 	private static final Pattern NUMBER = Pattern.compile("-?[0-9]+(\\.[0-9]+)?([eE][+-]?[0-9]+)?");
 	private static final Pattern SOURCE_TYPE = Pattern.compile("[\\p{L}_$][\\p{L}\\p{N}_$]*(\\.[\\p{L}_$][\\p{L}\\p{N}_$]*)*(\\[\\])*");
 
-	/** The features that the text is about are those of Meta and of the base model. The aspects are in other models. */
-	private static final Set<EPackage> MODELS = Set.of(MetaPackage.eINSTANCE, BasePackage.eINSTANCE);
-
 	private final Package pkg;
-	private final StringBuilder out = new StringBuilder();
+	private final FacetWriter facets;
+	private final Set<String> unwritable = new TreeSet<>();
 	private final Map<String, String> packageAliases = new LinkedHashMap<>();
+	private final Map<String, Package> referredPackages = new HashMap<>(); // From facets, by id
 	private final Map<String, String> sourceAliases = new LinkedHashMap<>();
+	private StringBuilder out = new StringBuilder();
 
 	private MetaWriter(Package pkg) {
 		this.pkg = pkg;
+		FacetNames names = new FacetNames(
+				pkg,
+				alias -> packageAliases.entrySet().stream().filter(e -> e.getValue().equals(alias)).map(Map.Entry::getKey).findFirst().orElse(null),
+				id -> Optional.ofNullable(referredPackages.get(id)));
+		this.facets = new FacetWriter(names, this::facetTypeName, this::facetPackageAlias);
 	}
 
 	public static String write(Package pkg) {
+		return writer(pkg).out.toString();
+	}
+
+	/**
+	 * The aspects of a package and its elements, and what the package keeps for them, that have
+	 * something in them that a facet cannot say: a reference to something that has no name, or that is
+	 * not found by it, and the lifecycles an element participates in, which are referred to by the
+	 * element itself. Type references and annotations have no place for a facet.
+	 *
+	 * @return Names of features, such as {@code roles}, in alphabetical order. Empty if the text says
+	 * everything
+	 */
+	public static Set<String> unwritable(Package pkg) {
+		MetaWriter writer = writer(pkg);
+		collectUnwritable(pkg, writer.unwritable);
+		return writer.unwritable;
+	}
+
+	private static MetaWriter writer(Package pkg) {
 		if (pkg.getName() == null || pkg.getName().isBlank()) {
 			throw new IllegalArgumentException("A package needs a name to be written");
 		}
 		MetaWriter writer = new MetaWriter(pkg);
 		writer.collectAliases();
 		writer.writePackage();
-		return writer.out.toString();
+		return writer;
 	}
 
-	/**
-	 * The aspects that a package and its elements have, and what the package keeps for them, which the
-	 * text has no notation for.
-	 *
-	 * @return Names of features, such as {@code roles}, in alphabetical order. Empty if there are none
-	 */
-	public static Set<String> unwritable(Package pkg) {
-		Set<String> names = new TreeSet<>();
-		unwritable(pkg, names);
-		return names;
-	}
-
-	private static void unwritable(EObject element, Set<String> names) {
-		for (EStructuralFeature feature: element.eClass().getEAllStructuralFeatures()) {
-			boolean container = feature instanceof EReference reference && reference.isContainer();
-			if (!container && !feature.isDerived() && element.eIsSet(feature) && isAspect(feature)) {
-				names.add(feature.getName());
+	/** The aspects of elements that have no place for a facet. */
+	private static void collectUnwritable(EObject element, Set<String> names) {
+		if (element instanceof TypeReference || element instanceof Annotation) {
+			for (EStructuralFeature feature: element.eClass().getEAllStructuralFeatures()) {
+				if (FacetNames.isAspect(feature) && element.eIsSet(feature)) {
+					names.add(feature.getName());
+				}
 			}
 		}
 		for (EObject child: element.eContents()) {
-			if (!isAspect(child.eContainmentFeature())) {
-				unwritable(child, names);
+			if (!FacetNames.isAspect(child.eContainmentFeature())) {
+				collectUnwritable(child, names);
 			}
 		}
-	}
-
-	private static boolean isAspect(EStructuralFeature feature) {
-		EClass owner = feature.getEContainingClass();
-		return owner == MetaPackage.Literals.ASPECT_CATALOG || !MODELS.contains(owner.getEPackage());
 	}
 
 	// --- Aliases ---
@@ -157,6 +165,19 @@ public class MetaWriter {
 				default -> { }
 			}
 		}
+	}
+
+	/** Facets are written before the imports, which are then known. */
+	private String facetTypeName(EClass type) {
+		String packageId = type.getEPackage().getNsURI();
+		alias(packageAliases, packageId, lastSegment(packageId), false);
+		return typeName(packageAliases.get(packageId)) + "." + typeName(type.getName());
+	}
+
+	private String facetPackageAlias(Package referred) {
+		referredPackages.put(referred.getId(), referred);
+		alias(packageAliases, referred.getId(), referred.getPrefix() == null ? lastSegment(referred.getId()) : referred.getPrefix(), false);
+		return packageAliases.get(referred.getId());
 	}
 
 	private static void alias(Map<String, String> aliases, String uri, String suggestion, boolean capitalize) {
@@ -208,7 +229,7 @@ public class MetaWriter {
 
 	private void writePackage() {
 		documentation(pkg, "");
-		annotations(pkg, "", true);
+		annotations(pkg, "");
 		out.append("package ").append(List.of(pkg.getName().split("\\.")).stream().map(MetaWriter::name).collect(Collectors.joining(".")));
 		if (pkg.getId() != null) {
 			out.append(" id ").append(string(pkg.getId()));
@@ -221,16 +242,25 @@ public class MetaWriter {
 		}
 		out.append("\n");
 
+		StringBuilder header = out;
+		out = new StringBuilder();
+		writeClassifiers();
+		String classifiers = out.toString();
+		out = header;
+
 		if (!packageAliases.isEmpty() || !sourceAliases.isEmpty()) {
 			out.append("\n");
 		}
 		packageAliases.forEach((packageId, alias) -> out.append("import ").append(string(packageId)).append(" as ").append(typeName(alias)).append("\n"));
 		sourceAliases.forEach((source, alias) -> out.append("annotation ").append(string(source)).append(" as ").append(name(alias)).append("\n"));
+		out.append(classifiers);
+	}
 
+	private void writeClassifiers() {
 		for (Classifier classifier: pkg.getClassifiers()) {
 			out.append("\n");
 			documentation(classifier, "");
-			annotations(classifier, "", true);
+			annotations(classifier, "");
 			switch (classifier) {
 				case Class type -> writeClass(type);
 				case DataType dataType -> writeDataType(dataType);
@@ -257,11 +287,12 @@ public class MetaWriter {
 		out.append(" {\n");
 		for (int i = 0; i < members.size(); ++i) {
 			ModelElement member = members.get(i);
-			if (i > 0 && (hasDocumentation(member) || !member.getAnnotations().isEmpty())) {
+			List<String> annotations = annotationsOf(member, INDENT);
+			if (i > 0 && (hasDocumentation(member) || !annotations.isEmpty())) {
 				out.append("\n");
 			}
 			documentation(member, INDENT);
-			annotations(member, INDENT, true);
+			annotations.forEach(annotation -> out.append(INDENT).append(annotation).append("\n"));
 			out.append(INDENT);
 			switch (member) {
 				case Feature feature -> writeFeature(feature);
@@ -448,14 +479,22 @@ public class MetaWriter {
 
 	// --- Annotations and facets ---
 
-	private void annotations(ModelElement element, String indent, boolean lines) {
-		for (Annotation annotation: element.getAnnotations()) {
-			out.append(indent).append(annotation(annotation, indent)).append(lines ? "\n" : " ");
-		}
+	private void annotations(ModelElement element, String indent) {
+		annotationsOf(element, indent).forEach(annotation -> out.append(indent).append(annotation).append("\n"));
 	}
 
 	private String inlineAnnotations(ModelElement element) {
-		return element.getAnnotations().stream().map(annotation -> annotation(annotation, "") + " ").collect(Collectors.joining());
+		return annotationsOf(element, "").stream().map(annotation -> annotation + " ").collect(Collectors.joining());
+	}
+
+	/** Annotations, and then the aspects as facets. */
+	private List<String> annotationsOf(ModelElement element, String indent) {
+		List<String> annotations = new ArrayList<>();
+		for (Annotation annotation: element.getAnnotations()) {
+			annotations.add(annotation(annotation, indent));
+		}
+		annotations.addAll(facets.write(element, indent, unwritable));
+		return annotations;
 	}
 
 	private String annotation(Annotation annotation, String indent) {
@@ -517,7 +556,7 @@ public class MetaWriter {
 		return items.stream().map(item -> indent + INDENT + item).collect(Collectors.joining("\n", open + "\n", "\n" + indent + close));
 	}
 
-	private static String value(String value) {
+	static String value(String value) {
 		return value == null ? "null" : literal(value);
 	}
 
@@ -537,7 +576,7 @@ public class MetaWriter {
 	/**
 	 * A property or detail key: a name, or a string when it is not an identifier.
 	 */
-	private static String key(String key) {
+	static String key(String key) {
 		return IDENTIFIER.matcher(key).matches() ? name(key) : string(key);
 	}
 
@@ -548,7 +587,12 @@ public class MetaWriter {
 		return NUMBER.matcher(value).matches() || "true".equals(value) || "false".equals(value) ? value : string(value);
 	}
 
-	private static String string(String value) {
+	/** Whether a segment of a reference can be written without quotes: null is always the null value. */
+	static boolean isReferenceSegment(String segment) {
+		return IDENTIFIER.matcher(segment).matches() && !RESERVED.contains(segment) && !"null".equals(segment);
+	}
+
+	static String string(String value) {
 		StringBuilder result = new StringBuilder("\"");
 		for (char c: value.toCharArray()) {
 			switch (c) {

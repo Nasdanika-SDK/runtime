@@ -13,6 +13,8 @@ import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.eclipse.emf.ecore.resource.impl.ResourceSetImpl;
 import org.junit.jupiter.api.Test;
 import org.nasdanika.sdk.runtime.common.services.ResourceSetContributor;
+import org.nasdanika.sdk.runtime.models.core.role.ActorReference;
+import org.nasdanika.sdk.runtime.models.core.role.Role;
 import org.nasdanika.sdk.runtime.models.meta.Annotation;
 import org.nasdanika.sdk.runtime.models.meta.Attribute;
 import org.nasdanika.sdk.runtime.models.meta.Class;
@@ -46,11 +48,14 @@ public class MetaTests {
 	 */
 	private static final String SHOP = """
 			/** Orders placed in the shop. Documentation is Markdown. */
+			@role.Actor { id: "sales", name: "Sales team" }
+			@occupancy.Dimension { id: "jurisdiction" }
+			@occupancy.Dimension { id: "calendar", comparator: "iso8601" }
 			package shop id "https://example.org/shop" prefix "shop" version "1.0.0"
 
 			import "https://example.org/party" as party
-			import "https://example.org/role" as role
-			import "https://runtime.sdk.nasdanika.org/models/occupancy" as occupancy
+			import "https://runtime.sdk.nasdanika.org/models/core/role" as role
+			import "https://runtime.sdk.nasdanika.org/models/core/occupancy" as occupancy
 			annotation "urn:org.nasdanika" as Nasdanika
 
 			type Instant as dateTime wraps java.time.Instant
@@ -60,9 +65,9 @@ public class MetaTests {
 			abstract class Entity { id string code }
 
 			@Nasdanika(icon = "bi-cart")
-			@role.Assignment { role: owner, party: "sales-team" }
+			@role.Role { name: "Owner", assignments: { actors: sales } }
 			class Order extends Entity {
-			    @occupancy.Presence { jurisdiction: "CA", from: "2027-01-01" }
+			    @occupancy.Occupancy { jurisdiction: "CA", calendar: { start: "2027-01-01" } }
 			    string provinceCode
 			    Instant placedAt
 			    Status status = "DRAFT"
@@ -115,15 +120,16 @@ public class MetaTests {
 
 		Class order = (Class) shop.getClassifiers().get(3);
 		assertThat(((ClassifierReference) order.getSuperTypes().getFirst()).getTarget()).isSameAs(entity);
-		assertThat(order.getAnnotations()).hasSize(2);
+		assertThat(order.getAnnotations()).hasSize(1);
 		Annotation nasdanika = order.getAnnotations().get(0);
 		assertThat(nasdanika.getSource()).isEqualTo("urn:org.nasdanika");
 		assertThat(nasdanika.getDetails().get("icon")).isEqualTo("bi-cart");
-		Annotation assignment = order.getAnnotations().get(1);
-		assertThat(assignment.getSource()).isEqualTo("https://example.org/role#Assignment");
-		assertThat(assignment.getName()).isEqualTo("Assignment");
-		assertThat(assignment.getDetails().get("role")).isEqualTo("owner");
-		assertThat(assignment.getDetails().get("party")).isEqualTo("sales-team");
+		assertThat(order.getRoles()).extracting(Role::getName).containsExactly("Owner");
+		ActorReference owner = (ActorReference) order.getRoles().getFirst().getAssignments().getFirst().getActors().getFirst();
+		assertThat(owner.getTarget()).isSameAs(shop.getActors().getFirst());
+		assertThat(order.getFeatures().getFirst().getOccupancies().getFirst().getExtents())
+			.extracting(extent -> extent.getDimension().getId())
+			.containsExactly("jurisdiction", "calendar");
 
 		Attribute statusFeature = (Attribute) order.getFeatures().get(2);
 		assertThat(statusFeature.getDefaultValue()).isEqualTo("DRAFT");
@@ -155,15 +161,42 @@ public class MetaTests {
 		assertThat(orderLine.getFeatures().get(1).getType()).isInstanceOf(UnionTypeReference.class);
 		assertThat(((OpaqueTypeReference) orderLine.getFeatures().get(2).getType()).getText()).isEqualTo("Record<string, unknown>");
 
-		// The facet types are not available
 		assertThat(resource.getErrors()).isEmpty();
-		assertThat(resource.getWarnings()).extracting(d -> d.getLine() + ": " + d.getMessage()).containsExactly(
-				"16: Facet type role.Assignment is not available, its properties are not checked",
-				"18: Facet type occupancy.Presence is not available, its properties are not checked");
+		assertThat(resource.getWarnings()).isEmpty();
 
 		// Provenance
 		assertThat(order.getMarkers().getFirst().getLocation()).isEqualTo("test.nmeta");
-		assertThat(order.getMarkers().getFirst().getPosition()).isEqualTo("15:1");
+		assertThat(order.getMarkers().getFirst().getPosition()).isEqualTo("18:1");
+	}
+
+	/** The model that defines the facet is somewhere else. This is how facets were written before 2027.2.0. */
+	@Test
+	public void facetTypesThatAreNotAvailable() throws IOException {
+		Resource resource = load("""
+				package shop
+				import "https://example.org/role" as role
+				import "https://runtime.sdk.nasdanika.org/models/occupancy" as occupancy
+				@role.Assignment { role: owner, party: "sales-team" }
+				class Order {
+				    @occupancy.Presence { jurisdiction: "CA", from: "2027-01-01" }
+				    string provinceCode
+				}
+				""");
+		assertThat(resource.getWarnings()).extracting(d -> d.getLine() + ": " + d.getMessage()).containsExactly(
+				"4: Facet type role.Assignment is not available, its properties are not checked",
+				"6: Facet type occupancy.Presence is not available, its properties are not checked");
+		Package shop = (Package) resource.getContents().getFirst();
+		Annotation assignment = shop.getClassifiers().getFirst().getAnnotations().getFirst();
+		assertThat(assignment.getSource()).isEqualTo("https://example.org/role#Assignment");
+		assertThat(assignment.getName()).isEqualTo("Assignment");
+		assertThat(assignment.getDetails().get("role")).isEqualTo("owner");
+		assertThat(assignment.getDetails().get("party")).isEqualTo("sales-team");
+
+		String written = MetaWriter.write(shop);
+		assertThat(MetaWriter.write(read(written))).isEqualTo(written);
+		assertThat(written)
+			.contains("import \"https://example.org/role\" as role")
+			.contains("@role.Assignment { role: \"owner\", party: \"sales-team\" }");
 	}
 
 	@Test
@@ -171,9 +204,9 @@ public class MetaTests {
 		String written = MetaWriter.write(read(SHOP));
 		assertThat(MetaWriter.write(read(written))).isEqualTo(written);
 		assertThat(written)
-			.contains("import \"https://example.org/role\" as role")
+			.contains("import \"https://runtime.sdk.nasdanika.org/models/core/role\" as role")
 			.contains("annotation \"urn:org.nasdanika\" as Nasdanika")
-			.contains("@role.Assignment { role: \"owner\", party: \"sales-team\" }")
+			.contains("@role.Role { name: \"Owner\", assignments: { actors: sales } }")
 			.contains("    contains OrderLine[*] lines opposite order\n")
 			.contains("    op number discount(number rate = 0.1, string... codes) throws Error\n")
 			.contains("    PLACED as \"placed\",\n");

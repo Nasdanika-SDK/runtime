@@ -21,10 +21,13 @@ import org.antlr.v4.runtime.Token;
 import org.antlr.v4.runtime.tree.ParseTree;
 import org.antlr.v4.runtime.tree.TerminalNode;
 import org.eclipse.emf.common.util.URI;
+import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EObject;
+import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.nasdanika.sdk.runtime.models.core.base.BaseFactory;
+import org.nasdanika.sdk.runtime.models.core.base.Marked;
 import org.nasdanika.sdk.runtime.models.core.base.Marker;
 import org.nasdanika.sdk.runtime.models.meta.AbstractPackage;
 import org.nasdanika.sdk.runtime.models.meta.Annotation;
@@ -77,19 +80,27 @@ import org.nasdanika.sdk.runtime.models.meta.services.MetaKeys;
  *
  * <h2>Facets</h2>
  *
- * A facet, {@code @role.Assignment { role: owner }}, is recorded as an {@link Annotation}, and not
- * yet as what the model has for it, such as a role: its source is the URI of the facet type, the
+ * A facet, {@code @role.Role { name: "Owner" }}, has a class as its type. If it is a class of an EMF
+ * model, imported by its namespace URI, and an aspect of the element takes its instances, the facet
+ * is an object there: a role of the element, an occupancy, a sojourn, or an actor or a dimension that
+ * the package keeps. The object literal has a property for a feature, and in a region also for a
+ * dimension: {@code @occupancy.Occupancy { jurisdiction: "CA-QC" }}. Names in it refer to what the
+ * package, its catalogs and the imported packages keep.
+ *
+ * <p>
+ * Any other facet is recorded as an {@link Annotation}, and so is, with a warning, one that has
+ * something in it that cannot be resolved. Its source is the URI of the facet type, the
  * package id and the class name joined with {@code #}, its name is the class name, and its
  * properties are details. An object value is a nested annotation named after its property, with the
  * URI of its type as the source when the type is known; a list is a nested annotation with the
- * source {@link #LIST} and its items keyed by position. A facet whose type is available is checked
- * against it, and one whose type is not is a warning.
+ * source {@link #LIST} and its items keyed by position. A facet whose type is a class of a Meta
+ * package that is available is checked against it, and one whose type is not available is a warning.
  *
  * <h2>Provenance</h2>
  *
  * When the reader has a location, every package, classifier, feature, operation, parameter, type
- * parameter and enum literal gets a base model {@link Marker} with the location and the
- * {@code line:column} of its first token.
+ * parameter, enum literal and object read from a facet gets a base model {@link Marker} with the
+ * location and the {@code line:column} of its first token.
  */
 public class MetaReader {
 
@@ -116,6 +127,8 @@ public class MetaReader {
 	private final Map<String, Classifier> classifiers = new LinkedHashMap<>();
 	private final Map<String, Optional<Package>> importedPackages = new HashMap<>();
 	private final List<Runnable> deferred = new ArrayList<>();
+	private final List<Runnable> deferredAnnotations = new ArrayList<>();
+	private FacetReader facets;
 
 	/**
 	 * @param resource The package is added to its contents, imports are resolved in its resource set,
@@ -196,8 +209,10 @@ public class MetaReader {
 		}
 		declared.forEach(this::define);
 
-		// Opposites, keys and facets need the features of every class
+		// Opposites and keys need the features of every class, and names in facets can refer to any element
 		deferred.forEach(Runnable::run);
+		facets.resolve();
+		deferredAnnotations.forEach(Runnable::run);
 		return pkg;
 	}
 
@@ -205,6 +220,7 @@ public class MetaReader {
 
 	private Package packageDeclaration(PackageDeclarationContext ctx) {
 		Package result = META.createPackage();
+		facets = new FacetReader(this::facetClass, new FacetNames(result, imports::get, this::available));
 		result.setName(qualifiedName(ctx.qualifiedName()));
 		for (PackageClauseContext clause: ctx.packageClause()) {
 			switch (clause) {
@@ -623,14 +639,17 @@ public class MetaReader {
 		if (packageId.equals(pkg.getId())) {
 			return classifiers.get(name);
 		}
-		return importedPackages
-			.computeIfAbsent(packageId, this::findPackage)
+		return available(packageId)
 			.flatMap(imported -> imported.getClassifiers().stream().filter(c -> name.equals(c.getName())).findFirst())
 			.orElse(null);
 	}
 
 	private boolean isAvailable(String packageId) {
-		return packageId.equals(pkg.getId()) || importedPackages.computeIfAbsent(packageId, this::findPackage).isPresent();
+		return available(packageId).isPresent();
+	}
+
+	private Optional<Package> available(String packageId) {
+		return packageId.equals(pkg.getId()) ? Optional.of(pkg) : importedPackages.computeIfAbsent(packageId, this::findPackage);
 	}
 
 	/**
@@ -743,17 +762,24 @@ public class MetaReader {
 	// --- Annotations and facets ---
 
 	/**
-	 * Deferred, because a facet is checked against the features of its type.
+	 * Facets that are about aspects are read at once, so that a package importing this one back finds
+	 * what it keeps. Annotations are deferred, because a facet that is one is checked against the
+	 * features of its type, and because a facet with an unknown name in it becomes one.
 	 */
 	private void annotations(ModelElement element, List<AnnotationContext> annotations) {
+		for (AnnotationContext annotation: annotations) {
+			if (annotation instanceof FacetContext facet && facets.read(element, facet) instanceof Marked marked) {
+				mark(marked, facet);
+			}
+		}
 		if (!annotations.isEmpty()) {
-			deferred.add(() -> {
+			deferredAnnotations.add(() -> {
 				for (AnnotationContext annotation: annotations) {
-					element.getAnnotations().add(switch (annotation) {
-						case PlainAnnotationContext plain -> plainAnnotation(plain);
-						case FacetContext facet -> facet(facet);
+					switch (annotation) {
+						case PlainAnnotationContext plain -> element.getAnnotations().add(plainAnnotation(plain));
+						case FacetContext facet -> facet(element, facet);
 						default -> throw new IllegalStateException("Unexpected annotation: " + annotation.getText());
-					});
+					}
 				}
 			});
 		}
@@ -780,11 +806,41 @@ public class MetaReader {
 
 	private record FacetType(String uri, String name, Class type) {}
 
-	private Annotation facet(FacetContext ctx) {
+	/**
+	 * Adds the facet as an annotation, unless it is in an aspect of the element.
+	 */
+	private void facet(ModelElement element, FacetContext ctx) {
+		List<FacetReader.Problem> problems = facets.problems(ctx);
+		if (problems != null && problems.isEmpty()) {
+			return;
+		}
+		String name = ctx.qualifiedTypeName().getText();
+		int reported = warnings.size();
 		FacetType facetType = facetType(ctx.qualifiedTypeName());
 		Annotation facet = object(ctx.objectLiteral(), facetType);
 		facet.setName(facetType.name());
-		return facet;
+		element.getAnnotations().add(facet);
+		if (problems != null) {
+			warnings.subList(reported, warnings.size()).clear(); // The problems say more
+			problems.forEach(problem -> warning(problem.ctx(), problem.message() + ", so @" + name + " stays an annotation"));
+		} else if (facetType.type() == null && facetClass(ctx.qualifiedTypeName()) != null) {
+			warning(ctx.qualifiedTypeName(), "There is no aspect of a " + element.eClass().getName() + " for @" + name + ", so it stays an annotation");
+		}
+	}
+
+	/**
+	 * The class of an EMF model that a facet type is, or null.
+	 */
+	private EClass facetClass(QualifiedTypeNameContext ctx) {
+		List<String> segments = ctx.typeName().stream().map(MetaReader::typeName).toList();
+		EPackage ePackage = segments.size() == 2 ? ePackage(imports.get(segments.getFirst())) : null;
+		return ePackage != null && ePackage.getEClassifier(segments.getLast()) instanceof EClass type ? type : null;
+	}
+
+	private EPackage ePackage(String packageId) {
+		ResourceSet resourceSet = resource == null ? null : resource.getResourceSet();
+		return packageId == null ? null
+				: (resourceSet == null ? EPackage.Registry.INSTANCE : resourceSet.getPackageRegistry()).getEPackage(packageId);
 	}
 
 	private FacetType facetType(QualifiedTypeNameContext ctx) {
@@ -807,7 +863,12 @@ public class MetaReader {
 			return new FacetType(null, name, null);
 		}
 		if (type == null) {
-			warning(ctx, "Facet type " + ctx.getText() + " is not available, its properties are not checked");
+			EPackage ePackage = ePackage(packageId);
+			if (ePackage == null) {
+				warning(ctx, "Facet type " + ctx.getText() + " is not available, its properties are not checked");
+			} else if (!(ePackage.getEClassifier(name) instanceof EClass)) {
+				warning(ctx, "There is no class " + name + " in " + packageId + ", the properties of the facet are not checked");
+			}
 		} else if (!(type instanceof Class)) {
 			error(ctx, "A facet type is a class: " + ctx.getText());
 		}
@@ -842,11 +903,7 @@ public class MetaReader {
 		switch (ctx) {
 			case LiteralValueContext literal -> owner.getDetails().put(key, literal(literal.literal()));
 			case NullValueContext nullValue -> owner.getDetails().put(key, null);
-			case ReferenceValueContext reference -> owner.getDetails().put(
-					key,
-					reference.reference().referenceSegment().stream()
-						.map(segment -> stripEscape(segment.getText()))
-						.collect(Collectors.joining(".")));
+			case ReferenceValueContext reference -> owner.getDetails().put(key, FacetReader.reference(reference));
 			case TypedObjectValueContext typed -> {
 				Annotation object = object(typed.objectLiteral(), facetType(typed.qualifiedTypeName()));
 				object.setName(key);
@@ -878,7 +935,7 @@ public class MetaReader {
 
 	// --- Names and literals ---
 
-	private static String name(NameContext ctx) {
+	static String name(NameContext ctx) {
 		return stripEscape(ctx.getText());
 	}
 
@@ -893,11 +950,11 @@ public class MetaReader {
 	/**
 	 * A leading ^ escapes a keyword, as in Xcore.
 	 */
-	private static String stripEscape(String identifier) {
+	static String stripEscape(String identifier) {
 		return identifier.startsWith("^") ? identifier.substring(1) : identifier;
 	}
 
-	private static String literal(LiteralContext ctx) {
+	static String literal(LiteralContext ctx) {
 		if (ctx.STRING() != null) {
 			return string(ctx.STRING());
 		}
@@ -907,7 +964,7 @@ public class MetaReader {
 		return ctx.getText(); // A number, with its sign, true or false
 	}
 
-	private static String string(TerminalNode node) {
+	static String string(TerminalNode node) {
 		String text = node.getText();
 		return unescape(text.substring(1, text.length() - 1));
 	}
@@ -1019,13 +1076,17 @@ public class MetaReader {
 	 */
 	private <T extends ModelElement> T element(T element, ParserRuleContext ctx) {
 		element.setDocumentation(documentation(ctx));
+		mark(element, ctx);
+		return element;
+	}
+
+	private void mark(Marked marked, ParserRuleContext ctx) {
 		if (location != null) {
 			Marker marker = BaseFactory.eINSTANCE.createMarker();
 			marker.setLocation(location);
 			marker.setPosition(ctx.getStart().getLine() + ":" + (ctx.getStart().getCharPositionInLine() + 1));
-			element.getMarkers().add(marker);
+			marked.getMarkers().add(marker);
 		}
-		return element;
 	}
 
 	private void error(ParserRuleContext ctx, String message) {

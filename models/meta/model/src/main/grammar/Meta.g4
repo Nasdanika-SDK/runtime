@@ -5,11 +5,14 @@
  * One file is one Meta Package:
  *
  *   /** Orders placed in the shop. Documentation is Markdown. *\/
+ *   @role.Actor { id: "sales", name: "Sales team" }
+ *   @occupancy.Dimension { id: "jurisdiction" }
+ *   @occupancy.Dimension { id: "calendar", comparator: "iso8601" }
  *   package shop id "https://example.org/shop" prefix "shop" version "1.0.0"
  *
  *   import "https://example.org/party" as party
- *   import "https://runtime.sdk.nasdanika.org/models/role" as role
- *   import "https://runtime.sdk.nasdanika.org/models/occupancy" as occupancy
+ *   import "https://runtime.sdk.nasdanika.org/models/core/role" as role
+ *   import "https://runtime.sdk.nasdanika.org/models/core/occupancy" as occupancy
  *   annotation "urn:org.nasdanika" as Nasdanika
  *
  *   type Instant as dateTime wraps java.time.Instant
@@ -19,9 +22,9 @@
  *   abstract class Entity { id string code }
  *
  *   @Nasdanika(icon = "bi-cart")
- *   @role.Assignment { role: owner, party: "sales-team" }
+ *   @role.Role { name: "Owner", assignments: { actors: sales } }
  *   class Order extends Entity {
- *       @occupancy.Presence { jurisdiction: "CA", from: "2027-01-01" }
+ *       @occupancy.Occupancy { jurisdiction: "CA", calendar: { start: "2027-01-01" } }
  *       string provinceCode
  *       Instant placedAt
  *       Status status = "DRAFT"
@@ -47,17 +50,22 @@
  *     @"<source URI>"(...): an Annotation with that source and details. Detail
  *     values are strings or text blocks.
  *   - @Type { property: value, ... }: a typed FACET. Type is a class, usually from an
- *     imported package (role.Assignment, occupancy.Presence); the builder resolves it,
- *     validates the object literal against it, and attaches the resulting object to
- *     the element as a facet (a containment relationship), so roles, occupancy and any
- *     other model's facets are data, not strings. Unknown facet types are warnings
- *     until the model that defines them is available. Values are literals, text
- *     blocks, lists in [ ], nested object literals (typed as Type { } or untyped as
- *     { }, the type then coming from the property), and references: a qualified name
- *     resolved against the property's type (an enum literal, an element in this file,
- *     an element of an imported package). Commas between properties and list items
- *     are optional. Aliases are file scoped, so a facet before the package line may
- *     use an alias imported after it.
+ *     imported package. If it is a class of an EMF model that an aspect of the element
+ *     takes (role.Role, occupancy.Occupancy), the reader makes an object of it there: a
+ *     role or an occupancy of the element, or, before the package line, an actor or a
+ *     dimension that the package keeps. Any other facet is an Annotation with the URI
+ *     of the type as its source, and a type that is not available is a warning.
+ *     Values are literals, text blocks, lists in [ ], where one value needs no list,
+ *     nested object literals (typed as Type { } or untyped as { }, the type then coming
+ *     from the property), and references: a name, or a string if it is not made of
+ *     identifiers, resolved against the property's type: an enum literal, the id of
+ *     something that this element, the package or a catalog of the package keeps,
+ *     qualified with the ids of what contains it if needed, a classifier or a feature,
+ *     or alias.name for an imported package. In a region a property is also a
+ *     dimension, and its value a point or a range. A facet with something in it that
+ *     cannot be resolved is an Annotation too, with a warning. Commas between
+ *     properties and list items are optional. Aliases are file scoped, so a facet
+ *     before the package line may use an alias imported after it.
  *   - Text blocks follow Java text block rules: three double quotes open and close
  *     them, the content starts on the line after the opening quotes, and incidental
  *     indentation is stripped. A word right after the opening quotes is a language
