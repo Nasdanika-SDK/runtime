@@ -22,6 +22,7 @@
 @GenModel(
 	modelDirectory="/flow/src-gen",
     featureDelegation="Dynamic",
+    rootExtendsClass="org.eclipse.emf.internal.cdo.CDOObjectImpl",
     complianceLevel="25",
     suppressGenModelAnnotations="false",
     copyrightFields="false",
@@ -46,82 +47,82 @@ annotation "urn:org.nasdanika:react" as React
 
 /* Position enum of @xyflow/react - literal names are member names */
 enum HandlePosition {
-	Left as "left"
-	Top as "top"
-	Right as "right"
-	Bottom as "bottom"
+	Left as "left" = 0
+	Top as "top" = 1
+	Right as "right" = 2
+	Bottom as "bottom" = 3
 }
 
 /* MarkerType enum of @xyflow/react */
 enum MarkerKind {
-	Arrow as "arrow"
-	ArrowClosed as "arrowclosed"
+	Arrow as "arrow" = 0
+	ArrowClosed as "arrowclosed" = 1
 }
 
 /* ConnectionLineType enum of @xyflow/react */
 enum ConnectionLineType {
-	Bezier as "default"
-	Straight as "straight"
-	Step as "step"
-	SmoothStep as "smoothstep"
-	SimpleBezier as "simplebezier"
+	Bezier as "default" = 0
+	Straight as "straight" = 1
+	Step as "step" = 2
+	SmoothStep as "smoothstep" = 3
+	SimpleBezier as "simplebezier" = 4
 }
 
 /* BackgroundVariant enum of @xyflow/react */
 enum BackgroundVariant {
-	Lines as "lines"
-	Dots as "dots"
-	Cross as "cross"
+	Lines as "lines" = 0
+	Dots as "dots" = 1
+	Cross as "cross" = 2
 }
 
 /* Built in edge types */
 enum EdgeType {
-	bezier as "default"
-	straight
-	step
-	smoothStep as "smoothstep"
-	simpleBezier as "simplebezier"
+	bezier as "default" = 0
+	straight = 1
+	step = 2
+	smoothStep as "smoothstep" = 3
+	simpleBezier as "simplebezier" = 4
 }
 
 /* Built in node types */
 enum NodeType {
-	^default
-	input
-	output
-	group
+	^default = 0
+	input = 1
+	output = 2
+	group = 3
 }
 
 enum ColorMode {
-	light
-	dark
-	system
+	light = 0
+	dark = 1
+	system = 2
 }
 
 enum PanelPosition {
-	topLeft as "top-left"
-	topCenter as "top-center"
-	topRight as "top-right"
-	bottomLeft as "bottom-left"
-	bottomCenter as "bottom-center"
-	bottomRight as "bottom-right"
-	centerLeft as "center-left"
-	centerRight as "center-right"
+	topLeft as "top-left" = 0
+	topCenter as "top-center" = 1
+	topRight as "top-right" = 2
+	bottomLeft as "bottom-left" = 3
+	bottomCenter as "bottom-center" = 4
+	bottomRight as "bottom-right" = 5
+	centerLeft as "center-left" = 6
+	centerRight as "center-right" = 7
 }
 
 enum Orientation {
-	horizontal
-	vertical
+	horizontal = 0
+	vertical = 1
 }
 
 enum HandleType {
-	source
-	target
+	source = 0
+	target = 1
 }
 
 enum Align {
-	start
-	center
-	end
+	start = 0
+	center = 1
+	end = 2
 }
 
 // --- Nodes and edges -----------------------------------------------------

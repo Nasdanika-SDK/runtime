@@ -2051,6 +2051,7 @@ public class ContentPackageImpl extends EPackageImpl implements ContentPackage {
 			   "documentation", "Bootstrap content components: alerts, badges, buttons, cards, list groups, tables,\nprogress bars, spinners, placeholders, accordions and carousels.\nhttps://getbootstrap.com/docs/5.3/components/accordion/",
 			   "modelDirectory", "/bootstrap/src-gen",
 			   "featureDelegation", "Dynamic",
+			   "rootExtendsClass", "org.eclipse.emf.internal.cdo.CDOObjectImpl",
 			   "complianceLevel", "25",
 			   "suppressGenModelAnnotations", "false",
 			   "copyrightFields", "false",

@@ -36,7 +36,7 @@ public enum Drop implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	UP_CENTERED(0, "upCentered", "up-centered"),
+	UP_CENTERED(1, "upCentered", "up-centered"),
 
 	/**
 	 * The '<em><b>Down</b></em>' literal object.
@@ -46,7 +46,7 @@ public enum Drop implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	DOWN(0, "down", "down"),
+	DOWN(2, "down", "down"),
 
 	/**
 	 * The '<em><b>Down Centered</b></em>' literal object.
@@ -56,7 +56,7 @@ public enum Drop implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	DOWN_CENTERED(0, "downCentered", "down-centered"),
+	DOWN_CENTERED(3, "downCentered", "down-centered"),
 
 	/**
 	 * The '<em><b>Start</b></em>' literal object.
@@ -66,7 +66,7 @@ public enum Drop implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	START(0, "start", "start"),
+	START(4, "start", "start"),
 
 	/**
 	 * The '<em><b>End</b></em>' literal object.
@@ -76,7 +76,7 @@ public enum Drop implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	END(0, "end", "end");
+	END(5, "end", "end");
 
 	/**
 	 * The '<em><b>Up</b></em>' literal value.
@@ -98,7 +98,7 @@ public enum Drop implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int UP_CENTERED_VALUE = 0;
+	public static final int UP_CENTERED_VALUE = 1;
 
 	/**
 	 * The '<em><b>Down</b></em>' literal value.
@@ -109,7 +109,7 @@ public enum Drop implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int DOWN_VALUE = 0;
+	public static final int DOWN_VALUE = 2;
 
 	/**
 	 * The '<em><b>Down Centered</b></em>' literal value.
@@ -120,7 +120,7 @@ public enum Drop implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int DOWN_CENTERED_VALUE = 0;
+	public static final int DOWN_CENTERED_VALUE = 3;
 
 	/**
 	 * The '<em><b>Start</b></em>' literal value.
@@ -131,7 +131,7 @@ public enum Drop implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int START_VALUE = 0;
+	public static final int START_VALUE = 4;
 
 	/**
 	 * The '<em><b>End</b></em>' literal value.
@@ -142,7 +142,7 @@ public enum Drop implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int END_VALUE = 0;
+	public static final int END_VALUE = 5;
 
 	/**
 	 * An array of all the '<em><b>Drop</b></em>' enumerators.
@@ -215,6 +215,11 @@ public enum Drop implements Enumerator {
 	public static Drop get(int value) {
 		switch (value) {
 			case UP_VALUE: return UP;
+			case UP_CENTERED_VALUE: return UP_CENTERED;
+			case DOWN_VALUE: return DOWN;
+			case DOWN_CENTERED_VALUE: return DOWN_CENTERED;
+			case START_VALUE: return START;
+			case END_VALUE: return END;
 		}
 		return null;
 	}

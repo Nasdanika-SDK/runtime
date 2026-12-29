@@ -11,9 +11,9 @@ import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.InternalEObject;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
-
 import org.eclipse.emf.ecore.util.InternalEList;
+
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.telemetry.metrics.MetricsData;
 import org.nasdanika.sdk.runtime.models.telemetry.metrics.MetricsPackage;
@@ -32,7 +32,7 @@ import org.nasdanika.sdk.runtime.models.telemetry.metrics.ResourceMetrics;
  *
  * @generated
  */
-public class MetricsDataImpl extends MinimalEObjectImpl.Container implements MetricsData {
+public class MetricsDataImpl extends CDOObjectImpl implements MetricsData {
 	/**
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->

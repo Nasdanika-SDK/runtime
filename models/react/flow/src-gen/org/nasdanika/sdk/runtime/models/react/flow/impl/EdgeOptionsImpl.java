@@ -10,9 +10,9 @@ import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EStructuralFeature;
 import org.eclipse.emf.ecore.InternalEObject;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
-
 import org.eclipse.emf.ecore.util.InternalEList;
+
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.react.flow.EdgeMarker;
 import org.nasdanika.sdk.runtime.models.react.flow.EdgeOptions;
@@ -36,7 +36,7 @@ import org.nasdanika.sdk.runtime.models.react.flow.FlowPackage;
  *
  * @generated
  */
-public class EdgeOptionsImpl extends MinimalEObjectImpl.Container implements EdgeOptions {
+public class EdgeOptionsImpl extends CDOObjectImpl implements EdgeOptions {
 	/**
 	 * The default value of the '{@link #getEdgeType() <em>Edge Type</em>}' attribute.
 	 * <!-- begin-user-doc -->

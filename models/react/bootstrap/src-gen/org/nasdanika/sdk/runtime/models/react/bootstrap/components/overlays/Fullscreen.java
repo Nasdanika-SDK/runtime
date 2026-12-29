@@ -36,7 +36,7 @@ public enum Fullscreen implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	MD_DOWN(0, "mdDown", "md-down"),
+	MD_DOWN(1, "mdDown", "md-down"),
 
 	/**
 	 * The '<em><b>Lg Down</b></em>' literal object.
@@ -46,7 +46,7 @@ public enum Fullscreen implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	LG_DOWN(0, "lgDown", "lg-down"),
+	LG_DOWN(2, "lgDown", "lg-down"),
 
 	/**
 	 * The '<em><b>Xl Down</b></em>' literal object.
@@ -56,7 +56,7 @@ public enum Fullscreen implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	XL_DOWN(0, "xlDown", "xl-down"),
+	XL_DOWN(3, "xlDown", "xl-down"),
 
 	/**
 	 * The '<em><b>Xxl Down</b></em>' literal object.
@@ -66,7 +66,7 @@ public enum Fullscreen implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	XXL_DOWN(0, "xxlDown", "xxl-down");
+	XXL_DOWN(4, "xxlDown", "xxl-down");
 
 	/**
 	 * The '<em><b>Sm Down</b></em>' literal value.
@@ -88,7 +88,7 @@ public enum Fullscreen implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int MD_DOWN_VALUE = 0;
+	public static final int MD_DOWN_VALUE = 1;
 
 	/**
 	 * The '<em><b>Lg Down</b></em>' literal value.
@@ -99,7 +99,7 @@ public enum Fullscreen implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int LG_DOWN_VALUE = 0;
+	public static final int LG_DOWN_VALUE = 2;
 
 	/**
 	 * The '<em><b>Xl Down</b></em>' literal value.
@@ -110,7 +110,7 @@ public enum Fullscreen implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int XL_DOWN_VALUE = 0;
+	public static final int XL_DOWN_VALUE = 3;
 
 	/**
 	 * The '<em><b>Xxl Down</b></em>' literal value.
@@ -121,7 +121,7 @@ public enum Fullscreen implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int XXL_DOWN_VALUE = 0;
+	public static final int XXL_DOWN_VALUE = 4;
 
 	/**
 	 * An array of all the '<em><b>Fullscreen</b></em>' enumerators.
@@ -193,6 +193,10 @@ public enum Fullscreen implements Enumerator {
 	public static Fullscreen get(int value) {
 		switch (value) {
 			case SM_DOWN_VALUE: return SM_DOWN;
+			case MD_DOWN_VALUE: return MD_DOWN;
+			case LG_DOWN_VALUE: return LG_DOWN;
+			case XL_DOWN_VALUE: return XL_DOWN;
+			case XXL_DOWN_VALUE: return XXL_DOWN;
 		}
 		return null;
 	}

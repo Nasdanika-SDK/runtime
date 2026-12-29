@@ -11,9 +11,9 @@ import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.InternalEObject;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
-
 import org.eclipse.emf.ecore.util.InternalEList;
+
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.telemetry.KeyValue;
 
@@ -36,7 +36,7 @@ import org.nasdanika.sdk.runtime.models.telemetry.metrics.MetricsPackage;
  *
  * @generated
  */
-public abstract class MetricImpl extends MinimalEObjectImpl.Container implements Metric {
+public abstract class MetricImpl extends CDOObjectImpl implements Metric {
 	/**
 	 * The default value of the '{@link #getName() <em>Name</em>}' attribute.
 	 * <!-- begin-user-doc -->

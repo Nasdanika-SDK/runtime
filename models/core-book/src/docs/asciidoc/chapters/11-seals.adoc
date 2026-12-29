@@ -44,6 +44,7 @@ Here it is a simple scheme for features that are text or numbers:
 ----
 include::{booktests}/SealTests.java[tag=canonical,indent=0]
 ----
+<1> The documentation of an element is an object. What is signed is its text.
 
 .Checking a signature (`SealTests.java`)
 [source,java]
@@ -51,9 +52,9 @@ include::{booktests}/SealTests.java[tag=canonical,indent=0]
 include::{booktests}/SealTests.java[tag=verify,indent=0]
 ----
 
-The test changes the review period, and the approval holds.
+The approval holds for a copy of the policy too. The test changes the review period, and it still holds.
 It changes one word of the documentation, and the approval does not hold any more.
-So an approval can be checked years later, on a copy, without asking the system in which somebody once clicked a button.
+So an approval can be checked years later, without asking the system in which somebody once clicked a button.
 
 === Encryption
 

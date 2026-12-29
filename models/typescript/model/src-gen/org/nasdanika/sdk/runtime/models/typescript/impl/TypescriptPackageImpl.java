@@ -1921,6 +1921,7 @@ public class TypescriptPackageImpl extends EPackageImpl implements TypescriptPac
 		   new String[] {
 			   "modelDirectory", "/model/src-gen",
 			   "featureDelegation", "Dynamic",
+			   "rootExtendsClass", "org.eclipse.emf.internal.cdo.CDOObjectImpl",
 			   "complianceLevel", "25",
 			   "suppressGenModelAnnotations", "false",
 			   "copyrightFields", "false",

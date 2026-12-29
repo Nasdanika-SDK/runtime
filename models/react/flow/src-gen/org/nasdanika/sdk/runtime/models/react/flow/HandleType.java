@@ -36,7 +36,7 @@ public enum HandleType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	TARGET(0, "target", "target");
+	TARGET(1, "target", "target");
 
 	/**
 	 * The '<em><b>Source</b></em>' literal value.
@@ -58,7 +58,7 @@ public enum HandleType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int TARGET_VALUE = 0;
+	public static final int TARGET_VALUE = 1;
 
 	/**
 	 * An array of all the '<em><b>Handle Type</b></em>' enumerators.
@@ -127,6 +127,7 @@ public enum HandleType implements Enumerator {
 	public static HandleType get(int value) {
 		switch (value) {
 			case SOURCE_VALUE: return SOURCE;
+			case TARGET_VALUE: return TARGET;
 		}
 		return null;
 	}

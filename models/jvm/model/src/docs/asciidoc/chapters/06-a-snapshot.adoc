@@ -61,13 +61,13 @@ For the boot layer of this module's own tests, the answer for the model is:
 [cols="2,3",options="header"]
 |===
 | Module | Reads without requiring
-| `org.nasdanika.sdk.runtime.models.jvm` | `org.eclipse.emf.common`, `org.eclipse.emf.ecore`
+| `org.nasdanika.sdk.runtime.models.jvm` | `org.eclipse.emf.cdo`, `org.eclipse.emf.cdo.common`, `org.eclipse.emf.common`, `org.eclipse.emf.ecore`, `org.eclipse.net4j.util`
 |===
 
-That is `requires transitive` at work: the JVM model requires the core model, and the core model requires EMF transitively.
+That is `requires transitive` at work: the JVM model requires the core model, and the core model requires EMF and the client of CDO transitively.
 In a larger assembly the answer gets more interesting.
 EMF and many other libraries are automatic modules, jars without a module descriptor, and the module system gives a module that reads one automatic module readability of all of them.
-In the assembly of an example in the Nasdanika SDK Runtime book, the core model, which requires only EMF and `java.scripting`, reads OpenTelemetry and a JSON library for exactly that reason.
+In the assembly of an example in the Nasdanika SDK Runtime book, the core model, which requires only EMF, the client of CDO and `java.scripting`, reads OpenTelemetry and a JSON library for exactly that reason.
 No build file says so, and a snapshot shows it in the first query anyone runs.
 
 === Types and methods, named the JVM's way

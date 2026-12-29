@@ -36,7 +36,7 @@ public enum PanelPosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	TOP_CENTER(0, "topCenter", "top-center"),
+	TOP_CENTER(1, "topCenter", "top-center"),
 
 	/**
 	 * The '<em><b>Top Right</b></em>' literal object.
@@ -46,7 +46,7 @@ public enum PanelPosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	TOP_RIGHT(0, "topRight", "top-right"),
+	TOP_RIGHT(2, "topRight", "top-right"),
 
 	/**
 	 * The '<em><b>Bottom Left</b></em>' literal object.
@@ -56,7 +56,7 @@ public enum PanelPosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	BOTTOM_LEFT(0, "bottomLeft", "bottom-left"),
+	BOTTOM_LEFT(3, "bottomLeft", "bottom-left"),
 
 	/**
 	 * The '<em><b>Bottom Center</b></em>' literal object.
@@ -66,7 +66,7 @@ public enum PanelPosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	BOTTOM_CENTER(0, "bottomCenter", "bottom-center"),
+	BOTTOM_CENTER(4, "bottomCenter", "bottom-center"),
 
 	/**
 	 * The '<em><b>Bottom Right</b></em>' literal object.
@@ -76,7 +76,7 @@ public enum PanelPosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	BOTTOM_RIGHT(0, "bottomRight", "bottom-right"),
+	BOTTOM_RIGHT(5, "bottomRight", "bottom-right"),
 
 	/**
 	 * The '<em><b>Center Left</b></em>' literal object.
@@ -86,7 +86,7 @@ public enum PanelPosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	CENTER_LEFT(0, "centerLeft", "center-left"),
+	CENTER_LEFT(6, "centerLeft", "center-left"),
 
 	/**
 	 * The '<em><b>Center Right</b></em>' literal object.
@@ -96,7 +96,7 @@ public enum PanelPosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	CENTER_RIGHT(0, "centerRight", "center-right");
+	CENTER_RIGHT(7, "centerRight", "center-right");
 
 	/**
 	 * The '<em><b>Top Left</b></em>' literal value.
@@ -118,7 +118,7 @@ public enum PanelPosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int TOP_CENTER_VALUE = 0;
+	public static final int TOP_CENTER_VALUE = 1;
 
 	/**
 	 * The '<em><b>Top Right</b></em>' literal value.
@@ -129,7 +129,7 @@ public enum PanelPosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int TOP_RIGHT_VALUE = 0;
+	public static final int TOP_RIGHT_VALUE = 2;
 
 	/**
 	 * The '<em><b>Bottom Left</b></em>' literal value.
@@ -140,7 +140,7 @@ public enum PanelPosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int BOTTOM_LEFT_VALUE = 0;
+	public static final int BOTTOM_LEFT_VALUE = 3;
 
 	/**
 	 * The '<em><b>Bottom Center</b></em>' literal value.
@@ -151,7 +151,7 @@ public enum PanelPosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int BOTTOM_CENTER_VALUE = 0;
+	public static final int BOTTOM_CENTER_VALUE = 4;
 
 	/**
 	 * The '<em><b>Bottom Right</b></em>' literal value.
@@ -162,7 +162,7 @@ public enum PanelPosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int BOTTOM_RIGHT_VALUE = 0;
+	public static final int BOTTOM_RIGHT_VALUE = 5;
 
 	/**
 	 * The '<em><b>Center Left</b></em>' literal value.
@@ -173,7 +173,7 @@ public enum PanelPosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int CENTER_LEFT_VALUE = 0;
+	public static final int CENTER_LEFT_VALUE = 6;
 
 	/**
 	 * The '<em><b>Center Right</b></em>' literal value.
@@ -184,7 +184,7 @@ public enum PanelPosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int CENTER_RIGHT_VALUE = 0;
+	public static final int CENTER_RIGHT_VALUE = 7;
 
 	/**
 	 * An array of all the '<em><b>Panel Position</b></em>' enumerators.
@@ -259,6 +259,13 @@ public enum PanelPosition implements Enumerator {
 	public static PanelPosition get(int value) {
 		switch (value) {
 			case TOP_LEFT_VALUE: return TOP_LEFT;
+			case TOP_CENTER_VALUE: return TOP_CENTER;
+			case TOP_RIGHT_VALUE: return TOP_RIGHT;
+			case BOTTOM_LEFT_VALUE: return BOTTOM_LEFT;
+			case BOTTOM_CENTER_VALUE: return BOTTOM_CENTER;
+			case BOTTOM_RIGHT_VALUE: return BOTTOM_RIGHT;
+			case CENTER_LEFT_VALUE: return CENTER_LEFT;
+			case CENTER_RIGHT_VALUE: return CENTER_RIGHT;
 		}
 		return null;
 	}

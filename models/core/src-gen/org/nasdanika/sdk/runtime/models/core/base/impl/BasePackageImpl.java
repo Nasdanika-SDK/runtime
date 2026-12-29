@@ -1312,6 +1312,7 @@ public class BasePackageImpl extends EPackageImpl implements BasePackage {
 			   "documentation", "What every other model is built on: elements that are identified, named and documented, that can\nbe found by what refers to them, and that know where they came from.\n\nA class of a model extends NamedElement, or ModelElement if it has no name. The pieces they are\nmade of, such as Marked and Attributed, can be taken separately.\n\nTextDocument and DocumentCatalog are abstract here. The ones to create are in the core model,\nwhich is built on all the others and knows about owners, time and access. So there is one text\nand one catalog, and not one in each model that adds something to them.",
 			   "modelDirectory", "/org.nasdanika.sdk.runtime.models.core/src-gen",
 			   "featureDelegation", "Dynamic",
+			   "rootExtendsClass", "org.eclipse.emf.internal.cdo.CDOObjectImpl",
 			   "complianceLevel", "25",
 			   "suppressGenModelAnnotations", "false",
 			   "copyrightFields", "false",

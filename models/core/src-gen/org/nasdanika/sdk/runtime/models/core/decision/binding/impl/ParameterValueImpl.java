@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.core.decision.binding.impl;
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.core.decision.analysis.Parameter;
 
@@ -25,7 +25,7 @@ import org.nasdanika.sdk.runtime.models.core.decision.binding.ParameterValue;
  *
  * @generated
  */
-public class ParameterValueImpl extends MinimalEObjectImpl.Container implements ParameterValue {
+public class ParameterValueImpl extends CDOObjectImpl implements ParameterValue {
 	/**
 	 * The default value of the '{@link #getValue() <em>Value</em>}' attribute.
 	 * <!-- begin-user-doc -->

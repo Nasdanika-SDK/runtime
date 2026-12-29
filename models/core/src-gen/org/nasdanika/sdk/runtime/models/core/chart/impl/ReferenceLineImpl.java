@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.core.chart.impl;
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.core.chart.ChartPackage;
 import org.nasdanika.sdk.runtime.models.core.chart.ReferenceLine;
@@ -28,7 +28,7 @@ import org.nasdanika.sdk.runtime.models.core.chart.YAxis;
  *
  * @generated
  */
-public class ReferenceLineImpl extends MinimalEObjectImpl.Container implements ReferenceLine {
+public class ReferenceLineImpl extends CDOObjectImpl implements ReferenceLine {
 	/**
 	 * The default value of the '{@link #getX() <em>X</em>}' attribute.
 	 * <!-- begin-user-doc -->

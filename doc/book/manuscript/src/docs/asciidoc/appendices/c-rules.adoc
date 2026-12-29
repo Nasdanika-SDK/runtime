@@ -8,7 +8,7 @@ Each rule names the chapter that explains it.
 
 === Foundations
 
-. Depend on the JDK, EMF core and the OpenTelemetry API, and nothing else, in code meant to be reused. Anything that needs more goes into its own module (<<principles>>).
+. Depend on the JDK, EMF core and the OpenTelemetry API, and nothing else, in code meant to be reused. Anything that needs more goes into its own module. Models also depend on CDO's client (<<principles>>).
 . Use the JDK where it can do the job: `java.util.concurrent.Flow`, not Reactor; the JDK HTTP client and server; virtual threads; the service loader (<<principles>>).
 . Derive identities from the module's path: the Java module `org.nasdanika.sdk.runtime.<path>`, dropping a trailing `model`, and the nsURI `+https://runtime.sdk.nasdanika.org/<path>+` (<<principles>>).
 . Register by declaring: `provides` in `module-info.java`, never registration code (<<principles>>).
@@ -18,6 +18,8 @@ Each rule names the chapter that explains it.
 === Models
 
 . Write metamodels in Xcore. Give the GenModel's `modelDirectory` the Maven module's directory as its first segment (<<models>>).
+. Set `+featureDelegation="Dynamic"+` and `+rootExtendsClass="org.eclipse.emf.internal.cdo.CDOObjectImpl"+` in every GenModel, so that objects can be kept in files and in a repository. A model that extends the runtime's and keeps its data in Java fields is refused (<<models>>).
+. Number the literals of an enumeration from 0, and never change a number (<<models>>).
 . Contribute each package through an EPackage provider in the module's `services` package, declared in `module-info.java` (<<models>>).
 . Create resource sets with `NasdanikaResourceSet.createAndConfigure()`, so that every contributed package, factory and handler is there and every load and save is traced (<<models>>).
 . Choose the format with the extension: `xmi` to interchange, `yml` and `json` to read and review, `ebin` and `egz` for size (<<models>>).

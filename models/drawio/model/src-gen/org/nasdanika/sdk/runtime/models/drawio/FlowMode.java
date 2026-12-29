@@ -39,7 +39,7 @@ public enum FlowMode implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	START(0, "START", "START"),
+	START(1, "START", "START"),
 
 	/**
 	 * The '<em><b>STOP</b></em>' literal object.
@@ -49,7 +49,7 @@ public enum FlowMode implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	STOP(0, "STOP", "STOP");
+	STOP(2, "STOP", "STOP");
 
 	/**
 	 * The '<em><b>TOGGLE</b></em>' literal value.
@@ -71,7 +71,7 @@ public enum FlowMode implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int START_VALUE = 0;
+	public static final int START_VALUE = 1;
 
 	/**
 	 * The '<em><b>STOP</b></em>' literal value.
@@ -82,7 +82,7 @@ public enum FlowMode implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int STOP_VALUE = 0;
+	public static final int STOP_VALUE = 2;
 
 	/**
 	 * An array of all the '<em><b>Flow Mode</b></em>' enumerators.
@@ -152,6 +152,8 @@ public enum FlowMode implements Enumerator {
 	public static FlowMode get(int value) {
 		switch (value) {
 			case TOGGLE_VALUE: return TOGGLE;
+			case START_VALUE: return START;
+			case STOP_VALUE: return STOP;
 		}
 		return null;
 	}

@@ -36,7 +36,7 @@ public enum OffcanvasPlacement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	END(0, "end", "end"),
+	END(1, "end", "end"),
 
 	/**
 	 * The '<em><b>Top</b></em>' literal object.
@@ -46,7 +46,7 @@ public enum OffcanvasPlacement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	TOP(0, "top", "top"),
+	TOP(2, "top", "top"),
 
 	/**
 	 * The '<em><b>Bottom</b></em>' literal object.
@@ -56,7 +56,7 @@ public enum OffcanvasPlacement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	BOTTOM(0, "bottom", "bottom");
+	BOTTOM(3, "bottom", "bottom");
 
 	/**
 	 * The '<em><b>Start</b></em>' literal value.
@@ -78,7 +78,7 @@ public enum OffcanvasPlacement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int END_VALUE = 0;
+	public static final int END_VALUE = 1;
 
 	/**
 	 * The '<em><b>Top</b></em>' literal value.
@@ -89,7 +89,7 @@ public enum OffcanvasPlacement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int TOP_VALUE = 0;
+	public static final int TOP_VALUE = 2;
 
 	/**
 	 * The '<em><b>Bottom</b></em>' literal value.
@@ -100,7 +100,7 @@ public enum OffcanvasPlacement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int BOTTOM_VALUE = 0;
+	public static final int BOTTOM_VALUE = 3;
 
 	/**
 	 * An array of all the '<em><b>Offcanvas Placement</b></em>' enumerators.
@@ -171,6 +171,9 @@ public enum OffcanvasPlacement implements Enumerator {
 	public static OffcanvasPlacement get(int value) {
 		switch (value) {
 			case START_VALUE: return START;
+			case END_VALUE: return END;
+			case TOP_VALUE: return TOP;
+			case BOTTOM_VALUE: return BOTTOM;
 		}
 		return null;
 	}

@@ -18,12 +18,12 @@ import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.EReference;
 import org.eclipse.emf.ecore.InternalEObject;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
-
 import org.eclipse.emf.ecore.resource.Resource;
 import org.eclipse.emf.ecore.resource.ResourceSet;
 
 import org.eclipse.emf.ecore.util.InternalEList;
+
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.core.base.AbstractDocument;
 import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
@@ -51,7 +51,7 @@ import org.nasdanika.sdk.runtime.models.core.base.Named;
  *
  * @generated
  */
-public abstract class DocumentCatalogImpl extends MinimalEObjectImpl.Container implements DocumentCatalog {
+public abstract class DocumentCatalogImpl extends CDOObjectImpl implements DocumentCatalog {
 	/**
 	 * The default value of the '{@link #getId() <em>Id</em>}' attribute.
 	 * <!-- begin-user-doc -->

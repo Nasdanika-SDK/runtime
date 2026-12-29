@@ -36,7 +36,7 @@ public enum Size implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	LG(0, "lg", "lg");
+	LG(1, "lg", "lg");
 
 	/**
 	 * The '<em><b>Sm</b></em>' literal value.
@@ -58,7 +58,7 @@ public enum Size implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int LG_VALUE = 0;
+	public static final int LG_VALUE = 1;
 
 	/**
 	 * An array of all the '<em><b>Size</b></em>' enumerators.
@@ -127,6 +127,7 @@ public enum Size implements Enumerator {
 	public static Size get(int value) {
 		switch (value) {
 			case SM_VALUE: return SM;
+			case LG_VALUE: return LG;
 		}
 		return null;
 	}

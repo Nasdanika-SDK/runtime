@@ -11,9 +11,9 @@ import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.InternalEObject;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
-
 import org.eclipse.emf.ecore.util.InternalEList;
+
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.core.occupancy.Occupancy;
 import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyPackage;
@@ -37,7 +37,7 @@ import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
  *
  * @generated
  */
-public class RoleAssignmentImpl extends MinimalEObjectImpl.Container implements RoleAssignment {
+public class RoleAssignmentImpl extends CDOObjectImpl implements RoleAssignment {
 	/**
 	 * The default value of the '{@link #getComment() <em>Comment</em>}' attribute.
 	 * <!-- begin-user-doc -->

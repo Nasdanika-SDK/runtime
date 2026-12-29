@@ -15,6 +15,7 @@
 @GenModel(
 	modelDirectory="/bootstrap/src-gen",
     featureDelegation="Dynamic",
+    rootExtendsClass="org.eclipse.emf.internal.cdo.CDOObjectImpl",
     complianceLevel="25",
     suppressGenModelAnnotations="false",
     copyrightFields="false",
@@ -72,53 +73,53 @@ interface TextContent {
 
 /* Theme colors - variant, bg, text and border props */
 enum Variant {
-	primary
-	secondary
-	success
-	danger
-	warning
-	info
-	light
-	dark
+	primary = 0
+	secondary = 1
+	success = 2
+	danger = 3
+	warning = 4
+	info = 5
+	light = 6
+	dark = 7
 }
 
 enum ButtonVariant {
-	primary
-	secondary
-	success
-	danger
-	warning
-	info
-	light
-	dark
-	link
-	outlinePrimary as "outline-primary"
-	outlineSecondary as "outline-secondary"
-	outlineSuccess as "outline-success"
-	outlineDanger as "outline-danger"
-	outlineWarning as "outline-warning"
-	outlineInfo as "outline-info"
-	outlineLight as "outline-light"
-	outlineDark as "outline-dark"
+	primary = 0
+	secondary = 1
+	success = 2
+	danger = 3
+	warning = 4
+	info = 5
+	light = 6
+	dark = 7
+	link = 8
+	outlinePrimary as "outline-primary" = 9
+	outlineSecondary as "outline-secondary" = 10
+	outlineSuccess as "outline-success" = 11
+	outlineDanger as "outline-danger" = 12
+	outlineWarning as "outline-warning" = 13
+	outlineInfo as "outline-info" = 14
+	outlineLight as "outline-light" = 15
+	outlineDark as "outline-dark" = 16
 }
 
 enum Size {
-	sm
-	lg
+	sm = 0
+	lg = 1
 }
 
 enum Breakpoint {
-	xs
-	sm
-	md
-	lg
-	xl
-	xxl
+	xs = 0
+	sm = 1
+	md = 2
+	lg = 3
+	xl = 4
+	xxl = 5
 }
 
 enum Direction {
-	horizontal
-	vertical
+	horizontal = 0
+	vertical = 1
 }
 
 /*
@@ -203,10 +204,10 @@ class Stack extends BootstrapComponent {
 }
 
 enum AspectRatio {
-	r1x1 as "1x1"
-	r4x3 as "4x3"
-	r16x9 as "16x9"
-	r21x9 as "21x9"
+	r1x1 as "1x1" = 0
+	r4x3 as "4x3" = 1
+	r16x9 as "16x9" = 2
+	r21x9 as "21x9" = 3
 }
 
 @React(component="Ratio")

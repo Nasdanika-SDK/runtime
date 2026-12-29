@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.core.chart.impl;
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.core.chart.CartesianGrid;
 import org.nasdanika.sdk.runtime.models.core.chart.ChartPackage;
@@ -24,7 +24,7 @@ import org.nasdanika.sdk.runtime.models.core.chart.ChartPackage;
  *
  * @generated
  */
-public class CartesianGridImpl extends MinimalEObjectImpl.Container implements CartesianGrid {
+public class CartesianGridImpl extends CDOObjectImpl implements CartesianGrid {
 	/**
 	 * The default value of the '{@link #isHorizontal() <em>Horizontal</em>}' attribute.
 	 * <!-- begin-user-doc -->

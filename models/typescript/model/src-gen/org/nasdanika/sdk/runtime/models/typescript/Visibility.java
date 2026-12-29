@@ -36,7 +36,7 @@ public enum Visibility implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	PROTECTED(0, "PROTECTED", "PROTECTED"),
+	PROTECTED(1, "PROTECTED", "PROTECTED"),
 
 	/**
 	 * The '<em><b>PRIVATE</b></em>' literal object.
@@ -46,7 +46,7 @@ public enum Visibility implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	PRIVATE(0, "PRIVATE", "PRIVATE");
+	PRIVATE(2, "PRIVATE", "PRIVATE");
 
 	/**
 	 * The '<em><b>PUBLIC</b></em>' literal value.
@@ -68,7 +68,7 @@ public enum Visibility implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int PROTECTED_VALUE = 0;
+	public static final int PROTECTED_VALUE = 1;
 
 	/**
 	 * The '<em><b>PRIVATE</b></em>' literal value.
@@ -79,7 +79,7 @@ public enum Visibility implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int PRIVATE_VALUE = 0;
+	public static final int PRIVATE_VALUE = 2;
 
 	/**
 	 * An array of all the '<em><b>Visibility</b></em>' enumerators.
@@ -149,6 +149,8 @@ public enum Visibility implements Enumerator {
 	public static Visibility get(int value) {
 		switch (value) {
 			case PUBLIC_VALUE: return PUBLIC;
+			case PROTECTED_VALUE: return PROTECTED;
+			case PRIVATE_VALUE: return PRIVATE;
 		}
 		return null;
 	}

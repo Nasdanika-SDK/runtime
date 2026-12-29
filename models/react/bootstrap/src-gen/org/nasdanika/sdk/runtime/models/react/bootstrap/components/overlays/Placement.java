@@ -36,7 +36,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	AUTO_START(0, "autoStart", "auto-start"),
+	AUTO_START(1, "autoStart", "auto-start"),
 
 	/**
 	 * The '<em><b>Auto End</b></em>' literal object.
@@ -46,7 +46,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	AUTO_END(0, "autoEnd", "auto-end"),
+	AUTO_END(2, "autoEnd", "auto-end"),
 
 	/**
 	 * The '<em><b>Top</b></em>' literal object.
@@ -56,7 +56,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	TOP(0, "top", "top"),
+	TOP(3, "top", "top"),
 
 	/**
 	 * The '<em><b>Top Start</b></em>' literal object.
@@ -66,7 +66,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	TOP_START(0, "topStart", "top-start"),
+	TOP_START(4, "topStart", "top-start"),
 
 	/**
 	 * The '<em><b>Top End</b></em>' literal object.
@@ -76,7 +76,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	TOP_END(0, "topEnd", "top-end"),
+	TOP_END(5, "topEnd", "top-end"),
 
 	/**
 	 * The '<em><b>Bottom</b></em>' literal object.
@@ -86,7 +86,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	BOTTOM(0, "bottom", "bottom"),
+	BOTTOM(6, "bottom", "bottom"),
 
 	/**
 	 * The '<em><b>Bottom Start</b></em>' literal object.
@@ -96,7 +96,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	BOTTOM_START(0, "bottomStart", "bottom-start"),
+	BOTTOM_START(7, "bottomStart", "bottom-start"),
 
 	/**
 	 * The '<em><b>Bottom End</b></em>' literal object.
@@ -106,7 +106,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	BOTTOM_END(0, "bottomEnd", "bottom-end"),
+	BOTTOM_END(8, "bottomEnd", "bottom-end"),
 
 	/**
 	 * The '<em><b>Right</b></em>' literal object.
@@ -116,7 +116,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	RIGHT(0, "right", "right"),
+	RIGHT(9, "right", "right"),
 
 	/**
 	 * The '<em><b>Right Start</b></em>' literal object.
@@ -126,7 +126,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	RIGHT_START(0, "rightStart", "right-start"),
+	RIGHT_START(10, "rightStart", "right-start"),
 
 	/**
 	 * The '<em><b>Right End</b></em>' literal object.
@@ -136,7 +136,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	RIGHT_END(0, "rightEnd", "right-end"),
+	RIGHT_END(11, "rightEnd", "right-end"),
 
 	/**
 	 * The '<em><b>Left</b></em>' literal object.
@@ -146,7 +146,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	LEFT(0, "left", "left"),
+	LEFT(12, "left", "left"),
 
 	/**
 	 * The '<em><b>Left Start</b></em>' literal object.
@@ -156,7 +156,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	LEFT_START(0, "leftStart", "left-start"),
+	LEFT_START(13, "leftStart", "left-start"),
 
 	/**
 	 * The '<em><b>Left End</b></em>' literal object.
@@ -166,7 +166,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	LEFT_END(0, "leftEnd", "left-end");
+	LEFT_END(14, "leftEnd", "left-end");
 
 	/**
 	 * The '<em><b>Auto</b></em>' literal value.
@@ -188,7 +188,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int AUTO_START_VALUE = 0;
+	public static final int AUTO_START_VALUE = 1;
 
 	/**
 	 * The '<em><b>Auto End</b></em>' literal value.
@@ -199,7 +199,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int AUTO_END_VALUE = 0;
+	public static final int AUTO_END_VALUE = 2;
 
 	/**
 	 * The '<em><b>Top</b></em>' literal value.
@@ -210,7 +210,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int TOP_VALUE = 0;
+	public static final int TOP_VALUE = 3;
 
 	/**
 	 * The '<em><b>Top Start</b></em>' literal value.
@@ -221,7 +221,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int TOP_START_VALUE = 0;
+	public static final int TOP_START_VALUE = 4;
 
 	/**
 	 * The '<em><b>Top End</b></em>' literal value.
@@ -232,7 +232,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int TOP_END_VALUE = 0;
+	public static final int TOP_END_VALUE = 5;
 
 	/**
 	 * The '<em><b>Bottom</b></em>' literal value.
@@ -243,7 +243,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int BOTTOM_VALUE = 0;
+	public static final int BOTTOM_VALUE = 6;
 
 	/**
 	 * The '<em><b>Bottom Start</b></em>' literal value.
@@ -254,7 +254,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int BOTTOM_START_VALUE = 0;
+	public static final int BOTTOM_START_VALUE = 7;
 
 	/**
 	 * The '<em><b>Bottom End</b></em>' literal value.
@@ -265,7 +265,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int BOTTOM_END_VALUE = 0;
+	public static final int BOTTOM_END_VALUE = 8;
 
 	/**
 	 * The '<em><b>Right</b></em>' literal value.
@@ -276,7 +276,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int RIGHT_VALUE = 0;
+	public static final int RIGHT_VALUE = 9;
 
 	/**
 	 * The '<em><b>Right Start</b></em>' literal value.
@@ -287,7 +287,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int RIGHT_START_VALUE = 0;
+	public static final int RIGHT_START_VALUE = 10;
 
 	/**
 	 * The '<em><b>Right End</b></em>' literal value.
@@ -298,7 +298,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int RIGHT_END_VALUE = 0;
+	public static final int RIGHT_END_VALUE = 11;
 
 	/**
 	 * The '<em><b>Left</b></em>' literal value.
@@ -309,7 +309,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int LEFT_VALUE = 0;
+	public static final int LEFT_VALUE = 12;
 
 	/**
 	 * The '<em><b>Left Start</b></em>' literal value.
@@ -320,7 +320,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int LEFT_START_VALUE = 0;
+	public static final int LEFT_START_VALUE = 13;
 
 	/**
 	 * The '<em><b>Left End</b></em>' literal value.
@@ -331,7 +331,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int LEFT_END_VALUE = 0;
+	public static final int LEFT_END_VALUE = 14;
 
 	/**
 	 * An array of all the '<em><b>Placement</b></em>' enumerators.
@@ -413,6 +413,20 @@ public enum Placement implements Enumerator {
 	public static Placement get(int value) {
 		switch (value) {
 			case AUTO_VALUE: return AUTO;
+			case AUTO_START_VALUE: return AUTO_START;
+			case AUTO_END_VALUE: return AUTO_END;
+			case TOP_VALUE: return TOP;
+			case TOP_START_VALUE: return TOP_START;
+			case TOP_END_VALUE: return TOP_END;
+			case BOTTOM_VALUE: return BOTTOM;
+			case BOTTOM_START_VALUE: return BOTTOM_START;
+			case BOTTOM_END_VALUE: return BOTTOM_END;
+			case RIGHT_VALUE: return RIGHT;
+			case RIGHT_START_VALUE: return RIGHT_START;
+			case RIGHT_END_VALUE: return RIGHT_END;
+			case LEFT_VALUE: return LEFT;
+			case LEFT_START_VALUE: return LEFT_START;
+			case LEFT_END_VALUE: return LEFT_END;
 		}
 		return null;
 	}

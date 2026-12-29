@@ -36,7 +36,7 @@ public enum LineSeparator implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	CRLF(0, "CRLF", "CRLF"),
+	CRLF(1, "CRLF", "CRLF"),
 
 	/**
 	 * The '<em><b>CR</b></em>' literal object.
@@ -46,7 +46,7 @@ public enum LineSeparator implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	CR(0, "CR", "CR");
+	CR(2, "CR", "CR");
 
 	/**
 	 * The '<em><b>LF</b></em>' literal value.
@@ -68,7 +68,7 @@ public enum LineSeparator implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int CRLF_VALUE = 0;
+	public static final int CRLF_VALUE = 1;
 
 	/**
 	 * The '<em><b>CR</b></em>' literal value.
@@ -79,7 +79,7 @@ public enum LineSeparator implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int CR_VALUE = 0;
+	public static final int CR_VALUE = 2;
 
 	/**
 	 * An array of all the '<em><b>Line Separator</b></em>' enumerators.
@@ -149,6 +149,8 @@ public enum LineSeparator implements Enumerator {
 	public static LineSeparator get(int value) {
 		switch (value) {
 			case LF_VALUE: return LF;
+			case CRLF_VALUE: return CRLF;
+			case CR_VALUE: return CR;
 		}
 		return null;
 	}

@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.core.chart.impl;
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.core.chart.Axis;
 import org.nasdanika.sdk.runtime.models.core.chart.ChartPackage;
@@ -27,7 +27,7 @@ import org.nasdanika.sdk.runtime.models.core.chart.ChartPackage;
  *
  * @generated
  */
-public abstract class AxisImpl extends MinimalEObjectImpl.Container implements Axis {
+public abstract class AxisImpl extends CDOObjectImpl implements Axis {
 	/**
 	 * The default value of the '{@link #getLabel() <em>Label</em>}' attribute.
 	 * <!-- begin-user-doc -->

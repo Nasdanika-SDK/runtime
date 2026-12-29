@@ -39,7 +39,7 @@ public enum HandlePosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	TOP(0, "Top", "top"),
+	TOP(1, "Top", "top"),
 
 	/**
 	 * The '<em><b>Right</b></em>' literal object.
@@ -49,7 +49,7 @@ public enum HandlePosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	RIGHT(0, "Right", "right"),
+	RIGHT(2, "Right", "right"),
 
 	/**
 	 * The '<em><b>Bottom</b></em>' literal object.
@@ -59,7 +59,7 @@ public enum HandlePosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	BOTTOM(0, "Bottom", "bottom");
+	BOTTOM(3, "Bottom", "bottom");
 
 	/**
 	 * The '<em><b>Left</b></em>' literal value.
@@ -81,7 +81,7 @@ public enum HandlePosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int TOP_VALUE = 0;
+	public static final int TOP_VALUE = 1;
 
 	/**
 	 * The '<em><b>Right</b></em>' literal value.
@@ -92,7 +92,7 @@ public enum HandlePosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int RIGHT_VALUE = 0;
+	public static final int RIGHT_VALUE = 2;
 
 	/**
 	 * The '<em><b>Bottom</b></em>' literal value.
@@ -103,7 +103,7 @@ public enum HandlePosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int BOTTOM_VALUE = 0;
+	public static final int BOTTOM_VALUE = 3;
 
 	/**
 	 * An array of all the '<em><b>Handle Position</b></em>' enumerators.
@@ -174,6 +174,9 @@ public enum HandlePosition implements Enumerator {
 	public static HandlePosition get(int value) {
 		switch (value) {
 			case LEFT_VALUE: return LEFT;
+			case TOP_VALUE: return TOP;
+			case RIGHT_VALUE: return RIGHT;
+			case BOTTOM_VALUE: return BOTTOM;
 		}
 		return null;
 	}

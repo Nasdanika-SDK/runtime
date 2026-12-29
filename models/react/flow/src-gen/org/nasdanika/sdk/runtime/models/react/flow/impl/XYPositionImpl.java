@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.react.flow.impl;
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.react.flow.FlowPackage;
 import org.nasdanika.sdk.runtime.models.react.flow.XYPosition;
@@ -23,7 +23,7 @@ import org.nasdanika.sdk.runtime.models.react.flow.XYPosition;
  *
  * @generated
  */
-public class XYPositionImpl extends MinimalEObjectImpl.Container implements XYPosition {
+public class XYPositionImpl extends CDOObjectImpl implements XYPosition {
 	/**
 	 * The default value of the '{@link #getX() <em>X</em>}' attribute.
 	 * <!-- begin-user-doc -->

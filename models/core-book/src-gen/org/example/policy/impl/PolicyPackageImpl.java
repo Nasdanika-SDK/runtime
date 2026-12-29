@@ -301,6 +301,7 @@ public class PolicyPackageImpl extends EPackageImpl implements PolicyPackage {
 			   "documentation", "Policies of an organization: an example of a model on the core module\'s models.\n\nThe two classes say what is particular to a policy. Who owns it, who may read it, which stage it\nis in, what it replaces and where it is in force come from the models they extend.",
 			   "modelDirectory", "/core-book/src-gen",
 			   "featureDelegation", "Dynamic",
+			   "rootExtendsClass", "org.eclipse.emf.internal.cdo.CDOObjectImpl",
 			   "complianceLevel", "25",
 			   "suppressGenModelAnnotations", "false",
 			   "copyrightFields", "false",

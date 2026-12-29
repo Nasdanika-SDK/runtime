@@ -11,6 +11,7 @@
 @GenModel(
 	modelDirectory="/bootstrap/src-gen",
     featureDelegation="Dynamic",
+    rootExtendsClass="org.eclipse.emf.internal.cdo.CDOObjectImpl",
     complianceLevel="25",
     suppressGenModelAnnotations="false",
     copyrightFields="false",
@@ -134,9 +135,9 @@ class FormSelect extends BootstrapComponent, Field {
 }
 
 enum CheckType {
-	checkbox
-	radio
-	^switch
+	checkbox = 0
+	radio = 1
+	^switch = 2
 }
 
 @React(component="Form.Check")
@@ -184,8 +185,8 @@ class FormText extends BootstrapComponent, TextContent {
 }
 
 enum FeedbackType {
-	valid
-	invalid
+	valid = 0
+	invalid = 1
 }
 
 @React(component="Form.Control.Feedback")

@@ -4,6 +4,7 @@
 @GenModel(
 	modelDirectory="/model/src-gen",
     featureDelegation="Dynamic",
+    rootExtendsClass="org.eclipse.emf.internal.cdo.CDOObjectImpl",
     complianceLevel="25",
     suppressGenModelAnnotations="false",
     copyrightFields="false",
@@ -404,9 +405,9 @@ class OpaqueTypeReference extends TypeReference {
  * number and TypeScript has one number.
  */
 enum PrimitiveKind {
-    STRING NUMBER BOOLEAN BIGINT
-    DATE TIME DATE_TIME DURATION
-    BINARY ANY NULL VOID
+    STRING = 0, NUMBER = 1, BOOLEAN = 2, BIGINT = 3,
+    DATE = 4, TIME = 5, DATE_TIME = 6, DURATION = 7,
+    BINARY = 8, ANY = 9, NULL = 10, VOID = 11
 }
 
 

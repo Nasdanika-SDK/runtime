@@ -5,6 +5,7 @@
 @GenModel(
     modelDirectory="/org.nasdanika.sdk.runtime.models.telemetry.model/src-gen",
     featureDelegation="Dynamic",
+    rootExtendsClass="org.eclipse.emf.internal.cdo.CDOObjectImpl",
     complianceLevel="25",
     suppressGenModelAnnotations="false",
     copyrightFields="false",
@@ -273,7 +274,7 @@ enum AggregationTemporality {
 	/**
 	 * UNSPECIFIED is the default AggregationTemporality, it MUST not be used.
 	 */
-	AGGREGATION_TEMPORALITY_UNSPECIFIED
+	AGGREGATION_TEMPORALITY_UNSPECIFIED = 0
 	/**
 	 * DELTA is an AggregationTemporality for a metric aggregator which reports changes since last report time.
 	 */

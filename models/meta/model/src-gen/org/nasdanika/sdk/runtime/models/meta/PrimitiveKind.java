@@ -41,7 +41,7 @@ public enum PrimitiveKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	NUMBER(0, "NUMBER", "NUMBER"),
+	NUMBER(1, "NUMBER", "NUMBER"),
 
 	/**
 	 * The '<em><b>BOOLEAN</b></em>' literal object.
@@ -51,7 +51,7 @@ public enum PrimitiveKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	BOOLEAN(0, "BOOLEAN", "BOOLEAN"),
+	BOOLEAN(2, "BOOLEAN", "BOOLEAN"),
 
 	/**
 	 * The '<em><b>BIGINT</b></em>' literal object.
@@ -61,7 +61,7 @@ public enum PrimitiveKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	BIGINT(0, "BIGINT", "BIGINT"),
+	BIGINT(3, "BIGINT", "BIGINT"),
 
 	/**
 	 * The '<em><b>DATE</b></em>' literal object.
@@ -71,7 +71,7 @@ public enum PrimitiveKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	DATE(0, "DATE", "DATE"),
+	DATE(4, "DATE", "DATE"),
 
 	/**
 	 * The '<em><b>TIME</b></em>' literal object.
@@ -81,7 +81,7 @@ public enum PrimitiveKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	TIME(0, "TIME", "TIME"),
+	TIME(5, "TIME", "TIME"),
 
 	/**
 	 * The '<em><b>DATE TIME</b></em>' literal object.
@@ -91,7 +91,7 @@ public enum PrimitiveKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	DATE_TIME(0, "DATE_TIME", "DATE_TIME"),
+	DATE_TIME(6, "DATE_TIME", "DATE_TIME"),
 
 	/**
 	 * The '<em><b>DURATION</b></em>' literal object.
@@ -101,7 +101,7 @@ public enum PrimitiveKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	DURATION(0, "DURATION", "DURATION"),
+	DURATION(7, "DURATION", "DURATION"),
 
 	/**
 	 * The '<em><b>BINARY</b></em>' literal object.
@@ -111,7 +111,7 @@ public enum PrimitiveKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	BINARY(0, "BINARY", "BINARY"),
+	BINARY(8, "BINARY", "BINARY"),
 
 	/**
 	 * The '<em><b>ANY</b></em>' literal object.
@@ -121,7 +121,7 @@ public enum PrimitiveKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	ANY(0, "ANY", "ANY"),
+	ANY(9, "ANY", "ANY"),
 
 	/**
 	 * The '<em><b>NULL</b></em>' literal object.
@@ -131,7 +131,7 @@ public enum PrimitiveKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	NULL(0, "NULL", "NULL"),
+	NULL(10, "NULL", "NULL"),
 
 	/**
 	 * The '<em><b>VOID</b></em>' literal object.
@@ -141,7 +141,7 @@ public enum PrimitiveKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	VOID(0, "VOID", "VOID");
+	VOID(11, "VOID", "VOID");
 
 	/**
 	 * The '<em><b>STRING</b></em>' literal value.
@@ -163,7 +163,7 @@ public enum PrimitiveKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int NUMBER_VALUE = 0;
+	public static final int NUMBER_VALUE = 1;
 
 	/**
 	 * The '<em><b>BOOLEAN</b></em>' literal value.
@@ -174,7 +174,7 @@ public enum PrimitiveKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int BOOLEAN_VALUE = 0;
+	public static final int BOOLEAN_VALUE = 2;
 
 	/**
 	 * The '<em><b>BIGINT</b></em>' literal value.
@@ -185,7 +185,7 @@ public enum PrimitiveKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int BIGINT_VALUE = 0;
+	public static final int BIGINT_VALUE = 3;
 
 	/**
 	 * The '<em><b>DATE</b></em>' literal value.
@@ -196,7 +196,7 @@ public enum PrimitiveKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int DATE_VALUE = 0;
+	public static final int DATE_VALUE = 4;
 
 	/**
 	 * The '<em><b>TIME</b></em>' literal value.
@@ -207,7 +207,7 @@ public enum PrimitiveKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int TIME_VALUE = 0;
+	public static final int TIME_VALUE = 5;
 
 	/**
 	 * The '<em><b>DATE TIME</b></em>' literal value.
@@ -218,7 +218,7 @@ public enum PrimitiveKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int DATE_TIME_VALUE = 0;
+	public static final int DATE_TIME_VALUE = 6;
 
 	/**
 	 * The '<em><b>DURATION</b></em>' literal value.
@@ -229,7 +229,7 @@ public enum PrimitiveKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int DURATION_VALUE = 0;
+	public static final int DURATION_VALUE = 7;
 
 	/**
 	 * The '<em><b>BINARY</b></em>' literal value.
@@ -240,7 +240,7 @@ public enum PrimitiveKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int BINARY_VALUE = 0;
+	public static final int BINARY_VALUE = 8;
 
 	/**
 	 * The '<em><b>ANY</b></em>' literal value.
@@ -251,7 +251,7 @@ public enum PrimitiveKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int ANY_VALUE = 0;
+	public static final int ANY_VALUE = 9;
 
 	/**
 	 * The '<em><b>NULL</b></em>' literal value.
@@ -262,7 +262,7 @@ public enum PrimitiveKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int NULL_VALUE = 0;
+	public static final int NULL_VALUE = 10;
 
 	/**
 	 * The '<em><b>VOID</b></em>' literal value.
@@ -273,7 +273,7 @@ public enum PrimitiveKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int VOID_VALUE = 0;
+	public static final int VOID_VALUE = 11;
 
 	/**
 	 * An array of all the '<em><b>Primitive Kind</b></em>' enumerators.
@@ -352,6 +352,17 @@ public enum PrimitiveKind implements Enumerator {
 	public static PrimitiveKind get(int value) {
 		switch (value) {
 			case STRING_VALUE: return STRING;
+			case NUMBER_VALUE: return NUMBER;
+			case BOOLEAN_VALUE: return BOOLEAN;
+			case BIGINT_VALUE: return BIGINT;
+			case DATE_VALUE: return DATE;
+			case TIME_VALUE: return TIME;
+			case DATE_TIME_VALUE: return DATE_TIME;
+			case DURATION_VALUE: return DURATION;
+			case BINARY_VALUE: return BINARY;
+			case ANY_VALUE: return ANY;
+			case NULL_VALUE: return NULL;
+			case VOID_VALUE: return VOID;
 		}
 		return null;
 	}

@@ -9,6 +9,9 @@ module org.nasdanika.sdk.runtime.models.file {
 	
 	requires transitive org.eclipse.emf.common;
 	requires transitive org.eclipse.emf.ecore;
+	requires transitive org.eclipse.emf.cdo;
+	requires transitive org.eclipse.emf.cdo.common;
+	requires transitive org.eclipse.net4j.util;
 	requires transitive org.nasdanika.sdk.runtime.volume;
 	
 	provides EPackage with FileEPackageProvider;

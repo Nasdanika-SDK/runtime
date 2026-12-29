@@ -39,7 +39,7 @@ public enum TagsMatch implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	AND(0, "AND", "AND");
+	AND(1, "AND", "AND");
 
 	/**
 	 * The '<em><b>OR</b></em>' literal value.
@@ -61,7 +61,7 @@ public enum TagsMatch implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int AND_VALUE = 0;
+	public static final int AND_VALUE = 1;
 
 	/**
 	 * An array of all the '<em><b>Tags Match</b></em>' enumerators.
@@ -130,6 +130,7 @@ public enum TagsMatch implements Enumerator {
 	public static TagsMatch get(int value) {
 		switch (value) {
 			case OR_VALUE: return OR;
+			case AND_VALUE: return AND;
 		}
 		return null;
 	}

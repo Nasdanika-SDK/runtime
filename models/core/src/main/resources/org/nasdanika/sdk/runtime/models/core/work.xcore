@@ -34,6 +34,7 @@
 @GenModel(
     modelDirectory="/org.nasdanika.sdk.runtime.models.core/src-gen",
     featureDelegation="Dynamic",
+    rootExtendsClass="org.eclipse.emf.internal.cdo.CDOObjectImpl",
     complianceLevel="25",
     suppressGenModelAnnotations="false",
     copyrightFields="false",
@@ -172,16 +173,16 @@ class WorkReference extends AbstractWork {
 enum TemporalConstraint {
 
 	/** This work starts after the other one ends. The usual one. */
-	FINISH_TO_START
+	FINISH_TO_START = 0
 
 	/** This work starts when the other one starts, or later. */
-	START_TO_START
+	START_TO_START = 1
 
 	/** This work ends when the other one ends, or later. */
-	FINISH_TO_FINISH
+	FINISH_TO_FINISH = 2
 
 	/** This work ends when the other one starts, or later, as a shift ends when the next one is there. */
-	START_TO_FINISH
+	START_TO_FINISH = 3
 
 }
 

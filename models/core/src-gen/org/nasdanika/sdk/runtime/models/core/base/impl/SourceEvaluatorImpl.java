@@ -14,9 +14,9 @@ import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.InternalEObject;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
-
 import org.eclipse.emf.ecore.util.InternalEList;
+
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.core.base.AbstractDocument;
 import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
@@ -41,7 +41,7 @@ import org.nasdanika.sdk.runtime.models.core.base.SourceEvaluator;
  *
  * @generated
  */
-public abstract class SourceEvaluatorImpl extends MinimalEObjectImpl.Container implements SourceEvaluator {
+public abstract class SourceEvaluatorImpl extends CDOObjectImpl implements SourceEvaluator {
 	/**
 	 * The default value of the '{@link #getScript() <em>Script</em>}' attribute.
 	 * <!-- begin-user-doc -->

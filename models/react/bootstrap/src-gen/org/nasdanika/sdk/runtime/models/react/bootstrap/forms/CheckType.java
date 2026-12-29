@@ -36,7 +36,7 @@ public enum CheckType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	RADIO(0, "radio", "radio"),
+	RADIO(1, "radio", "radio"),
 
 	/**
 	 * The '<em><b>Switch</b></em>' literal object.
@@ -46,7 +46,7 @@ public enum CheckType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	SWITCH(0, "switch", "switch");
+	SWITCH(2, "switch", "switch");
 
 	/**
 	 * The '<em><b>Checkbox</b></em>' literal value.
@@ -68,7 +68,7 @@ public enum CheckType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int RADIO_VALUE = 0;
+	public static final int RADIO_VALUE = 1;
 
 	/**
 	 * The '<em><b>Switch</b></em>' literal value.
@@ -79,7 +79,7 @@ public enum CheckType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int SWITCH_VALUE = 0;
+	public static final int SWITCH_VALUE = 2;
 
 	/**
 	 * An array of all the '<em><b>Check Type</b></em>' enumerators.
@@ -149,6 +149,8 @@ public enum CheckType implements Enumerator {
 	public static CheckType get(int value) {
 		switch (value) {
 			case CHECKBOX_VALUE: return CHECKBOX;
+			case RADIO_VALUE: return RADIO;
+			case SWITCH_VALUE: return SWITCH;
 		}
 		return null;
 	}

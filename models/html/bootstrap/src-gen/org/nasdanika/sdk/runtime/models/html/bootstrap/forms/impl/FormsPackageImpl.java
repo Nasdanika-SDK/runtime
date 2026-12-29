@@ -1187,6 +1187,7 @@ public class FormsPackageImpl extends EPackageImpl implements FormsPackage {
 			   "documentation", "Bootstrap forms: https://getbootstrap.com/docs/5.3/forms/overview/\n\nAs in React Bootstrap, a form group or a floating label with a controlId gives it to its\nlabel as for and to its field as id, unless they have their own.",
 			   "modelDirectory", "/bootstrap/src-gen",
 			   "featureDelegation", "Dynamic",
+			   "rootExtendsClass", "org.eclipse.emf.internal.cdo.CDOObjectImpl",
 			   "complianceLevel", "25",
 			   "suppressGenModelAnnotations", "false",
 			   "copyrightFields", "false",

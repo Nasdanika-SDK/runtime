@@ -23,7 +23,14 @@ Everything beyond the foundation is justified per module.
 `groovy` brings Groovy because it is a Groovy DSL.
 The command line module brings picocli and JLine because they are what a command line is made of.
 None of them is allowed into `common`.
-The one exception made so far is geantyref, a tiny library with no dependencies that `common` uses to match generic types, wrapped behind the runtime's own `Types` class so that no public signature mentions it (<<generic-types>>).
+
+The models have a fourth: the client of https://projects.eclipse.org/projects/modeling.emf.cdo[Eclipse CDO], a repository of models.
+Generated classes extend its implementation of an EMF object, `CDOObjectImpl`, instead of EMF's own.
+The same objects can then be saved to files, as before and with the same contents, or kept in a repository, where many users change them at once and every change is history.
+It is there from the start because it cannot be added later without generating every model again, and it is small: it adds four jars, 3.6 MB, and no server and no database.
+`common` does not depend on it.
+
+The one exception in `common` is geantyref, a tiny library with no dependencies that `common` uses to match generic types, wrapped behind the runtime's own `Types` class so that no public signature mentions it (<<generic-types>>).
 
 === If the JDK can do it, use the JDK
 

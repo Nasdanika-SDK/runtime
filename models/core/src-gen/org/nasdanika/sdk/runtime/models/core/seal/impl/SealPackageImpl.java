@@ -811,6 +811,7 @@ public class SealPackageImpl extends EPackageImpl implements SealPackage {
 		   new String[] {
 			   "modelDirectory", "/org.nasdanika.sdk.runtime.models.core/src-gen",
 			   "featureDelegation", "Dynamic",
+			   "rootExtendsClass", "org.eclipse.emf.internal.cdo.CDOObjectImpl",
 			   "complianceLevel", "25",
 			   "suppressGenModelAnnotations", "false",
 			   "copyrightFields", "false",

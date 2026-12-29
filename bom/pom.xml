@@ -150,6 +150,57 @@
 				<artifactId>org.eclipse.emf.ecore.change</artifactId>
 				<version>2.18.0</version>
 			</dependency>       
+			<!--
+				The client of CDO 4.37, whose CDOObjectImpl the generated classes of the models extend, so
+				that a model can be kept in a repository as well as in files. CDO declares what it needs as
+				version ranges, OSGi and the Eclipse platform included, which are not needed outside OSGi. So
+				the platform is excluded, and a model without the core model as a dependency declares all of
+				these, and ecore.change and ecore.xmi, which CDO also declares as ranges.
+			-->
+			<dependency>
+				<groupId>org.eclipse.cdo</groupId>
+				<artifactId>org.eclipse.emf.cdo</artifactId>
+				<version>4.31.0</version>
+				<exclusions>
+					<exclusion>
+						<groupId>org.eclipse.platform</groupId>
+						<artifactId>*</artifactId>
+					</exclusion>
+				</exclusions>
+			</dependency>
+			<dependency>
+				<groupId>org.eclipse.cdo</groupId>
+				<artifactId>org.eclipse.emf.cdo.common</artifactId>
+				<version>4.29.0</version>
+				<exclusions>
+					<exclusion>
+						<groupId>org.eclipse.platform</groupId>
+						<artifactId>*</artifactId>
+					</exclusion>
+				</exclusions>
+			</dependency>
+			<dependency>
+				<groupId>org.eclipse.cdo</groupId>
+				<artifactId>org.eclipse.net4j.util</artifactId>
+				<version>3.31.0</version>
+				<exclusions>
+					<exclusion>
+						<groupId>org.eclipse.platform</groupId>
+						<artifactId>*</artifactId>
+					</exclusion>
+				</exclusions>
+			</dependency>
+			<dependency>
+				<groupId>org.eclipse.platform</groupId>
+				<artifactId>org.eclipse.equinox.common</artifactId>
+				<version>3.21.100</version>
+				<exclusions>
+					<exclusion>
+						<groupId>org.eclipse.platform</groupId>
+						<artifactId>*</artifactId>
+					</exclusion>
+				</exclusions>
+			</dependency>
 			<dependency>
 				<groupId>org.eclipse.emfcloud</groupId>
 				<artifactId>emfjson-jackson</artifactId>

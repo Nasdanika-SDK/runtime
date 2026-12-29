@@ -874,6 +874,7 @@ public class FilePackageImpl extends EPackageImpl implements FilePackage {
 		   new String[] {
 			   "modelDirectory", "/org.nasdanika.sdk.runtime.models.file.model/src-gen",
 			   "featureDelegation", "Dynamic",
+			   "rootExtendsClass", "org.eclipse.emf.internal.cdo.CDOObjectImpl",
 			   "complianceLevel", "25",
 			   "suppressGenModelAnnotations", "false",
 			   "copyrightFields", "false",

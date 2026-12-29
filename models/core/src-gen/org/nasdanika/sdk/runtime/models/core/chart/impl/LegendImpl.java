@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.core.chart.impl;
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.core.chart.ChartPackage;
 import org.nasdanika.sdk.runtime.models.core.chart.Legend;
@@ -23,7 +23,7 @@ import org.nasdanika.sdk.runtime.models.core.chart.Side;
  *
  * @generated
  */
-public class LegendImpl extends MinimalEObjectImpl.Container implements Legend {
+public class LegendImpl extends CDOObjectImpl implements Legend {
 	/**
 	 * The default value of the '{@link #getPosition() <em>Position</em>}' attribute.
 	 * <!-- begin-user-doc -->

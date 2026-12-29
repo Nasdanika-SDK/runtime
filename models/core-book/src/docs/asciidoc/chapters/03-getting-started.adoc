@@ -21,7 +21,8 @@ Import it in `dependencyManagement`, and depend on the module without a version:
 ----
 
 In a named Java module, add `requires org.nasdanika.sdk.runtime.models.core`.
-The module needs EMF, `java.scripting` and nothing else.
+The module needs EMF, the client of Eclipse CDO, `java.scripting` and nothing else.
+CDO is a repository of models. Its client is there because the generated classes extend its implementation of an EMF object, so that they can be kept in a repository as well as in files.
 
 It provides its twenty-one packages as services, so a resource set of the runtime, made with `NasdanikaResourceSet.createAndConfigure()` of the `common` module, knows them without any registration.
 A plain EMF resource set knows a package as soon as something has used it, for example `KindPackage.eINSTANCE`.
@@ -41,6 +42,9 @@ image::policy.svg["Policy extends Related, Situated, Kinded, Undergoer and Stage
 
 A superclass from another package is named in an `import`, and the package it comes from has to be on the class path when Java is generated.
 The runtime's build does that with the Xtext Maven plugin, and so can yours: the POM of this example, `models/core-book/pom.xml`, is short.
+
+Two settings of the header matter for a model that extends these: `+featureDelegation="Dynamic"+` and `+rootExtendsClass="org.eclipse.emf.internal.cdo.CDOObjectImpl"+`.
+Without them the generated classes keep their values in Java fields, where a repository does not find them, and the runtime refuses to register the package.
 
 === A policy
 

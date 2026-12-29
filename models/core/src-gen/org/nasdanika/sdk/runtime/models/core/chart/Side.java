@@ -36,7 +36,7 @@ public enum Side implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	RIGHT(0, "right", "right"),
+	RIGHT(1, "right", "right"),
 
 	/**
 	 * The '<em><b>Top</b></em>' literal object.
@@ -46,7 +46,7 @@ public enum Side implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	TOP(0, "top", "top"),
+	TOP(2, "top", "top"),
 
 	/**
 	 * The '<em><b>Bottom</b></em>' literal object.
@@ -56,7 +56,7 @@ public enum Side implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	BOTTOM(0, "bottom", "bottom");
+	BOTTOM(3, "bottom", "bottom");
 
 	/**
 	 * The '<em><b>Left</b></em>' literal value.
@@ -78,7 +78,7 @@ public enum Side implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int RIGHT_VALUE = 0;
+	public static final int RIGHT_VALUE = 1;
 
 	/**
 	 * The '<em><b>Top</b></em>' literal value.
@@ -89,7 +89,7 @@ public enum Side implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int TOP_VALUE = 0;
+	public static final int TOP_VALUE = 2;
 
 	/**
 	 * The '<em><b>Bottom</b></em>' literal value.
@@ -100,7 +100,7 @@ public enum Side implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int BOTTOM_VALUE = 0;
+	public static final int BOTTOM_VALUE = 3;
 
 	/**
 	 * An array of all the '<em><b>Side</b></em>' enumerators.
@@ -171,6 +171,9 @@ public enum Side implements Enumerator {
 	public static Side get(int value) {
 		switch (value) {
 			case LEFT_VALUE: return LEFT;
+			case RIGHT_VALUE: return RIGHT;
+			case TOP_VALUE: return TOP;
+			case BOTTOM_VALUE: return BOTTOM;
 		}
 		return null;
 	}

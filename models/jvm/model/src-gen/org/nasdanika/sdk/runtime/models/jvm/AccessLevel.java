@@ -36,7 +36,7 @@ public enum AccessLevel implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	PROTECTED(0, "PROTECTED", "PROTECTED"),
+	PROTECTED(1, "PROTECTED", "PROTECTED"),
 
 	/**
 	 * The '<em><b>PACKAGE</b></em>' literal object.
@@ -49,7 +49,7 @@ public enum AccessLevel implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	PACKAGE(0, "PACKAGE", "PACKAGE"),
+	PACKAGE(2, "PACKAGE", "PACKAGE"),
 
 	/**
 	 * The '<em><b>PRIVATE</b></em>' literal object.
@@ -59,7 +59,7 @@ public enum AccessLevel implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	PRIVATE(0, "PRIVATE", "PRIVATE");
+	PRIVATE(3, "PRIVATE", "PRIVATE");
 
 	/**
 	 * The '<em><b>PUBLIC</b></em>' literal value.
@@ -81,7 +81,7 @@ public enum AccessLevel implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int PROTECTED_VALUE = 0;
+	public static final int PROTECTED_VALUE = 1;
 
 	/**
 	 * The '<em><b>PACKAGE</b></em>' literal value.
@@ -95,7 +95,7 @@ public enum AccessLevel implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int PACKAGE_VALUE = 0;
+	public static final int PACKAGE_VALUE = 2;
 
 	/**
 	 * The '<em><b>PRIVATE</b></em>' literal value.
@@ -106,7 +106,7 @@ public enum AccessLevel implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int PRIVATE_VALUE = 0;
+	public static final int PRIVATE_VALUE = 3;
 
 	/**
 	 * An array of all the '<em><b>Access Level</b></em>' enumerators.
@@ -177,6 +177,9 @@ public enum AccessLevel implements Enumerator {
 	public static AccessLevel get(int value) {
 		switch (value) {
 			case PUBLIC_VALUE: return PUBLIC;
+			case PROTECTED_VALUE: return PROTECTED;
+			case PACKAGE_VALUE: return PACKAGE;
+			case PRIVATE_VALUE: return PRIVATE;
 		}
 		return null;
 	}

@@ -36,7 +36,7 @@ public enum Trigger implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	FOCUS(0, "focus", "focus"),
+	FOCUS(1, "focus", "focus"),
 
 	/**
 	 * The '<em><b>Click</b></em>' literal object.
@@ -46,7 +46,7 @@ public enum Trigger implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	CLICK(0, "click", "click");
+	CLICK(2, "click", "click");
 
 	/**
 	 * The '<em><b>Hover</b></em>' literal value.
@@ -68,7 +68,7 @@ public enum Trigger implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int FOCUS_VALUE = 0;
+	public static final int FOCUS_VALUE = 1;
 
 	/**
 	 * The '<em><b>Click</b></em>' literal value.
@@ -79,7 +79,7 @@ public enum Trigger implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int CLICK_VALUE = 0;
+	public static final int CLICK_VALUE = 2;
 
 	/**
 	 * An array of all the '<em><b>Trigger</b></em>' enumerators.
@@ -149,6 +149,8 @@ public enum Trigger implements Enumerator {
 	public static Trigger get(int value) {
 		switch (value) {
 			case HOVER_VALUE: return HOVER;
+			case FOCUS_VALUE: return FOCUS;
+			case CLICK_VALUE: return CLICK;
 		}
 		return null;
 	}

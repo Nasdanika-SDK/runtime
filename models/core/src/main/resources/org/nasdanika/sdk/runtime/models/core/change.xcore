@@ -22,6 +22,7 @@
 @GenModel(
     modelDirectory="/org.nasdanika.sdk.runtime.models.core/src-gen",
     featureDelegation="Dynamic",
+    rootExtendsClass="org.eclipse.emf.internal.cdo.CDOObjectImpl",
     complianceLevel="25",
     suppressGenModelAnnotations="false",
     copyrightFields="false",
@@ -40,10 +41,10 @@ import org.nasdanika.sdk.runtime.models.core.base.NamedElement
 enum ChangeMode {
 
 	/** A default: a value the host sets itself wins. */
-	DEFAULT
+	DEFAULT = 0
 
 	/** A constraint: a host value that differs is a diagnostic, not an override. */
-	CONSTRAINT
+	CONSTRAINT = 1
 
 }
 

@@ -10,6 +10,7 @@
 @GenModel(
 	modelDirectory="/bootstrap/src-gen",
     featureDelegation="Dynamic",
+    rootExtendsClass="org.eclipse.emf.internal.cdo.CDOObjectImpl",
     complianceLevel="25",
     suppressGenModelAnnotations="false",
     copyrightFields="false",
@@ -71,9 +72,9 @@ class Badge extends BootstrapComponent, TextContent {
 // --- Buttons -------------------------------------------------------------
 
 enum ButtonType {
-	button
-	submit
-	reset
+	button = 0
+	submit = 1
+	reset = 2
 }
 
 @React(component="Button")
@@ -107,7 +108,7 @@ class ButtonToolbar extends BootstrapComponent {
 }
 
 enum CloseButtonVariant {
-	white
+	white = 0
 }
 
 @React(component="CloseButton")
@@ -142,8 +143,8 @@ class CardHeader extends BootstrapComponent, TextContent {
 }
 
 enum CardImageVariant {
-	top
-	bottom
+	top = 0
+	bottom = 1
 }
 
 @React(component="Card.Img")
@@ -281,8 +282,8 @@ class ProgressBar extends BootstrapComponent {
 }
 
 enum SpinnerAnimation {
-	border
-	grow
+	border = 0
+	grow = 1
 }
 
 @React(component="Spinner")
@@ -297,14 +298,14 @@ class Spinner extends BootstrapComponent, TextContent {
 }
 
 enum PlaceholderAnimation {
-	glow
-	wave
+	glow = 0
+	wave = 1
 }
 
 enum PlaceholderSize {
-	xs
-	sm
-	lg
+	xs = 0
+	sm = 1
+	lg = 2
 }
 
 /*
@@ -365,7 +366,7 @@ class AccordionBody extends BootstrapComponent, TextContent {
 // --- Carousel ------------------------------------------------------------
 
 enum CarouselVariant {
-	dark
+	dark = 0
 }
 
 @React(component="Carousel")

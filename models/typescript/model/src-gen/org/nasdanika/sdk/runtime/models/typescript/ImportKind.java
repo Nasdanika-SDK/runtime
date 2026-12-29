@@ -42,7 +42,7 @@ public enum ImportKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	DEFAULT(0, "DEFAULT", "DEFAULT"),
+	DEFAULT(1, "DEFAULT", "DEFAULT"),
 
 	/**
 	 * The '<em><b>NAMESPACE</b></em>' literal object.
@@ -55,7 +55,7 @@ public enum ImportKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	NAMESPACE(0, "NAMESPACE", "NAMESPACE"),
+	NAMESPACE(2, "NAMESPACE", "NAMESPACE"),
 
 	/**
 	 * The '<em><b>SIDE EFFECT</b></em>' literal object.
@@ -68,7 +68,7 @@ public enum ImportKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	SIDE_EFFECT(0, "SIDE_EFFECT", "SIDE_EFFECT");
+	SIDE_EFFECT(3, "SIDE_EFFECT", "SIDE_EFFECT");
 
 	/**
 	 * The '<em><b>NAMED</b></em>' literal value.
@@ -96,7 +96,7 @@ public enum ImportKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int DEFAULT_VALUE = 0;
+	public static final int DEFAULT_VALUE = 1;
 
 	/**
 	 * The '<em><b>NAMESPACE</b></em>' literal value.
@@ -110,7 +110,7 @@ public enum ImportKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int NAMESPACE_VALUE = 0;
+	public static final int NAMESPACE_VALUE = 2;
 
 	/**
 	 * The '<em><b>SIDE EFFECT</b></em>' literal value.
@@ -124,7 +124,7 @@ public enum ImportKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int SIDE_EFFECT_VALUE = 0;
+	public static final int SIDE_EFFECT_VALUE = 3;
 
 	/**
 	 * An array of all the '<em><b>Import Kind</b></em>' enumerators.
@@ -195,6 +195,9 @@ public enum ImportKind implements Enumerator {
 	public static ImportKind get(int value) {
 		switch (value) {
 			case NAMED_VALUE: return NAMED;
+			case DEFAULT_VALUE: return DEFAULT;
+			case NAMESPACE_VALUE: return NAMESPACE;
+			case SIDE_EFFECT_VALUE: return SIDE_EFFECT;
 		}
 		return null;
 	}

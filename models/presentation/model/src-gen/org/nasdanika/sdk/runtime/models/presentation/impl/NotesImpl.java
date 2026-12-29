@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.presentation.impl;
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.presentation.Notes;
 import org.nasdanika.sdk.runtime.models.presentation.PresentationPackage;
@@ -22,7 +22,7 @@ import org.nasdanika.sdk.runtime.models.presentation.PresentationPackage;
  *
  * @generated
  */
-public class NotesImpl extends MinimalEObjectImpl.Container implements Notes {
+public class NotesImpl extends CDOObjectImpl implements Notes {
 	/**
 	 * The default value of the '{@link #getText() <em>Text</em>}' attribute.
 	 * <!-- begin-user-doc -->

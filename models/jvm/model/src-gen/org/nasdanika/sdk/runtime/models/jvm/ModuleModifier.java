@@ -36,7 +36,7 @@ public enum ModuleModifier implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	AUTOMATIC(0, "AUTOMATIC", "AUTOMATIC"),
+	AUTOMATIC(1, "AUTOMATIC", "AUTOMATIC"),
 
 	/**
 	 * The '<em><b>SYNTHETIC</b></em>' literal object.
@@ -46,7 +46,7 @@ public enum ModuleModifier implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	SYNTHETIC(0, "SYNTHETIC", "SYNTHETIC"),
+	SYNTHETIC(2, "SYNTHETIC", "SYNTHETIC"),
 
 	/**
 	 * The '<em><b>MANDATED</b></em>' literal object.
@@ -56,7 +56,7 @@ public enum ModuleModifier implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	MANDATED(0, "MANDATED", "MANDATED");
+	MANDATED(3, "MANDATED", "MANDATED");
 
 	/**
 	 * The '<em><b>OPEN</b></em>' literal value.
@@ -78,7 +78,7 @@ public enum ModuleModifier implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int AUTOMATIC_VALUE = 0;
+	public static final int AUTOMATIC_VALUE = 1;
 
 	/**
 	 * The '<em><b>SYNTHETIC</b></em>' literal value.
@@ -89,7 +89,7 @@ public enum ModuleModifier implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int SYNTHETIC_VALUE = 0;
+	public static final int SYNTHETIC_VALUE = 2;
 
 	/**
 	 * The '<em><b>MANDATED</b></em>' literal value.
@@ -100,7 +100,7 @@ public enum ModuleModifier implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int MANDATED_VALUE = 0;
+	public static final int MANDATED_VALUE = 3;
 
 	/**
 	 * An array of all the '<em><b>Module Modifier</b></em>' enumerators.
@@ -171,6 +171,9 @@ public enum ModuleModifier implements Enumerator {
 	public static ModuleModifier get(int value) {
 		switch (value) {
 			case OPEN_VALUE: return OPEN;
+			case AUTOMATIC_VALUE: return AUTOMATIC;
+			case SYNTHETIC_VALUE: return SYNTHETIC;
+			case MANDATED_VALUE: return MANDATED;
 		}
 		return null;
 	}

@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.html.bootstrap.components.overlays.impl
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.html.bootstrap.components.overlays.Overlay;
 import org.nasdanika.sdk.runtime.models.html.bootstrap.components.overlays.OverlaysPackage;
@@ -22,7 +22,7 @@ import org.nasdanika.sdk.runtime.models.html.bootstrap.components.overlays.Overl
  *
  * @generated
  */
-public abstract class OverlayImpl extends MinimalEObjectImpl.Container implements Overlay {
+public abstract class OverlayImpl extends CDOObjectImpl implements Overlay {
 	/**
 	 * The default value of the '{@link #isHtml() <em>Html</em>}' attribute.
 	 * <!-- begin-user-doc -->

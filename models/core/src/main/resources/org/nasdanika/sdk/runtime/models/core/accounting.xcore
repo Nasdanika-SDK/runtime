@@ -62,6 +62,7 @@
 @GenModel(
     modelDirectory="/org.nasdanika.sdk.runtime.models.core/src-gen",
     featureDelegation="Dynamic",
+    rootExtendsClass="org.eclipse.emf.internal.cdo.CDOObjectImpl",
     complianceLevel="25",
     suppressGenModelAnnotations="false",
     copyrightFields="false",
@@ -287,10 +288,10 @@ abstract class AbstractAccount extends NamedElement {
 enum NormalBalance {
 
 	/** Assets and expenses: a positive balance is shown as it is. */
-	DEBIT
+	DEBIT = 0
 
 	/** Income, liabilities and equity: a negative balance is shown as a positive one. */
-	CREDIT
+	CREDIT = 1
 
 }
 

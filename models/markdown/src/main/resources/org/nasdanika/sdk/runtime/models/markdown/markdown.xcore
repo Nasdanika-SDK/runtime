@@ -5,6 +5,7 @@
 @GenModel(
     modelDirectory="/org.nasdanika.sdk.runtime.models.markdown/src-gen",
     featureDelegation="Dynamic",
+    rootExtendsClass="org.eclipse.emf.internal.cdo.CDOObjectImpl",
     complianceLevel="25",
     suppressGenModelAnnotations="false",
     copyrightFields="false",
@@ -281,9 +282,9 @@ class TableCaption extends Node {
 
 enum TableCellAlignment {
     
-    LEFT,
-    CENTER,
-    RIGHT
+    LEFT = 0,
+    CENTER = 1,
+    RIGHT = 2
     
 }
 

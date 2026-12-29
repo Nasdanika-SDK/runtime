@@ -36,7 +36,7 @@ public enum FeedbackType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	VALID(0, "valid", "valid");
+	VALID(1, "valid", "valid");
 
 	/**
 	 * The '<em><b>Invalid</b></em>' literal value.
@@ -58,7 +58,7 @@ public enum FeedbackType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int VALID_VALUE = 0;
+	public static final int VALID_VALUE = 1;
 
 	/**
 	 * An array of all the '<em><b>Feedback Type</b></em>' enumerators.
@@ -127,6 +127,7 @@ public enum FeedbackType implements Enumerator {
 	public static FeedbackType get(int value) {
 		switch (value) {
 			case INVALID_VALUE: return INVALID;
+			case VALID_VALUE: return VALID;
 		}
 		return null;
 	}

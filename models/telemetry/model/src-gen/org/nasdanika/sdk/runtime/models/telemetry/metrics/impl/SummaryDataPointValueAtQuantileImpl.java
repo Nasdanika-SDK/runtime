@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.telemetry.metrics.impl;
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.telemetry.metrics.MetricsPackage;
 import org.nasdanika.sdk.runtime.models.telemetry.metrics.SummaryDataPointValueAtQuantile;
@@ -23,7 +23,7 @@ import org.nasdanika.sdk.runtime.models.telemetry.metrics.SummaryDataPointValueA
  *
  * @generated
  */
-public class SummaryDataPointValueAtQuantileImpl extends MinimalEObjectImpl.Container implements SummaryDataPointValueAtQuantile {
+public class SummaryDataPointValueAtQuantileImpl extends CDOObjectImpl implements SummaryDataPointValueAtQuantile {
 	/**
 	 * The default value of the '{@link #getQuantile() <em>Quantile</em>}' attribute.
 	 * <!-- begin-user-doc -->

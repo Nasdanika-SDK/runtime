@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.core.seal.impl;
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.core.iam.Subject;
 
@@ -26,7 +26,7 @@ import org.nasdanika.sdk.runtime.models.core.seal.SealPackage;
  *
  * @generated
  */
-public class AuthorImpl extends MinimalEObjectImpl.Container implements Author {
+public class AuthorImpl extends CDOObjectImpl implements Author {
 	/**
 	 * The default value of the '{@link #getName() <em>Name</em>}' attribute.
 	 * <!-- begin-user-doc -->

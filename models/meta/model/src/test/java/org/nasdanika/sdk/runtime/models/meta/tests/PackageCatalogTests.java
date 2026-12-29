@@ -6,7 +6,9 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.EObject;
@@ -238,11 +240,13 @@ public class PackageCatalogTests {
 		Package loaded = (Package) resourceSet().getResource(uri(directory, "bank.nmeta"), true).getContents().getFirst();
 		assertThat(loaded.getClassifiers().getFirst().getCurrent()).extracting(Stage::getName).containsExactly("Approved");
 		loaded.getMarkers().clear(); // Where it was read from
+		List<Marked> marked = new ArrayList<>(); // The tree is not changed while it is walked
 		loaded.eAllContents().forEachRemaining(element -> {
-			if (element instanceof Marked marked) {
-				marked.getMarkers().clear();
+			if (element instanceof Marked) {
+				marked.add((Marked) element);
 			}
 		});
+		marked.forEach(element -> element.getMarkers().clear());
 		assertThat(EcoreUtil.equals(loaded, bank)).isTrue();
 
 		resource.getContents().clear();

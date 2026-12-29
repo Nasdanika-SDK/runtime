@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.markdown.impl;
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.markdown.Attribute;
 import org.nasdanika.sdk.runtime.models.markdown.MarkdownPackage;
@@ -23,7 +23,7 @@ import org.nasdanika.sdk.runtime.models.markdown.MarkdownPackage;
  *
  * @generated
  */
-public class AttributeImpl extends MinimalEObjectImpl.Container implements Attribute {
+public class AttributeImpl extends CDOObjectImpl implements Attribute {
 	/**
 	 * The default value of the '{@link #getKey() <em>Key</em>}' attribute.
 	 * <!-- begin-user-doc -->

@@ -23,6 +23,7 @@
 @GenModel(
 	modelDirectory="/model/src-gen",
     featureDelegation="Dynamic",
+    rootExtendsClass="org.eclipse.emf.internal.cdo.CDOObjectImpl",
     complianceLevel="25",
     suppressGenModelAnnotations="false",
     copyrightFields="false",
@@ -211,9 +212,9 @@ class SimpleLink extends AbstractLink {
  * ID and NAME are the two qualified forms in the notation - 'id,' and 'name,'.
  */
 enum SelectorType {
-    ID
-    NAME
-    PROPERTY
+    ID = 0
+    NAME = 1
+    PROPERTY = 2
 }
 
 /*
@@ -327,8 +328,8 @@ class Wait extends Action {
 
 /* How several tag names are combined when selecting cells. */
 enum TagsMatch {
-    OR
-    AND
+    OR = 0
+    AND = 1
 }
 
 /*
@@ -458,9 +459,9 @@ class Highlight extends TargetedAction {
 
 /* Whether a flow animation is toggled, forced on, or forced off. */
 enum FlowMode {
-    TOGGLE
-    START
-    STOP
+    TOGGLE = 0
+    START = 1
+    STOP = 2
 }
 
 /* Moving dashes along connections - the JSON {"flow": {"start": true}}. */

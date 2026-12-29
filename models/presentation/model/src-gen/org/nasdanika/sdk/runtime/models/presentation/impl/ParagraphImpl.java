@@ -11,9 +11,9 @@ import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.InternalEObject;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
-
 import org.eclipse.emf.ecore.util.InternalEList;
+
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.presentation.Paragraph;
 import org.nasdanika.sdk.runtime.models.presentation.PresentationPackage;
@@ -34,7 +34,7 @@ import org.nasdanika.sdk.runtime.models.presentation.TextRun;
  *
  * @generated
  */
-public class ParagraphImpl extends MinimalEObjectImpl.Container implements Paragraph {
+public class ParagraphImpl extends CDOObjectImpl implements Paragraph {
 	/**
 	 * The default value of the '{@link #getIndentLevel() <em>Indent Level</em>}' attribute.
 	 * <!-- begin-user-doc -->

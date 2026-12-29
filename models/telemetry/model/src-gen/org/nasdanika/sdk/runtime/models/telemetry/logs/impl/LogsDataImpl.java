@@ -11,9 +11,9 @@ import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.InternalEObject;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
-
 import org.eclipse.emf.ecore.util.InternalEList;
+
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.telemetry.logs.LogsData;
 import org.nasdanika.sdk.runtime.models.telemetry.logs.LogsPackage;
@@ -32,7 +32,7 @@ import org.nasdanika.sdk.runtime.models.telemetry.logs.ResourceLogs;
  *
  * @generated
  */
-public class LogsDataImpl extends MinimalEObjectImpl.Container implements LogsData {
+public class LogsDataImpl extends CDOObjectImpl implements LogsData {
 	/**
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->

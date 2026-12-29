@@ -36,7 +36,7 @@ public enum LiteralKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	NUMBER(0, "NUMBER", "NUMBER"),
+	NUMBER(1, "NUMBER", "NUMBER"),
 
 	/**
 	 * The '<em><b>BOOLEAN</b></em>' literal object.
@@ -46,7 +46,7 @@ public enum LiteralKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	BOOLEAN(0, "BOOLEAN", "BOOLEAN");
+	BOOLEAN(2, "BOOLEAN", "BOOLEAN");
 
 	/**
 	 * The '<em><b>STRING</b></em>' literal value.
@@ -68,7 +68,7 @@ public enum LiteralKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int NUMBER_VALUE = 0;
+	public static final int NUMBER_VALUE = 1;
 
 	/**
 	 * The '<em><b>BOOLEAN</b></em>' literal value.
@@ -79,7 +79,7 @@ public enum LiteralKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int BOOLEAN_VALUE = 0;
+	public static final int BOOLEAN_VALUE = 2;
 
 	/**
 	 * An array of all the '<em><b>Literal Kind</b></em>' enumerators.
@@ -149,6 +149,8 @@ public enum LiteralKind implements Enumerator {
 	public static LiteralKind get(int value) {
 		switch (value) {
 			case STRING_VALUE: return STRING;
+			case NUMBER_VALUE: return NUMBER;
+			case BOOLEAN_VALUE: return BOOLEAN;
 		}
 		return null;
 	}

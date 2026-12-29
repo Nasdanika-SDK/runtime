@@ -4,6 +4,7 @@
 @GenModel(
 	modelDirectory="/model/src-gen",
     featureDelegation="Dynamic",
+    rootExtendsClass="org.eclipse.emf.internal.cdo.CDOObjectImpl",
     complianceLevel="25",
     suppressGenModelAnnotations="false",
     copyrightFields="false",
@@ -80,13 +81,13 @@ class Module extends TypeScriptElement /**, Situated */ {
 
 enum ImportKind {
     /* import { X } from "..." */
-    NAMED
+    NAMED = 0
     /* import X from "..." */
-    DEFAULT
+    DEFAULT = 1
     /* import * as X from "..." */
-    NAMESPACE
+    NAMESPACE = 2
     /* import "..." - side effect only, no bindings */
-    SIDE_EFFECT
+    SIDE_EFFECT = 3
 }
 
 /*
@@ -121,8 +122,8 @@ abstract class TypeReference extends TypeScriptElement {
 }
 
 enum PrimitiveType {
-    STRING NUMBER BOOLEAN BIGINT SYMBOL
-    NULL UNDEFINED VOID NEVER UNKNOWN ANY OBJECT
+    STRING = 0, NUMBER = 1, BOOLEAN = 2, BIGINT = 3, SYMBOL = 4,
+    NULL = 5, UNDEFINED = 6, VOID = 7, NEVER = 8, UNKNOWN = 9, ANY = 10, OBJECT = 11
 }
 
 class PrimitiveTypeReference extends TypeReference {
@@ -154,7 +155,7 @@ class IntersectionTypeReference extends TypeReference {
     contains TypeReference[] types
 }
 
-enum LiteralKind { STRING NUMBER BOOLEAN }
+enum LiteralKind { STRING = 0, NUMBER = 1, BOOLEAN = 2 }
 
 class LiteralTypeReference extends TypeReference {
     LiteralKind literalKind
@@ -265,7 +266,7 @@ class EnumMember extends TypeScriptElement {
 class FunctionDeclaration extends Declaration, Callable {
 }
 
-enum VariableKind { CONST LET VAR }
+enum VariableKind { CONST = 0, LET = 1, VAR = 2 }
 
 class VariableDeclaration extends Declaration, Callable {
     VariableKind variableKind
@@ -277,7 +278,7 @@ class VariableDeclaration extends Declaration, Callable {
 // Members
 // ---------------------------------------------------------------------------
 
-enum Visibility { PUBLIC PROTECTED PRIVATE }
+enum Visibility { PUBLIC = 0, PROTECTED = 1, PRIVATE = 2 }
 
 abstract class Member extends TypeScriptElement {
     Visibility visibility
@@ -300,7 +301,7 @@ class Constructor extends Member {
     contains CodeBlock body
 }
 
-enum AccessorKind { GET SET }
+enum AccessorKind { GET = 0, SET = 1 }
 
 class Accessor extends Member, Callable {
     AccessorKind accessorKind

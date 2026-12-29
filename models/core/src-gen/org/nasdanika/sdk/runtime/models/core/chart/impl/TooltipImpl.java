@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.core.chart.impl;
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.core.chart.ChartPackage;
 import org.nasdanika.sdk.runtime.models.core.chart.Tooltip;
@@ -22,7 +22,7 @@ import org.nasdanika.sdk.runtime.models.core.chart.Tooltip;
  *
  * @generated
  */
-public class TooltipImpl extends MinimalEObjectImpl.Container implements Tooltip {
+public class TooltipImpl extends CDOObjectImpl implements Tooltip {
 	/**
 	 * The default value of the '{@link #getSeparator() <em>Separator</em>}' attribute.
 	 * <!-- begin-user-doc -->

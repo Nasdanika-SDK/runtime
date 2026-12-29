@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.svg.impl;
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.svg.Element;
 import org.nasdanika.sdk.runtime.models.svg.SvgPackage;
@@ -25,7 +25,7 @@ import org.nasdanika.sdk.runtime.models.svg.SvgPackage;
  *
  * @generated
  */
-public abstract class ElementImpl extends MinimalEObjectImpl.Container implements Element {
+public abstract class ElementImpl extends CDOObjectImpl implements Element {
 	/**
 	 * The default value of the '{@link #getId() <em>Id</em>}' attribute.
 	 * <!-- begin-user-doc -->

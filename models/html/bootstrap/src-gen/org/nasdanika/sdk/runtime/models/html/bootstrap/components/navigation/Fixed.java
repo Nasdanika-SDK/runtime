@@ -36,7 +36,7 @@ public enum Fixed implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	BOTTOM(0, "bottom", "bottom");
+	BOTTOM(1, "bottom", "bottom");
 
 	/**
 	 * The '<em><b>Top</b></em>' literal value.
@@ -58,7 +58,7 @@ public enum Fixed implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int BOTTOM_VALUE = 0;
+	public static final int BOTTOM_VALUE = 1;
 
 	/**
 	 * An array of all the '<em><b>Fixed</b></em>' enumerators.
@@ -127,6 +127,7 @@ public enum Fixed implements Enumerator {
 	public static Fixed get(int value) {
 		switch (value) {
 			case TOP_VALUE: return TOP;
+			case BOTTOM_VALUE: return BOTTOM;
 		}
 		return null;
 	}

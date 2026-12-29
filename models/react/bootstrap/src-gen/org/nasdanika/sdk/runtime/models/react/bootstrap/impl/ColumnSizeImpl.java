@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.react.bootstrap.impl;
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.react.bootstrap.BootstrapPackage;
 import org.nasdanika.sdk.runtime.models.react.bootstrap.Breakpoint;
@@ -27,7 +27,7 @@ import org.nasdanika.sdk.runtime.models.react.bootstrap.ColumnSize;
  *
  * @generated
  */
-public class ColumnSizeImpl extends MinimalEObjectImpl.Container implements ColumnSize {
+public class ColumnSizeImpl extends CDOObjectImpl implements ColumnSize {
 	/**
 	 * The default value of the '{@link #getBreakpoint() <em>Breakpoint</em>}' attribute.
 	 * <!-- begin-user-doc -->

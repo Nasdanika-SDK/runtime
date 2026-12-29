@@ -11,9 +11,9 @@ import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.InternalEObject;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
-
 import org.eclipse.emf.ecore.util.InternalEList;
+
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.telemetry.InstrumentationScope;
 import org.nasdanika.sdk.runtime.models.telemetry.KeyValue;
@@ -36,7 +36,7 @@ import org.nasdanika.sdk.runtime.models.telemetry.TelemetryPackage;
  *
  * @generated
  */
-public class InstrumentationScopeImpl extends MinimalEObjectImpl.Container implements InstrumentationScope {
+public class InstrumentationScopeImpl extends CDOObjectImpl implements InstrumentationScope {
 	/**
 	 * The default value of the '{@link #getName() <em>Name</em>}' attribute.
 	 * <!-- begin-user-doc -->

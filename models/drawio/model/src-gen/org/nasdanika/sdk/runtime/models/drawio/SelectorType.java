@@ -41,7 +41,7 @@ public enum SelectorType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	NAME(0, "NAME", "NAME"),
+	NAME(1, "NAME", "NAME"),
 
 	/**
 	 * The '<em><b>PROPERTY</b></em>' literal object.
@@ -51,7 +51,7 @@ public enum SelectorType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	PROPERTY(0, "PROPERTY", "PROPERTY");
+	PROPERTY(2, "PROPERTY", "PROPERTY");
 
 	/**
 	 * The '<em><b>ID</b></em>' literal value.
@@ -73,7 +73,7 @@ public enum SelectorType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int NAME_VALUE = 0;
+	public static final int NAME_VALUE = 1;
 
 	/**
 	 * The '<em><b>PROPERTY</b></em>' literal value.
@@ -84,7 +84,7 @@ public enum SelectorType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int PROPERTY_VALUE = 0;
+	public static final int PROPERTY_VALUE = 2;
 
 	/**
 	 * An array of all the '<em><b>Selector Type</b></em>' enumerators.
@@ -154,6 +154,8 @@ public enum SelectorType implements Enumerator {
 	public static SelectorType get(int value) {
 		switch (value) {
 			case ID_VALUE: return ID;
+			case NAME_VALUE: return NAME;
+			case PROPERTY_VALUE: return PROPERTY;
 		}
 		return null;
 	}

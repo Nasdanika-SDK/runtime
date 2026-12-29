@@ -39,7 +39,7 @@ public enum ColorMode implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	DARK(0, "dark", "dark");
+	DARK(1, "dark", "dark");
 
 	/**
 	 * The '<em><b>Light</b></em>' literal value.
@@ -61,7 +61,7 @@ public enum ColorMode implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int DARK_VALUE = 0;
+	public static final int DARK_VALUE = 1;
 
 	/**
 	 * An array of all the '<em><b>Color Mode</b></em>' enumerators.
@@ -130,6 +130,7 @@ public enum ColorMode implements Enumerator {
 	public static ColorMode get(int value) {
 		switch (value) {
 			case LIGHT_VALUE: return LIGHT;
+			case DARK_VALUE: return DARK;
 		}
 		return null;
 	}

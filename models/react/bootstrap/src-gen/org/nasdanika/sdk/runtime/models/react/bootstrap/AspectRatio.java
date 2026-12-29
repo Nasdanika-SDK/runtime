@@ -36,7 +36,7 @@ public enum AspectRatio implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	R4X3(0, "r4x3", "4x3"),
+	R4X3(1, "r4x3", "4x3"),
 
 	/**
 	 * The '<em><b>R1 6x9</b></em>' literal object.
@@ -46,7 +46,7 @@ public enum AspectRatio implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	R16X9(0, "r16x9", "16x9"),
+	R16X9(2, "r16x9", "16x9"),
 
 	/**
 	 * The '<em><b>R2 1x9</b></em>' literal object.
@@ -56,7 +56,7 @@ public enum AspectRatio implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	R21X9(0, "r21x9", "21x9");
+	R21X9(3, "r21x9", "21x9");
 
 	/**
 	 * The '<em><b>R1x1</b></em>' literal value.
@@ -78,7 +78,7 @@ public enum AspectRatio implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int R4X3_VALUE = 0;
+	public static final int R4X3_VALUE = 1;
 
 	/**
 	 * The '<em><b>R1 6x9</b></em>' literal value.
@@ -89,7 +89,7 @@ public enum AspectRatio implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int R16X9_VALUE = 0;
+	public static final int R16X9_VALUE = 2;
 
 	/**
 	 * The '<em><b>R2 1x9</b></em>' literal value.
@@ -100,7 +100,7 @@ public enum AspectRatio implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int R21X9_VALUE = 0;
+	public static final int R21X9_VALUE = 3;
 
 	/**
 	 * An array of all the '<em><b>Aspect Ratio</b></em>' enumerators.
@@ -171,6 +171,9 @@ public enum AspectRatio implements Enumerator {
 	public static AspectRatio get(int value) {
 		switch (value) {
 			case R1X1_VALUE: return R1X1;
+			case R4X3_VALUE: return R4X3;
+			case R16X9_VALUE: return R16X9;
+			case R21X9_VALUE: return R21X9;
 		}
 		return null;
 	}

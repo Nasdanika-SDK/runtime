@@ -46,7 +46,7 @@ public enum ChangeMode implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	CONSTRAINT(0, "CONSTRAINT", "CONSTRAINT");
+	CONSTRAINT(1, "CONSTRAINT", "CONSTRAINT");
 
 	/**
 	 * The '<em><b>DEFAULT</b></em>' literal value.
@@ -74,7 +74,7 @@ public enum ChangeMode implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int CONSTRAINT_VALUE = 0;
+	public static final int CONSTRAINT_VALUE = 1;
 
 	/**
 	 * An array of all the '<em><b>Mode</b></em>' enumerators.
@@ -143,6 +143,7 @@ public enum ChangeMode implements Enumerator {
 	public static ChangeMode get(int value) {
 		switch (value) {
 			case DEFAULT_VALUE: return DEFAULT;
+			case CONSTRAINT_VALUE: return CONSTRAINT;
 		}
 		return null;
 	}

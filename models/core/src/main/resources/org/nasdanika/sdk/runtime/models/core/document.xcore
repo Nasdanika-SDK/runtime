@@ -32,6 +32,7 @@
 @GenModel(
     modelDirectory="/org.nasdanika.sdk.runtime.models.core/src-gen",
     featureDelegation="Dynamic",
+    rootExtendsClass="org.eclipse.emf.internal.cdo.CDOObjectImpl",
     complianceLevel="25",
     suppressGenModelAnnotations="false",
     copyrightFields="false",
@@ -208,9 +209,9 @@ class Column {
 
 enum DataType {
 	/** Number if every value that is not empty is a number, text otherwise. */
-	auto
-	text
-	number
+	auto = 0
+	text = 1
+	number = 2
 	/** ISO 8601. */
-	time
+	time = 3
 }

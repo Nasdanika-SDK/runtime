@@ -1774,6 +1774,7 @@ public class NavigationPackageImpl extends EPackageImpl implements NavigationPac
 			   "documentation", "React Bootstrap navigation components: navs, navbars, tabs, breadcrumbs, pagination\nand dropdowns. https://react-bootstrap.netlify.app/docs/components/navs",
 			   "modelDirectory", "/bootstrap/src-gen",
 			   "featureDelegation", "Dynamic",
+			   "rootExtendsClass", "org.eclipse.emf.internal.cdo.CDOObjectImpl",
 			   "complianceLevel", "25",
 			   "suppressGenModelAnnotations", "false",
 			   "copyrightFields", "false",

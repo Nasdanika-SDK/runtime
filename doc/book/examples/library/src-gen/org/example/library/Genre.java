@@ -36,7 +36,7 @@ public enum Genre implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	SCIENCE(0, "SCIENCE", "SCIENCE"),
+	SCIENCE(1, "SCIENCE", "SCIENCE"),
 
 	/**
 	 * The '<em><b>HISTORY</b></em>' literal object.
@@ -46,7 +46,7 @@ public enum Genre implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	HISTORY(0, "HISTORY", "HISTORY"),
+	HISTORY(2, "HISTORY", "HISTORY"),
 
 	/**
 	 * The '<em><b>TECHNOLOGY</b></em>' literal object.
@@ -56,7 +56,7 @@ public enum Genre implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	TECHNOLOGY(0, "TECHNOLOGY", "TECHNOLOGY");
+	TECHNOLOGY(3, "TECHNOLOGY", "TECHNOLOGY");
 
 	/**
 	 * The '<em><b>FICTION</b></em>' literal value.
@@ -78,7 +78,7 @@ public enum Genre implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int SCIENCE_VALUE = 0;
+	public static final int SCIENCE_VALUE = 1;
 
 	/**
 	 * The '<em><b>HISTORY</b></em>' literal value.
@@ -89,7 +89,7 @@ public enum Genre implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int HISTORY_VALUE = 0;
+	public static final int HISTORY_VALUE = 2;
 
 	/**
 	 * The '<em><b>TECHNOLOGY</b></em>' literal value.
@@ -100,7 +100,7 @@ public enum Genre implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int TECHNOLOGY_VALUE = 0;
+	public static final int TECHNOLOGY_VALUE = 3;
 
 	/**
 	 * An array of all the '<em><b>Genre</b></em>' enumerators.
@@ -171,6 +171,9 @@ public enum Genre implements Enumerator {
 	public static Genre get(int value) {
 		switch (value) {
 			case FICTION_VALUE: return FICTION;
+			case SCIENCE_VALUE: return SCIENCE;
+			case HISTORY_VALUE: return HISTORY;
+			case TECHNOLOGY_VALUE: return TECHNOLOGY;
 		}
 		return null;
 	}

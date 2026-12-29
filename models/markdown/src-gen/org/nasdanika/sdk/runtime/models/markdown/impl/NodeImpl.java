@@ -11,9 +11,9 @@ import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.InternalEObject;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
-
 import org.eclipse.emf.ecore.util.InternalEList;
+
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.markdown.MarkdownPackage;
 import org.nasdanika.sdk.runtime.models.markdown.Node;
@@ -38,7 +38,7 @@ import org.nasdanika.sdk.runtime.models.markdown.Node;
  *
  * @generated
  */
-public class NodeImpl extends MinimalEObjectImpl.Container implements Node {
+public class NodeImpl extends CDOObjectImpl implements Node {
 	/**
 	 * The default value of the '{@link #getStartOffset() <em>Start Offset</em>}' attribute.
 	 * <!-- begin-user-doc -->

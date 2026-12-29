@@ -47,7 +47,7 @@ public enum TemporalConstraint implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	START_TO_START(0, "START_TO_START", "START_TO_START"),
+	START_TO_START(1, "START_TO_START", "START_TO_START"),
 
 	/**
 	 * The '<em><b>FINISH TO FINISH</b></em>' literal object.
@@ -60,7 +60,7 @@ public enum TemporalConstraint implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	FINISH_TO_FINISH(0, "FINISH_TO_FINISH", "FINISH_TO_FINISH"),
+	FINISH_TO_FINISH(2, "FINISH_TO_FINISH", "FINISH_TO_FINISH"),
 
 	/**
 	 * The '<em><b>START TO FINISH</b></em>' literal object.
@@ -73,7 +73,7 @@ public enum TemporalConstraint implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	START_TO_FINISH(0, "START_TO_FINISH", "START_TO_FINISH");
+	START_TO_FINISH(3, "START_TO_FINISH", "START_TO_FINISH");
 
 	/**
 	 * The '<em><b>FINISH TO START</b></em>' literal value.
@@ -101,7 +101,7 @@ public enum TemporalConstraint implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int START_TO_START_VALUE = 0;
+	public static final int START_TO_START_VALUE = 1;
 
 	/**
 	 * The '<em><b>FINISH TO FINISH</b></em>' literal value.
@@ -115,7 +115,7 @@ public enum TemporalConstraint implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int FINISH_TO_FINISH_VALUE = 0;
+	public static final int FINISH_TO_FINISH_VALUE = 2;
 
 	/**
 	 * The '<em><b>START TO FINISH</b></em>' literal value.
@@ -129,7 +129,7 @@ public enum TemporalConstraint implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int START_TO_FINISH_VALUE = 0;
+	public static final int START_TO_FINISH_VALUE = 3;
 
 	/**
 	 * An array of all the '<em><b>Temporal Constraint</b></em>' enumerators.
@@ -200,6 +200,9 @@ public enum TemporalConstraint implements Enumerator {
 	public static TemporalConstraint get(int value) {
 		switch (value) {
 			case FINISH_TO_START_VALUE: return FINISH_TO_START;
+			case START_TO_START_VALUE: return START_TO_START;
+			case FINISH_TO_FINISH_VALUE: return FINISH_TO_FINISH;
+			case START_TO_FINISH_VALUE: return START_TO_FINISH;
 		}
 		return null;
 	}

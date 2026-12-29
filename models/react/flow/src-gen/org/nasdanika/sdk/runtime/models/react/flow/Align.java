@@ -36,7 +36,7 @@ public enum Align implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	CENTER(0, "center", "center"),
+	CENTER(1, "center", "center"),
 
 	/**
 	 * The '<em><b>End</b></em>' literal object.
@@ -46,7 +46,7 @@ public enum Align implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	END(0, "end", "end");
+	END(2, "end", "end");
 
 	/**
 	 * The '<em><b>Start</b></em>' literal value.
@@ -68,7 +68,7 @@ public enum Align implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int CENTER_VALUE = 0;
+	public static final int CENTER_VALUE = 1;
 
 	/**
 	 * The '<em><b>End</b></em>' literal value.
@@ -79,7 +79,7 @@ public enum Align implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int END_VALUE = 0;
+	public static final int END_VALUE = 2;
 
 	/**
 	 * An array of all the '<em><b>Align</b></em>' enumerators.
@@ -149,6 +149,8 @@ public enum Align implements Enumerator {
 	public static Align get(int value) {
 		switch (value) {
 			case START_VALUE: return START;
+			case CENTER_VALUE: return CENTER;
+			case END_VALUE: return END;
 		}
 		return null;
 	}

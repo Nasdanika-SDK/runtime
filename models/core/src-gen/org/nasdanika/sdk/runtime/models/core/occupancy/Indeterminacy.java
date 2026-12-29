@@ -40,7 +40,7 @@ public enum Indeterminacy implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	BEFORE(0, "BEFORE", "BEFORE"),
+	BEFORE(1, "BEFORE", "BEFORE"),
 
 	/**
 	 * The '<em><b>AFTER</b></em>' literal object.
@@ -50,7 +50,7 @@ public enum Indeterminacy implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	AFTER(0, "AFTER", "AFTER"),
+	AFTER(2, "AFTER", "AFTER"),
 
 	/**
 	 * The '<em><b>NOW</b></em>' literal object.
@@ -60,7 +60,7 @@ public enum Indeterminacy implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	NOW(0, "NOW", "NOW"),
+	NOW(3, "NOW", "NOW"),
 
 	/**
 	 * The '<em><b>UNKNOWN</b></em>' literal object.
@@ -70,7 +70,7 @@ public enum Indeterminacy implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	UNKNOWN(0, "UNKNOWN", "UNKNOWN");
+	UNKNOWN(4, "UNKNOWN", "UNKNOWN");
 
 	/**
 	 * The '<em><b>EXACT</b></em>' literal value.
@@ -92,7 +92,7 @@ public enum Indeterminacy implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int BEFORE_VALUE = 0;
+	public static final int BEFORE_VALUE = 1;
 
 	/**
 	 * The '<em><b>AFTER</b></em>' literal value.
@@ -103,7 +103,7 @@ public enum Indeterminacy implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int AFTER_VALUE = 0;
+	public static final int AFTER_VALUE = 2;
 
 	/**
 	 * The '<em><b>NOW</b></em>' literal value.
@@ -114,7 +114,7 @@ public enum Indeterminacy implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int NOW_VALUE = 0;
+	public static final int NOW_VALUE = 3;
 
 	/**
 	 * The '<em><b>UNKNOWN</b></em>' literal value.
@@ -125,7 +125,7 @@ public enum Indeterminacy implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int UNKNOWN_VALUE = 0;
+	public static final int UNKNOWN_VALUE = 4;
 
 	/**
 	 * An array of all the '<em><b>Indeterminacy</b></em>' enumerators.
@@ -197,6 +197,10 @@ public enum Indeterminacy implements Enumerator {
 	public static Indeterminacy get(int value) {
 		switch (value) {
 			case EXACT_VALUE: return EXACT;
+			case BEFORE_VALUE: return BEFORE;
+			case AFTER_VALUE: return AFTER;
+			case NOW_VALUE: return NOW;
+			case UNKNOWN_VALUE: return UNKNOWN;
 		}
 		return null;
 	}

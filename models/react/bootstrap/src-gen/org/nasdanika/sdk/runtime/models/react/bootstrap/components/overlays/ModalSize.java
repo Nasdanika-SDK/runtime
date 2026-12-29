@@ -36,7 +36,7 @@ public enum ModalSize implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	LG(0, "lg", "lg"),
+	LG(1, "lg", "lg"),
 
 	/**
 	 * The '<em><b>Xl</b></em>' literal object.
@@ -46,7 +46,7 @@ public enum ModalSize implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	XL(0, "xl", "xl");
+	XL(2, "xl", "xl");
 
 	/**
 	 * The '<em><b>Sm</b></em>' literal value.
@@ -68,7 +68,7 @@ public enum ModalSize implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int LG_VALUE = 0;
+	public static final int LG_VALUE = 1;
 
 	/**
 	 * The '<em><b>Xl</b></em>' literal value.
@@ -79,7 +79,7 @@ public enum ModalSize implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int XL_VALUE = 0;
+	public static final int XL_VALUE = 2;
 
 	/**
 	 * An array of all the '<em><b>Modal Size</b></em>' enumerators.
@@ -149,6 +149,8 @@ public enum ModalSize implements Enumerator {
 	public static ModalSize get(int value) {
 		switch (value) {
 			case SM_VALUE: return SM;
+			case LG_VALUE: return LG;
+			case XL_VALUE: return XL;
 		}
 		return null;
 	}

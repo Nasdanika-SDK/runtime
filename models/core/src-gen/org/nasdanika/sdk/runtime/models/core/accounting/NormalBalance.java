@@ -45,7 +45,7 @@ public enum NormalBalance implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	CREDIT(0, "CREDIT", "CREDIT");
+	CREDIT(1, "CREDIT", "CREDIT");
 
 	/**
 	 * The '<em><b>DEBIT</b></em>' literal value.
@@ -73,7 +73,7 @@ public enum NormalBalance implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int CREDIT_VALUE = 0;
+	public static final int CREDIT_VALUE = 1;
 
 	/**
 	 * An array of all the '<em><b>Normal Balance</b></em>' enumerators.
@@ -142,6 +142,7 @@ public enum NormalBalance implements Enumerator {
 	public static NormalBalance get(int value) {
 		switch (value) {
 			case DEBIT_VALUE: return DEBIT;
+			case CREDIT_VALUE: return CREDIT;
 		}
 		return null;
 	}

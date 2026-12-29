@@ -17,6 +17,7 @@
 @GenModel(
 	modelDirectory="/bootstrap/src-gen",
     featureDelegation="Dynamic",
+    rootExtendsClass="org.eclipse.emf.internal.cdo.CDOObjectImpl",
     complianceLevel="25",
     suppressGenModelAnnotations="false",
     copyrightFields="false",
@@ -54,87 +55,87 @@ interface TextContent {
 
 /* Theme colors */
 enum Variant {
-	primary
-	secondary
-	success
-	danger
-	warning
-	info
-	light
-	dark
+	primary = 0
+	secondary = 1
+	success = 2
+	danger = 3
+	warning = 4
+	info = 5
+	light = 6
+	dark = 7
 }
 
 enum ButtonVariant {
-	primary
-	secondary
-	success
-	danger
-	warning
-	info
-	light
-	dark
-	link
-	outlinePrimary as "outline-primary"
-	outlineSecondary as "outline-secondary"
-	outlineSuccess as "outline-success"
-	outlineDanger as "outline-danger"
-	outlineWarning as "outline-warning"
-	outlineInfo as "outline-info"
-	outlineLight as "outline-light"
-	outlineDark as "outline-dark"
+	primary = 0
+	secondary = 1
+	success = 2
+	danger = 3
+	warning = 4
+	info = 5
+	light = 6
+	dark = 7
+	link = 8
+	outlinePrimary as "outline-primary" = 9
+	outlineSecondary as "outline-secondary" = 10
+	outlineSuccess as "outline-success" = 11
+	outlineDanger as "outline-danger" = 12
+	outlineWarning as "outline-warning" = 13
+	outlineInfo as "outline-info" = 14
+	outlineLight as "outline-light" = 15
+	outlineDark as "outline-dark" = 16
 }
 
 enum Size {
-	sm
-	lg
+	sm = 0
+	lg = 1
 }
 
 enum Breakpoint {
-	xs
-	sm
-	md
-	lg
-	xl
-	xxl
+	xs = 0
+	sm = 1
+	md = 2
+	lg = 3
+	xl = 4
+	xxl = 5
 }
 
 /* data-bs-theme of a document or an element */
 enum ColorMode {
-	light
-	dark
+	light = 0
+	dark = 1
 }
 
 /*
  * Bootstrap CSS, or a Bootswatch theme (https://bootswatch.com/).
  */
 enum Theme {
-	bootstrap
-	brite
-	cerulean
-	cosmo
-	cyborg
-	darkly
-	flatly
-	journal
-	litera
-	lumen
-	lux
-	materia
-	minty
-	morph
-	pulse
-	quartz
-	sandstone
-	simplex
-	sketchy
-	slate
-	solar
-	spacelab
-	superhero
-	united
-	vapor
-	yeti
-	zephyr
+	bootstrap = 0
+	brite = 1
+	cerulean = 2
+	cosmo = 3
+	cyborg = 4
+	darkly = 5
+	flatly = 6
+	journal = 7
+	litera = 8
+	lumen = 9
+	lux = 10
+	materia = 11
+	minty = 12
+	morph = 13
+	pulse = 14
+	quartz = 15
+	sandstone = 16
+	simplex = 17
+	sketchy = 18
+	slate = 19
+	solar = 20
+	spacelab = 21
+	superhero = 22
+	united = 23
+	vapor = 24
+	yeti = 25
+	zephyr = 26
 }
 
 /*
@@ -244,10 +245,10 @@ class Stack extends BootstrapElement {
 }
 
 enum AspectRatio {
-	r1x1 as "1x1"
-	r4x3 as "4x3"
-	r16x9 as "16x9"
-	r21x9 as "21x9"
+	r1x1 as "1x1" = 0
+	r4x3 as "4x3" = 1
+	r16x9 as "16x9" = 2
+	r21x9 as "21x9" = 3
 }
 
 @Html(tag="div", classes="ratio")

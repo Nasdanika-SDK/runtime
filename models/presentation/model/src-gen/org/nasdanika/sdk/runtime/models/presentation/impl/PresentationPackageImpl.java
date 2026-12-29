@@ -911,6 +911,7 @@ public class PresentationPackageImpl extends EPackageImpl implements Presentatio
 		   new String[] {
 			   "modelDirectory", "/model/src-gen",
 			   "featureDelegation", "Dynamic",
+			   "rootExtendsClass", "org.eclipse.emf.internal.cdo.CDOObjectImpl",
 			   "complianceLevel", "25",
 			   "suppressGenModelAnnotations", "false",
 			   "copyrightFields", "false",

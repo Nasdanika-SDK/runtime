@@ -36,7 +36,7 @@ public enum PrimitiveType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	NUMBER(0, "NUMBER", "NUMBER"),
+	NUMBER(1, "NUMBER", "NUMBER"),
 
 	/**
 	 * The '<em><b>BOOLEAN</b></em>' literal object.
@@ -46,7 +46,7 @@ public enum PrimitiveType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	BOOLEAN(0, "BOOLEAN", "BOOLEAN"),
+	BOOLEAN(2, "BOOLEAN", "BOOLEAN"),
 
 	/**
 	 * The '<em><b>BIGINT</b></em>' literal object.
@@ -56,7 +56,7 @@ public enum PrimitiveType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	BIGINT(0, "BIGINT", "BIGINT"),
+	BIGINT(3, "BIGINT", "BIGINT"),
 
 	/**
 	 * The '<em><b>SYMBOL</b></em>' literal object.
@@ -66,7 +66,7 @@ public enum PrimitiveType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	SYMBOL(0, "SYMBOL", "SYMBOL"),
+	SYMBOL(4, "SYMBOL", "SYMBOL"),
 
 	/**
 	 * The '<em><b>NULL</b></em>' literal object.
@@ -76,7 +76,7 @@ public enum PrimitiveType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	NULL(0, "NULL", "NULL"),
+	NULL(5, "NULL", "NULL"),
 
 	/**
 	 * The '<em><b>UNDEFINED</b></em>' literal object.
@@ -86,7 +86,7 @@ public enum PrimitiveType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	UNDEFINED(0, "UNDEFINED", "UNDEFINED"),
+	UNDEFINED(6, "UNDEFINED", "UNDEFINED"),
 
 	/**
 	 * The '<em><b>VOID</b></em>' literal object.
@@ -96,7 +96,7 @@ public enum PrimitiveType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	VOID(0, "VOID", "VOID"),
+	VOID(7, "VOID", "VOID"),
 
 	/**
 	 * The '<em><b>NEVER</b></em>' literal object.
@@ -106,7 +106,7 @@ public enum PrimitiveType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	NEVER(0, "NEVER", "NEVER"),
+	NEVER(8, "NEVER", "NEVER"),
 
 	/**
 	 * The '<em><b>UNKNOWN</b></em>' literal object.
@@ -116,7 +116,7 @@ public enum PrimitiveType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	UNKNOWN(0, "UNKNOWN", "UNKNOWN"),
+	UNKNOWN(9, "UNKNOWN", "UNKNOWN"),
 
 	/**
 	 * The '<em><b>ANY</b></em>' literal object.
@@ -126,7 +126,7 @@ public enum PrimitiveType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	ANY(0, "ANY", "ANY"),
+	ANY(10, "ANY", "ANY"),
 
 	/**
 	 * The '<em><b>OBJECT</b></em>' literal object.
@@ -136,7 +136,7 @@ public enum PrimitiveType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	OBJECT(0, "OBJECT", "OBJECT");
+	OBJECT(11, "OBJECT", "OBJECT");
 
 	/**
 	 * The '<em><b>STRING</b></em>' literal value.
@@ -158,7 +158,7 @@ public enum PrimitiveType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int NUMBER_VALUE = 0;
+	public static final int NUMBER_VALUE = 1;
 
 	/**
 	 * The '<em><b>BOOLEAN</b></em>' literal value.
@@ -169,7 +169,7 @@ public enum PrimitiveType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int BOOLEAN_VALUE = 0;
+	public static final int BOOLEAN_VALUE = 2;
 
 	/**
 	 * The '<em><b>BIGINT</b></em>' literal value.
@@ -180,7 +180,7 @@ public enum PrimitiveType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int BIGINT_VALUE = 0;
+	public static final int BIGINT_VALUE = 3;
 
 	/**
 	 * The '<em><b>SYMBOL</b></em>' literal value.
@@ -191,7 +191,7 @@ public enum PrimitiveType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int SYMBOL_VALUE = 0;
+	public static final int SYMBOL_VALUE = 4;
 
 	/**
 	 * The '<em><b>NULL</b></em>' literal value.
@@ -202,7 +202,7 @@ public enum PrimitiveType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int NULL_VALUE = 0;
+	public static final int NULL_VALUE = 5;
 
 	/**
 	 * The '<em><b>UNDEFINED</b></em>' literal value.
@@ -213,7 +213,7 @@ public enum PrimitiveType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int UNDEFINED_VALUE = 0;
+	public static final int UNDEFINED_VALUE = 6;
 
 	/**
 	 * The '<em><b>VOID</b></em>' literal value.
@@ -224,7 +224,7 @@ public enum PrimitiveType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int VOID_VALUE = 0;
+	public static final int VOID_VALUE = 7;
 
 	/**
 	 * The '<em><b>NEVER</b></em>' literal value.
@@ -235,7 +235,7 @@ public enum PrimitiveType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int NEVER_VALUE = 0;
+	public static final int NEVER_VALUE = 8;
 
 	/**
 	 * The '<em><b>UNKNOWN</b></em>' literal value.
@@ -246,7 +246,7 @@ public enum PrimitiveType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int UNKNOWN_VALUE = 0;
+	public static final int UNKNOWN_VALUE = 9;
 
 	/**
 	 * The '<em><b>ANY</b></em>' literal value.
@@ -257,7 +257,7 @@ public enum PrimitiveType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int ANY_VALUE = 0;
+	public static final int ANY_VALUE = 10;
 
 	/**
 	 * The '<em><b>OBJECT</b></em>' literal value.
@@ -268,7 +268,7 @@ public enum PrimitiveType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int OBJECT_VALUE = 0;
+	public static final int OBJECT_VALUE = 11;
 
 	/**
 	 * An array of all the '<em><b>Primitive Type</b></em>' enumerators.
@@ -347,6 +347,17 @@ public enum PrimitiveType implements Enumerator {
 	public static PrimitiveType get(int value) {
 		switch (value) {
 			case STRING_VALUE: return STRING;
+			case NUMBER_VALUE: return NUMBER;
+			case BOOLEAN_VALUE: return BOOLEAN;
+			case BIGINT_VALUE: return BIGINT;
+			case SYMBOL_VALUE: return SYMBOL;
+			case NULL_VALUE: return NULL;
+			case UNDEFINED_VALUE: return UNDEFINED;
+			case VOID_VALUE: return VOID;
+			case NEVER_VALUE: return NEVER;
+			case UNKNOWN_VALUE: return UNKNOWN;
+			case ANY_VALUE: return ANY;
+			case OBJECT_VALUE: return OBJECT;
 		}
 		return null;
 	}

@@ -86,11 +86,17 @@ The namespace URI is the package's identity: it is how serialized instances name
 * `modelDirectory` says where generated Java goes, and its first segment must be the name of the Maven module's directory: `/library/src-gen` for a module in `library/`. The generator resolves that segment as an Eclipse project name, and under Maven a mismatch produces a successful build with no generated code at all. If `src-gen` comes up empty, look here first.
 * `+complianceLevel="25"+` lets the generated code use the Java version the runtime targets.
 * `+featureDelegation="Dynamic"+` makes generated getters and setters go through EMF's dynamic feature storage, which keeps generated classes small and lets a base class intercept feature access.
+* `+rootExtendsClass="org.eclipse.emf.internal.cdo.CDOObjectImpl"+` names that base class. It is the one of Eclipse CDO, so that the objects can be kept in a repository of models as well as in files (<<models-in-a-repository>>).
 * `+operationReflection="true"+` generates `eInvoke`, so that operations can be called by name.
 
 The `import` brings in `NamedElement` from the package `base` of the core model, which is resolved from the module's compile class path when the model is generated.
 Comments in `/* */` before a class or feature become its documentation in the generated model.
 Operation bodies are written in Xbase, a Java-like expression language; the body of `publishedBefore` compiles to the loop you would expect.
+
+The literals of `Genre` have numbers.
+Without them Xcore gives every literal the number 0, which files do not show, because they have the names.
+A repository stores the numbers, and would read every genre back as fiction.
+Number literals from 0, so that the first one stays the default, and never change a number: a new literal gets the next free one, wherever it is in the list.
 
 === Generating with Maven
 
@@ -182,6 +188,35 @@ include::{examplesdir}/library/src/main/java/module-info.java[tag=module,indent=
 
 The module exports the generated `impl` and `util` packages as well as the interfaces.
 EMF's reflective machinery and the runtime's serializers work with the implementation classes, and a JPMS module that hides them makes the model unusable outside it.
+
+[#models-in-a-repository]
+=== Ready for a repository
+
+https://projects.eclipse.org/projects/modeling.emf.cdo[Eclipse CDO] keeps models in a database: many users change them at once, a large model is loaded a piece at a time, and there is history and there are branches.
+The runtime does not include a server. Its models are generated so that a CDO server of yours stores their objects directly.
+In files nothing is different: XMI, JSON, YAML and binary resources are the same as those of a model generated without it.
+The exception is SVG: most of its elements have mixed content, which EMF keeps in feature maps, and CDO does not support those. An SVG document stays in a file.
+
+Two settings in the header do that, `featureDelegation` and `rootExtendsClass`, and the first is not optional for a model that extends one of the runtime's.
+With the generator's defaults the values of its own features are in Java fields.
+CDO does not look there, so it would store a book without its title, and report no error.
+That is why a package like that is refused when a resource set is configured, with a message that names the package, a class, its features and the settings to add.
+
+A model that extends the core model has CDO's client from it.
+A model on its own needs these dependencies, with versions and exclusions from the runtime's bill of materials:
+
+[source,text]
+----
+org.eclipse.cdo:org.eclipse.emf.cdo
+org.eclipse.cdo:org.eclipse.emf.cdo.common
+org.eclipse.cdo:org.eclipse.net4j.util
+org.eclipse.platform:org.eclipse.equinox.common
+org.eclipse.emf:org.eclipse.emf.ecore.change
+org.eclipse.emf:org.eclipse.emf.ecore.xmi
+----
+
+All six are declared, although the first one leads to the others, because CDO declares them as version ranges.
+A range resolves to the newest version there is, on the day of the build.
 
 === Resource sets configured from services
 

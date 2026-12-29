@@ -117,14 +117,14 @@ For the test's own module layer, the answer includes:
 |===
 | Module | Reads without requiring
 | `org.nasdanika.sdk.runtime.models.core` | `emfjson.jackson`, `io.opentelemetry.api`, `io.opentelemetry.context`, `org.eclipse.emf.ecore.xmi`
-| `org.nasdanika.sdk.runtime.common` | `emfjson.jackson`
-| `org.example.jvm` | `emfjson.jackson`, `io.opentelemetry.api`, `io.opentelemetry.context`, `org.eclipse.emf.common`, `org.eclipse.emf.ecore`, `org.eclipse.emf.ecore.xmi`, `org.nasdanika.sdk.runtime.models.core`
+| `org.nasdanika.sdk.runtime.common` | `emfjson.jackson`, `org.eclipse.emf.cdo`, `org.eclipse.emf.cdo.common`, `org.eclipse.net4j.util`
+| `org.example.jvm` | `emfjson.jackson`, `io.opentelemetry.api`, `io.opentelemetry.context`, `org.eclipse.emf.cdo`, `org.eclipse.emf.cdo.common`, `org.eclipse.emf.common`, `org.eclipse.emf.ecore`, `org.eclipse.emf.ecore.xmi`, `org.eclipse.net4j.util`, `org.nasdanika.sdk.runtime.models.core`
 |===
 
 Some of this is `requires transitive` at work: the example requires the JVM model, which requires the core model and EMF transitively.
 The first row is more interesting.
-The core model requires only EMF and `java.scripting`, and yet it reads OpenTelemetry and a JSON library.
-EMF, OpenTelemetry and `emfjson-jackson` are automatic modules, jars without a module descriptor, and the module system gives a module that reads one automatic module readability of all of them.
+The core model requires only EMF, the client of CDO and `java.scripting`, and yet it reads OpenTelemetry and a JSON library.
+EMF, CDO, OpenTelemetry and `emfjson-jackson` are automatic modules, jars without a module descriptor, and the module system gives a module that reads one automatic module readability of all of them.
 No build file says so, and the snapshot shows it in the first query anyone runs.
 
 === Loading

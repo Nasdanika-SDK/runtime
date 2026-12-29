@@ -10,9 +10,9 @@ import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EStructuralFeature;
 import org.eclipse.emf.ecore.InternalEObject;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
-
 import org.eclipse.emf.ecore.util.InternalEList;
+
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.react.JsxNode;
 
@@ -55,7 +55,7 @@ import org.nasdanika.sdk.runtime.models.react.flow.FlowPackage;
  *
  * @generated
  */
-public class FlowEdgeImpl extends MinimalEObjectImpl.Container implements FlowEdge {
+public class FlowEdgeImpl extends CDOObjectImpl implements FlowEdge {
 	/**
 	 * The default value of the '{@link #getId() <em>Id</em>}' attribute.
 	 * <!-- begin-user-doc -->

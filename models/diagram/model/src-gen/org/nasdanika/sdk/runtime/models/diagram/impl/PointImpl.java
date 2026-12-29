@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.diagram.impl;
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.diagram.DiagramPackage;
 import org.nasdanika.sdk.runtime.models.diagram.Point;
@@ -23,7 +23,7 @@ import org.nasdanika.sdk.runtime.models.diagram.Point;
  *
  * @generated
  */
-public class PointImpl extends MinimalEObjectImpl.Container implements Point {
+public class PointImpl extends CDOObjectImpl implements Point {
 	/**
 	 * The default value of the '{@link #getX() <em>X</em>}' attribute.
 	 * <!-- begin-user-doc -->

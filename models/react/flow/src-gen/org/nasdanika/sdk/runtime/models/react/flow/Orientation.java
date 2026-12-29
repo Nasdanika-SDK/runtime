@@ -36,7 +36,7 @@ public enum Orientation implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	VERTICAL(0, "vertical", "vertical");
+	VERTICAL(1, "vertical", "vertical");
 
 	/**
 	 * The '<em><b>Horizontal</b></em>' literal value.
@@ -58,7 +58,7 @@ public enum Orientation implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int VERTICAL_VALUE = 0;
+	public static final int VERTICAL_VALUE = 1;
 
 	/**
 	 * An array of all the '<em><b>Orientation</b></em>' enumerators.
@@ -127,6 +127,7 @@ public enum Orientation implements Enumerator {
 	public static Orientation get(int value) {
 		switch (value) {
 			case HORIZONTAL_VALUE: return HORIZONTAL;
+			case VERTICAL_VALUE: return VERTICAL;
 		}
 		return null;
 	}

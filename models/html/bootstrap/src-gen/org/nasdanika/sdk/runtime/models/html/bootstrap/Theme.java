@@ -39,7 +39,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	BRITE(0, "brite", "brite"),
+	BRITE(1, "brite", "brite"),
 
 	/**
 	 * The '<em><b>Cerulean</b></em>' literal object.
@@ -49,7 +49,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	CERULEAN(0, "cerulean", "cerulean"),
+	CERULEAN(2, "cerulean", "cerulean"),
 
 	/**
 	 * The '<em><b>Cosmo</b></em>' literal object.
@@ -59,7 +59,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	COSMO(0, "cosmo", "cosmo"),
+	COSMO(3, "cosmo", "cosmo"),
 
 	/**
 	 * The '<em><b>Cyborg</b></em>' literal object.
@@ -69,7 +69,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	CYBORG(0, "cyborg", "cyborg"),
+	CYBORG(4, "cyborg", "cyborg"),
 
 	/**
 	 * The '<em><b>Darkly</b></em>' literal object.
@@ -79,7 +79,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	DARKLY(0, "darkly", "darkly"),
+	DARKLY(5, "darkly", "darkly"),
 
 	/**
 	 * The '<em><b>Flatly</b></em>' literal object.
@@ -89,7 +89,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	FLATLY(0, "flatly", "flatly"),
+	FLATLY(6, "flatly", "flatly"),
 
 	/**
 	 * The '<em><b>Journal</b></em>' literal object.
@@ -99,7 +99,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	JOURNAL(0, "journal", "journal"),
+	JOURNAL(7, "journal", "journal"),
 
 	/**
 	 * The '<em><b>Litera</b></em>' literal object.
@@ -109,7 +109,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	LITERA(0, "litera", "litera"),
+	LITERA(8, "litera", "litera"),
 
 	/**
 	 * The '<em><b>Lumen</b></em>' literal object.
@@ -119,7 +119,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	LUMEN(0, "lumen", "lumen"),
+	LUMEN(9, "lumen", "lumen"),
 
 	/**
 	 * The '<em><b>Lux</b></em>' literal object.
@@ -129,7 +129,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	LUX(0, "lux", "lux"),
+	LUX(10, "lux", "lux"),
 
 	/**
 	 * The '<em><b>Materia</b></em>' literal object.
@@ -139,7 +139,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	MATERIA(0, "materia", "materia"),
+	MATERIA(11, "materia", "materia"),
 
 	/**
 	 * The '<em><b>Minty</b></em>' literal object.
@@ -149,7 +149,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	MINTY(0, "minty", "minty"),
+	MINTY(12, "minty", "minty"),
 
 	/**
 	 * The '<em><b>Morph</b></em>' literal object.
@@ -159,7 +159,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	MORPH(0, "morph", "morph"),
+	MORPH(13, "morph", "morph"),
 
 	/**
 	 * The '<em><b>Pulse</b></em>' literal object.
@@ -169,7 +169,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	PULSE(0, "pulse", "pulse"),
+	PULSE(14, "pulse", "pulse"),
 
 	/**
 	 * The '<em><b>Quartz</b></em>' literal object.
@@ -179,7 +179,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	QUARTZ(0, "quartz", "quartz"),
+	QUARTZ(15, "quartz", "quartz"),
 
 	/**
 	 * The '<em><b>Sandstone</b></em>' literal object.
@@ -189,7 +189,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	SANDSTONE(0, "sandstone", "sandstone"),
+	SANDSTONE(16, "sandstone", "sandstone"),
 
 	/**
 	 * The '<em><b>Simplex</b></em>' literal object.
@@ -199,7 +199,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	SIMPLEX(0, "simplex", "simplex"),
+	SIMPLEX(17, "simplex", "simplex"),
 
 	/**
 	 * The '<em><b>Sketchy</b></em>' literal object.
@@ -209,7 +209,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	SKETCHY(0, "sketchy", "sketchy"),
+	SKETCHY(18, "sketchy", "sketchy"),
 
 	/**
 	 * The '<em><b>Slate</b></em>' literal object.
@@ -219,7 +219,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	SLATE(0, "slate", "slate"),
+	SLATE(19, "slate", "slate"),
 
 	/**
 	 * The '<em><b>Solar</b></em>' literal object.
@@ -229,7 +229,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	SOLAR(0, "solar", "solar"),
+	SOLAR(20, "solar", "solar"),
 
 	/**
 	 * The '<em><b>Spacelab</b></em>' literal object.
@@ -239,7 +239,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	SPACELAB(0, "spacelab", "spacelab"),
+	SPACELAB(21, "spacelab", "spacelab"),
 
 	/**
 	 * The '<em><b>Superhero</b></em>' literal object.
@@ -249,7 +249,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	SUPERHERO(0, "superhero", "superhero"),
+	SUPERHERO(22, "superhero", "superhero"),
 
 	/**
 	 * The '<em><b>United</b></em>' literal object.
@@ -259,7 +259,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	UNITED(0, "united", "united"),
+	UNITED(23, "united", "united"),
 
 	/**
 	 * The '<em><b>Vapor</b></em>' literal object.
@@ -269,7 +269,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	VAPOR(0, "vapor", "vapor"),
+	VAPOR(24, "vapor", "vapor"),
 
 	/**
 	 * The '<em><b>Yeti</b></em>' literal object.
@@ -279,7 +279,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	YETI(0, "yeti", "yeti"),
+	YETI(25, "yeti", "yeti"),
 
 	/**
 	 * The '<em><b>Zephyr</b></em>' literal object.
@@ -289,7 +289,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	ZEPHYR(0, "zephyr", "zephyr");
+	ZEPHYR(26, "zephyr", "zephyr");
 
 	/**
 	 * The '<em><b>Bootstrap</b></em>' literal value.
@@ -311,7 +311,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int BRITE_VALUE = 0;
+	public static final int BRITE_VALUE = 1;
 
 	/**
 	 * The '<em><b>Cerulean</b></em>' literal value.
@@ -322,7 +322,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int CERULEAN_VALUE = 0;
+	public static final int CERULEAN_VALUE = 2;
 
 	/**
 	 * The '<em><b>Cosmo</b></em>' literal value.
@@ -333,7 +333,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int COSMO_VALUE = 0;
+	public static final int COSMO_VALUE = 3;
 
 	/**
 	 * The '<em><b>Cyborg</b></em>' literal value.
@@ -344,7 +344,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int CYBORG_VALUE = 0;
+	public static final int CYBORG_VALUE = 4;
 
 	/**
 	 * The '<em><b>Darkly</b></em>' literal value.
@@ -355,7 +355,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int DARKLY_VALUE = 0;
+	public static final int DARKLY_VALUE = 5;
 
 	/**
 	 * The '<em><b>Flatly</b></em>' literal value.
@@ -366,7 +366,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int FLATLY_VALUE = 0;
+	public static final int FLATLY_VALUE = 6;
 
 	/**
 	 * The '<em><b>Journal</b></em>' literal value.
@@ -377,7 +377,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int JOURNAL_VALUE = 0;
+	public static final int JOURNAL_VALUE = 7;
 
 	/**
 	 * The '<em><b>Litera</b></em>' literal value.
@@ -388,7 +388,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int LITERA_VALUE = 0;
+	public static final int LITERA_VALUE = 8;
 
 	/**
 	 * The '<em><b>Lumen</b></em>' literal value.
@@ -399,7 +399,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int LUMEN_VALUE = 0;
+	public static final int LUMEN_VALUE = 9;
 
 	/**
 	 * The '<em><b>Lux</b></em>' literal value.
@@ -410,7 +410,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int LUX_VALUE = 0;
+	public static final int LUX_VALUE = 10;
 
 	/**
 	 * The '<em><b>Materia</b></em>' literal value.
@@ -421,7 +421,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int MATERIA_VALUE = 0;
+	public static final int MATERIA_VALUE = 11;
 
 	/**
 	 * The '<em><b>Minty</b></em>' literal value.
@@ -432,7 +432,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int MINTY_VALUE = 0;
+	public static final int MINTY_VALUE = 12;
 
 	/**
 	 * The '<em><b>Morph</b></em>' literal value.
@@ -443,7 +443,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int MORPH_VALUE = 0;
+	public static final int MORPH_VALUE = 13;
 
 	/**
 	 * The '<em><b>Pulse</b></em>' literal value.
@@ -454,7 +454,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int PULSE_VALUE = 0;
+	public static final int PULSE_VALUE = 14;
 
 	/**
 	 * The '<em><b>Quartz</b></em>' literal value.
@@ -465,7 +465,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int QUARTZ_VALUE = 0;
+	public static final int QUARTZ_VALUE = 15;
 
 	/**
 	 * The '<em><b>Sandstone</b></em>' literal value.
@@ -476,7 +476,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int SANDSTONE_VALUE = 0;
+	public static final int SANDSTONE_VALUE = 16;
 
 	/**
 	 * The '<em><b>Simplex</b></em>' literal value.
@@ -487,7 +487,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int SIMPLEX_VALUE = 0;
+	public static final int SIMPLEX_VALUE = 17;
 
 	/**
 	 * The '<em><b>Sketchy</b></em>' literal value.
@@ -498,7 +498,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int SKETCHY_VALUE = 0;
+	public static final int SKETCHY_VALUE = 18;
 
 	/**
 	 * The '<em><b>Slate</b></em>' literal value.
@@ -509,7 +509,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int SLATE_VALUE = 0;
+	public static final int SLATE_VALUE = 19;
 
 	/**
 	 * The '<em><b>Solar</b></em>' literal value.
@@ -520,7 +520,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int SOLAR_VALUE = 0;
+	public static final int SOLAR_VALUE = 20;
 
 	/**
 	 * The '<em><b>Spacelab</b></em>' literal value.
@@ -531,7 +531,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int SPACELAB_VALUE = 0;
+	public static final int SPACELAB_VALUE = 21;
 
 	/**
 	 * The '<em><b>Superhero</b></em>' literal value.
@@ -542,7 +542,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int SUPERHERO_VALUE = 0;
+	public static final int SUPERHERO_VALUE = 22;
 
 	/**
 	 * The '<em><b>United</b></em>' literal value.
@@ -553,7 +553,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int UNITED_VALUE = 0;
+	public static final int UNITED_VALUE = 23;
 
 	/**
 	 * The '<em><b>Vapor</b></em>' literal value.
@@ -564,7 +564,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int VAPOR_VALUE = 0;
+	public static final int VAPOR_VALUE = 24;
 
 	/**
 	 * The '<em><b>Yeti</b></em>' literal value.
@@ -575,7 +575,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int YETI_VALUE = 0;
+	public static final int YETI_VALUE = 25;
 
 	/**
 	 * The '<em><b>Zephyr</b></em>' literal value.
@@ -586,7 +586,7 @@ public enum Theme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int ZEPHYR_VALUE = 0;
+	public static final int ZEPHYR_VALUE = 26;
 
 	/**
 	 * An array of all the '<em><b>Theme</b></em>' enumerators.
@@ -680,6 +680,32 @@ public enum Theme implements Enumerator {
 	public static Theme get(int value) {
 		switch (value) {
 			case BOOTSTRAP_VALUE: return BOOTSTRAP;
+			case BRITE_VALUE: return BRITE;
+			case CERULEAN_VALUE: return CERULEAN;
+			case COSMO_VALUE: return COSMO;
+			case CYBORG_VALUE: return CYBORG;
+			case DARKLY_VALUE: return DARKLY;
+			case FLATLY_VALUE: return FLATLY;
+			case JOURNAL_VALUE: return JOURNAL;
+			case LITERA_VALUE: return LITERA;
+			case LUMEN_VALUE: return LUMEN;
+			case LUX_VALUE: return LUX;
+			case MATERIA_VALUE: return MATERIA;
+			case MINTY_VALUE: return MINTY;
+			case MORPH_VALUE: return MORPH;
+			case PULSE_VALUE: return PULSE;
+			case QUARTZ_VALUE: return QUARTZ;
+			case SANDSTONE_VALUE: return SANDSTONE;
+			case SIMPLEX_VALUE: return SIMPLEX;
+			case SKETCHY_VALUE: return SKETCHY;
+			case SLATE_VALUE: return SLATE;
+			case SOLAR_VALUE: return SOLAR;
+			case SPACELAB_VALUE: return SPACELAB;
+			case SUPERHERO_VALUE: return SUPERHERO;
+			case UNITED_VALUE: return UNITED;
+			case VAPOR_VALUE: return VAPOR;
+			case YETI_VALUE: return YETI;
+			case ZEPHYR_VALUE: return ZEPHYR;
 		}
 		return null;
 	}

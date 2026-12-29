@@ -7,6 +7,7 @@
 @GenModel(
     modelDirectory="/org.nasdanika.sdk.runtime.models.file.model/src-gen",
     featureDelegation="Dynamic",
+    rootExtendsClass="org.eclipse.emf.internal.cdo.CDOObjectImpl",
     complianceLevel="25",
     suppressGenModelAnnotations="false",
     copyrightFields="false",
@@ -35,9 +36,9 @@ type CharSequence wraps java.lang.CharSequence
 type Instant wraps java.time.Instant
 
 enum LineSeparator {
-    LF
-    CRLF
-    CR
+    LF = 0
+    CRLF = 1
+    CR = 2
 }
 
 /**

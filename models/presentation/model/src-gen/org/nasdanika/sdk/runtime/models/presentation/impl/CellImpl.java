@@ -11,9 +11,9 @@ import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.InternalEObject;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
-
 import org.eclipse.emf.ecore.util.InternalEList;
+
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.presentation.Cell;
 import org.nasdanika.sdk.runtime.models.presentation.Paragraph;
@@ -34,7 +34,7 @@ import org.nasdanika.sdk.runtime.models.presentation.PresentationPackage;
  *
  * @generated
  */
-public class CellImpl extends MinimalEObjectImpl.Container implements Cell {
+public class CellImpl extends CDOObjectImpl implements Cell {
 	/**
 	 * The default value of the '{@link #getColumnSpan() <em>Column Span</em>}' attribute.
 	 * <!-- begin-user-doc -->

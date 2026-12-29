@@ -149,7 +149,7 @@ The runtime is one Maven reactor in one Git repository, released as one unit wit
 |===
 
 <<module-dependencies>> shows the same modules as a dependency graph.
-The foundation is not drawn: every module may use the JDK, EMF core and the OpenTelemetry API.
+The foundation is not drawn: every module may use the JDK, EMF core and the OpenTelemetry API, and the models use CDO's client.
 
 [#module-dependencies]
 .Module dependencies

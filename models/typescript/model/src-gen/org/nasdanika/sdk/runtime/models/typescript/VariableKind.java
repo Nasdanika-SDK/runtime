@@ -36,7 +36,7 @@ public enum VariableKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	LET(0, "LET", "LET"),
+	LET(1, "LET", "LET"),
 
 	/**
 	 * The '<em><b>VAR</b></em>' literal object.
@@ -46,7 +46,7 @@ public enum VariableKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	VAR(0, "VAR", "VAR");
+	VAR(2, "VAR", "VAR");
 
 	/**
 	 * The '<em><b>CONST</b></em>' literal value.
@@ -68,7 +68,7 @@ public enum VariableKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int LET_VALUE = 0;
+	public static final int LET_VALUE = 1;
 
 	/**
 	 * The '<em><b>VAR</b></em>' literal value.
@@ -79,7 +79,7 @@ public enum VariableKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int VAR_VALUE = 0;
+	public static final int VAR_VALUE = 2;
 
 	/**
 	 * An array of all the '<em><b>Variable Kind</b></em>' enumerators.
@@ -149,6 +149,8 @@ public enum VariableKind implements Enumerator {
 	public static VariableKind get(int value) {
 		switch (value) {
 			case CONST_VALUE: return CONST;
+			case LET_VALUE: return LET;
+			case VAR_VALUE: return VAR;
 		}
 		return null;
 	}

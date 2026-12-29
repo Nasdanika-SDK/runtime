@@ -8,7 +8,7 @@ import org.eclipse.emf.common.util.EList;
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.telemetry.metrics.ExponentialHistogramDataPointBuckets;
 import org.nasdanika.sdk.runtime.models.telemetry.metrics.MetricsPackage;
@@ -27,7 +27,7 @@ import org.nasdanika.sdk.runtime.models.telemetry.metrics.MetricsPackage;
  *
  * @generated
  */
-public class ExponentialHistogramDataPointBucketsImpl extends MinimalEObjectImpl.Container implements ExponentialHistogramDataPointBuckets {
+public class ExponentialHistogramDataPointBucketsImpl extends CDOObjectImpl implements ExponentialHistogramDataPointBuckets {
 	/**
 	 * The default value of the '{@link #getOffset() <em>Offset</em>}' attribute.
 	 * <!-- begin-user-doc -->

@@ -36,7 +36,7 @@ public enum ButtonType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	SUBMIT(0, "submit", "submit"),
+	SUBMIT(1, "submit", "submit"),
 
 	/**
 	 * The '<em><b>Reset</b></em>' literal object.
@@ -46,7 +46,7 @@ public enum ButtonType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	RESET(0, "reset", "reset");
+	RESET(2, "reset", "reset");
 
 	/**
 	 * The '<em><b>Button</b></em>' literal value.
@@ -68,7 +68,7 @@ public enum ButtonType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int SUBMIT_VALUE = 0;
+	public static final int SUBMIT_VALUE = 1;
 
 	/**
 	 * The '<em><b>Reset</b></em>' literal value.
@@ -79,7 +79,7 @@ public enum ButtonType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int RESET_VALUE = 0;
+	public static final int RESET_VALUE = 2;
 
 	/**
 	 * An array of all the '<em><b>Button Type</b></em>' enumerators.
@@ -149,6 +149,8 @@ public enum ButtonType implements Enumerator {
 	public static ButtonType get(int value) {
 		switch (value) {
 			case BUTTON_VALUE: return BUTTON;
+			case SUBMIT_VALUE: return SUBMIT;
+			case RESET_VALUE: return RESET;
 		}
 		return null;
 	}

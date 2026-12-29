@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.file.impl;
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.file.FilePackage;
 import org.nasdanika.sdk.runtime.models.file.Match;
@@ -24,7 +24,7 @@ import org.nasdanika.sdk.runtime.models.file.Match;
  *
  * @generated
  */
-public class MatchImpl extends MinimalEObjectImpl.Container implements Match {
+public class MatchImpl extends CDOObjectImpl implements Match {
 	/**
 	 * The default value of the '{@link #getPath() <em>Path</em>}' attribute.
 	 * <!-- begin-user-doc -->

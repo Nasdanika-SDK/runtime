@@ -1830,6 +1830,7 @@ public class DrawioPackageImpl extends EPackageImpl implements DrawioPackage {
 			   "documentation", "A Draw.io document as a model, on the presentation and diagram models: a document is a\npresentation, a page is a slide, layers, nodes and connections are their diagram namesakes.\nThe model holds what makes Draw.io Draw.io, and inherits the rest.\n\nLoaded and saved through the runtime\'s Draw.io API by the resource contents handler in\norg.nasdanika.sdk.runtime.models.drawio.resource, for .drawio files and for PNG and SVG images\nwith the document embedded (.drawio.png, .drawio.svg).\n\nWhat maps where:\n  - label        -> ModelElement.label as written (HTML if the style says html=1), and its text\n                    in DiagramElement.name\n  - tooltip      -> documentation, from the base model\'s Documented\n  - properties   -> attributes, from the base model\'s Attributed (the <object> wrapper\'s attributes)\n  - style        -> ModelElement.style, an ordered map\n  - tags         -> Page.tags and ModelElement.tags\n  - link         -> ModelElement.link\n  - geometry     -> Node.bounds, relative to the parent node, and Connection.waypoints",
 			   "modelDirectory", "/model/src-gen",
 			   "featureDelegation", "Dynamic",
+			   "rootExtendsClass", "org.eclipse.emf.internal.cdo.CDOObjectImpl",
 			   "complianceLevel", "25",
 			   "suppressGenModelAnnotations", "false",
 			   "copyrightFields", "false",

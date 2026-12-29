@@ -1204,6 +1204,7 @@ public class OverlaysPackageImpl extends EPackageImpl implements OverlaysPackage
 			   "documentation", "Bootstrap overlays: modals, offcanvases, toasts, tooltips and popovers.\nhttps://getbootstrap.com/docs/5.3/components/modal/\n\nWhere React Bootstrap shows and hides overlays with state, static Bootstrap does it with\nthe Bootstrap JavaScript bundle: a Toggle opens a modal or an offcanvas, close buttons\ndismiss it. Tooltips and popovers are initialized by the Bootstrap document.",
 			   "modelDirectory", "/bootstrap/src-gen",
 			   "featureDelegation", "Dynamic",
+			   "rootExtendsClass", "org.eclipse.emf.internal.cdo.CDOObjectImpl",
 			   "complianceLevel", "25",
 			   "suppressGenModelAnnotations", "false",
 			   "copyrightFields", "false",

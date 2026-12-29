@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.meta.impl;
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.meta.IncomingReference;
 import org.nasdanika.sdk.runtime.models.meta.MetaPackage;
@@ -25,7 +25,7 @@ import org.nasdanika.sdk.runtime.models.meta.Reference;
  *
  * @generated
  */
-public class IncomingReferenceImpl extends MinimalEObjectImpl.Container implements IncomingReference {
+public class IncomingReferenceImpl extends CDOObjectImpl implements IncomingReference {
 	/**
 	 * The default value of the '{@link #getIndex() <em>Index</em>}' attribute.
 	 * <!-- begin-user-doc -->

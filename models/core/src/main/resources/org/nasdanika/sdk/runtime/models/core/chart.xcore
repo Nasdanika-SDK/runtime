@@ -28,6 +28,7 @@
 @GenModel(
     modelDirectory="/org.nasdanika.sdk.runtime.models.core/src-gen",
     featureDelegation="Dynamic",
+    rootExtendsClass="org.eclipse.emf.internal.cdo.CDOObjectImpl",
     complianceLevel="25",
     suppressGenModelAnnotations="false",
     copyrightFields="false",
@@ -95,9 +96,9 @@ abstract class CartesianChart<S extends CartesianSeries> extends Chart<S> {
 
 enum Layout {
 	/** Categories along the bottom, values up. */
-	horizontal
+	horizontal = 0
 	/** Categories down the left, values across: horizontal bars, for long labels. */
-	vertical
+	vertical = 1
 }
 
 /**
@@ -191,16 +192,16 @@ class YAxis extends Axis {
 }
 
 enum AxisType {
-	category
-	number
-	time
+	category = 0
+	number = 1
+	time = 2
 }
 
 enum Side {
-	left
-	right
-	top
-	bottom
+	left = 0
+	right = 1
+	top = 2
+	bottom = 3
 }
 
 class CartesianGrid {
@@ -285,9 +286,9 @@ abstract class CartesianSeries extends Series {
 }
 
 enum Curve {
-	linear
-	monotone
-	step
+	linear = 0
+	monotone = 1
+	step = 2
 }
 
 class Line extends CartesianSeries {
@@ -425,13 +426,13 @@ class Border extends Encoding {
 }
 
 enum Shape {
-	circle
-	cross
-	diamond
-	square
-	star
-	triangle
-	wye
+	circle = 0
+	cross = 1
+	diamond = 2
+	square = 3
+	star = 4
+	triangle = 5
+	wye = 6
 }
 
 /**

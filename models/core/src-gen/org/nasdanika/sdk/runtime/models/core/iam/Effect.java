@@ -36,7 +36,7 @@ public enum Effect implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	DENY(0, "DENY", "DENY");
+	DENY(1, "DENY", "DENY");
 
 	/**
 	 * The '<em><b>ALLOW</b></em>' literal value.
@@ -58,7 +58,7 @@ public enum Effect implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int DENY_VALUE = 0;
+	public static final int DENY_VALUE = 1;
 
 	/**
 	 * An array of all the '<em><b>Effect</b></em>' enumerators.
@@ -127,6 +127,7 @@ public enum Effect implements Enumerator {
 	public static Effect get(int value) {
 		switch (value) {
 			case ALLOW_VALUE: return ALLOW;
+			case DENY_VALUE: return DENY;
 		}
 		return null;
 	}

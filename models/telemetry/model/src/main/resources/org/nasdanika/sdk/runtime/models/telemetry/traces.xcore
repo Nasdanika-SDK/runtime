@@ -5,6 +5,7 @@
 @GenModel(
     modelDirectory="/org.nasdanika.sdk.runtime.models.telemetry.model/src-gen",
     featureDelegation="Dynamic",
+    rootExtendsClass="org.eclipse.emf.internal.cdo.CDOObjectImpl",
     complianceLevel="25",
     suppressGenModelAnnotations="false",
     copyrightFields="false",
@@ -72,7 +73,7 @@ enum SpanKind {
 	/**
 	 * Unspecified. Do NOT use as default. Implementations MAY assume SpanKind to be INTERNAL when receiving UNSPECIFIED.
 	 */
-	SPAN_KIND_UNSPECIFIED
+	SPAN_KIND_UNSPECIFIED = 0
 	/**
 	 * Indicates that the span represents an internal operation within an application, as opposed to an operations happening at the boundaries of a process.
 	 */
@@ -234,7 +235,7 @@ enum StatusCode {
 	/**
 	 * The default status.
 	 */
-	STATUS_CODE_UNSET
+	STATUS_CODE_UNSET = 0
 	/**
 	 * The Span has been validated by an Application developer or Operator to have completed successfully.
 	 */

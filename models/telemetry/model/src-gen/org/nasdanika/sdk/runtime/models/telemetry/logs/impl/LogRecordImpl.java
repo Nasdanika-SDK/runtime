@@ -11,9 +11,9 @@ import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.InternalEObject;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
-
 import org.eclipse.emf.ecore.util.InternalEList;
+
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.telemetry.AnyValue;
 import org.nasdanika.sdk.runtime.models.telemetry.KeyValue;
@@ -45,7 +45,7 @@ import org.nasdanika.sdk.runtime.models.telemetry.logs.SeverityNumber;
  *
  * @generated
  */
-public class LogRecordImpl extends MinimalEObjectImpl.Container implements LogRecord {
+public class LogRecordImpl extends CDOObjectImpl implements LogRecord {
 	/**
 	 * The default value of the '{@link #getTimeUnixNano() <em>Time Unix Nano</em>}' attribute.
 	 * <!-- begin-user-doc -->

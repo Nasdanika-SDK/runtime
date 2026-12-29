@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.core.chart.impl;
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.core.chart.ChartPackage;
 import org.nasdanika.sdk.runtime.models.core.chart.Encoding;
@@ -24,7 +24,7 @@ import org.nasdanika.sdk.runtime.models.core.chart.Encoding;
  *
  * @generated
  */
-public abstract class EncodingImpl extends MinimalEObjectImpl.Container implements Encoding {
+public abstract class EncodingImpl extends CDOObjectImpl implements Encoding {
 	/**
 	 * The default value of the '{@link #getDataKey() <em>Data Key</em>}' attribute.
 	 * <!-- begin-user-doc -->

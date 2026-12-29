@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.react.flow.impl;
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.react.flow.EdgeMarker;
 import org.nasdanika.sdk.runtime.models.react.flow.FlowPackage;
@@ -27,7 +27,7 @@ import org.nasdanika.sdk.runtime.models.react.flow.MarkerKind;
  *
  * @generated
  */
-public class EdgeMarkerImpl extends MinimalEObjectImpl.Container implements EdgeMarker {
+public class EdgeMarkerImpl extends CDOObjectImpl implements EdgeMarker {
 	/**
 	 * The default value of the '{@link #getType() <em>Type</em>}' attribute.
 	 * <!-- begin-user-doc -->

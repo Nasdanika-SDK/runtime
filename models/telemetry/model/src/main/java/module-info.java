@@ -25,6 +25,9 @@ module org.nasdanika.sdk.runtime.models.telemetry {
 	
 	requires transitive org.eclipse.emf.common;
 	requires transitive org.eclipse.emf.ecore;
+	requires transitive org.eclipse.emf.cdo;
+	requires transitive org.eclipse.emf.cdo.common;
+	requires transitive org.eclipse.net4j.util;
 	requires transitive org.eclipse.emf.ecore.change;
 	requires transitive io.opentelemetry.api;
 	requires transitive io.opentelemetry.context;

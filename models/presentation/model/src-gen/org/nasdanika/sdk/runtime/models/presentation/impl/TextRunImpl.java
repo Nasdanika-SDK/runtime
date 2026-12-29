@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.presentation.impl;
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.presentation.PresentationPackage;
 import org.nasdanika.sdk.runtime.models.presentation.TextRun;
@@ -29,7 +29,7 @@ import org.nasdanika.sdk.runtime.models.presentation.TextRun;
  *
  * @generated
  */
-public class TextRunImpl extends MinimalEObjectImpl.Container implements TextRun {
+public class TextRunImpl extends CDOObjectImpl implements TextRun {
 	/**
 	 * The default value of the '{@link #getText() <em>Text</em>}' attribute.
 	 * <!-- begin-user-doc -->

@@ -10,9 +10,9 @@ import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EStructuralFeature;
 import org.eclipse.emf.ecore.InternalEObject;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
-
 import org.eclipse.emf.ecore.util.InternalEList;
+
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.html.HtmlPackage;
 import org.nasdanika.sdk.runtime.models.html.ImportMapScope;
@@ -31,7 +31,7 @@ import org.nasdanika.sdk.runtime.models.html.ImportMapScope;
  *
  * @generated
  */
-public class ImportMapScopeImpl extends MinimalEObjectImpl.Container implements ImportMapScope {
+public class ImportMapScopeImpl extends CDOObjectImpl implements ImportMapScope {
 	/**
 	 * The default value of the '{@link #getPrefix() <em>Prefix</em>}' attribute.
 	 * <!-- begin-user-doc -->

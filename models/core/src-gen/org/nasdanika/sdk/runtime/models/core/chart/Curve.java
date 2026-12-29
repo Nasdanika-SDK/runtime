@@ -36,7 +36,7 @@ public enum Curve implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	MONOTONE(0, "monotone", "monotone"),
+	MONOTONE(1, "monotone", "monotone"),
 
 	/**
 	 * The '<em><b>Step</b></em>' literal object.
@@ -46,7 +46,7 @@ public enum Curve implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	STEP(0, "step", "step");
+	STEP(2, "step", "step");
 
 	/**
 	 * The '<em><b>Linear</b></em>' literal value.
@@ -68,7 +68,7 @@ public enum Curve implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int MONOTONE_VALUE = 0;
+	public static final int MONOTONE_VALUE = 1;
 
 	/**
 	 * The '<em><b>Step</b></em>' literal value.
@@ -79,7 +79,7 @@ public enum Curve implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int STEP_VALUE = 0;
+	public static final int STEP_VALUE = 2;
 
 	/**
 	 * An array of all the '<em><b>Curve</b></em>' enumerators.
@@ -149,6 +149,8 @@ public enum Curve implements Enumerator {
 	public static Curve get(int value) {
 		switch (value) {
 			case LINEAR_VALUE: return LINEAR;
+			case MONOTONE_VALUE: return MONOTONE;
+			case STEP_VALUE: return STEP;
 		}
 		return null;
 	}

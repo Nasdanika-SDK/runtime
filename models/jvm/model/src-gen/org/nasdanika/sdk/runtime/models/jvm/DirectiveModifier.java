@@ -36,7 +36,7 @@ public enum DirectiveModifier implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	MANDATED(0, "MANDATED", "MANDATED");
+	MANDATED(1, "MANDATED", "MANDATED");
 
 	/**
 	 * The '<em><b>SYNTHETIC</b></em>' literal value.
@@ -58,7 +58,7 @@ public enum DirectiveModifier implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int MANDATED_VALUE = 0;
+	public static final int MANDATED_VALUE = 1;
 
 	/**
 	 * An array of all the '<em><b>Directive Modifier</b></em>' enumerators.
@@ -127,6 +127,7 @@ public enum DirectiveModifier implements Enumerator {
 	public static DirectiveModifier get(int value) {
 		switch (value) {
 			case SYNTHETIC_VALUE: return SYNTHETIC;
+			case MANDATED_VALUE: return MANDATED;
 		}
 		return null;
 	}

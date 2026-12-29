@@ -10,6 +10,7 @@
 @GenModel(
 	modelDirectory="/bootstrap/src-gen",
     featureDelegation="Dynamic",
+    rootExtendsClass="org.eclipse.emf.internal.cdo.CDOObjectImpl",
     complianceLevel="25",
     suppressGenModelAnnotations="false",
     copyrightFields="false",
@@ -71,9 +72,9 @@ class Badge extends BootstrapElement, TextContent {
 // --- Buttons -------------------------------------------------------------
 
 enum ButtonType {
-	button
-	submit
-	reset
+	button = 0
+	submit = 1
+	reset = 2
 }
 
 /*
@@ -150,8 +151,8 @@ class CardHeader extends BootstrapElement, TextContent {
 }
 
 enum CardImageVariant {
-	top
-	bottom
+	top = 0
+	bottom = 1
 }
 
 /*
@@ -322,8 +323,8 @@ class ProgressBar extends BootstrapElement {
 }
 
 enum SpinnerAnimation {
-	border
-	grow
+	border = 0
+	grow = 1
 }
 
 /*
@@ -342,14 +343,14 @@ class Spinner extends BootstrapElement, TextContent {
 }
 
 enum PlaceholderAnimation {
-	glow
-	wave
+	glow = 0
+	wave = 1
 }
 
 enum PlaceholderSize {
-	xs
-	sm
-	lg
+	xs = 0
+	sm = 1
+	lg = 2
 }
 
 /*
@@ -433,7 +434,7 @@ class AccordionBody extends BootstrapElement, TextContent {
 // --- Carousel ------------------------------------------------------------
 
 enum CarouselVariant {
-	dark
+	dark = 0
 }
 
 @Html(tag="div", classes="carousel slide", attributes="data-bs-ride=carousel")

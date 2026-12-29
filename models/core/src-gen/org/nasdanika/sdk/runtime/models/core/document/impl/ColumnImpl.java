@@ -8,7 +8,7 @@ import org.eclipse.emf.common.util.EList;
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.core.document.Column;
 import org.nasdanika.sdk.runtime.models.core.document.DataType;
@@ -30,7 +30,7 @@ import org.nasdanika.sdk.runtime.models.core.document.DocumentPackage;
  *
  * @generated
  */
-public class ColumnImpl extends MinimalEObjectImpl.Container implements Column {
+public class ColumnImpl extends CDOObjectImpl implements Column {
 	/**
 	 * The default value of the '{@link #getName() <em>Name</em>}' attribute.
 	 * <!-- begin-user-doc -->

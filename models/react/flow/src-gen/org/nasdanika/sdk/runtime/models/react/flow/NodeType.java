@@ -39,7 +39,7 @@ public enum NodeType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	INPUT(0, "input", "input"),
+	INPUT(1, "input", "input"),
 
 	/**
 	 * The '<em><b>Output</b></em>' literal object.
@@ -49,7 +49,7 @@ public enum NodeType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	OUTPUT(0, "output", "output"),
+	OUTPUT(2, "output", "output"),
 
 	/**
 	 * The '<em><b>Group</b></em>' literal object.
@@ -59,7 +59,7 @@ public enum NodeType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	GROUP(0, "group", "group");
+	GROUP(3, "group", "group");
 
 	/**
 	 * The '<em><b>Default</b></em>' literal value.
@@ -81,7 +81,7 @@ public enum NodeType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int INPUT_VALUE = 0;
+	public static final int INPUT_VALUE = 1;
 
 	/**
 	 * The '<em><b>Output</b></em>' literal value.
@@ -92,7 +92,7 @@ public enum NodeType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int OUTPUT_VALUE = 0;
+	public static final int OUTPUT_VALUE = 2;
 
 	/**
 	 * The '<em><b>Group</b></em>' literal value.
@@ -103,7 +103,7 @@ public enum NodeType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int GROUP_VALUE = 0;
+	public static final int GROUP_VALUE = 3;
 
 	/**
 	 * An array of all the '<em><b>Node Type</b></em>' enumerators.
@@ -174,6 +174,9 @@ public enum NodeType implements Enumerator {
 	public static NodeType get(int value) {
 		switch (value) {
 			case DEFAULT_VALUE: return DEFAULT;
+			case INPUT_VALUE: return INPUT;
+			case OUTPUT_VALUE: return OUTPUT;
+			case GROUP_VALUE: return GROUP;
 		}
 		return null;
 	}

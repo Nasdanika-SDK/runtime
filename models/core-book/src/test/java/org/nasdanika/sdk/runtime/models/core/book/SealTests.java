@@ -21,9 +21,11 @@ import javax.crypto.SecretKey;
 import javax.crypto.spec.GCMParameterSpec;
 
 import org.eclipse.emf.ecore.EObject;
+import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.example.policy.Policy;
 import org.example.policy.Rule;
 import org.junit.jupiter.api.Test;
+import org.nasdanika.sdk.runtime.models.core.base.TextDocument;
 import org.nasdanika.sdk.runtime.models.core.iam.Principal;
 import org.nasdanika.sdk.runtime.models.core.seal.Author;
 import org.nasdanika.sdk.runtime.models.core.seal.EncryptedFeature;
@@ -53,10 +55,14 @@ class SealTests {
 	/** What is signed: the named features, one to a line, in the order of their names. */
 	static byte[] canonical(EObject element, List<String> features) {
 		return features.stream().sorted()
-				.map(name -> name + "=" + element.eGet(
-						element.eClass().getEStructuralFeature(name)))
+				.map(name -> name + "=" + text(element.eGet(
+						element.eClass().getEStructuralFeature(name))))
 				.collect(Collectors.joining("\n"))
 				.getBytes(StandardCharsets.UTF_8);
+	}
+
+	static Object text(Object value) {
+		return value instanceof TextDocument document ? document.getText() : value; // <1>
 	}
 	// end::canonical[]
 
@@ -87,6 +93,7 @@ class SealTests {
 		// end::sign[]
 
 		assertThat(holds(approval, policy, pair.getPublic())).isTrue();
+		assertThat(holds(approval, EcoreUtil.copy(policy), pair.getPublic())).isTrue();
 		policy.setReviewMonths(36); // Not signed
 		assertThat(holds(approval, policy, pair.getPublic())).isTrue();
 		policy.setDocumentation("How long we keep things.");

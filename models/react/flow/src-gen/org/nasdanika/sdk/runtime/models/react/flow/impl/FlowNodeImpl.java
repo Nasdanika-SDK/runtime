@@ -10,9 +10,9 @@ import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EStructuralFeature;
 import org.eclipse.emf.ecore.InternalEObject;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
-
 import org.eclipse.emf.ecore.util.InternalEList;
+
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.react.flow.FlowData;
 import org.nasdanika.sdk.runtime.models.react.flow.FlowNode;
@@ -52,7 +52,7 @@ import org.nasdanika.sdk.runtime.models.react.flow.XYPosition;
  *
  * @generated
  */
-public class FlowNodeImpl extends MinimalEObjectImpl.Container implements FlowNode {
+public class FlowNodeImpl extends CDOObjectImpl implements FlowNode {
 	/**
 	 * The default value of the '{@link #getId() <em>Id</em>}' attribute.
 	 * <!-- begin-user-doc -->

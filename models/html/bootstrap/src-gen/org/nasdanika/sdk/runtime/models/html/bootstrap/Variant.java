@@ -39,7 +39,7 @@ public enum Variant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	SECONDARY(0, "secondary", "secondary"),
+	SECONDARY(1, "secondary", "secondary"),
 
 	/**
 	 * The '<em><b>Success</b></em>' literal object.
@@ -49,7 +49,7 @@ public enum Variant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	SUCCESS(0, "success", "success"),
+	SUCCESS(2, "success", "success"),
 
 	/**
 	 * The '<em><b>Danger</b></em>' literal object.
@@ -59,7 +59,7 @@ public enum Variant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	DANGER(0, "danger", "danger"),
+	DANGER(3, "danger", "danger"),
 
 	/**
 	 * The '<em><b>Warning</b></em>' literal object.
@@ -69,7 +69,7 @@ public enum Variant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	WARNING(0, "warning", "warning"),
+	WARNING(4, "warning", "warning"),
 
 	/**
 	 * The '<em><b>Info</b></em>' literal object.
@@ -79,7 +79,7 @@ public enum Variant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	INFO(0, "info", "info"),
+	INFO(5, "info", "info"),
 
 	/**
 	 * The '<em><b>Light</b></em>' literal object.
@@ -89,7 +89,7 @@ public enum Variant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	LIGHT(0, "light", "light"),
+	LIGHT(6, "light", "light"),
 
 	/**
 	 * The '<em><b>Dark</b></em>' literal object.
@@ -99,7 +99,7 @@ public enum Variant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	DARK(0, "dark", "dark");
+	DARK(7, "dark", "dark");
 
 	/**
 	 * The '<em><b>Primary</b></em>' literal value.
@@ -121,7 +121,7 @@ public enum Variant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int SECONDARY_VALUE = 0;
+	public static final int SECONDARY_VALUE = 1;
 
 	/**
 	 * The '<em><b>Success</b></em>' literal value.
@@ -132,7 +132,7 @@ public enum Variant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int SUCCESS_VALUE = 0;
+	public static final int SUCCESS_VALUE = 2;
 
 	/**
 	 * The '<em><b>Danger</b></em>' literal value.
@@ -143,7 +143,7 @@ public enum Variant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int DANGER_VALUE = 0;
+	public static final int DANGER_VALUE = 3;
 
 	/**
 	 * The '<em><b>Warning</b></em>' literal value.
@@ -154,7 +154,7 @@ public enum Variant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int WARNING_VALUE = 0;
+	public static final int WARNING_VALUE = 4;
 
 	/**
 	 * The '<em><b>Info</b></em>' literal value.
@@ -165,7 +165,7 @@ public enum Variant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int INFO_VALUE = 0;
+	public static final int INFO_VALUE = 5;
 
 	/**
 	 * The '<em><b>Light</b></em>' literal value.
@@ -176,7 +176,7 @@ public enum Variant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int LIGHT_VALUE = 0;
+	public static final int LIGHT_VALUE = 6;
 
 	/**
 	 * The '<em><b>Dark</b></em>' literal value.
@@ -187,7 +187,7 @@ public enum Variant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int DARK_VALUE = 0;
+	public static final int DARK_VALUE = 7;
 
 	/**
 	 * An array of all the '<em><b>Variant</b></em>' enumerators.
@@ -262,6 +262,13 @@ public enum Variant implements Enumerator {
 	public static Variant get(int value) {
 		switch (value) {
 			case PRIMARY_VALUE: return PRIMARY;
+			case SECONDARY_VALUE: return SECONDARY;
+			case SUCCESS_VALUE: return SUCCESS;
+			case DANGER_VALUE: return DANGER;
+			case WARNING_VALUE: return WARNING;
+			case INFO_VALUE: return INFO;
+			case LIGHT_VALUE: return LIGHT;
+			case DARK_VALUE: return DARK;
 		}
 		return null;
 	}

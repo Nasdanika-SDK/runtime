@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.react.flow.impl;
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.react.flow.FlowPackage;
 import org.nasdanika.sdk.runtime.models.react.flow.ProOptions;
@@ -22,7 +22,7 @@ import org.nasdanika.sdk.runtime.models.react.flow.ProOptions;
  *
  * @generated
  */
-public class ProOptionsImpl extends MinimalEObjectImpl.Container implements ProOptions {
+public class ProOptionsImpl extends CDOObjectImpl implements ProOptions {
 	/**
 	 * The default value of the '{@link #isHideAttribution() <em>Hide Attribution</em>}' attribute.
 	 * <!-- begin-user-doc -->

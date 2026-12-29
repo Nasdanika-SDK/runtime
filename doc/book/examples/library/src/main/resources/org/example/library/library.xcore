@@ -3,6 +3,7 @@
 @GenModel(
 	modelDirectory="/library/src-gen",
 	featureDelegation="Dynamic",
+	rootExtendsClass="org.eclipse.emf.internal.cdo.CDOObjectImpl",
 	complianceLevel="25",
 	suppressGenModelAnnotations="false",
 	copyrightFields="false",
@@ -43,10 +44,10 @@ class Library extends NamedElement {
 }
 
 enum Genre {
-	FICTION
-	SCIENCE
-	HISTORY
-	TECHNOLOGY
+	FICTION = 0
+	SCIENCE = 1
+	HISTORY = 2
+	TECHNOLOGY = 3
 }
 
 /*

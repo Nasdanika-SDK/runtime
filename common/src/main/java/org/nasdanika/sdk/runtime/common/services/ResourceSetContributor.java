@@ -35,6 +35,12 @@ import io.opentelemetry.context.Scope;
  * {@link OpenTelemetry} {@link Telemetry#of(org.eclipse.emf.common.notify.Notifier) of} the
  * resource set when a stream is opened. Resource factories contributed by the runtime instrument
  * their resources the same way.
+ *
+ * <h2>Packages</h2>
+ *
+ * A package that extends the runtime's models and keeps its data in Java fields is refused with an
+ * {@link IllegalArgumentException}, because its objects would lose the data in a CDO repository. The
+ * message says how to generate it.
  */
 public interface ResourceSetContributor {
 
@@ -154,6 +160,7 @@ public interface ResourceSetContributor {
 	private static int registerEPackages(ResourceSet resourceSet, ServiceLoader<EPackage> ePackageLoader, Logger logger) {
 		int count = 0;
 		for (EPackage ePackage : ePackageLoader) {
+			NativeState.check(ePackage);
 			resourceSet.getPackageRegistry().put(ePackage.getNsURI(), ePackage);
 			logContribution(logger, "epackage", ePackage.getNsURI());
 			++count;

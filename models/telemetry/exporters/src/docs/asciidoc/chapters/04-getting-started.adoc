@@ -13,7 +13,7 @@ The exporters depend on the SDK, so they live in a module of their own, and the 
 [cols="2,3",options="header"]
 |===
 | Module | Who needs it
-| `org.nasdanika.sdk.runtime.models.telemetry` | Code that reads, writes or records into telemetry models; it depends on EMF and the OpenTelemetry API
+| `org.nasdanika.sdk.runtime.models.telemetry` | Code that reads, writes or records into telemetry models; it depends on EMF, the client of CDO and the OpenTelemetry API
 | `org.nasdanika.sdk.runtime.models.telemetry.exporters` | The assembly that runs a unit of work; it depends on the model, the runtime's `common` module and the OpenTelemetry SDK
 |===
 

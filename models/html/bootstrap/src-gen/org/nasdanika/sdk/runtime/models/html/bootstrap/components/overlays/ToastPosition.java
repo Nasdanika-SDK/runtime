@@ -36,7 +36,7 @@ public enum ToastPosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	TOP_CENTER(0, "topCenter", "top-center"),
+	TOP_CENTER(1, "topCenter", "top-center"),
 
 	/**
 	 * The '<em><b>Top End</b></em>' literal object.
@@ -46,7 +46,7 @@ public enum ToastPosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	TOP_END(0, "topEnd", "top-end"),
+	TOP_END(2, "topEnd", "top-end"),
 
 	/**
 	 * The '<em><b>Middle Start</b></em>' literal object.
@@ -56,7 +56,7 @@ public enum ToastPosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	MIDDLE_START(0, "middleStart", "middle-start"),
+	MIDDLE_START(3, "middleStart", "middle-start"),
 
 	/**
 	 * The '<em><b>Middle Center</b></em>' literal object.
@@ -66,7 +66,7 @@ public enum ToastPosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	MIDDLE_CENTER(0, "middleCenter", "middle-center"),
+	MIDDLE_CENTER(4, "middleCenter", "middle-center"),
 
 	/**
 	 * The '<em><b>Middle End</b></em>' literal object.
@@ -76,7 +76,7 @@ public enum ToastPosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	MIDDLE_END(0, "middleEnd", "middle-end"),
+	MIDDLE_END(5, "middleEnd", "middle-end"),
 
 	/**
 	 * The '<em><b>Bottom Start</b></em>' literal object.
@@ -86,7 +86,7 @@ public enum ToastPosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	BOTTOM_START(0, "bottomStart", "bottom-start"),
+	BOTTOM_START(6, "bottomStart", "bottom-start"),
 
 	/**
 	 * The '<em><b>Bottom Center</b></em>' literal object.
@@ -96,7 +96,7 @@ public enum ToastPosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	BOTTOM_CENTER(0, "bottomCenter", "bottom-center"),
+	BOTTOM_CENTER(7, "bottomCenter", "bottom-center"),
 
 	/**
 	 * The '<em><b>Bottom End</b></em>' literal object.
@@ -106,7 +106,7 @@ public enum ToastPosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	BOTTOM_END(0, "bottomEnd", "bottom-end");
+	BOTTOM_END(8, "bottomEnd", "bottom-end");
 
 	/**
 	 * The '<em><b>Top Start</b></em>' literal value.
@@ -128,7 +128,7 @@ public enum ToastPosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int TOP_CENTER_VALUE = 0;
+	public static final int TOP_CENTER_VALUE = 1;
 
 	/**
 	 * The '<em><b>Top End</b></em>' literal value.
@@ -139,7 +139,7 @@ public enum ToastPosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int TOP_END_VALUE = 0;
+	public static final int TOP_END_VALUE = 2;
 
 	/**
 	 * The '<em><b>Middle Start</b></em>' literal value.
@@ -150,7 +150,7 @@ public enum ToastPosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int MIDDLE_START_VALUE = 0;
+	public static final int MIDDLE_START_VALUE = 3;
 
 	/**
 	 * The '<em><b>Middle Center</b></em>' literal value.
@@ -161,7 +161,7 @@ public enum ToastPosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int MIDDLE_CENTER_VALUE = 0;
+	public static final int MIDDLE_CENTER_VALUE = 4;
 
 	/**
 	 * The '<em><b>Middle End</b></em>' literal value.
@@ -172,7 +172,7 @@ public enum ToastPosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int MIDDLE_END_VALUE = 0;
+	public static final int MIDDLE_END_VALUE = 5;
 
 	/**
 	 * The '<em><b>Bottom Start</b></em>' literal value.
@@ -183,7 +183,7 @@ public enum ToastPosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int BOTTOM_START_VALUE = 0;
+	public static final int BOTTOM_START_VALUE = 6;
 
 	/**
 	 * The '<em><b>Bottom Center</b></em>' literal value.
@@ -194,7 +194,7 @@ public enum ToastPosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int BOTTOM_CENTER_VALUE = 0;
+	public static final int BOTTOM_CENTER_VALUE = 7;
 
 	/**
 	 * The '<em><b>Bottom End</b></em>' literal value.
@@ -205,7 +205,7 @@ public enum ToastPosition implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int BOTTOM_END_VALUE = 0;
+	public static final int BOTTOM_END_VALUE = 8;
 
 	/**
 	 * An array of all the '<em><b>Toast Position</b></em>' enumerators.
@@ -281,6 +281,14 @@ public enum ToastPosition implements Enumerator {
 	public static ToastPosition get(int value) {
 		switch (value) {
 			case TOP_START_VALUE: return TOP_START;
+			case TOP_CENTER_VALUE: return TOP_CENTER;
+			case TOP_END_VALUE: return TOP_END;
+			case MIDDLE_START_VALUE: return MIDDLE_START;
+			case MIDDLE_CENTER_VALUE: return MIDDLE_CENTER;
+			case MIDDLE_END_VALUE: return MIDDLE_END;
+			case BOTTOM_START_VALUE: return BOTTOM_START;
+			case BOTTOM_CENTER_VALUE: return BOTTOM_CENTER;
+			case BOTTOM_END_VALUE: return BOTTOM_END;
 		}
 		return null;
 	}

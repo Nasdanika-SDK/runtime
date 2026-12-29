@@ -2110,6 +2110,7 @@ public class SvgPackageImpl extends EPackageImpl implements SvgPackage {
 			   "documentation", "A pragmatic subset of SVG as an EMF model: the twenty-odd elements and the presentation\nattributes that generated diagrams need, and that Asciidoctor PDF\'s SVG renderer, prawn-svg,\ndraws, so one SVG works in HTML, PDF and EPUB.\n\nThe model is annotated with ExtendedMetaData, as models generated from XML schemas are, so EMF\'s\nXML resource writes and reads SVG: element and attribute names are SVG\'s, and the namespace is\nSVG\'s, which is why the namespace URI of this package is http://www.w3.org/2000/svg rather than\na runtime.sdk.nasdanika.org URI. Elements and attributes outside the subset are recorded on load,\nnot lost.\n\nContainers hold their children in a feature map, content, keyed by the elements of DocumentRoot,\nwhich is how one list holds rect, circle and g in document order. Text holds character data and\ntspan elements in its mixed feature map. The add, children, addText, addSpan and text operations\nadd and read children and text without touching feature maps.",
 			   "modelDirectory", "/model/src-gen",
 			   "featureDelegation", "Dynamic",
+			   "rootExtendsClass", "org.eclipse.emf.internal.cdo.CDOObjectImpl",
 			   "complianceLevel", "25",
 			   "suppressGenModelAnnotations", "false",
 			   "copyrightFields", "false",

@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.drawio.impl;
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.drawio.Action;
 import org.nasdanika.sdk.runtime.models.drawio.DrawioPackage;
@@ -22,7 +22,7 @@ import org.nasdanika.sdk.runtime.models.drawio.DrawioPackage;
  *
  * @generated
  */
-public abstract class ActionImpl extends MinimalEObjectImpl.Container implements Action {
+public abstract class ActionImpl extends CDOObjectImpl implements Action {
 	/**
 	 * The default value of the '{@link #isImmediate() <em>Immediate</em>}' attribute.
 	 * <!-- begin-user-doc -->

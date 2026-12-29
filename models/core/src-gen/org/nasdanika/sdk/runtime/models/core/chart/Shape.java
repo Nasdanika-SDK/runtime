@@ -36,7 +36,7 @@ public enum Shape implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	CROSS(0, "cross", "cross"),
+	CROSS(1, "cross", "cross"),
 
 	/**
 	 * The '<em><b>Diamond</b></em>' literal object.
@@ -46,7 +46,7 @@ public enum Shape implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	DIAMOND(0, "diamond", "diamond"),
+	DIAMOND(2, "diamond", "diamond"),
 
 	/**
 	 * The '<em><b>Square</b></em>' literal object.
@@ -56,7 +56,7 @@ public enum Shape implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	SQUARE(0, "square", "square"),
+	SQUARE(3, "square", "square"),
 
 	/**
 	 * The '<em><b>Star</b></em>' literal object.
@@ -66,7 +66,7 @@ public enum Shape implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	STAR(0, "star", "star"),
+	STAR(4, "star", "star"),
 
 	/**
 	 * The '<em><b>Triangle</b></em>' literal object.
@@ -76,7 +76,7 @@ public enum Shape implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	TRIANGLE(0, "triangle", "triangle"),
+	TRIANGLE(5, "triangle", "triangle"),
 
 	/**
 	 * The '<em><b>Wye</b></em>' literal object.
@@ -86,7 +86,7 @@ public enum Shape implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	WYE(0, "wye", "wye");
+	WYE(6, "wye", "wye");
 
 	/**
 	 * The '<em><b>Circle</b></em>' literal value.
@@ -108,7 +108,7 @@ public enum Shape implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int CROSS_VALUE = 0;
+	public static final int CROSS_VALUE = 1;
 
 	/**
 	 * The '<em><b>Diamond</b></em>' literal value.
@@ -119,7 +119,7 @@ public enum Shape implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int DIAMOND_VALUE = 0;
+	public static final int DIAMOND_VALUE = 2;
 
 	/**
 	 * The '<em><b>Square</b></em>' literal value.
@@ -130,7 +130,7 @@ public enum Shape implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int SQUARE_VALUE = 0;
+	public static final int SQUARE_VALUE = 3;
 
 	/**
 	 * The '<em><b>Star</b></em>' literal value.
@@ -141,7 +141,7 @@ public enum Shape implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int STAR_VALUE = 0;
+	public static final int STAR_VALUE = 4;
 
 	/**
 	 * The '<em><b>Triangle</b></em>' literal value.
@@ -152,7 +152,7 @@ public enum Shape implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int TRIANGLE_VALUE = 0;
+	public static final int TRIANGLE_VALUE = 5;
 
 	/**
 	 * The '<em><b>Wye</b></em>' literal value.
@@ -163,7 +163,7 @@ public enum Shape implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int WYE_VALUE = 0;
+	public static final int WYE_VALUE = 6;
 
 	/**
 	 * An array of all the '<em><b>Shape</b></em>' enumerators.
@@ -237,6 +237,12 @@ public enum Shape implements Enumerator {
 	public static Shape get(int value) {
 		switch (value) {
 			case CIRCLE_VALUE: return CIRCLE;
+			case CROSS_VALUE: return CROSS;
+			case DIAMOND_VALUE: return DIAMOND;
+			case SQUARE_VALUE: return SQUARE;
+			case STAR_VALUE: return STAR;
+			case TRIANGLE_VALUE: return TRIANGLE;
+			case WYE_VALUE: return WYE;
 		}
 		return null;
 	}

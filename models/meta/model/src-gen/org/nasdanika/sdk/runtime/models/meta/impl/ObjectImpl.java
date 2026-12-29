@@ -15,9 +15,9 @@ import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.InternalEObject;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
-
 import org.eclipse.emf.ecore.util.InternalEList;
+
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.meta.Annotation;
 import org.nasdanika.sdk.runtime.models.meta.Feature;
@@ -40,7 +40,7 @@ import org.nasdanika.sdk.runtime.models.meta.Reference;
  *
  * @generated
  */
-public class ObjectImpl extends MinimalEObjectImpl.Container implements org.nasdanika.sdk.runtime.models.meta.Object {
+public class ObjectImpl extends CDOObjectImpl implements org.nasdanika.sdk.runtime.models.meta.Object {
 	/**
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->

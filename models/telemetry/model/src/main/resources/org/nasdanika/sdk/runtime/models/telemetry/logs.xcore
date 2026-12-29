@@ -5,6 +5,7 @@
 @GenModel(
     modelDirectory="/org.nasdanika.sdk.runtime.models.telemetry.model/src-gen",
     featureDelegation="Dynamic",
+    rootExtendsClass="org.eclipse.emf.internal.cdo.CDOObjectImpl",
     complianceLevel="25",
     suppressGenModelAnnotations="false",
     copyrightFields="false",
@@ -104,7 +105,7 @@ enum SeverityNumber {
 	/**
 	 * UNSPECIFIED is the default SeverityNumber, it MUST not be used.
 	 */
-	SEVERITY_NUMBER_UNSPECIFIED
+	SEVERITY_NUMBER_UNSPECIFIED = 0
 	SEVERITY_NUMBER_TRACE = 1
 	SEVERITY_NUMBER_TRACE2 = 2
 	SEVERITY_NUMBER_TRACE3 = 3

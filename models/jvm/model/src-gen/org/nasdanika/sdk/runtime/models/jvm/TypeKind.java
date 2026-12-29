@@ -36,7 +36,7 @@ public enum TypeKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	INTERFACE(0, "INTERFACE", "INTERFACE"),
+	INTERFACE(1, "INTERFACE", "INTERFACE"),
 
 	/**
 	 * The '<em><b>ENUM</b></em>' literal object.
@@ -46,7 +46,7 @@ public enum TypeKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	ENUM(0, "ENUM", "ENUM"),
+	ENUM(2, "ENUM", "ENUM"),
 
 	/**
 	 * The '<em><b>RECORD</b></em>' literal object.
@@ -56,7 +56,7 @@ public enum TypeKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	RECORD(0, "RECORD", "RECORD"),
+	RECORD(3, "RECORD", "RECORD"),
 
 	/**
 	 * The '<em><b>ANNOTATION</b></em>' literal object.
@@ -66,7 +66,7 @@ public enum TypeKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	ANNOTATION(0, "ANNOTATION", "ANNOTATION"),
+	ANNOTATION(4, "ANNOTATION", "ANNOTATION"),
 
 	/**
 	 * The '<em><b>PRIMITIVE</b></em>' literal object.
@@ -79,7 +79,7 @@ public enum TypeKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	PRIMITIVE(0, "PRIMITIVE", "PRIMITIVE"),
+	PRIMITIVE(5, "PRIMITIVE", "PRIMITIVE"),
 
 	/**
 	 * The '<em><b>ARRAY</b></em>' literal object.
@@ -89,7 +89,7 @@ public enum TypeKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	ARRAY(0, "ARRAY", "ARRAY");
+	ARRAY(6, "ARRAY", "ARRAY");
 
 	/**
 	 * The '<em><b>CLASS</b></em>' literal value.
@@ -111,7 +111,7 @@ public enum TypeKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int INTERFACE_VALUE = 0;
+	public static final int INTERFACE_VALUE = 1;
 
 	/**
 	 * The '<em><b>ENUM</b></em>' literal value.
@@ -122,7 +122,7 @@ public enum TypeKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int ENUM_VALUE = 0;
+	public static final int ENUM_VALUE = 2;
 
 	/**
 	 * The '<em><b>RECORD</b></em>' literal value.
@@ -133,7 +133,7 @@ public enum TypeKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int RECORD_VALUE = 0;
+	public static final int RECORD_VALUE = 3;
 
 	/**
 	 * The '<em><b>ANNOTATION</b></em>' literal value.
@@ -144,7 +144,7 @@ public enum TypeKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int ANNOTATION_VALUE = 0;
+	public static final int ANNOTATION_VALUE = 4;
 
 	/**
 	 * The '<em><b>PRIMITIVE</b></em>' literal value.
@@ -158,7 +158,7 @@ public enum TypeKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int PRIMITIVE_VALUE = 0;
+	public static final int PRIMITIVE_VALUE = 5;
 
 	/**
 	 * The '<em><b>ARRAY</b></em>' literal value.
@@ -169,7 +169,7 @@ public enum TypeKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int ARRAY_VALUE = 0;
+	public static final int ARRAY_VALUE = 6;
 
 	/**
 	 * An array of all the '<em><b>Type Kind</b></em>' enumerators.
@@ -243,6 +243,12 @@ public enum TypeKind implements Enumerator {
 	public static TypeKind get(int value) {
 		switch (value) {
 			case CLASS_VALUE: return CLASS;
+			case INTERFACE_VALUE: return INTERFACE;
+			case ENUM_VALUE: return ENUM;
+			case RECORD_VALUE: return RECORD;
+			case ANNOTATION_VALUE: return ANNOTATION;
+			case PRIMITIVE_VALUE: return PRIMITIVE;
+			case ARRAY_VALUE: return ARRAY;
 		}
 		return null;
 	}

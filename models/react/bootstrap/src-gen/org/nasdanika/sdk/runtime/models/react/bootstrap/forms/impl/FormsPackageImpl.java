@@ -1148,6 +1148,7 @@ public class FormsPackageImpl extends EPackageImpl implements FormsPackage {
 			   "documentation", "React Bootstrap forms: https://react-bootstrap.netlify.app/docs/forms/overview\n\nField values are uncontrolled defaults (defaultValue, defaultChecked). Controlled fields\nset value or checked and onChange as JSX attributes, which win over typed features.",
 			   "modelDirectory", "/bootstrap/src-gen",
 			   "featureDelegation", "Dynamic",
+			   "rootExtendsClass", "org.eclipse.emf.internal.cdo.CDOObjectImpl",
 			   "complianceLevel", "25",
 			   "suppressGenModelAnnotations", "false",
 			   "copyrightFields", "false",

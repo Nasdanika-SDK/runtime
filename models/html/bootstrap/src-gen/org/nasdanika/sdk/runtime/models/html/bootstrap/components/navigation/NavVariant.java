@@ -36,7 +36,7 @@ public enum NavVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	PILLS(0, "pills", "pills"),
+	PILLS(1, "pills", "pills"),
 
 	/**
 	 * The '<em><b>Underline</b></em>' literal object.
@@ -46,7 +46,7 @@ public enum NavVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	UNDERLINE(0, "underline", "underline");
+	UNDERLINE(2, "underline", "underline");
 
 	/**
 	 * The '<em><b>Tabs</b></em>' literal value.
@@ -68,7 +68,7 @@ public enum NavVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int PILLS_VALUE = 0;
+	public static final int PILLS_VALUE = 1;
 
 	/**
 	 * The '<em><b>Underline</b></em>' literal value.
@@ -79,7 +79,7 @@ public enum NavVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int UNDERLINE_VALUE = 0;
+	public static final int UNDERLINE_VALUE = 2;
 
 	/**
 	 * An array of all the '<em><b>Nav Variant</b></em>' enumerators.
@@ -149,6 +149,8 @@ public enum NavVariant implements Enumerator {
 	public static NavVariant get(int value) {
 		switch (value) {
 			case TABS_VALUE: return TABS;
+			case PILLS_VALUE: return PILLS;
+			case UNDERLINE_VALUE: return UNDERLINE;
 		}
 		return null;
 	}

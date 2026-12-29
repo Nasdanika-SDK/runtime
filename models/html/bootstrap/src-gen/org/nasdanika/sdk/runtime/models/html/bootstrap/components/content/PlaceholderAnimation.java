@@ -36,7 +36,7 @@ public enum PlaceholderAnimation implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	WAVE(0, "wave", "wave");
+	WAVE(1, "wave", "wave");
 
 	/**
 	 * The '<em><b>Glow</b></em>' literal value.
@@ -58,7 +58,7 @@ public enum PlaceholderAnimation implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int WAVE_VALUE = 0;
+	public static final int WAVE_VALUE = 1;
 
 	/**
 	 * An array of all the '<em><b>Placeholder Animation</b></em>' enumerators.
@@ -127,6 +127,7 @@ public enum PlaceholderAnimation implements Enumerator {
 	public static PlaceholderAnimation get(int value) {
 		switch (value) {
 			case GLOW_VALUE: return GLOW;
+			case WAVE_VALUE: return WAVE;
 		}
 		return null;
 	}

@@ -16,6 +16,9 @@ module org.nasdanika.sdk.runtime.models.svg {
 
 	requires transitive org.nasdanika.sdk.runtime.common;
 	requires transitive org.eclipse.emf.ecore.xmi;
+	requires transitive org.eclipse.emf.cdo;
+	requires transitive org.eclipse.emf.cdo.common;
+	requires transitive org.eclipse.net4j.util;
 	
 	provides EPackage with SvgEPackageProvider;
 	

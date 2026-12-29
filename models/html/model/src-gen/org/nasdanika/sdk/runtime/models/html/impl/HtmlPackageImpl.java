@@ -4090,6 +4090,7 @@ public class HtmlPackageImpl extends EPackageImpl implements HtmlPackage {
 		   new String[] {
 			   "modelDirectory", "/model/src-gen",
 			   "featureDelegation", "Dynamic",
+			   "rootExtendsClass", "org.eclipse.emf.internal.cdo.CDOObjectImpl",
 			   "complianceLevel", "25",
 			   "suppressGenModelAnnotations", "false",
 			   "copyrightFields", "false",

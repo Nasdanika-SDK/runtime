@@ -1680,6 +1680,7 @@ public class NavigationPackageImpl extends EPackageImpl implements NavigationPac
 			   "documentation", "Bootstrap navigation components: navs, navbars, tabs, breadcrumbs, pagination\nand dropdowns. https://getbootstrap.com/docs/5.3/components/navs-tabs/\n\nDropdowns, collapsing navbars and tabs need the Bootstrap JavaScript bundle.",
 			   "modelDirectory", "/bootstrap/src-gen",
 			   "featureDelegation", "Dynamic",
+			   "rootExtendsClass", "org.eclipse.emf.internal.cdo.CDOObjectImpl",
 			   "complianceLevel", "25",
 			   "suppressGenModelAnnotations", "false",
 			   "copyrightFields", "false",

@@ -14,7 +14,7 @@ import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.EOperation;
 import org.eclipse.emf.ecore.EStructuralFeature;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.file.Directory;
 import org.nasdanika.sdk.runtime.models.file.Entry;
@@ -37,7 +37,7 @@ import org.nasdanika.sdk.runtime.models.file.FilePackage;
  *
  * @generated
  */
-public abstract class EntryImpl extends MinimalEObjectImpl.Container implements Entry {
+public abstract class EntryImpl extends CDOObjectImpl implements Entry {
 	/**
 	 * The default value of the '{@link #getName() <em>Name</em>}' attribute.
 	 * <!-- begin-user-doc -->

@@ -36,7 +36,7 @@ public enum ButtonVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	SECONDARY(0, "secondary", "secondary"),
+	SECONDARY(1, "secondary", "secondary"),
 
 	/**
 	 * The '<em><b>Success</b></em>' literal object.
@@ -46,7 +46,7 @@ public enum ButtonVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	SUCCESS(0, "success", "success"),
+	SUCCESS(2, "success", "success"),
 
 	/**
 	 * The '<em><b>Danger</b></em>' literal object.
@@ -56,7 +56,7 @@ public enum ButtonVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	DANGER(0, "danger", "danger"),
+	DANGER(3, "danger", "danger"),
 
 	/**
 	 * The '<em><b>Warning</b></em>' literal object.
@@ -66,7 +66,7 @@ public enum ButtonVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	WARNING(0, "warning", "warning"),
+	WARNING(4, "warning", "warning"),
 
 	/**
 	 * The '<em><b>Info</b></em>' literal object.
@@ -76,7 +76,7 @@ public enum ButtonVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	INFO(0, "info", "info"),
+	INFO(5, "info", "info"),
 
 	/**
 	 * The '<em><b>Light</b></em>' literal object.
@@ -86,7 +86,7 @@ public enum ButtonVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	LIGHT(0, "light", "light"),
+	LIGHT(6, "light", "light"),
 
 	/**
 	 * The '<em><b>Dark</b></em>' literal object.
@@ -96,7 +96,7 @@ public enum ButtonVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	DARK(0, "dark", "dark"),
+	DARK(7, "dark", "dark"),
 
 	/**
 	 * The '<em><b>Link</b></em>' literal object.
@@ -106,7 +106,7 @@ public enum ButtonVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	LINK(0, "link", "link"),
+	LINK(8, "link", "link"),
 
 	/**
 	 * The '<em><b>Outline Primary</b></em>' literal object.
@@ -116,7 +116,7 @@ public enum ButtonVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	OUTLINE_PRIMARY(0, "outlinePrimary", "outline-primary"),
+	OUTLINE_PRIMARY(9, "outlinePrimary", "outline-primary"),
 
 	/**
 	 * The '<em><b>Outline Secondary</b></em>' literal object.
@@ -126,7 +126,7 @@ public enum ButtonVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	OUTLINE_SECONDARY(0, "outlineSecondary", "outline-secondary"),
+	OUTLINE_SECONDARY(10, "outlineSecondary", "outline-secondary"),
 
 	/**
 	 * The '<em><b>Outline Success</b></em>' literal object.
@@ -136,7 +136,7 @@ public enum ButtonVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	OUTLINE_SUCCESS(0, "outlineSuccess", "outline-success"),
+	OUTLINE_SUCCESS(11, "outlineSuccess", "outline-success"),
 
 	/**
 	 * The '<em><b>Outline Danger</b></em>' literal object.
@@ -146,7 +146,7 @@ public enum ButtonVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	OUTLINE_DANGER(0, "outlineDanger", "outline-danger"),
+	OUTLINE_DANGER(12, "outlineDanger", "outline-danger"),
 
 	/**
 	 * The '<em><b>Outline Warning</b></em>' literal object.
@@ -156,7 +156,7 @@ public enum ButtonVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	OUTLINE_WARNING(0, "outlineWarning", "outline-warning"),
+	OUTLINE_WARNING(13, "outlineWarning", "outline-warning"),
 
 	/**
 	 * The '<em><b>Outline Info</b></em>' literal object.
@@ -166,7 +166,7 @@ public enum ButtonVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	OUTLINE_INFO(0, "outlineInfo", "outline-info"),
+	OUTLINE_INFO(14, "outlineInfo", "outline-info"),
 
 	/**
 	 * The '<em><b>Outline Light</b></em>' literal object.
@@ -176,7 +176,7 @@ public enum ButtonVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	OUTLINE_LIGHT(0, "outlineLight", "outline-light"),
+	OUTLINE_LIGHT(15, "outlineLight", "outline-light"),
 
 	/**
 	 * The '<em><b>Outline Dark</b></em>' literal object.
@@ -186,7 +186,7 @@ public enum ButtonVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	OUTLINE_DARK(0, "outlineDark", "outline-dark");
+	OUTLINE_DARK(16, "outlineDark", "outline-dark");
 
 	/**
 	 * The '<em><b>Primary</b></em>' literal value.
@@ -208,7 +208,7 @@ public enum ButtonVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int SECONDARY_VALUE = 0;
+	public static final int SECONDARY_VALUE = 1;
 
 	/**
 	 * The '<em><b>Success</b></em>' literal value.
@@ -219,7 +219,7 @@ public enum ButtonVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int SUCCESS_VALUE = 0;
+	public static final int SUCCESS_VALUE = 2;
 
 	/**
 	 * The '<em><b>Danger</b></em>' literal value.
@@ -230,7 +230,7 @@ public enum ButtonVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int DANGER_VALUE = 0;
+	public static final int DANGER_VALUE = 3;
 
 	/**
 	 * The '<em><b>Warning</b></em>' literal value.
@@ -241,7 +241,7 @@ public enum ButtonVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int WARNING_VALUE = 0;
+	public static final int WARNING_VALUE = 4;
 
 	/**
 	 * The '<em><b>Info</b></em>' literal value.
@@ -252,7 +252,7 @@ public enum ButtonVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int INFO_VALUE = 0;
+	public static final int INFO_VALUE = 5;
 
 	/**
 	 * The '<em><b>Light</b></em>' literal value.
@@ -263,7 +263,7 @@ public enum ButtonVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int LIGHT_VALUE = 0;
+	public static final int LIGHT_VALUE = 6;
 
 	/**
 	 * The '<em><b>Dark</b></em>' literal value.
@@ -274,7 +274,7 @@ public enum ButtonVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int DARK_VALUE = 0;
+	public static final int DARK_VALUE = 7;
 
 	/**
 	 * The '<em><b>Link</b></em>' literal value.
@@ -285,7 +285,7 @@ public enum ButtonVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int LINK_VALUE = 0;
+	public static final int LINK_VALUE = 8;
 
 	/**
 	 * The '<em><b>Outline Primary</b></em>' literal value.
@@ -296,7 +296,7 @@ public enum ButtonVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int OUTLINE_PRIMARY_VALUE = 0;
+	public static final int OUTLINE_PRIMARY_VALUE = 9;
 
 	/**
 	 * The '<em><b>Outline Secondary</b></em>' literal value.
@@ -307,7 +307,7 @@ public enum ButtonVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int OUTLINE_SECONDARY_VALUE = 0;
+	public static final int OUTLINE_SECONDARY_VALUE = 10;
 
 	/**
 	 * The '<em><b>Outline Success</b></em>' literal value.
@@ -318,7 +318,7 @@ public enum ButtonVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int OUTLINE_SUCCESS_VALUE = 0;
+	public static final int OUTLINE_SUCCESS_VALUE = 11;
 
 	/**
 	 * The '<em><b>Outline Danger</b></em>' literal value.
@@ -329,7 +329,7 @@ public enum ButtonVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int OUTLINE_DANGER_VALUE = 0;
+	public static final int OUTLINE_DANGER_VALUE = 12;
 
 	/**
 	 * The '<em><b>Outline Warning</b></em>' literal value.
@@ -340,7 +340,7 @@ public enum ButtonVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int OUTLINE_WARNING_VALUE = 0;
+	public static final int OUTLINE_WARNING_VALUE = 13;
 
 	/**
 	 * The '<em><b>Outline Info</b></em>' literal value.
@@ -351,7 +351,7 @@ public enum ButtonVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int OUTLINE_INFO_VALUE = 0;
+	public static final int OUTLINE_INFO_VALUE = 14;
 
 	/**
 	 * The '<em><b>Outline Light</b></em>' literal value.
@@ -362,7 +362,7 @@ public enum ButtonVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int OUTLINE_LIGHT_VALUE = 0;
+	public static final int OUTLINE_LIGHT_VALUE = 15;
 
 	/**
 	 * The '<em><b>Outline Dark</b></em>' literal value.
@@ -373,7 +373,7 @@ public enum ButtonVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int OUTLINE_DARK_VALUE = 0;
+	public static final int OUTLINE_DARK_VALUE = 16;
 
 	/**
 	 * An array of all the '<em><b>Button Variant</b></em>' enumerators.
@@ -457,6 +457,22 @@ public enum ButtonVariant implements Enumerator {
 	public static ButtonVariant get(int value) {
 		switch (value) {
 			case PRIMARY_VALUE: return PRIMARY;
+			case SECONDARY_VALUE: return SECONDARY;
+			case SUCCESS_VALUE: return SUCCESS;
+			case DANGER_VALUE: return DANGER;
+			case WARNING_VALUE: return WARNING;
+			case INFO_VALUE: return INFO;
+			case LIGHT_VALUE: return LIGHT;
+			case DARK_VALUE: return DARK;
+			case LINK_VALUE: return LINK;
+			case OUTLINE_PRIMARY_VALUE: return OUTLINE_PRIMARY;
+			case OUTLINE_SECONDARY_VALUE: return OUTLINE_SECONDARY;
+			case OUTLINE_SUCCESS_VALUE: return OUTLINE_SUCCESS;
+			case OUTLINE_DANGER_VALUE: return OUTLINE_DANGER;
+			case OUTLINE_WARNING_VALUE: return OUTLINE_WARNING;
+			case OUTLINE_INFO_VALUE: return OUTLINE_INFO;
+			case OUTLINE_LIGHT_VALUE: return OUTLINE_LIGHT;
+			case OUTLINE_DARK_VALUE: return OUTLINE_DARK;
 		}
 		return null;
 	}

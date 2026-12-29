@@ -11,9 +11,9 @@ import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.InternalEObject;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
-
 import org.eclipse.emf.ecore.util.InternalEList;
+
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.drawio.Action;
 import org.nasdanika.sdk.runtime.models.drawio.Animation;
@@ -34,7 +34,7 @@ import org.nasdanika.sdk.runtime.models.drawio.DrawioPackage;
  *
  * @generated
  */
-public class AnimationImpl extends MinimalEObjectImpl.Container implements Animation {
+public class AnimationImpl extends CDOObjectImpl implements Animation {
 	/**
 	 * The default value of the '{@link #isEnabled() <em>Enabled</em>}' attribute.
 	 * <!-- begin-user-doc -->

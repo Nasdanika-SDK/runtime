@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.core.decision.analysis.impl;
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.core.decision.analysis.AbstractCriterion;
 import org.nasdanika.sdk.runtime.models.core.decision.analysis.AnalysisPackage;
@@ -26,7 +26,7 @@ import org.nasdanika.sdk.runtime.models.core.decision.analysis.ResultEntry;
  *
  * @generated
  */
-public class ResultEntryImpl extends MinimalEObjectImpl.Container implements ResultEntry {
+public class ResultEntryImpl extends CDOObjectImpl implements ResultEntry {
 	/**
 	 * The default value of the '{@link #getValue() <em>Value</em>}' attribute.
 	 * <!-- begin-user-doc -->

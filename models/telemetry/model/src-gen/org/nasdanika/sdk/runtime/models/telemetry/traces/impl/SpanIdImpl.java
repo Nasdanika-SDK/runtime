@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.telemetry.traces.impl;
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.telemetry.traces.SpanId;
 import org.nasdanika.sdk.runtime.models.telemetry.traces.TracesPackage;
@@ -23,7 +23,7 @@ import org.nasdanika.sdk.runtime.models.telemetry.traces.TracesPackage;
  *
  * @generated
  */
-public class SpanIdImpl extends MinimalEObjectImpl.Container implements SpanId {
+public class SpanIdImpl extends CDOObjectImpl implements SpanId {
 	/**
 	 * The default value of the '{@link #getTraceId() <em>Trace Id</em>}' attribute.
 	 * <!-- begin-user-doc -->

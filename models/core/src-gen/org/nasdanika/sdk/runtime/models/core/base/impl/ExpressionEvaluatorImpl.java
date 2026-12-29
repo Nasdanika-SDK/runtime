@@ -14,9 +14,9 @@ import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.InternalEObject;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
-
 import org.eclipse.emf.ecore.util.InternalEList;
+
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.core.base.AbstractDocument;
 import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
@@ -40,7 +40,7 @@ import org.nasdanika.sdk.runtime.models.core.base.Marker;
  *
  * @generated
  */
-public class ExpressionEvaluatorImpl extends MinimalEObjectImpl.Container implements ExpressionEvaluator {
+public class ExpressionEvaluatorImpl extends CDOObjectImpl implements ExpressionEvaluator {
 	/**
 	 * The default value of the '{@link #getExpression() <em>Expression</em>}' attribute.
 	 * <!-- begin-user-doc -->

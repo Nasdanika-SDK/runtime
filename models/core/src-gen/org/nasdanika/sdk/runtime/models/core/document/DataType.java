@@ -39,7 +39,7 @@ public enum DataType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	TEXT(0, "text", "text"),
+	TEXT(1, "text", "text"),
 
 	/**
 	 * The '<em><b>Number</b></em>' literal object.
@@ -49,7 +49,7 @@ public enum DataType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	NUMBER(0, "number", "number"),
+	NUMBER(2, "number", "number"),
 
 	/**
 	 * The '<em><b>Time</b></em>' literal object.
@@ -62,7 +62,7 @@ public enum DataType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	TIME(0, "time", "time");
+	TIME(3, "time", "time");
 
 	/**
 	 * The '<em><b>Auto</b></em>' literal value.
@@ -87,7 +87,7 @@ public enum DataType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int TEXT_VALUE = 0;
+	public static final int TEXT_VALUE = 1;
 
 	/**
 	 * The '<em><b>Number</b></em>' literal value.
@@ -98,7 +98,7 @@ public enum DataType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int NUMBER_VALUE = 0;
+	public static final int NUMBER_VALUE = 2;
 
 	/**
 	 * The '<em><b>Time</b></em>' literal value.
@@ -112,7 +112,7 @@ public enum DataType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int TIME_VALUE = 0;
+	public static final int TIME_VALUE = 3;
 
 	/**
 	 * An array of all the '<em><b>Data Type</b></em>' enumerators.
@@ -183,6 +183,9 @@ public enum DataType implements Enumerator {
 	public static DataType get(int value) {
 		switch (value) {
 			case AUTO_VALUE: return AUTO;
+			case TEXT_VALUE: return TEXT;
+			case NUMBER_VALUE: return NUMBER;
+			case TIME_VALUE: return TIME;
 		}
 		return null;
 	}

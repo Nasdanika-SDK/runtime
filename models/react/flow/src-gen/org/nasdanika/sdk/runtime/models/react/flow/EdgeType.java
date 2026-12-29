@@ -39,7 +39,7 @@ public enum EdgeType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	STRAIGHT(0, "straight", "straight"),
+	STRAIGHT(1, "straight", "straight"),
 
 	/**
 	 * The '<em><b>Step</b></em>' literal object.
@@ -49,7 +49,7 @@ public enum EdgeType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	STEP(0, "step", "step"),
+	STEP(2, "step", "step"),
 
 	/**
 	 * The '<em><b>Smooth Step</b></em>' literal object.
@@ -59,7 +59,7 @@ public enum EdgeType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	SMOOTH_STEP(0, "smoothStep", "smoothstep"),
+	SMOOTH_STEP(3, "smoothStep", "smoothstep"),
 
 	/**
 	 * The '<em><b>Simple Bezier</b></em>' literal object.
@@ -69,7 +69,7 @@ public enum EdgeType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	SIMPLE_BEZIER(0, "simpleBezier", "simplebezier");
+	SIMPLE_BEZIER(4, "simpleBezier", "simplebezier");
 
 	/**
 	 * The '<em><b>Bezier</b></em>' literal value.
@@ -91,7 +91,7 @@ public enum EdgeType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int STRAIGHT_VALUE = 0;
+	public static final int STRAIGHT_VALUE = 1;
 
 	/**
 	 * The '<em><b>Step</b></em>' literal value.
@@ -102,7 +102,7 @@ public enum EdgeType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int STEP_VALUE = 0;
+	public static final int STEP_VALUE = 2;
 
 	/**
 	 * The '<em><b>Smooth Step</b></em>' literal value.
@@ -113,7 +113,7 @@ public enum EdgeType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int SMOOTH_STEP_VALUE = 0;
+	public static final int SMOOTH_STEP_VALUE = 3;
 
 	/**
 	 * The '<em><b>Simple Bezier</b></em>' literal value.
@@ -124,7 +124,7 @@ public enum EdgeType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int SIMPLE_BEZIER_VALUE = 0;
+	public static final int SIMPLE_BEZIER_VALUE = 4;
 
 	/**
 	 * An array of all the '<em><b>Edge Type</b></em>' enumerators.
@@ -196,6 +196,10 @@ public enum EdgeType implements Enumerator {
 	public static EdgeType get(int value) {
 		switch (value) {
 			case BEZIER_VALUE: return BEZIER;
+			case STRAIGHT_VALUE: return STRAIGHT;
+			case STEP_VALUE: return STEP;
+			case SMOOTH_STEP_VALUE: return SMOOTH_STEP;
+			case SIMPLE_BEZIER_VALUE: return SIMPLE_BEZIER;
 		}
 		return null;
 	}

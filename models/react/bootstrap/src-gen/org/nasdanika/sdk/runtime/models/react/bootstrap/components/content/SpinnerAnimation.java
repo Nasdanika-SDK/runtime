@@ -36,7 +36,7 @@ public enum SpinnerAnimation implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	GROW(0, "grow", "grow");
+	GROW(1, "grow", "grow");
 
 	/**
 	 * The '<em><b>Border</b></em>' literal value.
@@ -58,7 +58,7 @@ public enum SpinnerAnimation implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int GROW_VALUE = 0;
+	public static final int GROW_VALUE = 1;
 
 	/**
 	 * An array of all the '<em><b>Spinner Animation</b></em>' enumerators.
@@ -127,6 +127,7 @@ public enum SpinnerAnimation implements Enumerator {
 	public static SpinnerAnimation get(int value) {
 		switch (value) {
 			case BORDER_VALUE: return BORDER;
+			case GROW_VALUE: return GROW;
 		}
 		return null;
 	}

@@ -11,9 +11,9 @@ import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.InternalEObject;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
-
 import org.eclipse.emf.ecore.util.InternalEList;
+
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.telemetry.Resource;
 
@@ -36,7 +36,7 @@ import org.nasdanika.sdk.runtime.models.telemetry.logs.ScopeLogs;
  *
  * @generated
  */
-public class ResourceLogsImpl extends MinimalEObjectImpl.Container implements ResourceLogs {
+public class ResourceLogsImpl extends CDOObjectImpl implements ResourceLogs {
 	/**
 	 * The default value of the '{@link #getSchemaUrl() <em>Schema Url</em>}' attribute.
 	 * <!-- begin-user-doc -->

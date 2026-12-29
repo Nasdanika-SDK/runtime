@@ -36,7 +36,7 @@ public enum Breakpoint implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	SM(0, "sm", "sm"),
+	SM(1, "sm", "sm"),
 
 	/**
 	 * The '<em><b>Md</b></em>' literal object.
@@ -46,7 +46,7 @@ public enum Breakpoint implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	MD(0, "md", "md"),
+	MD(2, "md", "md"),
 
 	/**
 	 * The '<em><b>Lg</b></em>' literal object.
@@ -56,7 +56,7 @@ public enum Breakpoint implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	LG(0, "lg", "lg"),
+	LG(3, "lg", "lg"),
 
 	/**
 	 * The '<em><b>Xl</b></em>' literal object.
@@ -66,7 +66,7 @@ public enum Breakpoint implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	XL(0, "xl", "xl"),
+	XL(4, "xl", "xl"),
 
 	/**
 	 * The '<em><b>Xxl</b></em>' literal object.
@@ -76,7 +76,7 @@ public enum Breakpoint implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	XXL(0, "xxl", "xxl");
+	XXL(5, "xxl", "xxl");
 
 	/**
 	 * The '<em><b>Xs</b></em>' literal value.
@@ -98,7 +98,7 @@ public enum Breakpoint implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int SM_VALUE = 0;
+	public static final int SM_VALUE = 1;
 
 	/**
 	 * The '<em><b>Md</b></em>' literal value.
@@ -109,7 +109,7 @@ public enum Breakpoint implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int MD_VALUE = 0;
+	public static final int MD_VALUE = 2;
 
 	/**
 	 * The '<em><b>Lg</b></em>' literal value.
@@ -120,7 +120,7 @@ public enum Breakpoint implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int LG_VALUE = 0;
+	public static final int LG_VALUE = 3;
 
 	/**
 	 * The '<em><b>Xl</b></em>' literal value.
@@ -131,7 +131,7 @@ public enum Breakpoint implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int XL_VALUE = 0;
+	public static final int XL_VALUE = 4;
 
 	/**
 	 * The '<em><b>Xxl</b></em>' literal value.
@@ -142,7 +142,7 @@ public enum Breakpoint implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int XXL_VALUE = 0;
+	public static final int XXL_VALUE = 5;
 
 	/**
 	 * An array of all the '<em><b>Breakpoint</b></em>' enumerators.
@@ -215,6 +215,11 @@ public enum Breakpoint implements Enumerator {
 	public static Breakpoint get(int value) {
 		switch (value) {
 			case XS_VALUE: return XS;
+			case SM_VALUE: return SM;
+			case MD_VALUE: return MD;
+			case LG_VALUE: return LG;
+			case XL_VALUE: return XL;
+			case XXL_VALUE: return XXL;
 		}
 		return null;
 	}

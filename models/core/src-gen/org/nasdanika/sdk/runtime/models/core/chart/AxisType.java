@@ -36,7 +36,7 @@ public enum AxisType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	NUMBER(0, "number", "number"),
+	NUMBER(1, "number", "number"),
 
 	/**
 	 * The '<em><b>Time</b></em>' literal object.
@@ -46,7 +46,7 @@ public enum AxisType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	TIME(0, "time", "time");
+	TIME(2, "time", "time");
 
 	/**
 	 * The '<em><b>Category</b></em>' literal value.
@@ -68,7 +68,7 @@ public enum AxisType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int NUMBER_VALUE = 0;
+	public static final int NUMBER_VALUE = 1;
 
 	/**
 	 * The '<em><b>Time</b></em>' literal value.
@@ -79,7 +79,7 @@ public enum AxisType implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int TIME_VALUE = 0;
+	public static final int TIME_VALUE = 2;
 
 	/**
 	 * An array of all the '<em><b>Axis Type</b></em>' enumerators.
@@ -149,6 +149,8 @@ public enum AxisType implements Enumerator {
 	public static AxisType get(int value) {
 		switch (value) {
 			case CATEGORY_VALUE: return CATEGORY;
+			case NUMBER_VALUE: return NUMBER;
+			case TIME_VALUE: return TIME;
 		}
 		return null;
 	}

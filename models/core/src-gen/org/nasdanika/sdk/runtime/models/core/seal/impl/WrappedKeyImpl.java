@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.core.seal.impl;
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.core.seal.Key;
 import org.nasdanika.sdk.runtime.models.core.seal.SealPackage;
@@ -24,7 +24,7 @@ import org.nasdanika.sdk.runtime.models.core.seal.WrappedKey;
  *
  * @generated
  */
-public class WrappedKeyImpl extends MinimalEObjectImpl.Container implements WrappedKey {
+public class WrappedKeyImpl extends CDOObjectImpl implements WrappedKey {
 	/**
 	 * The default value of the '{@link #getValue() <em>Value</em>}' attribute.
 	 * <!-- begin-user-doc -->

@@ -11,9 +11,9 @@ import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.InternalEObject;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
-
 import org.eclipse.emf.ecore.util.InternalEList;
+
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.core.iam.AccessControlEntry;
 import org.nasdanika.sdk.runtime.models.core.iam.IamPackage;
@@ -40,7 +40,7 @@ import org.nasdanika.sdk.runtime.models.core.seal.VariantFeature;
  *
  * @generated
  */
-public abstract class SealedElementImpl extends MinimalEObjectImpl.Container implements SealedElement {
+public abstract class SealedElementImpl extends CDOObjectImpl implements SealedElement {
 	/**
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->

@@ -25,7 +25,7 @@ import org.eclipse.emf.ecore.EReference;
  * @see org.nasdanika.sdk.runtime.models.file.FileFactory
  * @model kind="package"
  *        annotation="http://www.eclipse.org/emf/2002/Ecore invocationDelegates='https://runtime.sdk.nasdanika.org/models/file/delegate' settingDelegates='https://runtime.sdk.nasdanika.org/models/file/delegate'"
- *        annotation="http://www.eclipse.org/emf/2002/GenModel modelDirectory='/org.nasdanika.sdk.runtime.models.file.model/src-gen' featureDelegation='Dynamic' complianceLevel='25' suppressGenModelAnnotations='false' copyrightFields='false' operationReflection='true' importOrganizing='true' basePackage='org.nasdanika.sdk.runtime.models'"
+ *        annotation="http://www.eclipse.org/emf/2002/GenModel modelDirectory='/org.nasdanika.sdk.runtime.models.file.model/src-gen' featureDelegation='Dynamic' rootExtendsClass='org.eclipse.emf.internal.cdo.CDOObjectImpl' complianceLevel='25' suppressGenModelAnnotations='false' copyrightFields='false' operationReflection='true' importOrganizing='true' basePackage='org.nasdanika.sdk.runtime.models'"
  *        annotation="http://www.eclipse.org/emf/2011/Xcore Ecore='http://www.eclipse.org/emf/2002/Ecore' GenModel='http://www.eclipse.org/emf/2002/GenModel' Nasdanika='urn:org.nasdanika' Delegate='https://runtime.sdk.nasdanika.org/models/file/delegate' ToolBinding='https://runtime.sdk.nasdanika.org/models/inference/tool-binding'"
  * @generated
  */

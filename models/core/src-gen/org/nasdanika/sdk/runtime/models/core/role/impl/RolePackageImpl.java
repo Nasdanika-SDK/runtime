@@ -408,6 +408,7 @@ public class RolePackageImpl extends EPackageImpl implements RolePackage {
 			   "documentation", "Who is responsible for what, in what capacity, and since when.\n\nAn undergoer is what somebody is responsible for: a policy, a system, a section of a document.\nA role is the capacity: owner, reviewer, author. An actor is who is in it. An assignment puts\nactors in a role, and since it is situated, for a time: a change of owner is an assignment that\nends and another one that starts, and who was responsible last year remains known.\n\nResponsibility is not access. The roles of this model say who answers for an element, and those\nof the iam model are permissions under a name. An entry of iam can refer to a role of this model,\nso that an owner may edit.\n\nAbstractActor is what a list of actors holds: an actor defined in place, a domain of actors, or a\nreference to one that is defined somewhere else. An actor is contained in one place, usually a\ndomain, and is referred to from all the others.",
 			   "modelDirectory", "/org.nasdanika.sdk.runtime.models.core/src-gen",
 			   "featureDelegation", "Dynamic",
+			   "rootExtendsClass", "org.eclipse.emf.internal.cdo.CDOObjectImpl",
 			   "complianceLevel", "25",
 			   "suppressGenModelAnnotations", "false",
 			   "copyrightFields", "false",

@@ -36,7 +36,7 @@ public enum NavbarTheme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	DARK(0, "dark", "dark");
+	DARK(1, "dark", "dark");
 
 	/**
 	 * The '<em><b>Light</b></em>' literal value.
@@ -58,7 +58,7 @@ public enum NavbarTheme implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int DARK_VALUE = 0;
+	public static final int DARK_VALUE = 1;
 
 	/**
 	 * An array of all the '<em><b>Navbar Theme</b></em>' enumerators.
@@ -127,6 +127,7 @@ public enum NavbarTheme implements Enumerator {
 	public static NavbarTheme get(int value) {
 		switch (value) {
 			case LIGHT_VALUE: return LIGHT;
+			case DARK_VALUE: return DARK;
 		}
 		return null;
 	}

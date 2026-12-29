@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.drawio.impl;
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.drawio.AbstractLink;
 import org.nasdanika.sdk.runtime.models.drawio.DrawioPackage;
@@ -16,7 +16,7 @@ import org.nasdanika.sdk.runtime.models.drawio.DrawioPackage;
  *
  * @generated
  */
-public abstract class AbstractLinkImpl extends MinimalEObjectImpl.Container implements AbstractLink {
+public abstract class AbstractLinkImpl extends CDOObjectImpl implements AbstractLink {
 	/**
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->

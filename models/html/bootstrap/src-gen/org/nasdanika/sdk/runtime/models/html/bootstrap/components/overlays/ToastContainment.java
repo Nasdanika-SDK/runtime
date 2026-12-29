@@ -36,7 +36,7 @@ public enum ToastContainment implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	ABSOLUTE(0, "absolute", "absolute"),
+	ABSOLUTE(1, "absolute", "absolute"),
 
 	/**
 	 * The '<em><b>Relative</b></em>' literal object.
@@ -46,7 +46,7 @@ public enum ToastContainment implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	RELATIVE(0, "relative", "relative");
+	RELATIVE(2, "relative", "relative");
 
 	/**
 	 * The '<em><b>Fixed</b></em>' literal value.
@@ -68,7 +68,7 @@ public enum ToastContainment implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int ABSOLUTE_VALUE = 0;
+	public static final int ABSOLUTE_VALUE = 1;
 
 	/**
 	 * The '<em><b>Relative</b></em>' literal value.
@@ -79,7 +79,7 @@ public enum ToastContainment implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int RELATIVE_VALUE = 0;
+	public static final int RELATIVE_VALUE = 2;
 
 	/**
 	 * An array of all the '<em><b>Toast Containment</b></em>' enumerators.
@@ -149,6 +149,8 @@ public enum ToastContainment implements Enumerator {
 	public static ToastContainment get(int value) {
 		switch (value) {
 			case FIXED_VALUE: return FIXED;
+			case ABSOLUTE_VALUE: return ABSOLUTE;
+			case RELATIVE_VALUE: return RELATIVE;
 		}
 		return null;
 	}

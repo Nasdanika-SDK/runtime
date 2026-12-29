@@ -29,7 +29,7 @@ import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
  * <!-- end-model-doc -->
  * @see org.example.policy.PolicyFactory
  * @model kind="package"
- *        annotation="http://www.eclipse.org/emf/2002/GenModel modelDirectory='/core-book/src-gen' featureDelegation='Dynamic' complianceLevel='25' suppressGenModelAnnotations='false' copyrightFields='false' operationReflection='true' importOrganizing='true' basePackage='org.example'"
+ *        annotation="http://www.eclipse.org/emf/2002/GenModel modelDirectory='/core-book/src-gen' featureDelegation='Dynamic' rootExtendsClass='org.eclipse.emf.internal.cdo.CDOObjectImpl' complianceLevel='25' suppressGenModelAnnotations='false' copyrightFields='false' operationReflection='true' importOrganizing='true' basePackage='org.example'"
  * @generated
  */
 public interface PolicyPackage extends EPackage {

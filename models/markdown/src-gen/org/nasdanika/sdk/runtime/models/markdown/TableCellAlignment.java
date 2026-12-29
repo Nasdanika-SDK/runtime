@@ -36,7 +36,7 @@ public enum TableCellAlignment implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	CENTER(0, "CENTER", "CENTER"),
+	CENTER(1, "CENTER", "CENTER"),
 
 	/**
 	 * The '<em><b>RIGHT</b></em>' literal object.
@@ -46,7 +46,7 @@ public enum TableCellAlignment implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	RIGHT(0, "RIGHT", "RIGHT");
+	RIGHT(2, "RIGHT", "RIGHT");
 
 	/**
 	 * The '<em><b>LEFT</b></em>' literal value.
@@ -68,7 +68,7 @@ public enum TableCellAlignment implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int CENTER_VALUE = 0;
+	public static final int CENTER_VALUE = 1;
 
 	/**
 	 * The '<em><b>RIGHT</b></em>' literal value.
@@ -79,7 +79,7 @@ public enum TableCellAlignment implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int RIGHT_VALUE = 0;
+	public static final int RIGHT_VALUE = 2;
 
 	/**
 	 * An array of all the '<em><b>Table Cell Alignment</b></em>' enumerators.
@@ -149,6 +149,8 @@ public enum TableCellAlignment implements Enumerator {
 	public static TableCellAlignment get(int value) {
 		switch (value) {
 			case LEFT_VALUE: return LEFT;
+			case CENTER_VALUE: return CENTER;
+			case RIGHT_VALUE: return RIGHT;
 		}
 		return null;
 	}

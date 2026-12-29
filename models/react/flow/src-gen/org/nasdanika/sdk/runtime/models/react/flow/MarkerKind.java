@@ -39,7 +39,7 @@ public enum MarkerKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	ARROW_CLOSED(0, "ArrowClosed", "arrowclosed");
+	ARROW_CLOSED(1, "ArrowClosed", "arrowclosed");
 
 	/**
 	 * The '<em><b>Arrow</b></em>' literal value.
@@ -61,7 +61,7 @@ public enum MarkerKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int ARROW_CLOSED_VALUE = 0;
+	public static final int ARROW_CLOSED_VALUE = 1;
 
 	/**
 	 * An array of all the '<em><b>Marker Kind</b></em>' enumerators.
@@ -130,6 +130,7 @@ public enum MarkerKind implements Enumerator {
 	public static MarkerKind get(int value) {
 		switch (value) {
 			case ARROW_VALUE: return ARROW;
+			case ARROW_CLOSED_VALUE: return ARROW_CLOSED;
 		}
 		return null;
 	}

@@ -36,7 +36,7 @@ public enum AccessorKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	SET(0, "SET", "SET");
+	SET(1, "SET", "SET");
 
 	/**
 	 * The '<em><b>GET</b></em>' literal value.
@@ -58,7 +58,7 @@ public enum AccessorKind implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int SET_VALUE = 0;
+	public static final int SET_VALUE = 1;
 
 	/**
 	 * An array of all the '<em><b>Accessor Kind</b></em>' enumerators.
@@ -127,6 +127,7 @@ public enum AccessorKind implements Enumerator {
 	public static AccessorKind get(int value) {
 		switch (value) {
 			case GET_VALUE: return GET;
+			case SET_VALUE: return SET;
 		}
 		return null;
 	}

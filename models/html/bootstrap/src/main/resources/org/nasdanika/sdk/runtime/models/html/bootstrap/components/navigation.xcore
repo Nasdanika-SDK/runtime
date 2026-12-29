@@ -11,6 +11,7 @@
 @GenModel(
 	modelDirectory="/bootstrap/src-gen",
     featureDelegation="Dynamic",
+    rootExtendsClass="org.eclipse.emf.internal.cdo.CDOObjectImpl",
     complianceLevel="25",
     suppressGenModelAnnotations="false",
     copyrightFields="false",
@@ -35,9 +36,9 @@ annotation "urn:org.nasdanika:html" as Html
 // --- Navs ----------------------------------------------------------------
 
 enum NavVariant {
-	tabs
-	pills
-	underline
+	tabs = 0
+	pills = 1
+	underline = 2
 }
 
 /*
@@ -102,8 +103,8 @@ class NavDropdown extends BootstrapElement, NavEntry {
 // --- Navbar --------------------------------------------------------------
 
 enum Fixed {
-	top
-	bottom
+	top = 0
+	bottom = 1
 }
 
 @Html(tag="nav", classes="navbar")
@@ -283,17 +284,17 @@ interface DropdownEntry {
  * Literals are the classes of the dropdown element.
  */
 enum Drop {
-	down as "dropdown"
-	downCentered as "dropdown-center"
-	up as "dropup"
-	upCentered as "dropup dropup-center"
-	start as "dropstart"
-	end as "dropend"
+	down as "dropdown" = 0
+	downCentered as "dropdown-center" = 1
+	up as "dropup" = 2
+	upCentered as "dropup dropup-center" = 3
+	start as "dropstart" = 4
+	end as "dropend" = 5
 }
 
 enum Align {
-	start
-	end
+	start = 0
+	end = 1
 }
 
 @Html(tag="div")
@@ -320,7 +321,7 @@ class DropdownToggle extends BootstrapElement, TextContent {
 }
 
 enum MenuVariant {
-	dark
+	dark = 0
 }
 
 @Html(tag="ul", classes="dropdown-menu")

@@ -36,7 +36,7 @@ public enum PlaceholderSize implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	SM(0, "sm", "sm"),
+	SM(1, "sm", "sm"),
 
 	/**
 	 * The '<em><b>Lg</b></em>' literal object.
@@ -46,7 +46,7 @@ public enum PlaceholderSize implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	LG(0, "lg", "lg");
+	LG(2, "lg", "lg");
 
 	/**
 	 * The '<em><b>Xs</b></em>' literal value.
@@ -68,7 +68,7 @@ public enum PlaceholderSize implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int SM_VALUE = 0;
+	public static final int SM_VALUE = 1;
 
 	/**
 	 * The '<em><b>Lg</b></em>' literal value.
@@ -79,7 +79,7 @@ public enum PlaceholderSize implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int LG_VALUE = 0;
+	public static final int LG_VALUE = 2;
 
 	/**
 	 * An array of all the '<em><b>Placeholder Size</b></em>' enumerators.
@@ -149,6 +149,8 @@ public enum PlaceholderSize implements Enumerator {
 	public static PlaceholderSize get(int value) {
 		switch (value) {
 			case XS_VALUE: return XS;
+			case SM_VALUE: return SM;
+			case LG_VALUE: return LG;
 		}
 		return null;
 	}

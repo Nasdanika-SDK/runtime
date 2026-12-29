@@ -36,7 +36,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	TOP(0, "top", "top"),
+	TOP(1, "top", "top"),
 
 	/**
 	 * The '<em><b>Bottom</b></em>' literal object.
@@ -46,7 +46,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	BOTTOM(0, "bottom", "bottom"),
+	BOTTOM(2, "bottom", "bottom"),
 
 	/**
 	 * The '<em><b>Left</b></em>' literal object.
@@ -56,7 +56,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	LEFT(0, "left", "left"),
+	LEFT(3, "left", "left"),
 
 	/**
 	 * The '<em><b>Right</b></em>' literal object.
@@ -66,7 +66,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	RIGHT(0, "right", "right");
+	RIGHT(4, "right", "right");
 
 	/**
 	 * The '<em><b>Auto</b></em>' literal value.
@@ -88,7 +88,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int TOP_VALUE = 0;
+	public static final int TOP_VALUE = 1;
 
 	/**
 	 * The '<em><b>Bottom</b></em>' literal value.
@@ -99,7 +99,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int BOTTOM_VALUE = 0;
+	public static final int BOTTOM_VALUE = 2;
 
 	/**
 	 * The '<em><b>Left</b></em>' literal value.
@@ -110,7 +110,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int LEFT_VALUE = 0;
+	public static final int LEFT_VALUE = 3;
 
 	/**
 	 * The '<em><b>Right</b></em>' literal value.
@@ -121,7 +121,7 @@ public enum Placement implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int RIGHT_VALUE = 0;
+	public static final int RIGHT_VALUE = 4;
 
 	/**
 	 * An array of all the '<em><b>Placement</b></em>' enumerators.
@@ -193,6 +193,10 @@ public enum Placement implements Enumerator {
 	public static Placement get(int value) {
 		switch (value) {
 			case AUTO_VALUE: return AUTO;
+			case TOP_VALUE: return TOP;
+			case BOTTOM_VALUE: return BOTTOM;
+			case LEFT_VALUE: return LEFT;
+			case RIGHT_VALUE: return RIGHT;
 		}
 		return null;
 	}

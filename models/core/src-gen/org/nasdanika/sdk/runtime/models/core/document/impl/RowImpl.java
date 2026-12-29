@@ -11,9 +11,9 @@ import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.InternalEObject;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
-
 import org.eclipse.emf.ecore.util.InternalEList;
+
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.core.document.DocumentPackage;
 import org.nasdanika.sdk.runtime.models.core.document.Row;
@@ -33,7 +33,7 @@ import org.nasdanika.sdk.runtime.models.core.enterprise.Representation;
  *
  * @generated
  */
-public class RowImpl extends MinimalEObjectImpl.Container implements Row {
+public class RowImpl extends CDOObjectImpl implements Row {
 	/**
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->

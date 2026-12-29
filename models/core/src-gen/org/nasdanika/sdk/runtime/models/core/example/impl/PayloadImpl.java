@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.core.example.impl;
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.core.example.ExamplePackage;
 import org.nasdanika.sdk.runtime.models.core.example.Payload;
@@ -24,7 +24,7 @@ import org.nasdanika.sdk.runtime.models.core.example.Payload;
  *
  * @generated
  */
-public class PayloadImpl extends MinimalEObjectImpl.Container implements Payload {
+public class PayloadImpl extends CDOObjectImpl implements Payload {
 	/**
 	 * The default value of the '{@link #getText() <em>Text</em>}' attribute.
 	 * <!-- begin-user-doc -->

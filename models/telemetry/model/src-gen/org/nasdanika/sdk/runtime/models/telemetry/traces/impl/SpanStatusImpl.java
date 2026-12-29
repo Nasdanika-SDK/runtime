@@ -4,7 +4,7 @@ package org.nasdanika.sdk.runtime.models.telemetry.traces.impl;
 
 import org.eclipse.emf.ecore.EClass;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.telemetry.traces.SpanStatus;
 import org.nasdanika.sdk.runtime.models.telemetry.traces.StatusCode;
@@ -24,7 +24,7 @@ import org.nasdanika.sdk.runtime.models.telemetry.traces.TracesPackage;
  *
  * @generated
  */
-public class SpanStatusImpl extends MinimalEObjectImpl.Container implements SpanStatus {
+public class SpanStatusImpl extends CDOObjectImpl implements SpanStatus {
 	/**
 	 * The default value of the '{@link #getMessage() <em>Message</em>}' attribute.
 	 * <!-- begin-user-doc -->

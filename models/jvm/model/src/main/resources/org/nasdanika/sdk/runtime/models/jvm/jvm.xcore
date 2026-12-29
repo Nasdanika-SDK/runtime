@@ -4,6 +4,7 @@
 @GenModel(
 	modelDirectory="/model/src-gen",
     featureDelegation="Dynamic",
+    rootExtendsClass="org.eclipse.emf.internal.cdo.CDOObjectImpl",
     complianceLevel="25",
     suppressGenModelAnnotations="false",
     copyrightFields="false",
@@ -90,10 +91,10 @@ class ClassLoader extends JvmElement {
 // ===========================================================================
 
 enum ModuleModifier {
-    OPEN
-    AUTOMATIC
-    SYNTHETIC
-    MANDATED
+    OPEN = 0
+    AUTOMATIC = 1
+    SYNTHETIC = 2
+    MANDATED = 3
 }
 
 /*
@@ -134,11 +135,11 @@ class Module extends JvmElement {
 
 enum RequiresModifier {
     /* Propagates readability to modules that require this one. */
-    TRANSITIVE
+    TRANSITIVE = 0
     /* Compile time only, absent at run time. */
-    STATIC
-    SYNTHETIC
-    MANDATED
+    STATIC = 1
+    SYNTHETIC = 2
+    MANDATED = 3
 }
 
 class Requires extends JvmElement {
@@ -150,8 +151,8 @@ class Requires extends JvmElement {
 }
 
 enum DirectiveModifier {
-    SYNTHETIC
-    MANDATED
+    SYNTHETIC = 0
+    MANDATED = 1
 }
 
 /*
@@ -204,22 +205,22 @@ class Package extends JvmElement {
 }
 
 enum TypeKind {
-    CLASS
-    INTERFACE
-    ENUM
-    RECORD
-    ANNOTATION
+    CLASS = 0
+    INTERFACE = 1
+    ENUM = 2
+    RECORD = 3
+    ANNOTATION = 4
     /* int, boolean, void and the rest; reflection models these as classes too. */
-    PRIMITIVE
-    ARRAY
+    PRIMITIVE = 5
+    ARRAY = 6
 }
 
 enum AccessLevel {
-    PUBLIC
-    PROTECTED
+    PUBLIC = 0
+    PROTECTED = 1
     /* Package private, which has no keyword. */
-    PACKAGE
-    PRIVATE
+    PACKAGE = 2
+    PRIVATE = 3
 }
 
 /*

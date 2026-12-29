@@ -12,9 +12,9 @@ import org.eclipse.emf.common.util.EList;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.InternalEObject;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
-
 import org.eclipse.emf.ecore.util.InternalEList;
+
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
 import org.nasdanika.sdk.runtime.models.core.base.Marker;
@@ -38,7 +38,7 @@ import org.nasdanika.sdk.runtime.models.core.base.Marker;
  *
  * @generated
  */
-public class MarkerImpl extends MinimalEObjectImpl.Container implements Marker {
+public class MarkerImpl extends CDOObjectImpl implements Marker {
 	/**
 	 * The default value of the '{@link #getLocation() <em>Location</em>}' attribute.
 	 * <!-- begin-user-doc -->

@@ -7,7 +7,7 @@ import org.eclipse.emf.common.notify.NotificationChain;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.InternalEObject;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.react.flow.DataValue;
 import org.nasdanika.sdk.runtime.models.react.flow.FlowPackage;
@@ -29,7 +29,7 @@ import org.nasdanika.sdk.runtime.models.typescript.CodeBlock;
  *
  * @generated
  */
-public class DataValueImpl extends MinimalEObjectImpl.Container implements DataValue {
+public class DataValueImpl extends CDOObjectImpl implements DataValue {
 	/**
 	 * The default value of the '{@link #getName() <em>Name</em>}' attribute.
 	 * <!-- begin-user-doc -->

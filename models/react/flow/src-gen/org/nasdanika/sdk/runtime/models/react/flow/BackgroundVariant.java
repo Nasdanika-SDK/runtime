@@ -39,7 +39,7 @@ public enum BackgroundVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	DOTS(0, "Dots", "dots"),
+	DOTS(1, "Dots", "dots"),
 
 	/**
 	 * The '<em><b>Cross</b></em>' literal object.
@@ -49,7 +49,7 @@ public enum BackgroundVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	CROSS(0, "Cross", "cross");
+	CROSS(2, "Cross", "cross");
 
 	/**
 	 * The '<em><b>Lines</b></em>' literal value.
@@ -71,7 +71,7 @@ public enum BackgroundVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int DOTS_VALUE = 0;
+	public static final int DOTS_VALUE = 1;
 
 	/**
 	 * The '<em><b>Cross</b></em>' literal value.
@@ -82,7 +82,7 @@ public enum BackgroundVariant implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int CROSS_VALUE = 0;
+	public static final int CROSS_VALUE = 2;
 
 	/**
 	 * An array of all the '<em><b>Background Variant</b></em>' enumerators.
@@ -152,6 +152,8 @@ public enum BackgroundVariant implements Enumerator {
 	public static BackgroundVariant get(int value) {
 		switch (value) {
 			case LINES_VALUE: return LINES;
+			case DOTS_VALUE: return DOTS;
+			case CROSS_VALUE: return CROSS;
 		}
 		return null;
 	}

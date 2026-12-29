@@ -7,7 +7,7 @@ import org.eclipse.emf.common.notify.NotificationChain;
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.InternalEObject;
 
-import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+import org.eclipse.emf.internal.cdo.CDOObjectImpl;
 
 import org.nasdanika.sdk.runtime.models.telemetry.AnyValue;
 import org.nasdanika.sdk.runtime.models.telemetry.KeyValue;
@@ -27,7 +27,7 @@ import org.nasdanika.sdk.runtime.models.telemetry.TelemetryPackage;
  *
  * @generated
  */
-public class KeyValueImpl extends MinimalEObjectImpl.Container implements KeyValue {
+public class KeyValueImpl extends CDOObjectImpl implements KeyValue {
 	/**
 	 * The default value of the '{@link #getKey() <em>Key</em>}' attribute.
 	 * <!-- begin-user-doc -->

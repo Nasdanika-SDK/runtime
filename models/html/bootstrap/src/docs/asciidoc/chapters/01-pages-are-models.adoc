@@ -29,6 +29,6 @@ The generator writes the same characters on every machine, so generated pages ca
 
 === No template language, no Node.js
 
-Pages are built in Java, with Java's types, refactoring and tests, and written by a generator that has no dependencies beyond EMF.
+Pages are built in Java, with Java's types, refactoring and tests, and written by a generator that needs nothing but the models.
 Nothing runs on Node.js, and nothing is downloaded at build time.
 Pages that use Bootstrap load its stylesheet and script from a CDN, jsDelivr, by default.

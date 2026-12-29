@@ -42,7 +42,7 @@ public enum RequiresModifier implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	STATIC(0, "STATIC", "STATIC"),
+	STATIC(1, "STATIC", "STATIC"),
 
 	/**
 	 * The '<em><b>SYNTHETIC</b></em>' literal object.
@@ -52,7 +52,7 @@ public enum RequiresModifier implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	SYNTHETIC(0, "SYNTHETIC", "SYNTHETIC"),
+	SYNTHETIC(2, "SYNTHETIC", "SYNTHETIC"),
 
 	/**
 	 * The '<em><b>MANDATED</b></em>' literal object.
@@ -62,7 +62,7 @@ public enum RequiresModifier implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	MANDATED(0, "MANDATED", "MANDATED");
+	MANDATED(3, "MANDATED", "MANDATED");
 
 	/**
 	 * The '<em><b>TRANSITIVE</b></em>' literal value.
@@ -90,7 +90,7 @@ public enum RequiresModifier implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int STATIC_VALUE = 0;
+	public static final int STATIC_VALUE = 1;
 
 	/**
 	 * The '<em><b>SYNTHETIC</b></em>' literal value.
@@ -101,7 +101,7 @@ public enum RequiresModifier implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int SYNTHETIC_VALUE = 0;
+	public static final int SYNTHETIC_VALUE = 2;
 
 	/**
 	 * The '<em><b>MANDATED</b></em>' literal value.
@@ -112,7 +112,7 @@ public enum RequiresModifier implements Enumerator {
 	 * @generated
 	 * @ordered
 	 */
-	public static final int MANDATED_VALUE = 0;
+	public static final int MANDATED_VALUE = 3;
 
 	/**
 	 * An array of all the '<em><b>Requires Modifier</b></em>' enumerators.
@@ -183,6 +183,9 @@ public enum RequiresModifier implements Enumerator {
 	public static RequiresModifier get(int value) {
 		switch (value) {
 			case TRANSITIVE_VALUE: return TRANSITIVE;
+			case STATIC_VALUE: return STATIC;
+			case SYNTHETIC_VALUE: return SYNTHETIC;
+			case MANDATED_VALUE: return MANDATED;
 		}
 		return null;
 	}
