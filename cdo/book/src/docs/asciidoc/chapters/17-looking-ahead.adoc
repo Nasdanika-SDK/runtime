@@ -22,6 +22,12 @@ A module for PostgreSQL, like the one for H2, tested against the real thing.
 [.planned]#PLANNED# *A repository as a volume.*
 The runtime's volumes are trees of files wherever they are: on a disk, in a repository on the web, in a ZIP file.
 Resources of a repository, seen as such a tree, would work with everything that works with volumes.
+The explorer of <<scans>> has one of branches, commits and Java modules, made for one model.
+One for all models is next.
+
+[.planned]#PLANNED# *Scans as a part of the runtime.*
+The comparison of <<scans>> is in a demo.
+With rules for what makes two elements the same it would work for any model, and a scanner would only have to scan.
 
 If you build something of it before I do, or need something that is not on the list, I would like to know.
 The place is {runtime-repo}.

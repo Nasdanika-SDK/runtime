@@ -30,6 +30,8 @@ include::{booktests}/AssemblyTests.java[tag=local,indent=0]
 ----
 
 There is one file, and it can be copied when nobody uses it.
+It cannot be opened for reading only, because the server notes in it that it has started.
+Whoever only wants to look can open a copy.
 `H2Databases.memory()` instead of the file is for tests, and for models that are computed and then thrown away.
 
 H2 locks its file, so a second process that opens it is refused.
@@ -146,3 +148,4 @@ I have measured a few things on my laptop, with a warm JVM and small objects of 
 These numbers say nothing about your model on your network.
 They do say where to look: a view is nearly free, a commit is cheap, and loading many objects one by one over a network is what adds up.
 If it does, CDO can fetch more at a time, for example with a collection loading policy, or with `cdoPrefetch()` on an object.
+<<scans>> does it with several hundred thousand objects, and has numbers about the size of the database.

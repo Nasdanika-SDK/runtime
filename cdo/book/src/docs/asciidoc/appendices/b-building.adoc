@@ -15,5 +15,7 @@ The PDF and the single-page HTML are written to `cdo/book/target/book` and attac
 The look comes from the runtime's `doc/zephyr` directory, shared by all the Nasdanika Zephyr Books.
 
 Listings are tagged regions of the modules, of the example model in `src/main`, and of the tests in `src/test/java/org/example/library/book`.
+The listings of <<scans>> come from `tests/jvm`, which has tests of its own and is built after this book.
+The figure shows two JDKs that are not on every computer, so it is a file in `images` and not made by the build.
 The tests need no database and no server: they start their own, in memory, in a temporary directory, or on a free port of the computer they run on.
 A warning fails the build.

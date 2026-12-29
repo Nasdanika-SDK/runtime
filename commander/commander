@@ -1,4 +1,5 @@
 #!/bin/sh
 # Runs Nasdanika Commander from this module's target directory, after "mvn package".
 #   ./commander [left directory] [right directory]
-exec java -jar "$(dirname "$0")"/target/commander-*.jar "$@"
+# The version ends with a digit or with SNAPSHOT, which leaves out the sources and the documentation.
+exec java -jar "$(dirname "$0")"/target/commander-*[0-9T].jar "$@"

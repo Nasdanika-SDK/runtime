@@ -23,5 +23,6 @@
 		<module>cli</module>
 		<module>accounting</module>
 		<module>work</module>
+		<module>jvm</module>
 	</modules>	
 </project>

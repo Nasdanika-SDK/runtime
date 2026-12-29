@@ -14,6 +14,7 @@ Now it is on Maven Central, and this book is about what to do with it.
 The first part is the why: models in files, models in a repository, and when to choose which.
 The second is a crash course in CDO, which I would have liked to have the first time.
 The third is about the CDO modules of the Nasdanika SDK Runtime: they start a server in a few lines, run code in a view or in a transaction, put it into one OpenTelemetry trace with the server's work, and serve it over HTTP and from a command line.
+The fourth puts them to work, on the modules of a JDK and what has become of them in the next one.
 
 === Who this book is for
 
@@ -36,6 +37,6 @@ The series is named after the Bootswatch theme it is styled with, Zephyr, and ha
 
 === Conventions
 
-* *Every listing of Java is included from the modules or the book's tests* and compiled and run when the book is built. Callouts, such as <1>, explain the lines they mark.
+* *Every listing of Java is included from the modules, the book's tests or the demo of <<scans>>* and compiled and run when they are built. Callouts, such as <1>, explain the lines they mark.
 * *Status labels* mark what this edition does not have yet: [.planned]#PLANNED# for designed but not built.
 * *Voice.* I write in the first person.

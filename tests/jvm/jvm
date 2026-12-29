@@ -1,0 +1,8 @@
+#!/bin/sh
+# Runs Nasdanika Explorer over a repository of JVM modules from this module's target directory, after "mvn package".
+#   ./jvm                         the JVM that runs it, scanned into memory
+#   ./jvm FILE                    the repository in FILE.mv.db, such as target/jvm after the tests
+#   ./jvm FILE scan               scans the JDK that runs it into the repository
+#   ./jvm FILE scan JAVA_HOME     scans another JDK into it
+# The version ends with a digit or with SNAPSHOT, which leaves out the sources and the documentation.
+exec java -jar "$(dirname "$0")"/target/jvm-*[0-9T].jar "$@"

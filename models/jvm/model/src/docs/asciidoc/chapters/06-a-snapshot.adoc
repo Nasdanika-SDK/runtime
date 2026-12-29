@@ -6,6 +6,7 @@ ifndef::booktests[:booktests: ../../../test/java/org/nasdanika/sdk/runtime/model
 
 The runtime's live loader is [.planned]#PLANNED#.
 A minimal one fits in a page, and shows the shape; it is in this book's tests, as `Snapshot`.
+A larger one, with types and members, is in the demo that <<looking-ahead>> mentions.
 
 === Modules and readability
 

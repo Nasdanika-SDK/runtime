@@ -37,6 +37,11 @@ ifndef::runtime-version[:runtime-version: 2027.2.0]
 :cdoh2pkg: {runtime-root}/cdo/server-h2/src/main/java/org/nasdanika/sdk/runtime/cdo/server/h2
 :clientcli: {runtime-root}/cdo/client-cli/src/main/java/org/nasdanika/sdk/runtime/cdo/client/cli
 :servercli: {runtime-root}/cdo/server-cli/src/main/java/org/nasdanika/sdk/runtime/cdo/server/cli
+:jvmdemo: {runtime-root}/tests/jvm/src/main/java/org/nasdanika/sdk/runtime/tests/jvm
+:jvmtests: {runtime-root}/tests/jvm/src/test/java/org/nasdanika/sdk/runtime/tests/jvm
+:imagesdir: {runtime-root}/cdo/book/src/docs/asciidoc/images
+// EPUB packs images by their path relative to the document
+ifdef::zephyr-epub[:imagesdir: images]
 
 include::front/colophon.adoc[]
 
@@ -90,7 +95,15 @@ include::chapters/14-http.adoc[]
 
 include::chapters/15-command-line.adoc[]
 
-include::chapters/16-looking-ahead.adoc[]
+[#at-work]
+= At Work
+
+[partintro]
+The modules of two JDKs in one repository, more than four hundred thousand objects with their history. And what comes next.
+
+include::chapters/16-scans.adoc[]
+
+include::chapters/17-looking-ahead.adoc[]
 
 include::appendices/a-reference.adoc[]
 

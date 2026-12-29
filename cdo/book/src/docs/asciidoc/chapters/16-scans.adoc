@@ -1,0 +1,213 @@
+[#scans]
+== What has changed since the last scan
+
+Nobody writes most of what is known about a system.
+It is found out: from a running JVM, from the metadata of a database, from an issue tracker.
+A program that finds it out gives you a complete model every time it runs.
+The interesting part is the difference to the last one, and what came of the element you are looking at.
+
+With files this takes two of them and a tool that compares them.
+In a repository the difference is what a commit is, and the history of an element is a question you ask the element.
+There is one condition, and it is what this chapter is about: whoever writes a scan has to write what is different, and nothing else.
+
+The example is Java itself.
+`tests/jvm` in {runtime-repo}[the runtime's repository] reads the modules of a JDK with their packages, types, methods and fields, puts them into a repository in one file, and shows them in Nasdanika Explorer, a tree with a view of what is selected in it.
+
+=== Try it
+
+With the runtime's sources, and any second JDK from version 9 on:
+
+[source,text,subs="attributes+"]
+----
+mvn -pl tests/jvm -am package
+
+cd tests/jvm
+./jvm target/jdks scan /path/to/jdk-17
+./jvm target/jdks scan
+./jvm target/jdks
+----
+
+The first scan is of the JDK you name, the second of the one that runs the program, and the last line opens the explorer.
+The build has left a repository too, `target/jvm`, with the modules of the JVM that ran the tests.
+
+These are the numbers for a JDK 17 followed by a JDK 25, on my laptop, each with the start of the JVM:
+
+[cols="3,2,2,2,2",options="header"]
+|===
+| Scan | New | Changed | Gone | Took
+| JDK 17.0.12 | 349,468 | | | 12 s
+| JDK 25.0.4.1 | 81,274 | 35,081 | 40,646 | 21 s
+| JDK 25.0.4.1 again | | | | 11 s, and no commit
+|===
+
+Eight releases of Java are 4 new modules and 2 that are gone, 345 new public types in exported packages, and 49 methods that have become native, or are no longer.
+What changed most is the version of the class file format, in 23,425 types, which is what a new compiler does and nobody has to look at.
+
+.What has become of `java.util.List`
+image::explorer-history.svg[The explorer with the history of java.util.List: methods such as getFirst were added, and it extends SequencedCollection instead of Collection,pdfwidth=100%]
+
+=== Only what is different
+
+The obvious way to store a scan is to replace the contents of a resource with it.
+Then every object is a new one, with a new identifier, and the history says that everything went away and something that looks the same came in its place.
+CDO compares revisions of an object.
+That two objects are the same method is something only the model can say.
+
+So the scan is compared with what is stored, and the stored model is changed until it is the same:
+
+[source]
+----
+include::{jvmdemo}/JvmRepository.java[tag=put,indent=0]
+----
+<1> The first scan becomes the contents of the resource.
+<2> Every other one is reconciled with it.
+
+[source]
+----
+include::{jvmdemo}/Reconciler.java[tag=reconcile,indent=0]
+----
+<1> References come last. They lead to elements of the scan until every element has its counterpart.
+<2> See <<scans-portions>>.
+<3> What is new moves from the scan into the stored model.
+
+Elements are the same if they are in the same place and have the same identifier, or the same name where there is none.
+The identifiers of the JVM model are names that the JVM itself uses, such as `jvm:type/java.util.List`, so they are the same in every scan.
+A model without such identifiers needs another rule, and finding it is the actual work.
+
+An attribute is written if it has another value:
+
+[source]
+----
+include::{jvmdemo}/Reconciler.java[tag=set,indent=0]
+----
+<1> A list is changed by moves, additions and removals, and what is in both stays what it was.
+<2> Without this question, CDO would write a value that is the same.
+
+If nothing is different, the transaction is not dirty, and there is no commit:
+
+[source]
+----
+include::{jvmtests}/JvmRepositoryTests.java[tag=nothing,indent=0]
+----
+
+=== What people have added stays
+
+A scan knows what can be scanned.
+Who is responsible for something, why it is there and when it will be replaced is known to people, and they can write it down where the element is.
+The comparison goes through the features that the scanner fills and does not look at the others:
+
+[source]
+----
+include::{jvmtests}/JvmRepositoryTests.java[tag=documentation,indent=0]
+----
+<1> Somebody adds an address to a type.
+<2> The next scan knows nothing about it, and leaves it alone.
+
+With files, this would be two files and a program that puts them together.
+
+=== The history of an element
+
+The versions of an object are numbered, on each branch from one, and each can be had by its number:
+
+[source]
+----
+include::{jvmdemo}/History.java[tag=revisions,indent=0]
+----
+<1> Without `request()`, only what the session has loaded already is returned.
+<2> The first version on a branch follows the one that the base had. The base of the main branch has no branch.
+<3> The difference, by feature.
+
+The same works for everything at once.
+A view at the time of a commit has all modules as they were then, and the explorer shows them below that commit:
+
+[source]
+----
+include::{jvmdemo}/RepositoryVolume.java[tag=views,indent=0]
+----
+<1> A branch and a time, or its latest state.
+<2> Only the modules are loaded. The rest is loaded when somebody opens it.
+
+=== A branch for a question
+
+What would be left if this program ran without the modules that nobody requires, and which are only there because they provide a service?
+The answer is a scan of its own, and it goes to a branch.
+This is the first thing that the tests do:
+
+[source]
+----
+include::{jvmtests}/JvmExplorerTests.java[tag=build,indent=0]
+----
+<1> The JVM that runs the tests, to the main branch. In the next build, this is a commit of what has changed since, or nothing.
+<2> The modules of the application, and what they require.
+<3> The explorer gets a copy. The server writes to its database even if nobody else does, so a file that is read-only or in use can be explored too.
+
+The branch says that 51 of 98 modules would not be there, and has the 47 others with everything in them.
+Nothing was copied for that.
+The branch has what is different, and asks the main branch for the rest.
+
+[#scans-portions]
+=== In the right portions
+
+A transaction loads an object when it is touched, and comparing means touching all of them.
+One at a time, that is several hundred thousand questions to the server.
+All of them in one question is no good either.
+When memory gets short, the session gives up revisions while others arrive, and it compares the ones with the others.
+With the whole JDK in one question a second scan took anything between seven seconds and a minute and a half.
+With one question for each package it takes ten seconds, every time:
+
+[source]
+----
+include::{jvmdemo}/Reconciler.java[tag=load,indent=0]
+----
+
+This is a good rule for any large model.
+Find the part that is always needed as a whole, and ask for that.
+
+The number of objects on a branch is not something that CDO tells you, and loading them to count them is out of the question.
+The database knows it.
+A class has a table, and a row in it is a revision with the branch, the commit that made it and the time when the next one came.
+`Statistics` in `tests/jvm` counts with a few lines of SQL.
+It has to be in the process of the server, and it reads tables that belong to CDO, so it may need a change when CDO changes them.
+
+=== How large it gets
+
+The database of the two JDKs has 52 MB, for 430,743 objects in 465,825 revisions.
+Two things are worth knowing about it.
+
+*A large commit leaves a large file.*
+After the first scan the file is several times as large as what is in it, until H2 is asked to tidy up:
+
+[source]
+----
+include::{jvmdemo}/JvmRepository.java[tag=compact,indent=0]
+----
+
+*H2 can compress.*
+`COMPRESS=TRUE` in its URL has made the file of one JDK about a fifth smaller, and I have not noticed that anything got slower.
+
+I have also put the same two models into a Git repository, as XMI, with a file for each module:
+
+[cols="3,2,2",options="header"]
+|===
+| What | CDO with H2 | Git
+| One JDK | 35 MB | 7 MB
+| Two JDKs | 52 MB | 11 MB
+| A commit that changes one attribute of one method | 0.2 KB | 2.7 MB, and 230 KB once it is packed
+| A commit that adds a type to a package with 370 others | 13 KB | The same as above
+|===
+
+Git is better at packing a lot of similar text, and by a wide margin.
+It stores a file for every change, however small, and packs it later.
+CDO stores the object that has changed, with all its attributes, and a list that has changed is stored again as a whole.
+So the larger the files and the smaller the changes, the better for the repository.
+With a file for each package instead of each module, Git would look better.
+
+Size is a poor reason for either.
+Git gives you text, pull requests and everybody's tools.
+The repository gives you the history of a method, a query for all that implement an interface, as they were two years ago, and a model that nobody has to load in order to ask.
+
+=== The same for other things
+
+Nothing in this chapter is about Java, except the scanner.
+The tables of a database, the applications in a cluster and the issues of a project can be scanned the same way, each with the four steps: scan, match, write what is different, commit.
+The commit that you get is a message as well, and <<flows>> makes it something that others can react to.

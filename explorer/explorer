@@ -1,4 +1,5 @@
 #!/bin/sh
 # Runs Nasdanika Explorer from this module's target directory, after "mvn package".
 #   ./explorer
-exec java -jar "$(dirname "$0")"/target/explorer-*.jar "$@"
+# The version ends with a digit or with SNAPSHOT, which leaves out the sources and the documentation.
+exec java -jar "$(dirname "$0")"/target/explorer-*[0-9T].jar "$@"

@@ -9,6 +9,10 @@ A live loader comes first, before any scanner of jars.
 It is smaller, with no traversal of jars and no decision about multi-release jars, and it produces a real graph to ask questions of: it walks the boot layer and its parents, reads each module descriptor, takes readability from the configuration, and reflects over loaded types.
 Where reflection does not reach, as for a field's constant value, it reads the loaded type's own class file through the JDK's class file API, final since Java 24, with no dependency.
 
+Until then there is a demo, `tests/jvm` in the runtime's repository.
+It reads the modules of the JVM that runs it, or of another JDK that does not run, from their class files, with everything down to methods and fields.
+It keeps one scan after another in a model repository, so the history of a method from one JDK to the next is there to be asked for.
+
 === A scanner of class files
 
 A build-time scanner follows, and adds what a running VM cannot show: types that were never loaded.
@@ -17,7 +21,7 @@ It populates the same model, and handles two things deliberately:
 * *Multi-release jars*, recording which release it modeled.
 * *Automatic modules*, whose names come from `Automatic-Module-Name` or the file name, not from a descriptor.
 
-Loaders produce large models: a moderate application yields thousands of types and tens of thousands of members.
+Loaders produce large models: a moderate application yields thousands of types and tens of thousands of members, and all modules of JDK 25 have 27,000 types with 231,000 methods and 106,000 fields.
 That makes the model a useful stress case for anything that queries it, and a better corpus for a query engine than anything written by hand: realistic size, deep containment, heavy cross-referencing, and many instances of few classes.
 
 === Annotations, and the projection to Meta
