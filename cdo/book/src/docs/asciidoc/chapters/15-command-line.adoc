@@ -1,0 +1,126 @@
+[#command-line]
+== From the command line
+
+The runtime's command line, `nsdk`, has a command `cdo`.
+It does everything without a line of Java, and it is where the commands of your own models go.
+
+=== In one file
+
+[source,text]
+----
+nsdk cdo local --file models import library.yml city/library
+nsdk cdo local --file models list
+nsdk cdo local --file models resource city/library save library.xmi
+nsdk cdo local --file models log
+nsdk cdo local --file models delete city/library
+----
+
+`local` opens a repository in a file, and creates it if there is none.
+What follows is done in it.
+A path in the repository may begin with a slash. Git Bash on Windows takes such an argument for a file and changes it, so the examples leave it out.
+The model may be in any format that the command line knows, and comes out in any of them, chosen by the extension.
+
+The first of these commands creates the tables of the model.
+If a later version of the model is different, `local` and `server` refuse to start and say what has changed.
+With `--evolution`, they change the tables, see <<model-evolution>>.
+
+`log` prints the commits: the timestamp, the time, the user, how many objects are new, changed and gone, and the comment.
+With `--follow` it stays and prints what happens next, and with `--since` it begins where the last one has ended.
+Together they are the reader with a position of <<flows>>, for a shell.
+
+=== A server and its clients
+
+[source,text]
+----
+nsdk cdo user users.txt ada --password
+nsdk cdo server --file models --repository library \
+    --listen tcp://localhost:2036 --users users.txt
+
+nsdk cdo connect tcp://localhost:2036/library --user ada list
+----
+
+`connect` takes the same commands as `local`.
+With a CDO server that is not one of the runtime's it needs `--no-propagation`, see <<telemetry>>.
+Passwords are asked for on the console or taken from the environment variable `CDO_PASSWORD`, and are not in the history of your shell.
+<<users>> says what else a server needs that others can reach.
+
+=== A model as a web page
+
+[source,text]
+----
+nsdk cdo local --file models http
+----
+
+[cols="1,2",options="header"]
+|===
+| Request | Answer
+| `GET /` | A page with links to all resources
+| `GET /city/library` | The resource, in XMI
+| `GET /city/library?format=yml` | The same in YAML. JSON is `json`
+| `PUT /city/library?format=yml` | Replaces it, with `--writable`
+| `DELETE /city/library` | Deletes it, with `--writable`
+|===
+
+It listens on this computer only, and answers only to its names, so that a page on some website cannot get at it through your browser.
+It prints the address that stops it.
+Nobody is asked for a password, so `--writable` together with another `--host` is a decision to be made with care.
+
+=== How the commands find each other
+
+`list` works below `local` and below `connect`, and knows neither of them.
+The commands of the runtime are not assembled by a parent that lists its children.
+A command says what it needs from the one above it, with an annotation on a field, and is offered wherever something above provides that:
+
+[source]
+----
+include::{clientcli}/RepositoryCommand.java[tag=repository,indent=0]
+----
+<1> Whatever is above and provides sessions.
+<2> The options for the branch and for the number of attempts.
+
+`local` and `connect` provide them.
+This is all that `connect` does:
+
+[source]
+----
+include::{clientcli}/ConnectCommand.java[tag=connect,indent=0]
+----
+<1> Which makes it a child of `cdo`.
+<2> The client, once somebody needs it.
+
+A new way to put a repository together is one such command, and every other command works below it.
+
+=== A command of your own
+
+The other direction is more interesting: a command that knows your model.
+This one lends a book:
+
+[source]
+----
+include::{bookmain}/java/org/example/library/cli/LendCommand.java[tag=lend,indent=0]
+----
+<1> Below everything that provides sessions.
+<2> A transaction, with the branch and the attempts from the command line.
+<3> The exit code: there is none to lend.
+
+A factory offers it, as a service of the module:
+
+[source]
+----
+include::{bookmain}/java/org/example/library/cli/LendCommand.java[tag=factory,indent=0]
+----
+
+[source]
+----
+include::{bookmain}/java/module-info.java[tag=command,indent=0]
+----
+
+With the module on the module path, both of these work:
+
+[source,text]
+----
+nsdk cdo local --file models lend city/library Bridges
+nsdk cdo connect tcp://localhost:2036/library --user ada lend city/library Bridges
+----
+
+An HTTP interface of your own is a subclass of `AbstractHttpCommand`, which has one method to implement: what is served where.

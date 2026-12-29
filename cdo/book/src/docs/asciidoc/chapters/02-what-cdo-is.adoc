@@ -1,0 +1,87 @@
+[#what-cdo-is]
+== What CDO is
+
+CDO, for Connected Data Objects, is an Eclipse project: a model repository, and a runtime for the models in it.
+This chapter introduces its words, because the rest of the book uses them.
+
+=== The parts
+
+*A repository* contains models, the way a database contains tables.
+It has a name, an identifier, and the metamodels of everything that is in it.
+
+*A store* keeps the repository's data.
+The one that matters is the database store: it creates a table for each class and works with H2, PostgreSQL, MySQL, Oracle and others through an adapter.
+It is ordinary JDBC, and a database that you already back up will do.
+
+*A server* has repositories and answers clients.
+It is a set of objects in a Java process, not a product to install.
+
+*Net4j* is how they talk: a small framework by the same project for signals over a connection.
+The connection may be TCP, TLS, or a pair of queues inside one JVM, and neither the client nor the server can tell.
+
+=== The words
+
+*A session* is a client's conversation with one repository.
+It is what a user logs in to, and what gets the news about the commits of others.
+
+*A view* shows a repository, on a branch, now or at some moment in the past.
+It is opened in a session and works with a resource set.
+The objects in it are EMF objects, loaded when they are touched.
+
+*A transaction* is a view that can be changed.
+A commit writes everything that has changed in it, wherever it has changed, or nothing.
+
+*An object* has an identifier for as long as it lives, wherever it is moved and whatever it is called.
+
+*A revision* is one state of one object, from the moment of a commit until the next one that changes it.
+A repository that keeps history never overwrites a revision.
+
+*A branch* is a line of commits that starts somewhere on another one.
+There is always one, called `MAIN`.
+
+*A resource* is what it is in EMF, a container of root objects, at a path.
+In a repository, resources are objects as well, in folders that are also objects.
+A resource is a place to put things, and no longer the unit in which they are loaded and saved.
+
+If this reminds you of Git, the comparison holds quite far: commits, branches, merges, and any state of the past.
+It ends at two points.
+The unit is an object with an identity and not a line, and there is one repository that everybody is connected to, rather than a copy for each.
+
+=== What happens when an object is touched
+
+[source,text]
+----
+book.getAuthor().getName()
+  |
+  |  the object in the view has no data of its own
+  v
+the view asks the session for the revision of the author
+  |
+  |  not among the revisions that the session has kept
+  v
+the session asks the server
+  |
+  |  not among the revisions that the server has kept
+  v
+the server asks the database
+----
+
+The objects of a view are shells that share revisions.
+The view, the session and the server keep what they have loaded as long as there is memory for it, and give it up when there is not.
+This is why a repository may be larger than the memory of everybody who works with it.
+
+It is also why the first access to each object costs a round trip, unless it was fetched together with others.
+A program that walks through everything notices that, and <<assemblies-cost>> has some numbers.
+
+=== What CDO is not
+
+*Not an object-relational mapper.*
+The tables are CDO's own.
+Reading them with SQL is possible, and writing them with something else is not.
+
+*Not a graph database.*
+Objects are found by class, by who refers to them, and by going from one to the next.
+There is no language for paths of any length.
+
+*Not a file format.*
+A repository is exported to files and imported from them, and the files are what they would be without it.

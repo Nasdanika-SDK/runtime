@@ -90,6 +90,7 @@ The main types of each package. Every package is exported.
 | `SpanEvent`, `LogRecord` | What is published
 | `TelemetryURIHandler` | Wraps a URI handler so that streams are spans
 | `ResourceTelemetry` | Spans and records for resource load, save and unload
+| `ProgressTelemetry` | What a progress monitor of some library is told, as a span and log records
 |===
 
 === `org.nasdanika.sdk.runtime.common.waypoint`
@@ -101,7 +102,9 @@ The main types of each package. Every package is exported.
 | `Waypoints` | Roots kept in memory: `root`, `realm`, `traced`, `observed`
 | `StateWaypoint<E, S>` | A waypoint that carries a state value
 | `Realm<S>`, `ExclusiveRealm<S>` | State reached only through commands, and a realm that runs one command at a time
-| `Realms` | `exclusive`, a realm over a lock. A pump is a realm of its own: `pump.adapt(p -> state)`
+| `ReadWriteRealm<R, W>` | Two realms over one state, for commands that read and for commands that write
+| `Realms` | `exclusive` and `readWrite`, realms over a lock. A pump is a realm of its own: `pump.adapt(p -> state)`
+| `ConflictException` | A command that writes was refused, because somebody else has changed the state in the meantime
 | `RealmWaypoint<E, S>` | A waypoint over state in a realm, shared by every waypoint after it
 | `TelemetryWaypoint<E>` | A waypoint with a span: a step is a child span, a join links to the spans it joins
 | `ObservedWaypoint<E>`, `WaypointEvent<E>` | A waypoint whose execution publishes where it arrives and what it leaves

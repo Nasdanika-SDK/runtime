@@ -141,6 +141,38 @@ A realm waypoint is a waypoint whose every descendant reaches the same guarded s
 A command's closure captures the waypoint, so a command knows both where the execution is and what it may touch.
 A command that fails fails its caller, not the pump.
 
+==== Reading and writing
+
+A realm does not know what a command is going to do.
+For some states it matters: many can read a map side by side, and one that writes needs it alone.
+A repository opens a view for one and a transaction for the other.
+
+A `ReadWriteRealm` is two realms over the same state, and whoever issues a command says which of the two it is for.
+
+.Two realms and one state (`ReadWriteRealm.java`)
+[source,java]
+----
+include::{waypointmain}/ReadWriteRealm.java[tag=readwrite,indent=0]
+----
+
+`Realms.readWrite` makes one with a lock.
+
+.A lock for readers and writers
+[source,java]
+----
+include::{waypointtests}/RealmTests.java[tag=readwrite,indent=0]
+----
+<1> A thousand writers, one at a time.
+<2> Readers do not wait for each other.
+
+A command that writes may issue others, for reading and for writing.
+A command that reads may not issue one that writes: it would wait for itself forever, so it fails at once.
+
+Not every state has to be locked.
+An implementation may let writers run side by side and refuse the one that comes second.
+It says so with a `ConflictException`: nothing of the command was kept, and the same command may succeed when it is issued again.
+The realms of the runtime's CDO modules work this way.
+
 === Telemetry
 
 A telemetry waypoint adds a span to another waypoint.

@@ -1,0 +1,111 @@
+[#conflicts]
+== When two change the same thing
+
+There is one copy of "Bridges" on the shelf.
+Somebody at the desk and somebody on the website want it at the same moment, and this is what lending looks like:
+
+[source]
+----
+include::{booktests}/ConflictTests.java[tag=lend,indent=0]
+----
+
+Both read that there is one copy, and both write that there is none.
+The library has lent a book twice, unless somebody notices.
+
+=== Somebody notices
+
+CDO does not lock what you read.
+It checks when you commit: if an object that you have changed was changed by somebody else since you have seen it, the commit is refused.
+
+[source]
+----
+include::{booktests}/ConflictTests.java[tag=refused,indent=0]
+----
+<1> The desk has read the book.
+<2> The website lends it, and is faster.
+<3> The desk is told.
+
+This is called optimistic locking, and it is optimistic about how often it happens.
+Two transactions that change different objects do not meet, even in the same resource.
+That is the difference to a merge of files, where neighbors are enough for a conflict.
+
+[NOTE]
+====
+What counts is the object that both have _changed_.
+A transaction that has only read something which somebody else then changes is not refused.
+If a decision depends on an object that does not change with it, take a lock for reading: `CDOUtil.getCDOObject(book).cdoReadLock().lock()`.
+Until the transaction ends, a commit of somebody else that changes the object waits, for ten seconds by default, and is then refused.
+====
+
+=== Try again
+
+The answer to a conflict is usually to look again and decide again, and that is what the body does if it is simply run once more.
+How often is an option:
+
+[source]
+----
+include::{booktests}/ConflictTests.java[tag=attempts,indent=0]
+----
+<1> Without it, one attempt.
+<2> Ten readers, two sessions, three copies, and exactly three of the readers get one.
+
+A body that may be run again must not do anything else that cannot be repeated.
+It should read what it needs from the transaction it is given, and it should not send letters.
+
+This is how the realm does it:
+
+[source]
+----
+include::{cdoclientpkg}/CDORealm.java[tag=transaction,indent=0]
+----
+<1> From the second attempt on, those who write in this realm wait for each other. They would only be refused by each other's commits.
+<2> The refusal can arrive before the news of what others have done. Without waiting for the news, the next attempt would start with the same old state.
+<3> Nobody has changed what the body was working with, see below.
+<4> A commit only if something has changed.
+<5> Another failure is passed on as it is.
+<6> After the last attempt, a `ConflictException`. It is the runtime's word for this, and is not specific to CDO, so an HTTP handler can answer it with a 409 without knowing where it comes from.
+
+=== When the news is fast
+
+There is a case that the repository cannot notice.
+A session is told about the commits of others, and its transactions go on with the new state at once.
+When that happens in the middle of a body, the body has read one state and writes to another:
+
+[source]
+----
+include::{booktests}/ConflictTests.java[tag=news,indent=0]
+----
+<1> There are three.
+<2> The website has lent one, and the desk's transaction knows about it: there are two.
+<3> The desk still counts from three, and writes a two.
+
+For CDO this change was made to the latest state, and a commit would be accepted.
+Here it does not even look like a change, because two is what is there already.
+Two books are gone, and one is missing from the count.
+
+The time between the two lines is usually a few microseconds, which makes it the kind of mistake that is found in production.
+So the realm listens:
+
+[source]
+----
+include::{cdoclientpkg}/News.java[tag=news,indent=0]
+----
+<1> It happens while the transaction is locked, so there is no gap between the news and what the body sees.
+<2> Of the objects that the transaction has loaded.
+<3> CDO forgets a change that restores the value it knows. After news about the object it must not.
+<4> Only what the body has changed as well. News about other objects is not a conflict.
+
+If you use transactions of CDO without a realm, this check is yours to make.
+
+=== Or do not meet at all
+
+If a program knows that its threads change the same things, it can let them wait from the beginning:
+
+[source]
+----
+include::{booktests}/ConflictTests.java[tag=sequential,indent=0]
+----
+<1> Those who write in this realm write one after the other. Those who read do not wait.
+
+It helps within one session.
+Other clients are not in the queue, and can still be faster.

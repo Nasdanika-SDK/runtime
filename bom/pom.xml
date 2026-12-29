@@ -190,6 +190,161 @@
 					</exclusion>
 				</exclusions>
 			</dependency>
+			<!-- The transports, the server and its databases, for the modules of org.nasdanika.sdk.runtime.cdo -->
+			<dependency>
+				<groupId>org.eclipse.cdo</groupId>
+				<artifactId>org.eclipse.net4j</artifactId>
+				<version>4.23.0</version>
+				<exclusions>
+					<exclusion>
+						<groupId>org.eclipse.platform</groupId>
+						<artifactId>*</artifactId>
+					</exclusion>
+				</exclusions>
+			</dependency>
+			<dependency>
+				<groupId>org.eclipse.cdo</groupId>
+				<artifactId>org.eclipse.net4j.jvm</artifactId>
+				<version>4.5.0</version>
+				<exclusions>
+					<exclusion>
+						<groupId>org.eclipse.platform</groupId>
+						<artifactId>*</artifactId>
+					</exclusion>
+				</exclusions>
+			</dependency>
+			<dependency>
+				<groupId>org.eclipse.cdo</groupId>
+				<artifactId>org.eclipse.net4j.tcp</artifactId>
+				<version>4.6.0</version>
+				<exclusions>
+					<exclusion>
+						<groupId>org.eclipse.platform</groupId>
+						<artifactId>*</artifactId>
+					</exclusion>
+				</exclusions>
+			</dependency>
+			<dependency>
+				<groupId>org.eclipse.cdo</groupId>
+				<artifactId>org.eclipse.net4j.db</artifactId>
+				<version>4.15.0</version>
+				<exclusions>
+					<exclusion>
+						<groupId>org.eclipse.platform</groupId>
+						<artifactId>*</artifactId>
+					</exclusion>
+				</exclusions>
+			</dependency>
+			<dependency>
+				<groupId>org.eclipse.cdo</groupId>
+				<artifactId>org.eclipse.net4j.db.jdbc</artifactId>
+				<version>4.5.0</version>
+				<exclusions>
+					<exclusion>
+						<groupId>org.eclipse.platform</groupId>
+						<artifactId>*</artifactId>
+					</exclusion>
+				</exclusions>
+			</dependency>
+			<dependency>
+				<groupId>org.eclipse.cdo</groupId>
+				<artifactId>org.eclipse.net4j.db.h2</artifactId>
+				<version>4.7.0</version>
+				<exclusions>
+					<exclusion>
+						<groupId>org.eclipse.platform</groupId>
+						<artifactId>*</artifactId>
+					</exclusion>
+				</exclusions>
+			</dependency>
+			<dependency>
+				<groupId>org.eclipse.cdo</groupId>
+				<artifactId>org.eclipse.net4j.db.postgresql</artifactId>
+				<version>4.6.0</version>
+				<exclusions>
+					<exclusion>
+						<groupId>org.eclipse.platform</groupId>
+						<artifactId>*</artifactId>
+					</exclusion>
+				</exclusions>
+			</dependency>
+			<dependency>
+				<groupId>org.eclipse.cdo</groupId>
+				<artifactId>org.eclipse.emf.cdo.net4j</artifactId>
+				<version>4.10.0</version>
+				<exclusions>
+					<exclusion>
+						<groupId>org.eclipse.platform</groupId>
+						<artifactId>*</artifactId>
+					</exclusion>
+				</exclusions>
+			</dependency>
+			<dependency>
+				<groupId>org.eclipse.cdo</groupId>
+				<artifactId>org.eclipse.emf.cdo.expressions</artifactId>
+				<version>4.5.0</version>
+				<exclusions>
+					<exclusion>
+						<groupId>org.eclipse.platform</groupId>
+						<artifactId>*</artifactId>
+					</exclusion>
+				</exclusions>
+			</dependency>
+			<dependency>
+				<groupId>org.eclipse.cdo</groupId>
+				<artifactId>org.eclipse.emf.cdo.security</artifactId>
+				<version>4.8.0</version>
+				<exclusions>
+					<exclusion>
+						<groupId>org.eclipse.platform</groupId>
+						<artifactId>*</artifactId>
+					</exclusion>
+				</exclusions>
+			</dependency>
+			<dependency>
+				<groupId>org.eclipse.cdo</groupId>
+				<artifactId>org.eclipse.emf.cdo.server</artifactId>
+				<version>4.27.0</version>
+				<exclusions>
+					<exclusion>
+						<groupId>org.eclipse.platform</groupId>
+						<artifactId>*</artifactId>
+					</exclusion>
+				</exclusions>
+			</dependency>
+			<dependency>
+				<groupId>org.eclipse.cdo</groupId>
+				<artifactId>org.eclipse.emf.cdo.server.net4j</artifactId>
+				<version>4.10.0</version>
+				<exclusions>
+					<exclusion>
+						<groupId>org.eclipse.platform</groupId>
+						<artifactId>*</artifactId>
+					</exclusion>
+				</exclusions>
+			</dependency>
+			<dependency>
+				<groupId>org.eclipse.cdo</groupId>
+				<artifactId>org.eclipse.emf.cdo.server.db</artifactId>
+				<version>4.16.0</version>
+				<exclusions>
+					<exclusion>
+						<groupId>org.eclipse.platform</groupId>
+						<artifactId>*</artifactId>
+					</exclusion>
+				</exclusions>
+			</dependency>
+			<dependency>
+				<groupId>org.eclipse.cdo</groupId>
+				<artifactId>org.eclipse.emf.cdo.server.security</artifactId>
+				<version>4.13.0</version>
+				<exclusions>
+					<exclusion>
+						<groupId>org.eclipse.platform</groupId>
+						<artifactId>*</artifactId>
+					</exclusion>
+				</exclusions>
+			</dependency>
 			<dependency>
 				<groupId>org.eclipse.platform</groupId>
 				<artifactId>org.eclipse.equinox.common</artifactId>
@@ -200,6 +355,33 @@
 						<artifactId>*</artifactId>
 					</exclusion>
 				</exclusions>
+			</dependency>
+			<!--
+				An open session and a repository read their extensions with the registry, and the registry
+				needs its messages from osgi. Keep the three on the class path: common and registry have
+				classes of the same package, so they cannot both be modules.
+			-->
+			<dependency>
+				<groupId>org.eclipse.platform</groupId>
+				<artifactId>org.eclipse.equinox.registry</artifactId>
+				<version>3.12.700</version>
+				<exclusions>
+					<exclusion>
+						<groupId>org.eclipse.platform</groupId>
+						<artifactId>*</artifactId>
+					</exclusion>
+				</exclusions>
+			</dependency>
+			<dependency>
+				<groupId>org.eclipse.platform</groupId>
+				<artifactId>org.eclipse.osgi</artifactId>
+				<version>3.23.100</version>
+			</dependency>
+			<!-- The version that org.eclipse.net4j.db.h2 is built with -->
+			<dependency>
+				<groupId>com.h2database</groupId>
+				<artifactId>h2</artifactId>
+				<version>2.5.252</version>
 			</dependency>
 			<dependency>
 				<groupId>org.eclipse.emfcloud</groupId>
@@ -371,6 +553,13 @@
 			<!-- SDK modules -->
 			<dependency>
 				<groupId>org.nasdanika.sdk.runtime.models</groupId>
+				<artifactId>bom</artifactId>
+				<version>${revision}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+			<dependency>
+				<groupId>org.nasdanika.sdk.runtime.cdo</groupId>
 				<artifactId>bom</artifactId>
 				<version>${revision}</version>
 				<type>pom</type>

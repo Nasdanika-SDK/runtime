@@ -165,4 +165,43 @@ class TestInstrumentation {
 		}
 	}
 
+	@Test
+	void progressIsASpanAndLogRecords() {
+		try (PublishingOpenTelemetry otel = publishing()) {
+			TestPublishingTracer.Collector collector = new TestPublishingTracer.Collector();
+			otel.subscribe(collector);
+
+			ProgressTelemetry progress = new ProgressTelemetry(otel, "progress");
+			progress.begin("Import", 20);
+			progress.subTask("customers");
+			progress.subTask("customers"); // The same, not reported again
+			progress.worked(1); // Less than a tenth
+			progress.worked(4);
+			progress.subTask("orders");
+			progress.worked(100); // More than announced
+			progress.done();
+			progress.done();
+			progress.worked(1); // Too late, ignored
+			progress.begin(" ", ProgressTelemetry.UNKNOWN);
+			progress.worked(7);
+			progress.canceled();
+			progress.close();
+
+			assertThat(collector.describe().stream().filter(d -> !d.contains("="))).containsExactly(
+					"start Import",
+					"Import log customers",
+					"Import log customers, 20%",
+					"Import log orders",
+					"Import log orders, 100%",
+					"end Import",
+					"start progress",
+					"end progress");
+			PublishingSpan imported = started(collector, "Import").getFirst().span();
+			assertThat(attribute(collector, imported, Telemetry.PROGRESS_WORKED)).hasValue(105L);
+			PublishingSpan unnamed = started(collector, "progress").getFirst().span();
+			assertThat(attribute(collector, unnamed, Telemetry.PROGRESS_WORKED)).hasValue(7L);
+			assertThat(attribute(collector, unnamed, ProgressTelemetry.CANCELED)).hasValue(true);
+		}
+	}
+
 }

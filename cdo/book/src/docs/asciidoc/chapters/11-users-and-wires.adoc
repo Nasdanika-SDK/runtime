@@ -1,0 +1,76 @@
+[#users]
+== Users and wires
+
+A server without users lets everybody in who can reach it, and lets them do everything.
+In one process that is right.
+On an address, it is right only if everybody who can reach the address may do everything.
+
+=== Who are you
+
+[source]
+----
+include::{booktests}/UsersTests.java[tag=users,indent=0]
+----
+<1> The file has a line for each user, with a salted hash and not the password.
+<2> The server asks everybody who opens a session.
+<3> The client answers.
+<4> The name is known to the session, and is written to each of its commits.
+
+A wrong password, no password, and the way in from the same process are all treated alike:
+
+[source]
+----
+include::{booktests}/UsersTests.java[tag=refused,indent=0]
+----
+<1> The transport within the process is a transport like the others.
+
+`UsersFile` is for a handful of people and programs.
+It implements CDO's `IAuthenticator2`, and so can anything else that is able to check a password, such as a directory.
+
+=== What may you do
+
+Whoever has opened a session may read and change everything.
+CDO has a security manager for finer rights: users, groups, roles, and permissions by class, by resource or by a condition.
+The rights are a model themselves, stored in the repository that they are about.
+
+These modules do not wrap it.
+`RepositoryOptions` has a place where it can be added:
+
+[source]
+----
+include::{cdoserverpkg}/RepositoryOptions.java[tag=customizer,indent=0]
+----
+
+The customizer is called before anybody can connect.
+{field-notes}[My field notes on CDO] have a chapter with a complete example, and with what to look out for.
+
+=== Who else is listening
+
+TCP is not encrypted.
+What travels over it can be read by whoever is on the way, and a server beyond your own computer should use TLS:
+
+[source]
+----
+include::{booktests}/UsersTests.java[tag=tls,indent=0]
+----
+<1> The server's key, in a key store.
+<2> What the client trusts. Here it is the same store, and in reality one with the certificate only.
+<3> `ssl` instead of `tcp`, on both sides.
+
+[IMPORTANT]
+====
+The client accepts a certificate that it trusts, whichever host it was made for.
+Give it a store with the certificate of this one server, and not the one that comes with Java, which trusts a certificate of anybody who has bought one.
+====
+
+A tunnel or a proxy that adds TLS in front of the server does as well, and may be what your operations people prefer.
+
+=== A short list
+
+For a server that others can reach:
+
+* Users, and TLS. One without the other is not enough: a login over a connection that others can read is of little use.
+* An address of one network interface rather than `0.0.0.0`, if there are several.
+* A database file or a database that only the server can read. All of the models are in it, past states included.
+* Queries in SQL stay off.
+* `IsolatedResourceSet` for programs that read what others have written, see <<references>>.

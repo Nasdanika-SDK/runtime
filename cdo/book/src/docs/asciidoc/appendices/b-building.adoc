@@ -1,0 +1,19 @@
+[appendix]
+[#building-this-book]
+== Building this book
+
+This book is AsciiDoc in `cdo/book/src/docs/asciidoc`.
+It has a module of its own, because its tests use all of the modules together, and is built after them:
+
+[source,text]
+----
+mvn -pl cdo/book -am verify                            # the modules, the tests and this book
+mvn -pl cdo/book -am verify -Dasciidoctor.skip=true    # without the book
+----
+
+The PDF and the single-page HTML are written to `cdo/book/target/book` and attached to the module's artifact with the classifier `book`.
+The look comes from the runtime's `doc/zephyr` directory, shared by all the Nasdanika Zephyr Books.
+
+Listings are tagged regions of the modules, of the example model in `src/main`, and of the tests in `src/test/java/org/example/library/book`.
+The tests need no database and no server: they start their own, in memory, in a temporary directory, or on a free port of the computer they run on.
+A warning fails the build.

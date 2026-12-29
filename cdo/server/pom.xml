@@ -1,0 +1,61 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.nasdanika.sdk.runtime.cdo</groupId>
+		<artifactId>parent</artifactId>
+		<version>2027.2.0-SNAPSHOT</version>
+		<relativePath>..</relativePath>
+	</parent>
+	<artifactId>server</artifactId>
+	<name>Nasdanika SDK Runtime CDO Server</name>
+	<description>
+		A CDO server with repositories in databases, in the process of the application or for other
+		processes, with users and telemetry.
+	</description>
+
+	<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>org.nasdanika.sdk.runtime</groupId>
+				<artifactId>bom</artifactId>
+				<version>${project.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+
+	<dependencies>
+		<dependency>
+			<groupId>org.nasdanika.sdk.runtime.cdo</groupId>
+			<artifactId>client</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.eclipse.cdo</groupId>
+			<artifactId>org.eclipse.emf.cdo.server</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.eclipse.cdo</groupId>
+			<artifactId>org.eclipse.emf.cdo.server.net4j</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.eclipse.cdo</groupId>
+			<artifactId>org.eclipse.emf.cdo.server.db</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.eclipse.cdo</groupId>
+			<artifactId>org.eclipse.net4j.db</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>io.opentelemetry</groupId>
+			<artifactId>opentelemetry-sdk</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>io.opentelemetry</groupId>
+			<artifactId>opentelemetry-sdk-testing</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+</project>

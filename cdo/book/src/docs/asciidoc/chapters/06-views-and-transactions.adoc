@@ -1,0 +1,93 @@
+[#views]
+== Views and transactions
+
+The examples of this chapter begin with a repository in memory, with two books in it.
+"Bridges" has one copy on the shelf and "Tunnels" has three:
+
+[source]
+----
+include::{booktests}/TransactionTests.java[tag=memory,indent=0]
+----
+
+=== To change something
+
+[source]
+----
+include::{booktests}/TransactionTests.java[tag=change,indent=0]
+----
+<1> A setter, as anywhere else. There is nothing to save: the transaction knows what has changed, and commits it after the body.
+
+A body that fails commits nothing:
+
+[source]
+----
+include::{booktests}/TransactionTests.java[tag=failure,indent=0]
+----
+<1> After the change.
+<2> As if nothing had happened, because for the repository nothing has.
+
+A body that changes nothing does not commit either, so there are no empty commits in the history.
+
+=== To read
+
+A view is for reading, and means it:
+
+[source]
+----
+include::{booktests}/TransactionTests.java[tag=readonly,indent=0]
+----
+
+Two views never share objects.
+Each has its own `Book` for the same book in the repository, and what they share is underneath, the data that has been loaded.
+
+=== What stays the same
+
+An object is found again by its identifier:
+
+[source]
+----
+include::{booktests}/TransactionTests.java[tag=id,indent=0]
+----
+<1> `CDOUtil.getCDOObject()` gives CDO's side of an object, whether it is native or legacy.
+<2> In another view, and even in another session of another client.
+
+The identifier survives renaming, moving to another container and moving to another resource.
+It is what to keep, for example as a key in a cache or in a system that refers to the model.
+
+=== More than one at a time
+
+`client.inView` and `client.inTransaction` open a session for each body.
+That is simple, and wasteful for a program that has much to do, since every session starts with nothing loaded.
+
+`CDORealm` runs bodies in one session:
+
+[source]
+----
+include::{booktests}/TransactionTests.java[tag=session,indent=0]
+----
+<1> A realm is where commands are executed. This one executes each in a view or a transaction of its own.
+
+A session can be used by many threads.
+A view can not, or at least not without agreeing on who uses it when, and a view for each body answers that question.
+
+This is all that the realm does to open a view:
+
+[source]
+----
+include::{cdoclientpkg}/CDORealm.java[tag=view,indent=0]
+----
+
+`CDORealm.Options` says on which branch it works, how often it tries when there is a conflict, whether those who write wait for each other, and what kind of resource set the views have.
+
+=== By hand
+
+What `inTransaction` does can be done without it, and sometimes has to be, for example in a program with a user interface, where the transaction stays open for as long as somebody edits:
+
+[source]
+----
+include::{booktests}/HistoryTests.java[tag=byhand,indent=0]
+----
+<1> A transaction can be committed more than once.
+<2> Back to the last commit.
+
+`transaction.setSavepoint()` marks a place in between to go back to.

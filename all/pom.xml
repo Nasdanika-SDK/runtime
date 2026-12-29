@@ -71,6 +71,11 @@
 			<type>pom</type>
 		</dependency>
 		<dependency>
+			<groupId>org.nasdanika.sdk.runtime.cdo</groupId>
+			<artifactId>all</artifactId>
+			<type>pom</type>
+		</dependency>
+		<dependency>
 			<groupId>org.nasdanika.sdk.runtime</groupId>
 			<artifactId>widget</artifactId>
 		</dependency>

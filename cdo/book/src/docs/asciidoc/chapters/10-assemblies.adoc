@@ -1,0 +1,148 @@
+[#assemblies]
+== One program, four assemblies
+
+A repository has three parts, the client, the server and the database, and they can be together or apart.
+The program should not have to know.
+This one does not:
+
+[source]
+----
+include::{booktests}/AssemblyTests.java[tag=program,indent=0]
+----
+
+It takes a `CDOSessionProvider`: something that opens a session and closes it.
+What follows are four ways to make one.
+
+[cols="1,1,1,3",options="header"]
+|===
+| Client | Server | Database | For
+2+| One process | A file | One person, or one application. Tests, tools, the command line
+2+| One process | Elsewhere | An application whose database is looked after by somebody else
+| Own process | Own process | A file next to the server | Several people or programs, one server, and nothing else to run
+| Own process | Own process | Elsewhere | The same, with a database that exists already
+|===
+
+=== Everything in one process
+
+[source]
+----
+include::{booktests}/AssemblyTests.java[tag=local,indent=0]
+----
+
+There is one file, and it can be copied when nobody uses it.
+`H2Databases.memory()` instead of the file is for tests, and for models that are computed and then thrown away.
+
+H2 locks its file, so a second process that opens it is refused.
+When there is a second process, it is time for a server.
+
+=== The database elsewhere
+
+[source]
+----
+include::{booktests}/AssemblyTests.java[tag=database,indent=0]
+----
+<1> A JDBC URL, a user and a password.
+
+Which database it is follows from the URL.
+A module for a database provides a service:
+
+[source]
+----
+include::{cdoserverpkg}/DatabaseProvider.java[tag=provider,indent=0]
+----
+
+There is one for H2, on this computer or another.
+CDO has adapters for PostgreSQL, MySQL, Oracle, DB2 and others.
+Until they have a module here, a `Database` can be made of such an adapter and a `DataSource`.
+
+=== The client elsewhere
+
+The server listens to an address:
+
+[source]
+----
+include::{booktests}/AssemblyTests.java[tag=server,indent=0]
+----
+<1> This computer only, and any free port. The usual port is 2036, and `0.0.0.0` instead of `localhost` lets everybody in.
+<2> The address with the port, and then the name of the repository.
+
+The client connects to it, and needs only the module `client`:
+
+[source]
+----
+include::{booktests}/AssemblyTests.java[tag=client,indent=0]
+----
+<1> `tcp://host:port/repository`, or `ssl://` for TLS.
+
+A server that others can reach should ask who they are, which is the subject of <<users>>.
+
+=== All apart
+
+[source]
+----
+include::{booktests}/AssemblyTests.java[tag=apart,indent=0]
+----
+
+=== How it works
+
+A server is a set of objects in a container, which starts and stops them:
+
+[source]
+----
+include::{cdoserverpkg}/CDOServer.java[tag=start,indent=0]
+----
+<1> Telemetry for everything the server does, see <<telemetry>>.
+<2> Users, if there are any.
+<3> A place for what CDO can do and these modules do not know.
+<4> The way in from the same process. It is always open, and it is a transport like TCP, so the client is the same, and so is what it has to prove about its user.
+
+A repository is a mapping from classes to tables, a database, and properties:
+
+[source]
+----
+include::{cdoserverpkg}/CDOServer.java[tag=repository,indent=0]
+----
+<1> The identifier of the repository is its name. It is part of the addresses of objects. A generated one would be a different one when a repository is created anew and filled from an export.
+<2> Tables are named after the class and its package.
+<3> And have a number, so that long names can be shortened. <<model>> has more about both.
+<4> Nobody can delete what somebody else refers to.
+<5> No SQL from clients. A query in SQL reads tables, whatever has been said about who may see which objects.
+<6> The comparison of <<model-evolution>>.
+<7> Tells the trace which commit it has made.
+<8> Starts the repository, and creates its tables if there are none.
+
+Everything that is a property can be changed with `RepositoryOptions.DEFAULT.withProperty()`.
+
+=== More than one server
+
+A program may need repositories that belong to different people.
+Each has its own client and its own sessions, and objects of both can be in one resource set:
+
+[source]
+----
+include::{booktests}/AssemblyTests.java[tag=two,indent=0]
+----
+<1> Shared by a view of each.
+
+There is no transaction across the two.
+Each commits on its own, and a program that needs both or neither has to deal with one that succeeds and one that does not.
+
+[#assemblies-cost]
+=== What it costs
+
+I have measured a few things on my laptop, with a warm JVM and small objects of a few attributes, to have an idea of the sizes:
+
+[cols="3,2",options="header"]
+|===
+| What | Took about
+| Starting a server in memory and opening a session | 70 ms
+| One commit of 20,000 new objects | 200 ms
+| Loading 20,000 objects one after the other, in one process | 500 ms
+| The same over TCP, client and server on one computer | 1.4 s
+| 200 commits of one change each | 400 ms
+| Opening, using and closing 200 views of one session | 40 to 100 ms
+|===
+
+These numbers say nothing about your model on your network.
+They do say where to look: a view is nearly free, a commit is cheap, and loading many objects one by one over a network is what adds up.
+If it does, CDO can fetch more at a time, for example with a collection loading policy, or with `cdoPrefetch()` on an object.

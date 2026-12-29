@@ -1,0 +1,122 @@
+[#model]
+== A model for a repository
+
+Any EMF model can be stored: one that is built in code, one generated without a thought of CDO, and one generated for it.
+This chapter is about the last kind, and about what to look at before the first commit and after the first change of the model, whatever the kind.
+
+=== The example
+
+A library has books and authors.
+It is written in Xcore:
+
+[source,text]
+----
+include::{bookmain}/resources/org/example/library/library.xcore[tag=model,indent=0]
+----
+
+There are three kinds of references in it.
+The library _contains_ its books, so a book without a library is not stored.
+A book and its author know each other: `books` and `author` are two ends of one reference.
+And a library may _refer_ to a book that it features, which the book knows nothing about.
+<<references>> shows how a repository treats them.
+
+=== Generated for CDO
+
+Two settings of the generator make the difference:
+
+[source,text]
+----
+include::{bookmain}/resources/org/example/library/library.xcore[tag=settings,indent=0]
+----
+
+`rootExtendsClass` gives the objects a base class that knows about identifiers, states and revisions.
+`featureDelegation="Dynamic"` makes the getters and setters go through it, so that a value is loaded when somebody asks for it.
+
+Such objects are called _native_.
+The others are called _legacy_ and work as well: CDO wraps them and copies values back and forth.
+A native object has no data of its own and is filled when it is touched, while a legacy object has a copy of its data, and creates the objects that it refers to when it gets it.
+
+A native object is still an ordinary one.
+It can be created, saved to a file and used in a program that has never heard of a repository.
+The price is a dependency on CDO's client, `org.eclipse.emf.cdo`.
+
+=== Before the first commit
+
+A database remembers.
+Three things are easy to get right at the beginning.
+
+==== Numbers of literals
+
+An enumeration is stored as the number of the literal, not as its name.
+In the example they are written down: `New = 0`, `Used = 1`, `Worn = 2`.
+In Xcore, literals without a number are all zero, and three literals that are all zero come back from the database as the first one, without an error.
+
+==== Names of tables
+
+A table is named after a class.
+By default the name is the class's alone, and two classes called `Element` in two packages then have a problem.
+`CDOServer` turns on two properties of CDO's mapping: `qualifiedNames`, which adds the package, and `forceNamesWithID`, which adds a number and shortens what is too long for the database.
+The names are not beautiful, and they are always there.
+
+==== Which packages it will know
+
+A repository keeps the metamodels of what it stores, and a package gets there with the first object of it.
+`RepositoryOptions.withPackages()` brings it there at the start, which matters when somebody wants to give rights on a class before there are objects of it.
+
+[#model-evolution]
+=== When the model changes
+
+Models change, and a repository has tables for the version that it was filled with.
+A single new attribute is enough: with the new version of the class, CDO looks for a column that is not there, and neither reads nor writes objects of it.
+
+The failure comes late and speaks about SQL.
+So `CDOServer` compares first, and does not start:
+
+[source]
+----
+include::{booktests}/EvolutionTests.java[tag=refused,indent=0]
+----
+<1> It says which package has changed, and what to do.
+
+What to do is to give it a folder:
+
+[source]
+----
+include::{booktests}/EvolutionTests.java[tag=follow,indent=0]
+----
+<1> The tables follow the packages.
+<2> The new attribute, for an object that was stored without it.
+<3> A copy of the whole repository, as it was before, and next to it a log and the old packages.
+
+The work is done by CDO, which can do much more here than these modules use.
+They compare without the documentation and the operations of a class, which have no columns, so a better comment is not a new version.
+
+Three things to know about it:
+
+* A feature that is removed leaves its column. If it comes back, so do its values.
+* A feature that is renamed is a new one for CDO, and starts empty.
+* All packages that are stored in the repository have to be known to the process that does this. If one is missing, it says so and changes nothing.
+
+[#model-provider]
+=== The package as a service
+
+A client needs the metamodel of what it reads.
+In a program that means a line that registers the package, and the line is easily forgotten, or cannot be written, because the program does not know which models it will meet.
+
+In the runtime a model announces itself, as a service:
+
+[source]
+----
+include::{bookmain}/java/org/example/library/LibraryPackageProvider.java[tag=provider,indent=0]
+----
+
+A session that `CDOClient` opens runs the initializers that it finds in the same way:
+
+[source]
+----
+include::{cdoclientpkg}/CDOSessionInitializer.java[tag=initializer,indent=0]
+----
+
+One of them comes with the client, `EPackageInitializer`.
+It registers all packages that announce themselves, so a model is known to every session once its module is on the module path.
+Another initializer could set options, or attach something that listens to the session.

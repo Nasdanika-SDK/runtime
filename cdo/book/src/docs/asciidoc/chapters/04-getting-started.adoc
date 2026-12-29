@@ -1,0 +1,78 @@
+[#getting-started]
+== Getting started
+
+=== The modules
+
+All of them are in the Maven group `org.nasdanika.sdk.runtime.cdo`, and the versions come from `org.nasdanika.sdk.runtime:bom`.
+
+[cols="2,5",options="header"]
+|===
+| Artifact | For
+| `client` | Sessions, views and transactions, flows and telemetry
+| `server` | A server with repositories in any database that CDO has an adapter for
+| `server-h2` | H2, in memory, in a file, or somewhere else
+| `client-cli` | Commands that work with a repository
+| `server-cli` | Commands that run a server, or everything in one process
+| `all` | A POM with all of these
+|===
+
+To have everything in one process, one dependency is enough, because it brings the client and the server:
+
+[source,xml]
+----
+include::{bookpom}[tag=dependency,indent=0]
+----
+
+The example is a Java module, and says so:
+
+[source]
+----
+include::{bookmain}/java/module-info.java[tag=module,indent=0]
+----
+<1> The classes of the model extend a class of CDO, and callers can see that.
+<2> The server with H2.
+<3> The model announces itself. <<model-provider>> is about this.
+
+=== The first program
+
+[source]
+----
+include::{booktests}/FirstRepositoryTests.java[tag=first,indent=0]
+----
+<1> A repository with a name, in a file next to others. H2 calls it `library.mv.db`.
+<2> A client in the same process. There is no address, and no port is opened.
+<3> A session and a transaction, for the time of the body.
+<4> The commit. The tables for the library's classes are created here, because this is the first time that somebody needs them.
+
+`Shelf.create()` makes two books and their author, with the setters and lists that any EMF model has:
+
+[source]
+----
+include::{booktests}/Shelf.java[tag=shelf,indent=0]
+----
+
+A second program, with a new server on the same file, finds them:
+
+[source]
+----
+include::{booktests}/FirstRepositoryTests.java[tag=second,indent=0]
+----
+<1> The resource and its contents. Only the library is loaded.
+<2> Two more objects.
+
+What a body returns is what `inView` returns.
+A name is a good thing to return, and a `Book` is not: the view it belongs to is closed by then.
+<<contents-copy>> shows what to do when objects should outlive their view.
+
+=== On the module path
+
+CDO's jars have no module descriptors yet.
+They work as automatic modules, and the modules of this book require them by name.
+
+CDO also needs three jars of the Eclipse platform, `org.eclipse.equinox.common`, `org.eclipse.equinox.registry` and `org.eclipse.osgi`.
+No OSGi is started; CDO uses a few of their classes.
+Two of them have classes in the same package, `org.eclipse.core.runtime`, which the module path does not allow, so they have to be on the class path.
+Maven puts them there by itself, as long as no module requires them by name.
+The distributions that the runtime builds do the same.
+
+If your application is not modular, all of this does not concern you.

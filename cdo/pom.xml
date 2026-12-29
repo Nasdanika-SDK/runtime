@@ -1,0 +1,29 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.nasdanika.sdk.runtime</groupId>
+		<artifactId>parent</artifactId>
+		<version>2027.2.0-SNAPSHOT</version>
+		<relativePath>..</relativePath>
+	</parent>
+	<groupId>org.nasdanika.sdk.runtime.cdo</groupId>
+	<artifactId>parent</artifactId>
+	<packaging>pom</packaging>
+	<name>Nasdanika SDK Runtime CDO</name>
+	<description>
+		Models in repositories: clients and servers of Eclipse CDO, their commands, and their Nasdanika
+		Zephyr Book.
+	</description>
+
+	<modules>
+		<module>bom</module>
+		<module>client</module>
+		<module>client-cli</module>
+		<module>server</module>
+		<module>server-h2</module>
+		<module>server-cli</module>
+		<module>book</module>
+		<module>all</module>
+	</modules>
+</project>

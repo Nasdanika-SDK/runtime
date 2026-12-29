@@ -1,0 +1,65 @@
+[#why-here]
+== Why it is here
+
+The runtime is about models that people and assistants can work with.
+Until this edition they were in files and in memory, and there was nothing in between a file and a system of one's own.
+
+=== What has changed
+
+*CDO is on Maven Central.*
+Since version 4.36 the client, the server, the transports and the database adapters are ordinary artifacts with a BOM.
+Before that, CDO came from an Eclipse update site, which a Maven build of plain Java could not easily use.
+That was the reason I left it.
+
+*The runtime's models are ready for it.*
+CDO stores any EMF model.
+It works better with classes that are generated for it, and from this edition on all models of the runtime are: their objects extend `CDOObjectImpl` instead of `MinimalEObjectImpl`.
+Outside of a repository they do what they did before.
+They are saved as XMI, YAML and JSON, and the code that uses them does not change.
+
+=== Alternatives
+
+*Files in Git* are the first choice where they work, as <<where-models-live>> says.
+
+*A mapping to a relational database*, with JPA for example, gives transactions and queries, and a schema that others can use.
+It has no history and no branches unless somebody builds them, and every model needs a mapping.
+
+*A graph database* is better at questions about paths, and at graphs nobody has a schema for.
+It stores nodes and edges rather than typed objects, so the model and its rules stay outside.
+
+*EMFStore* is another Eclipse project for models with versions.
+Its clients work offline and exchange changes, as with a version control system, while CDO's are connected.
+
+What decided it for me is that CDO needs nothing from the model and changes nothing about how it is used.
+A program that has a `Resource` does not know the difference.
+
+=== Decisions
+
+*A small layer, not a wrapper.*
+The modules have about fifty classes, commands included, and what they give you is CDO's own `CDOView`, `CDOTransaction` and `CDOSession`.
+Everything CDO can do is there, documented in this book or not.
+
+*Shaped like the rest of the runtime.*
+The runtime runs code in a span with `Telemetry.inSpan`, and code against a server with `Harness.inServer`.
+Here it is `inView`, `inTransaction` and `inSession`: something is opened, a body runs, and it is closed, whatever happens.
+
+*One code path for one process and for three.*
+A repository in the same process could be used without a protocol.
+The modules use Net4j's transport for a single JVM instead.
+It costs little, and the client and the server then are the same code whether they are together or apart, with the same users, the same traces and the same behavior.
+
+*Safe unless told otherwise.*
+A server listens to nobody until it is given an address.
+Clients cannot send SQL.
+A commit that would leave a broken reference is refused.
+Tables have names that do not clash, whatever models arrive later.
+A repository that was filled with another version of a model is not opened until somebody says that its tables may change.
+Each of these is a property that can be changed.
+
+*Conflicts are normal.*
+Two clients that change the same object are not an error.
+One of them is refused, and code that says how often to try is run again with the new state.
+
+*Small modules.*
+A client does not bring a database, a server does not bring a command line, and the only database so far, H2, is a module of its own.
+The next one will be too.

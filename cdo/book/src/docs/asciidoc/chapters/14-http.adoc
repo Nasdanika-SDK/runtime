@@ -1,0 +1,74 @@
+[#http]
+== Over HTTP
+
+A repository speaks to Java programs.
+Everybody else speaks HTTP.
+
+CDO has a REST API of its own, new in this version, which gives access to objects in general.
+This chapter is about something else, an interface of _your_ application, which lends books and does not set attributes.
+
+=== Requests are commands
+
+A request that reads is a body for a view, and one that writes is a body for a transaction.
+With that, transactions, conflicts and history come for free:
+
+[source]
+----
+include::{booktests}/HttpTests.java[tag=endpoints,indent=0]
+----
+<1> The body fails, so nothing is committed, and the client gets this answer.
+
+An endpoint is a function of a state and a request.
+It has no idea that there is a server.
+
+[source]
+----
+include::{booktests}/HttpTests.java[tag=http,indent=0]
+----
+<1> `Harness` is the runtime's module for code that needs an HTTP server while it runs.
+<2> The second reader is refused by the library, and not by the repository.
+
+The handler is in the runtime's module `volume`, and works for any `ReadWriteRealm`:
+
+[source]
+----
+include::{runtime-root}/volume/src/main/java/org/nasdanika/sdk/runtime/volume/http/RealmHttpHandler.java[tag=answer,indent=0]
+----
+<1> What the endpoint has decided.
+<2> What the realm has decided. In a repository it means that somebody else was faster, on every attempt.
+
+`GET` and `HEAD` read, and everything else writes.
+A subclass may decide otherwise, for example for a `POST` that only asks a question.
+A handler without a function for writing answers 405 to those who try.
+
+=== One session
+
+The server of the command line, which the next chapter introduces, answers all requests in one session.
+It is the publisher of bodies of <<flows>>, and is done when somebody tells it to stop:
+
+[source]
+----
+include::{clientcli}/AbstractHttpCommand.java[tag=http,indent=0]
+----
+<1> A line `exit` on the console, a request to a path that only those know who have seen the console, or the end of the process.
+<2> The worker opens the session.
+<3> The HTTP server publishes a body for each request.
+<4> No new requests, and time for those that are being answered.
+<5> No new bodies, and the session is closed when the last one is done.
+
+One session means one user for the repository, whoever sends the requests.
+An application with users of its own that should be seen in the history needs a session for each, or it writes the user into the comment of the commit.
+
+=== Careful with what others send
+
+A server that reads models from requests reads what somebody else has written.
+Two things are easy to miss, and `ResourceEndpoints`, which the command line uses, does both:
+
+*Only formats that hold data.*
+The runtime has formats that do more.
+Reading a Groovy resource runs it, for example, which is a fine thing in your own file and a terrible one in a request.
+The formats that are offered are named one by one.
+
+*Nothing outside of the repository.*
+A model may refer to a file of the server or to an address in its network.
+A request with such a reference is refused, and the resource set of <<references>> makes sure that nothing is opened.

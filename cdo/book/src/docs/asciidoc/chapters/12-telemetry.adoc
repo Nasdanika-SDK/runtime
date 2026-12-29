@@ -1,0 +1,106 @@
+[#telemetry]
+== One trace
+
+A line of code changes a number, and a server on another computer writes a row.
+When it takes too long, or when somebody asks later who has changed the number, and why, it helps to have both in one picture.
+
+=== The wire
+
+OpenTelemetry connects the spans of two processes by sending the trace's identifier along with the request.
+For HTTP there is a header for it.
+Net4j has no place for it, and the modules add one: every signal between a client and a server of theirs carries the context of its trace.
+
+Not everybody expects it.
+A server of the modules sends the context only to clients that have sent one, so an ordinary CDO client, the one in Eclipse for example, can use the same repository.
+A client begins the conversation and cannot know who is on the other side.
+For an ordinary CDO server it has to be told:
+
+[source]
+----
+include::{booktests}/TelemetryTests.java[tag=propagation,indent=0]
+----
+
+On the command line it is the option `--no-propagation`.
+Then there is one trace on each side instead of one across both.
+
+=== The spans
+
+The example has both sides in one program, with one OpenTelemetry for both:
+
+[source]
+----
+include::{booktests}/TelemetryTests.java[tag=trace,indent=0]
+----
+<1> Without this line, and without the one for the client, it is the instance that is current when they are made.
+<2> What the program was asked to do.
+
+[source]
+----
+include::{booktests}/TelemetryTests.java[tag=path,indent=0]
+----
+<1> The transaction, the signal that the client has sent, and the signal that the server has handled.
+<2> How many objects have been changed.
+
+The SDK needs a propagator, which writes the context and reads it:
+
+[source]
+----
+include::{booktests}/TelemetryTests.java[tag=sdk,indent=0]
+----
+<1> In the format of the W3C, as for HTTP.
+
+=== From a change to its trace, and back
+
+A repository with history knows what has changed, when, and by whom.
+It does not know why.
+The trace knows: it begins with the request of a user, or the task of an assistant.
+
+The span of the server's commit has attributes that identify the commit, and the span of the realm's transaction has them too:
+
+[cols="2,4",options="header"]
+|===
+| Attribute | Value
+| `cdo.repository` | The name of the repository
+| `cdo.repository.uuid` | What the addresses of its objects begin with. `CDOServer` uses the name, and other servers of CDO a generated one
+| `cdo.repository.created` | The moment when the repository was created
+| `cdo.branch` | The path of the branch
+| `cdo.commit.timestamp` | The moment of the commit, which is its identifier on the branch
+|===
+
+With them, a trace leads to the changes that were made in it, object by object and feature by feature, because the repository can open a view just before and at that moment.
+In the other direction, a revision has the timestamp of its commit, and a search for the attribute finds the trace.
+
+Traces are kept in one place, and there may be many repositories with the name `library`, one for each who has tried the examples of this book.
+The moment of creation tells them apart:
+
+[source]
+----
+include::{booktests}/TelemetryTests.java[tag=created,indent=0]
+----
+<1> Two repositories, both called `library`.
+<2> The moment is stored in the database, so it survives a restart. A copy of the database has it too, and its history up to the copy is the same.
+
+=== Progress
+
+Some of CDO's operations take an `IProgressMonitor`, which Eclipse uses for its progress bars.
+It is a little like a span, since something begins and ends, and a little like a log.
+`ProgressMonitors` makes one that writes telemetry:
+
+[source]
+----
+include::{booktests}/TelemetryTests.java[tag=progress,indent=0]
+----
+<1> The name of the span, and the monitor to pass everything on to, if there is one.
+
+It is a filter:
+
+[source]
+----
+include::{cdoclientpkg}/telemetry/TelemetryProgressMonitor.java[tag=monitor,indent=0]
+----
+
+The task becomes a span, a subtask and every tenth of the work a log record, and cancelling it an attribute.
+The part that has nothing to do with Eclipse is `ProgressTelemetry` in the runtime's module `common`, for other libraries with monitors of their own.
+
+`IProgressMonitor` is in one of the jars that have to be on the class path.
+A module that calls this method therefore needs an option for the compiler, `--add-reads org.nasdanika.sdk.runtime.cdo.client=ALL-UNNAMED`.

@@ -1,0 +1,75 @@
+[appendix]
+[#reference]
+== Reference
+
+=== Client
+
+Module `org.nasdanika.sdk.runtime.cdo.client`.
+
+[cols="2,5",options="header"]
+|===
+| Type | Purpose
+| `CDOSessionProvider` | Opens sessions. `inSession`, `inView` and `inTransaction` run a body in one of their own
+| `CDOClient` | A session provider for an address: `CDOClient.of(address)`, or a builder with credentials, OpenTelemetry, a timeout and initializers
+| `CDOSessionBody`, `CDOViewBody`, `CDOTransactionBody` | What to do in a session, a view or a transaction
+| `CDOSessionInitializer` | A service that prepares every new session
+| `EPackageInitializer` | The one that registers the packages of the installed modules
+| `CDORealm` | Runs bodies in one session, each in a view or a transaction of its own. `CDORealm.Options` has the branch, the number of attempts, whether those who write wait for each other, and the resource sets
+| `NotCommittedException` | A commit was refused for a reason that trying again does not help with
+| `CDOTasks`, `CDOTask`, `CDOTaskSubscriber` | Bodies as a flow, and a worker with a session (<<flows>>)
+| `CDOCommits` | The commits from a position on, as a flow
+| `CDOContents` | Resources as a whole: `resources`, `copy`, `replace`, `delete`, `unresolved` (<<references>>)
+| `IsolatedResourceSet` | Finds what is in the repository of its view and opens nothing else
+| `telemetry.Net4jTelemetry` | Traces for the signals of a container
+| `telemetry.CDOTelemetry` | Names of the attributes
+| `telemetry.ProgressMonitors` | Progress monitors that write telemetry
+|===
+
+=== Server
+
+Module `org.nasdanika.sdk.runtime.cdo.server`.
+
+[cols="2,5",options="header"]
+|===
+| Type | Purpose
+| `CDOServer` | A server: a builder with repositories, addresses, users and OpenTelemetry
+| `RepositoryOptions` | History, branches, SQL, packages, properties, evolution, and a customizer
+| `Database` | A database: `Database.of(url, user, password)`, or an adapter with a data source
+| `DatabaseProvider` | A service that makes a `Database` of a JDBC URL
+| `UsersFile` | Users in a file, with hashes of their passwords
+| `H2Databases` | In module `server.h2`: `memory()`, `file(path)` and `url(url, user, password)`
+|===
+
+=== Spans
+
+[cols="3,1,4",options="header"]
+|===
+| Span | Kind | Attributes
+| `CDORealm.inView` | `INTERNAL` | `cdo.repository`, `cdo.repository.uuid`, `cdo.repository.created`, `cdo.branch`
+| `CDORealm.inTransaction` | `INTERNAL` | The same, those of the commit, and `cdo.conflicts` for the attempts that were refused
+| `<protocol>/<signal>`, such as `cdo/CommitTransaction` | `CLIENT`, `SERVER` | Those of the RPC conventions. The server's span of a commit has those of the repository and of the commit too
+|===
+
+=== Commands
+
+[cols="2,5",options="header"]
+|===
+| Command | Purpose
+| `cdo local` | A repository in this process: `--file` or `--url`, `--db-user`, `--db-password`, `--repository`, `--no-history`, `--evolution`
+| `cdo connect <address>` | A repository of a server: `--user`, `--password`, and `--no-propagation` for a CDO server that is not one of the runtime's
+| `cdo server` | A server for others: the options of `local`, `--listen`, `--users`
+| `cdo user <file> <name>` | Users of a server: `--password`, `--administrator`, `--remove`
+|===
+
+Below `local` and `connect`, each with `--branch` and `--attempts`:
+
+[cols="2,5",options="header"]
+|===
+| Command | Purpose
+| `list` | Lists resources, with the number of their root objects
+| `resource <path>` | Takes the objects of a resource for a command that takes objects, such as `save <file>`
+| `import <file> <path>` | Puts a model from a file into the repository: `--replace`, `--comment`
+| `delete <path>` | Deletes a resource or a folder
+| `log` | Prints commits: `--since`, `--follow`
+| `http` | Serves resources: `--host`, `--port`, `--writable`, `--format`, `--concurrency`, `--shutdown-path`
+|===

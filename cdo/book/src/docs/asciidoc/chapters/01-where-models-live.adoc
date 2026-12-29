@@ -1,0 +1,77 @@
+[#where-models-live]
+== Where models live
+
+An EMF model is saved to a file by default, as XMI, and in the runtime as YAML, JSON or whatever else there is a resource factory for.
+That is a good default.
+This chapter is about where it stops being one.
+
+=== In files
+
+A file is a complete answer to many questions.
+It can be opened with nothing installed, sent to somebody, attached to a release, and kept in Git.
+Git adds history, branches, review and permissions, and the people who would work with the model already know how to use it.
+In the runtime, an architecture, a decision or a requirement in a file next to the code it is about is the first thing I would try.
+
+It works as long as three things are true:
+
+* *The model fits.* All of a file is loaded to read any of it, and all of it is written to change any of it.
+* *People take turns.* Two changes to the same file meet in a merge, and the merge works on lines. The result can be a file without conflicts and a model with broken references.
+* *Somebody else asks when.* A program that wants to know what has changed compares two files, and has to work out which objects in them are the same.
+
+=== In a repository
+
+A model repository takes the unit from the file to the object:
+
+[cols="2,3,3",options="header"]
+|===
+| Question | A file in Git | An object in a repository
+| What do I load? | The file | What I touch
+| What do I save? | The file | What I have changed, in one transaction across all resources
+| What is the unit of a conflict? | Neighboring lines | The same object
+| What is the same as before? | A line that looks the same | The object with the same identifier
+| What has changed since? | A difference of texts | A list of objects, with the features that changed
+| How do others learn about it? | They pull | They are told
+| Who may see it? | Whoever has the repository | It can be decided for each object
+| What do I need? | A text editor and Git | A program
+|===
+
+The last line is the price.
+Nobody can read a repository with `cat`, and nobody can review a commit in a pull request without somebody making it readable first.
+
+=== Which one
+
+They are not rivals.
+The question is who works on the model, and how.
+
+*Files* are for models that people write and review, that are as large as a document, and that belong to a version of something else, such as code.
+
+*A repository* is for models that programs write, or many people at once, that grow with time, and whose elements have a life of their own.
+A portfolio of systems that ten discovery jobs update every night is one.
+A record of what a system did, one object per step, is another.
+
+*Both* is often the answer.
+A model is exported to a file for a review or a release and imported when it comes back.
+It stays the same model, with the same classes and the same code, because that is what EMF is good at: the persistence is a detail behind a `Resource`.
+
+=== And for one person
+
+There is a third case that is easy to overlook.
+A desktop database of the nineties, such as Access or FoxPro, was one file on somebody's own disk, with tables, relationships and transactions, and no administrator.
+Many useful things were built that way.
+
+A CDO repository can be just that.
+The client, the server and the database run inside one process, and everything is in one file that can be copied and thrown away.
+There is no server to install, and no decision to make about one: when the second user appears, the same program connects to an address instead.
+<<assemblies>> is about this.
+
+=== What it has to do with AI
+
+An assistant that works with a model in a file works with text.
+It reads all of it, whether it needs all of it or not, and changes it by writing lines that have to come out right.
+
+An assistant that works with a repository can be given tools that work with elements: find the systems without an owner, read this one, set its owner, and do it in a transaction which is refused if it would leave something broken.
+It reads what it asks for, in the format it reads best.
+What it has done is one commit, with its name and a comment, and can be looked at, taken as a list of changes, or left on a branch until somebody has agreed.
+
+I find this the most interesting reason of all.
+<<looking-ahead>> says how far this edition goes in that direction, which is the ground floor.

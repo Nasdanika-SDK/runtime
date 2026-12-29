@@ -1,0 +1,134 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.nasdanika.sdk.runtime.cdo</groupId>
+		<artifactId>parent</artifactId>
+		<version>2027.2.0-SNAPSHOT</version>
+		<relativePath>..</relativePath>
+	</parent>
+	<artifactId>client</artifactId>
+	<name>Nasdanika SDK Runtime CDO Client</name>
+	<description>
+		Sessions, views and transactions of CDO repositories for code that is given a body to run, for realms
+		and for flows, with telemetry.
+	</description>
+
+	<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>org.nasdanika.sdk.runtime</groupId>
+				<artifactId>bom</artifactId>
+				<version>${project.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+
+	<dependencies>
+		<dependency>
+			<groupId>org.nasdanika.sdk.runtime</groupId>
+			<artifactId>common</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.eclipse.emf</groupId>
+			<artifactId>org.eclipse.emf.ecore</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.eclipse.emf</groupId>
+			<artifactId>org.eclipse.emf.ecore.change</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.eclipse.emf</groupId>
+			<artifactId>org.eclipse.emf.ecore.xmi</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.eclipse.cdo</groupId>
+			<artifactId>org.eclipse.emf.cdo</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.eclipse.cdo</groupId>
+			<artifactId>org.eclipse.emf.cdo.common</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.eclipse.cdo</groupId>
+			<artifactId>org.eclipse.emf.cdo.net4j</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.eclipse.cdo</groupId>
+			<artifactId>org.eclipse.net4j</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.eclipse.cdo</groupId>
+			<artifactId>org.eclipse.net4j.jvm</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.eclipse.cdo</groupId>
+			<artifactId>org.eclipse.net4j.tcp</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.eclipse.cdo</groupId>
+			<artifactId>org.eclipse.net4j.util</artifactId>
+		</dependency>
+		<!--
+			Classes of the Eclipse platform that CDO needs outside of OSGi. They have to be on the class
+			path, so module-info requires none of them: common and registry share a package. See the BOM.
+		-->
+		<dependency>
+			<groupId>org.eclipse.platform</groupId>
+			<artifactId>org.eclipse.equinox.common</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.eclipse.platform</groupId>
+			<artifactId>org.eclipse.equinox.registry</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.eclipse.platform</groupId>
+			<artifactId>org.eclipse.osgi</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>io.opentelemetry</groupId>
+			<artifactId>opentelemetry-sdk</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>io.opentelemetry</groupId>
+			<artifactId>opentelemetry-sdk-testing</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<compilerArgs combine.children="append">
+						<!-- IProgressMonitor is on the class path. At run time the module adds the edge itself -->
+						<arg>--add-reads</arg>
+						<arg>org.nasdanika.sdk.runtime.cdo.client=ALL-UNNAMED</arg>
+					</compilerArgs>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-javadoc-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>attach-javadocs</id>
+						<configuration>
+							<!-- As for the compiler. It replaces what the parent has, which is a single option -->
+							<additionalOptions combine.self="override">
+								<additionalOption>--allow-script-in-comments</additionalOption>
+								<additionalOption>--add-reads</additionalOption>
+								<additionalOption>org.nasdanika.sdk.runtime.cdo.client=ALL-UNNAMED</additionalOption>
+							</additionalOptions>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+</project>

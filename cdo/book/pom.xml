@@ -1,0 +1,114 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.nasdanika.sdk.runtime.cdo</groupId>
+		<artifactId>parent</artifactId>
+		<version>2027.2.0-SNAPSHOT</version>
+		<relativePath>..</relativePath>
+	</parent>
+	<artifactId>book</artifactId>
+	<name>Nasdanika SDK Runtime CDO Book</name>
+	<description>
+		The Nasdanika Zephyr Book of the CDO modules, "Models in a Repository", with the example model and
+		the tests that its listings come from. The tests are of all the modules together, which none of
+		them could have.
+	</description>
+
+	<properties>
+		<zephyr.book.name>cdo-${project.version}-book</zephyr.book.name>
+	</properties>
+
+	<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>org.nasdanika.sdk.runtime</groupId>
+				<artifactId>bom</artifactId>
+				<version>${project.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.eclipse.xtext</groupId>
+				<artifactId>xtext-maven-plugin</artifactId>
+			</plugin>
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>build-helper-maven-plugin</artifactId>
+			</plugin>
+			<!-- tag::progress[] -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<compilerArgs combine.children="append">
+						<!-- ProgressMonitors has a type of the class path in its signature -->
+						<arg>--add-reads</arg>
+						<arg>org.nasdanika.sdk.runtime.cdo.client=ALL-UNNAMED</arg>
+					</compilerArgs>
+				</configuration>
+			</plugin>
+			<!-- end::progress[] -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<configuration>
+					<!-- A test starts a database server. The module itself does not know H2 -->
+					<argLine>@{argLine} --add-reads org.example.library=com.h2database</argLine>
+					<environmentVariables>
+						<!-- For the commands, which would ask for it on the console -->
+						<CDO_PASSWORD>open-sesame</CDO_PASSWORD>
+					</environmentVariables>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
+	<dependencies>
+		<!-- tag::dependency[] -->
+		<dependency>
+			<groupId>org.nasdanika.sdk.runtime.cdo</groupId>
+			<artifactId>server-h2</artifactId>
+		</dependency>
+		<!-- end::dependency[] -->
+		<dependency>
+			<groupId>org.eclipse.xtext</groupId>
+			<artifactId>org.eclipse.xtext.xbase.lib</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.eclipse.emf</groupId>
+			<artifactId>org.eclipse.emf.ecore.xcore.lib</artifactId>
+		</dependency>
+		<!-- The chapter on commands -->
+		<dependency>
+			<groupId>org.nasdanika.sdk.runtime.cdo</groupId>
+			<artifactId>server-cli</artifactId>
+		</dependency>
+		<!-- Models in YAML, for the commands -->
+		<dependency>
+			<groupId>org.nasdanika.sdk.runtime</groupId>
+			<artifactId>emf-json</artifactId>
+		</dependency>
+		<!-- The chapter on HTTP -->
+		<dependency>
+			<groupId>org.nasdanika.sdk.runtime</groupId>
+			<artifactId>harness</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>io.opentelemetry</groupId>
+			<artifactId>opentelemetry-sdk</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>io.opentelemetry</groupId>
+			<artifactId>opentelemetry-sdk-testing</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+</project>

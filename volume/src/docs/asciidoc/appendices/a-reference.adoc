@@ -14,6 +14,7 @@
 | `emf.VolumeURIHandler` | Stores EMF resources in a volume, below a base URI
 | `http.VolumeHttpHandler` | Serves a volume read-only over HTTP
 | `http.WebDavHandler` | Serves a volume as a read-only WebDAV share
+| `http.RealmHttpHandler<R, W>` | Runs requests as commands of a `ReadWriteRealm`: `GET` and `HEAD` read, and other methods write
 | `http.TelemetryHandler` | Makes each request a unit of work with a server span; `filter(openTelemetry)` as a context filter
 | `http.MediaTypes` | Media types from file extensions
 |===

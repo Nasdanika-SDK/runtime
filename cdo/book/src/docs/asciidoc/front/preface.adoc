@@ -1,0 +1,41 @@
+[preface]
+== Preface
+
+A model that is worth making is sooner or later worth sharing.
+Then somebody asks what it looked like last week, two people change it on the same day, and a program wants to know what is new since it looked the last time.
+For text, all of this has been answered by version control, and a model in a file gets the same answers, for the file.
+Eclipse CDO answers them for the objects in it.
+
+CDO is a repository for EMF models: a resource set that is stored in a database, shared by its clients, and remembers its history.
+It has been around for a long time and has been used for serious things, and yet I meet few people who have heard of it.
+I used it years ago for one of my first models, and stopped when I moved to plain Java and Maven, where CDO was not available.
+Now it is on Maven Central, and this book is about what to do with it.
+
+The first part is the why: models in files, models in a repository, and when to choose which.
+The second is a crash course in CDO, which I would have liked to have the first time.
+The third is about the CDO modules of the Nasdanika SDK Runtime: they start a server in a few lines, run code in a view or in a transaction, put it into one OpenTelemetry trace with the server's work, and serve it over HTTP and from a command line.
+
+=== Who this book is for
+
+*Architects* who have models, or plan to, and wonder where to keep them. The first part is written to be read without the listings.
+
+*Java developers* who know what an EMF model is, or are ready to look it up, and want to store one, whether they use the rest of the runtime or not.
+
+=== A book that stands on its own
+
+This book is one of the Nasdanika Zephyr Books: in-depth manuals of the Nasdanika SDK Runtime, in the manner of IBM Redbooks.
+You do not need another one to read it: where the books touch, this one repeats what you need.
+
+The series is named after the Bootswatch theme it is styled with, Zephyr, and has nothing to do with the Zephyr real-time operating system or with SmartBear's Zephyr test management.
+
+=== What you need
+
+* To read the first part, nothing.
+* To run the listings, *a JDK for Java 25* and *Maven 3.9.16 or later*. There is no database to install and no Eclipse to run.
+* Some familiarity with EMF: an EMF model is a set of Java interfaces generated from a metamodel, with containment, references, reflection and persistence for free.
+
+=== Conventions
+
+* *Every listing of Java is included from the modules or the book's tests* and compiled and run when the book is built. Callouts, such as <1>, explain the lines they mark.
+* *Status labels* mark what this edition does not have yet: [.planned]#PLANNED# for designed but not built.
+* *Voice.* I write in the first person.

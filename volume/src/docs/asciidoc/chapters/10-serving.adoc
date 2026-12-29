@@ -1,5 +1,6 @@
 // Defaults for previewing this file on its own; index.adoc and the Maven build set these
 ifndef::booktests[:booktests: ../../../test/java/org/nasdanika/sdk/runtime/volume/book]
+ifndef::httptests[:httptests: ../../../test/java/org/nasdanika/sdk/runtime/volume/http]
 
 [#serving]
 == Serving over HTTP and WebDAV
@@ -62,6 +63,35 @@ A WebDAV listing is a `PROPFIND` request, which the JDK HTTP client sends like a
 include::{booktests}/VolumeBookTests.java[tag=propfind,indent=0]
 ----
 <1> Multi-Status: a response per member of the directory.
+
+=== Requests that change something
+
+A volume is served for reading.
+An application that is more than a volume often has some state in memory or in a repository, and requests that ask about it and change it.
+`RealmHttpHandler` is for that.
+It takes a realm for reading and writing, `ReadWriteRealm` of the module `common`, and one function for each.
+A `GET` or a `HEAD` is a command for the realm that reads, and any other method for the one that writes.
+
+.Two functions of a state and a request (`RealmHttpHandlerTests.java`)
+[source,java]
+----
+include::{httptests}/RealmHttpHandlerTests.java[tag=endpoints,indent=0]
+----
+<1> A map does not undo what a failed command has changed, so the function does. A realm over a repository would.
+
+.The handler (`RealmHttpHandlerTests.java`)
+[source,java]
+----
+include::{httptests}/RealmHttpHandlerTests.java[tag=register,indent=0]
+----
+
+The functions do not deal with threads, since that is the realm's job.
+Here it is a lock, and with a repository each request gets a view or a transaction of its own.
+
+* A function that throws a `RefusedException` gives up the command and still answers, with the response in the exception.
+* A `ConflictException` of the realm, which means that somebody else was faster, becomes a `409`.
+* Without a function for writing, those who try get a `405`.
+* A body of more than 16 MB gets a `413`. A subclass can change the limit.
 
 === One trace across client and server
 

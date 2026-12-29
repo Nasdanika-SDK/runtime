@@ -1,0 +1,60 @@
+/*
+ * A public library: the example model of the book.
+ */
+// tag::settings[]
+@Ecore(nsURI="https://example.org/library", nsPrefix="org.example.library")
+@GenModel(
+    modelDirectory="/book/src-gen",
+    rootExtendsClass="org.eclipse.emf.internal.cdo.CDOObjectImpl",
+    featureDelegation="Dynamic",
+    complianceLevel="25",
+    suppressGenModelAnnotations="false",
+    copyrightFields="false",
+    operationReflection="true",
+    importOrganizing="true"
+)
+package org.example.library
+// end::settings[]
+
+// tag::model[]
+/** A place that lends books. */
+class Library {
+
+	String name
+	contains Author[] authors
+	contains Book[] books
+
+	/** Shown at the entrance. */
+	refers Book featured
+
+}
+
+/** Somebody who has written a book. */
+class Author {
+
+	String name
+	refers Book[] books opposite author
+
+}
+
+/** A title that the library has. */
+class Book {
+
+	String title
+	Condition condition
+
+	/** How many copies are on the shelf now. */
+	int copies
+
+	refers Author author opposite books
+
+}
+
+enum Condition {
+
+	New = 0
+	Used = 1
+	Worn = 2
+
+}
+// end::model[]

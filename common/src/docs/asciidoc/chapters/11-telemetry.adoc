@@ -76,5 +76,9 @@ include::{booktests}/TelemetryTests.java[tag=propagation,indent=0]
 
 === Keys and names
 
+`ProgressTelemetry` does the same for what other libraries report to their progress monitors, such as `IProgressMonitor` of the Eclipse platform and `ProgressMonitor` of JGit.
+A monitor passes on what it is told: a task becomes a span, and a subtask and every tenth of the work a log record.
+The module does not depend on any of these libraries, so the few lines of the monitor itself are where the library is.
+
 `Telemetry` defines the attribute keys and event names the runtime uses, all in the `nasdanika.` namespace: the URI and type of a resource, the number of bytes read or written, the requirement and factory of a capability, the source of a transformation, the kind of a contribution to a resource set, and the progress of an operation, among others.
 Use them in your own instrumentation where they fit, so that tools reading the telemetry need to know one vocabulary.

@@ -1,0 +1,22 @@
+[appendix]
+[#glossary]
+== Glossary
+
+[glossary]
+Body:: Code that runs in something that is opened before it and closed after it: a session, a view, a transaction, a span.
+Branch:: A line of commits in a repository. The first one is `MAIN`.
+CDO:: Connected Data Objects, the Eclipse project for repositories of EMF models.
+Commit:: All changes of one transaction, with a moment, a user and a comment.
+Conflict:: Two transactions have changed the same object, and the second one to commit is refused.
+Legacy object:: An object of a class that was not generated for CDO, in a CDO repository.
+Native object:: An object of a class that was generated for CDO, and extends `CDOObjectImpl`.
+Net4j:: The framework that CDO's clients and servers talk with.
+Proxy:: In EMF, an object that stands for another one, and knows its address.
+Realm:: In the runtime, a place where commands are executed with a state. Here the state is a view or a transaction.
+Repository:: Models with their metamodels, history and branches, in a database.
+Resource:: In EMF, a container of root objects with an address. In a repository, an object at a path.
+Revision:: One state of one object, between two commits.
+Session:: A client's conversation with a repository, with a user.
+Store:: The part of a server that keeps a repository's data, here in a database.
+Transaction:: A view that can be changed and committed.
+View:: The state of a repository on a branch, now or at some moment, as EMF objects.

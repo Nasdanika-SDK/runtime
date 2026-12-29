@@ -1,0 +1,27 @@
+[#looking-ahead]
+== Looking ahead
+
+This edition is the ground floor: models get into a repository, are changed there by several at once, and come out again.
+What I would like to build on it, with no promises about when:
+
+[.planned]#PLANNED# *Tools for assistants.*
+An assistant that works with the elements of a model and not with files: finds them, reads them in the format that suits it, changes them in a transaction or on a branch, and leaves a commit that says what it was asked to do.
+The parts are here. What is missing is the tools themselves.
+
+[.planned]#PLANNED# *Reacting to changes.*
+The flow of commits of <<flows>> says what has changed.
+Next are computations that are kept up to date with it: a report, a diagram, a check that runs for what has changed and for nothing else.
+
+[.planned]#PLANNED# *Questions about paths and about meaning.*
+Everything that a system depends on, over any number of steps. The elements closest to a sentence.
+Both have to look at many objects. In a repository, what was computed for one can be kept under its identifier until it changes.
+
+[.planned]#PLANNED# *Other databases.*
+A module for PostgreSQL, like the one for H2, tested against the real thing.
+
+[.planned]#PLANNED# *A repository as a volume.*
+The runtime's volumes are trees of files wherever they are: on a disk, in a repository on the web, in a ZIP file.
+Resources of a repository, seen as such a tree, would work with everything that works with volumes.
+
+If you build something of it before I do, or need something that is not on the list, I would like to know.
+The place is {runtime-repo}.

@@ -1,0 +1,113 @@
+[#references]
+== Finding and referring
+
+=== Resources and folders
+
+A resource has a path, and folders come into being with it: `/city/library` is a resource in the folder `/city`.
+They are for finding things, for those who know where they are.
+`CDOContents.resources(view)` lists all resources of a repository.
+
+=== By class
+
+The other way is to ask for all objects of a class, wherever they are:
+
+[source]
+----
+include::{booktests}/TransactionTests.java[tag=instances,indent=0]
+----
+<1> All books, and all objects of its subclasses if there were any.
+
+=== By who refers to them
+
+EMF can go from a book to its author, and from the author back only if the model has a reference for it.
+A repository can answer without one:
+
+[source]
+----
+include::{booktests}/TransactionTests.java[tag=xrefs,indent=0]
+----
+<1> Every reference to this object, with the object that it comes from.
+
+"Who uses this" is the question behind every change, and here it is one line.
+
+=== Between resources
+
+A second library has a book by an author who is in the first one.
+A program sees no difference, because `book.getAuthor()` works across resources, as it always does in EMF.
+What is different are the cases in which one of the resources is taken out, replaced or deleted as a whole.
+`CDOContents` is for these.
+
+[#contents-copy]
+==== Taking a resource out
+
+[source]
+----
+include::{booktests}/ContentsTests.java[tag=copy,indent=0]
+----
+<1> The author was not copied. In the copy there is a proxy with the address of the author in the repository.
+
+The copies are ordinary objects.
+They can be used after the view is closed, saved to a file in any format, and sent to somebody.
+
+EMF's own `EcoreUtil.copyAll` is made for copies within a program, and does two things that do not fit here.
+A reference to something that is not copied still leads to the object of the view, which stops working when the view is closed.
+And if the reference has an opposite, it is left out.
+
+[source]
+----
+include::{cdoclientpkg}/CDOContents.java[tag=copy,indent=0]
+----
+<1> The copier asks for the copy of an object that is referred to. If there is none, it gets a proxy.
+
+==== Replacing one
+
+The way back has its own difficulty.
+A file has the reference from the book to the author, and the author, in another resource, has to get its end of it, while the old book has to be forgotten:
+
+[source]
+----
+include::{cdoclientpkg}/CDOContents.java[tag=replace,indent=0]
+----
+<1> The old objects leave the lists of those that they refer to.
+<2> The new objects enter them.
+
+[WARNING]
+====
+Replacing a resource replaces its objects, and new objects have new identifiers.
+Everybody who has kept an identifier, and every reference from elsewhere that has no opposite, is about an object that is gone.
+Replacing is for whole documents that others do not refer to into the middle of.
+To change something in a model that is connected, change it.
+====
+
+==== Deleting one
+
+A library features a book of another one, a reference that the book knows nothing about.
+Deleting the other library would leave a reference to nothing:
+
+[source]
+----
+include::{booktests}/ContentsTests.java[tag=integrity,indent=0]
+----
+<1> The message says who still refers to it.
+
+CDO leaves this check to whoever configures the repository, and does not make it by default.
+`CDOServer` turns it on.
+If you turn it off, with the property `ensureReferentialIntegrity`, deleting is a little faster, and somebody will find the broken reference later.
+
+=== To the outside
+
+An object in a repository can refer to one in a file or on the web, and such a reference is stored as an address.
+CDO opens the address as soon as the reference is read.
+
+That is convenient on your own computer, and worth a thought elsewhere: whoever may write to the repository can choose what the process that reads it opens.
+`IsolatedResourceSet` is for processes that read what others have written.
+It finds everything in the repository of its view, and nothing outside of it:
+
+[source]
+----
+include::{cdoclientpkg}/IsolatedResourceSet.java[tag=isolated,indent=0]
+----
+<1> What is loaded, and packages that are registered.
+<2> The address has to be of a repository that a view of this resource set shows.
+
+A realm uses it with `CDORealm.Options.DEFAULT.withResourceSets(IsolatedResourceSet::create)`, and the HTTP commands of <<http>> use it always.

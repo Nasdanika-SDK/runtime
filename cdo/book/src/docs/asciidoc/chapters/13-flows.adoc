@@ -1,0 +1,107 @@
+[#flows]
+== Bodies and commits as flows
+
+`java.util.concurrent.Flow` is Java's own form of reactive streams: a publisher has something, a subscriber says how much of it it wants.
+Two things here have that form.
+
+=== Bodies
+
+A body for a view or a transaction is a piece of work that does not say where or when it is done:
+
+[source]
+----
+include::{booktests}/FlowTests.java[tag=bodies,indent=0]
+----
+
+So it can be handed over to somebody who has a session:
+
+[source]
+----
+include::{booktests}/FlowTests.java[tag=tasks,indent=0]
+----
+<1> A publisher of what there is to do.
+<2> A worker, which opens a session when it subscribes.
+<3> A body is handed over, and its result is a future.
+<4> Nothing more comes.
+<5> The worker finishes what it has, closes the session, and says so.
+
+It separates those who know what to do from the one who knows how.
+A command, an HTTP server or a schedule publishes bodies, and none of them has to know about sessions.
+The worker takes no more than it can do at a time, and that is how a hundred requests at once become sixteen transactions at once.
+
+[source]
+----
+include::{cdoclientpkg}/CDOTaskSubscriber.java[tag=subscriber,indent=0]
+----
+<1> The session is opened on subscription.
+<2> As many tasks as may run at the same time.
+<3> One is done, so one more can come.
+<4> The publisher has completed and nothing runs any more.
+
+A task runs in the trace of whoever has handed it over.
+
+==== On one thread
+
+Models are simple as long as one thread works with them.
+The runtime has a `Pump` for that, an executor whose work is done on the thread that turns it:
+
+[source]
+----
+include::{booktests}/FlowTests.java[tag=pump,indent=0]
+----
+<1> One at a time, and on the pump.
+<2> Nothing happens until somebody turns it.
+
+=== Commands and queries
+
+`CDOTasks` is also a `ReadWriteRealm`, a type of the runtime that has nothing to do with CDO:
+
+[source]
+----
+include::{runtime-root}/common/src/main/java/org/nasdanika/sdk/runtime/common/waypoint/ReadWriteRealm.java[tag=readwrite,indent=0]
+----
+
+One side is for commands that read, and one for commands that write.
+`CDORealm` implements it by opening a view or a transaction, and `Realms.readWrite()` with a lock over an object in memory.
+Code that is written against it, such as the HTTP handler of the next chapter, works with either.
+
+The two sides may be different things altogether, a repository for writing and a copy that is optimized for reading.
+The name for that is CQRS, and this is the place where it would begin.
+
+=== What has changed
+
+The second flow comes out of the repository:
+
+[source]
+----
+include::{booktests}/FlowTests.java[tag=commits,indent=0]
+----
+<1> Where the reader is. A program that has been here before has kept it.
+<2> While nobody was looking.
+<3> A flow of commits, from the position on. The first one has happened already.
+<4> This one happens now, and comes in the same flow.
+<5> What to keep for the next time.
+
+A program that keeps its position misses nothing, even if it does not run for a week, and does not have to tell the past from the present.
+Those who know Kafka know the idea, with the difference that nobody has to publish anything: the commits are the events, because they are what has happened.
+
+This is how it is done:
+
+[source]
+----
+include::{cdoclientpkg}/CDOCommits.java[tag=slot,indent=0]
+----
+<1> The position moves with each commit that the subscriber gets.
+<2> Null means that there is nothing at the moment. The news of the next commit wakes it up.
+<3> A page from the repository, beginning after the position. A commit of now is in the repository as well, so there is only one source.
+<4> The session may close while the page is loaded. That is the end of the flow and not a failure.
+
+The subscriber gets commits as fast as it asks for them.
+If it is slow, nothing is kept for it in memory, because the repository keeps it anyway.
+
+[NOTE]
+====
+A position is only as good as the moment at which it is saved.
+If a program does something and stops before it has saved its position, it sees the same commit again.
+It should be able to live with that, or save its position in the same transaction as its results.
+====

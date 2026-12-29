@@ -1,0 +1,63 @@
+[#history]
+== The past, and more than one present
+
+=== Commits
+
+A commit has a moment, a user and, if you give it one, a comment:
+
+[source]
+----
+include::{booktests}/HistoryTests.java[tag=comment,indent=0]
+----
+
+The session's commit information manager has all of them:
+
+[source]
+----
+include::{booktests}/HistoryTests.java[tag=log,indent=0]
+----
+<1> A branch, from when, until when, and what to do with each.
+<2> The last one first. With a number of commits instead of an end, the first one comes first.
+
+A `CDOCommitInfo` also says what was in the commit: the new objects, the changed ones with the changes of each feature, and those that are gone.
+It is what a program needs to find out what is new, and <<flows>> makes a stream of it.
+
+=== A view of the past
+
+A view can be opened at a time:
+
+[source]
+----
+include::{booktests}/HistoryTests.java[tag=past,indent=0]
+----
+<1> The whole repository, as it was at the time of that commit.
+
+It is a view like any other, only that nothing changes in it.
+Comparing two moments means opening two views.
+
+The history is why no state is lost by accident, and also why a repository grows.
+`RepositoryOptions.DEFAULT.withoutHistory()` makes one that keeps the present only.
+This is decided when the repository is created, because the tables are different.
+
+=== Branches
+
+[source]
+----
+include::{booktests}/HistoryTests.java[tag=branch,indent=0]
+----
+<1> A name on the main branch, at its latest commit. Nothing is copied.
+<2> The path of a branch begins with the branch it was made from.
+<3> What happens on the branch stays there.
+
+Branches are cheap.
+A branch is a good place for a proposal: an assistant, an import job or a colleague changes the model as they see fit, and somebody looks at it before it becomes the truth.
+
+[source]
+----
+include::{booktests}/HistoryTests.java[tag=merge,indent=0]
+----
+<1> The changes of the branch become changes of the transaction, which can be looked at and are committed as usual.
+
+The merger decides what a conflict is.
+This one compares feature by feature, with lists compared by their elements, so two people may change the title and the number of copies of the same book.
+When they have changed the same feature in different ways, the merge fails, and a merger of your own can decide.

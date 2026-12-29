@@ -30,6 +30,7 @@ ifndef::runtime-version[:runtime-version: 2026.10.0]
 ifndef::group-id[:group-id: org.nasdanika.sdk.runtime]
 ifndef::artifact-id[:artifact-id: volume]
 :booktests: {testdir}/org/nasdanika/sdk/runtime/volume/book
+:httptests: {testdir}/org/nasdanika/sdk/runtime/volume/http
 
 include::front/colophon.adoc[]
 

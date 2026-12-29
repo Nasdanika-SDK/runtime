@@ -758,6 +758,7 @@
 		<module>emf-json</module>
 		<module>picocli</module>
 		<module>models</module>
+		<module>cdo</module>
 		<module>tests</module>
 		<module>bom</module>
 		<module>bootstrap</module>
