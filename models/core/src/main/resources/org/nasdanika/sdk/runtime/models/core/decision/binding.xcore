@@ -1,0 +1,252 @@
+/*
+ * Decision binding: what was chosen, by whom, on what grounds, and what is still open.
+ *
+ * A variation point is a decision to make: which database, which plan, build or buy. It has
+ * alternatives, and a binding commits to one of them. Bindings are contained in the element that the
+ * decision is about, or in a design space, so "why is it so?" is a question to the element. An
+ * architecture decision record in a folder of documents answers it too, until the system changes and
+ * the document does not.
+ *
+ * A binding is a record. A decision that is made again is a new binding that supersedes the old one,
+ * and the old one stays with its reasons. When a new alternative turns up, there is no need to start
+ * over: the criteria and the judgments are there, and one alternative is added.
+ *
+ * An alternative can open further variation points: a cloud provider opens the choice of a region,
+ * and running on premises does not. So a design space is a graph, and what there is to decide now
+ * depends on what was chosen before.
+ *
+ * Embodiments are different sets of bindings of one design space: the standard and the premium
+ * edition of a product, or two candidates that are compared before anybody commits.
+ *
+ * Who is responsible for a decision, who has to be asked, and who is told are roles of the variation
+ * point. Whether it is open, tentative or bound is a stage of a lifecycle.
+ */
+@Ecore(nsURI="https://runtime.sdk.nasdanika.org/models/core/decision/binding", nsPrefix="org.nasdanika.sdk.runtime.models.core.decision.binding")
+@GenModel(
+    modelDirectory="/org.nasdanika.sdk.runtime.models.core/src-gen",
+    featureDelegation="Dynamic",
+    complianceLevel="25",
+    suppressGenModelAnnotations="false",
+    copyrightFields="false",
+    operationReflection="true",
+    importOrganizing="true"
+)
+package org.nasdanika.sdk.runtime.models.core.decision.binding
+
+import org.nasdanika.sdk.runtime.models.core.base.Evaluator
+import org.nasdanika.sdk.runtime.models.core.base.ModelElement
+import org.nasdanika.sdk.runtime.models.core.base.NamedElement
+import org.nasdanika.sdk.runtime.models.core.decision.analysis.AbstractCriterion
+import org.nasdanika.sdk.runtime.models.core.decision.analysis.Alternative
+import org.nasdanika.sdk.runtime.models.core.decision.analysis.AlternativeCatalog
+import org.nasdanika.sdk.runtime.models.core.decision.analysis.Analysis
+import org.nasdanika.sdk.runtime.models.core.decision.analysis.Comparand
+import org.nasdanika.sdk.runtime.models.core.decision.analysis.CriterionCatalog
+import org.nasdanika.sdk.runtime.models.core.decision.analysis.Parameter
+import org.nasdanika.sdk.runtime.models.core.kind.Kinded
+import org.nasdanika.sdk.runtime.models.core.lifecycle.Staged
+import org.nasdanika.sdk.runtime.models.core.occupancy.LocalDate
+import org.nasdanika.sdk.runtime.models.core.occupancy.Region
+import org.nasdanika.sdk.runtime.models.core.occupancy.Situated
+import org.nasdanika.sdk.runtime.models.core.related.Related
+import org.nasdanika.sdk.runtime.models.core.related.Relationship
+import org.nasdanika.sdk.runtime.models.core.role.AbstractActor
+import org.nasdanika.sdk.runtime.models.core.role.Undergoer
+import org.nasdanika.sdk.runtime.models.core.work.Workable
+
+annotation "http://www.eclipse.org/emf/2002/Ecore" as Ecore
+annotation "http://www.eclipse.org/emf/2002/GenModel" as GenModel
+annotation "urn:org.nasdanika" as Nasdanika
+
+// --- What decisions are about ---
+
+/**
+ * An element with decisions: a system, a capability, a design space. The decisions, the analyses
+ * they are based on, and what was chosen are kept with it.
+ */
+interface VariableElement extends Comparand {
+
+	/** What there is to decide about this element, and what has been decided. */
+	contains resolving VariationPoint[] variationPoints opposite element keys ^id
+
+	contains resolving Analysis[] analyses keys ^id
+
+	/** What was chosen, and what had been chosen before. */
+	contains Binding[] bindings keys ^id
+
+	/** The bindings that no other one supersedes. */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.DecisionSupport.getCurrentBindings(this);")
+	op Binding[] getCurrentBindings()
+
+	/**
+	 * What there is to decide now: the variation points without a current binding, of those that
+	 * nothing opens and those that what was chosen has opened. One that only an alternative
+	 * which was not chosen would open is not there, since nobody has to decide it.
+	 */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.DecisionSupport.getOpenVariationPoints(this);")
+	op VariationPoint[] getOpenVariationPoints()
+
+}
+
+/** The decisions of an effort, with the criteria that they share, and the candidates that are explored. */
+class DecisionSpace extends NamedElement, VariableElement, CriterionCatalog, Kinded, Related, Situated, Staged, Undergoer, Workable {
+
+	contains resolving Embodiment[] embodiments keys ^id
+
+	contains Exploration[] explorations keys ^id
+
+}
+
+// --- Decisions to make ---
+
+/** How a decision can be made. */
+enum BindingMode {
+
+	/** With what is known: there is no reason to wait. */
+	NOW = 0
+
+	/** When something is known that is not known yet. */
+	ON_TRIGGER = 1
+
+	/** By trying: the alternatives are run and measured. */
+	BY_MEASUREMENT = 2
+
+}
+
+/** When what was decided takes effect. When to decide is a decision too. */
+enum BindingTime {
+
+	/** In the design: another choice is another design. */
+	DESIGN = 0
+
+	/** When it is built, by a dependency or a flag. */
+	BUILD = 1
+
+	/** When it is deployed, by its configuration. */
+	DEPLOYMENT = 2
+
+	/** While it runs: a request can be served one way and the next one another way. */
+	RUN = 3
+
+}
+
+/**
+ * A decision to make: its name is what is decided, such as "Database", and its documentation is why
+ * there is something to decide. Its roles are who is accountable, who has to be asked and who is told.
+ */
+class VariationPoint extends NamedElement, AlternativeCatalog, Kinded, Related, Situated, Staged, Undergoer, Workable {
+
+	/** What the decision is about. A variation point in a file of its own names it there. */
+	container resolving VariableElement element opposite variationPoints
+
+	BindingMode bindingMode
+
+	BindingTime bindingTime
+
+	/** What has to be known first, such as "the results of the load test". */
+	String bindingTrigger
+
+	/** What to choose by. The criteria are kept in the design space, in an analysis or in a catalog. */
+	refers AbstractCriterion[] criteria
+
+}
+
+/**
+ * Its source, an alternative, opens its target, a variation point: choosing the one raises the
+ * question of the other. Several alternatives, also of different variation points, can open one.
+ */
+class Opening extends Relationship {
+
+	/** Whether it does, where that depends on parameters or on something outside. Unset is always. */
+	contains Evaluator condition
+
+}
+
+// --- Decisions made ---
+
+/**
+ * A commitment to an alternative: an architecture decision record that is a part of what it is about.
+ * Its occupancies are where and when it holds, and its signatures are those of who approved it.
+ */
+class Binding extends ModelElement, Related, Situated, Staged, Undergoer, Workable {
+
+	/** What was decided. */
+	refers VariationPoint variationPoint
+
+	/** What was chosen. */
+	refers Alternative selected
+
+	contains ParameterValue[] parameterValues
+
+	/** Who committed: a person, a board, an agent. */
+	refers AbstractActor boundBy
+
+	LocalDate boundOn
+
+	/** Why. Markdown. */
+	String rationale
+
+	/** The analysis it is based on. Unset is a decision without one, which is fine, and visible. */
+	refers Analysis analysis
+
+	/** When to decide again, such as "a model that costs half as much". */
+	String revisitTrigger
+
+	/** The binding that this one takes the place of. */
+	refers Binding supersedes
+
+}
+
+class ParameterValue {
+
+	refers Parameter parameter
+
+	String value
+
+}
+
+/**
+ * One way through a design space: a binding for each of its variation points, or for some of them. The
+ * members of a product line are embodiments of one design space, and so are the candidates that an
+ * analysis compares.
+ */
+class Embodiment extends NamedElement, Comparand, Kinded, Related, Situated, Staged, Workable {
+
+	contains Binding[] bindings keys ^id
+
+}
+
+// --- Exploration ---
+
+/** How candidates are found. */
+enum ExplorationStrategy {
+
+	/** Every combination that is possible. */
+	EXHAUSTIVE = 0
+
+	/** Some of them, at random. */
+	SAMPLE = 1
+
+	/** Along the values of parameters, step by step. */
+	SWEEP = 2
+
+	/** Where the results so far are good. */
+	ADAPTIVE = 3
+
+}
+
+/** Embodiments made by a program to be evaluated, as many as the budget allows. */
+class Exploration extends NamedElement, Workable {
+
+	ExplorationStrategy strategy
+
+	/** The part of the design space that is of interest: extents on criteria, such as cost up to 2000 a month. */
+	contains Region region
+
+	/** When to stop: a number of runs, an amount, a time. */
+	String budget
+
+	/** What came out. The embodiments are in the design space. */
+	refers Embodiment[] produced
+
+}

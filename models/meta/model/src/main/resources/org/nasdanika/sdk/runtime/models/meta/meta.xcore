@@ -20,7 +20,8 @@ import org.nasdanika.sdk.runtime.models.core.lifecycle.Lifecycle
 import org.nasdanika.sdk.runtime.models.core.lifecycle.Staged
 import org.nasdanika.sdk.runtime.models.core.occupancy.DimensionCatalog
 import org.nasdanika.sdk.runtime.models.core.occupancy.Situated
-import org.nasdanika.sdk.runtime.models.core.related.Related
+import org.nasdanika.sdk.runtime.models.core.requirement.Satisfier
+import org.nasdanika.sdk.runtime.models.core.requirement.VerificationMethodCatalog
 import org.nasdanika.sdk.runtime.models.core.role.AbstractActor
 import org.nasdanika.sdk.runtime.models.core.role.Undergoer
 import org.nasdanika.sdk.runtime.models.core.work.Workable
@@ -38,15 +39,18 @@ annotation "urn:org.nasdanika" as Nasdanika
  * definition: who answers for it (roles), where and when it holds (occupancies),
  * whether it is a draft, approved or deprecated and who signed it off (stages),
  * what it is classified as, such as an entity or a value object (kinds), what it
- * is related to, such as a synonym in another vocabulary (relationships), and
- * what there is to do on it (work).
+ * is related to, such as a synonym in another vocabulary (relationships), what
+ * has to be true of it, such as a rule for its values, and which requirements it
+ * satisfies (requirements and relationships), and what there is to do on it
+ * (work).
  *
  * They are about the definition and not about its instances. A projection of a
  * Class emits its features, and not its owners, so what is generated from a
  * package does not depend on them. What they refer to - lifecycles, actors,
- * dimensions and kinds - can be kept in the package, or in a catalog of packages.
+ * dimensions, kinds and verification methods - can be kept in the package, or in
+ * a catalog of packages.
  */
-abstract class ModelElement extends NamedElement, Undergoer, Situated, Staged, Kinded, Related, Workable {
+abstract class ModelElement extends NamedElement, Undergoer, Situated, Staged, Kinded, Satisfier, Workable {
     /*
      * Everything a source language expressed that this model does not. Loaders
      * put what they cannot map here rather than dropping it silently, so a
@@ -89,6 +93,8 @@ abstract class AspectCatalog extends DimensionCatalog {
     contains resolving AbstractActor[] actors keys ^id
     /* What elements are classified as. The kinds of the package or the catalog itself are kinds. */
     contains resolving KindCatalog[] kindCatalogs keys ^id
+    /* How requirements on elements are verified, such as by a review or by a rule of a validator. */
+    contains resolving VerificationMethodCatalog[] verificationMethodCatalogs keys ^id
 }
 
 /*

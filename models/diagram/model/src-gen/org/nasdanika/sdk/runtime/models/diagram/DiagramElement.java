@@ -20,7 +20,7 @@ import org.nasdanika.sdk.runtime.models.core.lifecycle.Staged;
 
 import org.nasdanika.sdk.runtime.models.core.occupancy.Situated;
 
-import org.nasdanika.sdk.runtime.models.core.related.Related;
+import org.nasdanika.sdk.runtime.models.core.requirement.Satisfier;
 
 import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
 
@@ -37,7 +37,8 @@ import org.nasdanika.sdk.runtime.models.core.work.Workable;
  * the model does not (same composability technique as the document model).
  * 
  * An element is also a ledger, so what it takes, such as tokens or dollars, can be booked to it, and
- * it is workable, so what there is to do on it can be kept with it.
+ * it is workable, so what there is to do on it can be kept with it. It is a satisfier, so it has
+ * requirements, and says which ones it satisfies.
  * <!-- end-model-doc -->
  *
  * <p>
@@ -52,7 +53,7 @@ import org.nasdanika.sdk.runtime.models.core.work.Workable;
  * @model abstract="true"
  * @generated
  */
-public interface DiagramElement extends NamedElement, StringIdentity, Attributed, Undergoer, Situated, AccessControlled, Staged, Kinded, Related, Ledger, Workable {
+public interface DiagramElement extends NamedElement, StringIdentity, Attributed, Undergoer, Situated, AccessControlled, Staged, Kinded, Satisfier, Ledger, Workable {
 	/**
 	 * Returns the value of the '<em><b>Semantic Elements</b></em>' reference list.
 	 * The list contents are of type {@link org.eclipse.emf.ecore.EObject}.

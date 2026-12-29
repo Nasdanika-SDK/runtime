@@ -46,6 +46,7 @@ import org.nasdanika.sdk.runtime.models.core.related.RelatedPackage;
  *   - Role: who is responsible, accountable, consulted and informed, and since when. A RACI matrix
  *     is the work down, the actors across, and the names of the roles in the cells.
  *   - Related: what the work depends on, and what it affects without being on it.
+ *   - Requirement: what the result has to be, and which requirements of others the work satisfies.
  *   - Flow, which this model is built on: how such work is done every time. Work that is not a one-off
  *     refers to the step it is an instance of.
  *   - Accounting, which is built on this model: what the work takes. The work of the core model is
@@ -495,13 +496,22 @@ public interface WorkPackage extends EPackage {
 	int WORK__RELATIONSHIPS = ABSTRACT_WORK_FEATURE_COUNT + 11;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK__REQUIREMENTS = ABSTRACT_WORK_FEATURE_COUNT + 12;
+
+	/**
 	 * The feature id for the '<em><b>Definition</b></em>' reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int WORK__DEFINITION = ABSTRACT_WORK_FEATURE_COUNT + 12;
+	int WORK__DEFINITION = ABSTRACT_WORK_FEATURE_COUNT + 13;
 
 	/**
 	 * The feature id for the '<em><b>Priority</b></em>' attribute.
@@ -510,7 +520,7 @@ public interface WorkPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int WORK__PRIORITY = ABSTRACT_WORK_FEATURE_COUNT + 13;
+	int WORK__PRIORITY = ABSTRACT_WORK_FEATURE_COUNT + 14;
 
 	/**
 	 * The feature id for the '<em><b>Deadline</b></em>' attribute.
@@ -519,7 +529,7 @@ public interface WorkPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int WORK__DEADLINE = ABSTRACT_WORK_FEATURE_COUNT + 14;
+	int WORK__DEADLINE = ABSTRACT_WORK_FEATURE_COUNT + 15;
 
 	/**
 	 * The number of structural features of the '<em>Work</em>' class.
@@ -528,7 +538,7 @@ public interface WorkPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int WORK_FEATURE_COUNT = ABSTRACT_WORK_FEATURE_COUNT + 15;
+	int WORK_FEATURE_COUNT = ABSTRACT_WORK_FEATURE_COUNT + 16;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -576,13 +586,31 @@ public interface WorkPackage extends EPackage {
 	int WORK___GET_ALL_WORK = ABSTRACT_WORK_OPERATION_COUNT + 0;
 
 	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK___GET_SATISFACTIONS = ABSTRACT_WORK_OPERATION_COUNT + 1;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WORK___GET_ALL_REQUIREMENTS = ABSTRACT_WORK_OPERATION_COUNT + 2;
+
+	/**
 	 * The operation id for the '<em>Is Within Deadline</em>' operation.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int WORK___IS_WITHIN_DEADLINE = ABSTRACT_WORK_OPERATION_COUNT + 1;
+	int WORK___IS_WITHIN_DEADLINE = ABSTRACT_WORK_OPERATION_COUNT + 3;
 
 	/**
 	 * The operation id for the '<em>Get Stage</em>' operation.
@@ -591,7 +619,7 @@ public interface WorkPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int WORK___GET_STAGE = ABSTRACT_WORK_OPERATION_COUNT + 2;
+	int WORK___GET_STAGE = ABSTRACT_WORK_OPERATION_COUNT + 4;
 
 	/**
 	 * The operation id for the '<em>Get Start</em>' operation.
@@ -600,7 +628,7 @@ public interface WorkPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int WORK___GET_START = ABSTRACT_WORK_OPERATION_COUNT + 3;
+	int WORK___GET_START = ABSTRACT_WORK_OPERATION_COUNT + 5;
 
 	/**
 	 * The operation id for the '<em>Get End</em>' operation.
@@ -609,7 +637,7 @@ public interface WorkPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int WORK___GET_END = ABSTRACT_WORK_OPERATION_COUNT + 4;
+	int WORK___GET_END = ABSTRACT_WORK_OPERATION_COUNT + 6;
 
 	/**
 	 * The operation id for the '<em>Get Dependencies</em>' operation.
@@ -618,7 +646,7 @@ public interface WorkPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int WORK___GET_DEPENDENCIES = ABSTRACT_WORK_OPERATION_COUNT + 5;
+	int WORK___GET_DEPENDENCIES = ABSTRACT_WORK_OPERATION_COUNT + 7;
 
 	/**
 	 * The operation id for the '<em>Get Inputs</em>' operation.
@@ -627,7 +655,7 @@ public interface WorkPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int WORK___GET_INPUTS = ABSTRACT_WORK_OPERATION_COUNT + 6;
+	int WORK___GET_INPUTS = ABSTRACT_WORK_OPERATION_COUNT + 8;
 
 	/**
 	 * The operation id for the '<em>Get Outputs</em>' operation.
@@ -636,7 +664,7 @@ public interface WorkPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int WORK___GET_OUTPUTS = ABSTRACT_WORK_OPERATION_COUNT + 7;
+	int WORK___GET_OUTPUTS = ABSTRACT_WORK_OPERATION_COUNT + 9;
 
 	/**
 	 * The number of operations of the '<em>Work</em>' class.
@@ -645,7 +673,7 @@ public interface WorkPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int WORK_OPERATION_COUNT = ABSTRACT_WORK_OPERATION_COUNT + 8;
+	int WORK_OPERATION_COUNT = ABSTRACT_WORK_OPERATION_COUNT + 10;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.work.impl.WorkReferenceImpl <em>Reference</em>}' class.

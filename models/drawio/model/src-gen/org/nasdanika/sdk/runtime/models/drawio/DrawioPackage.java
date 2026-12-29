@@ -266,6 +266,15 @@ public interface DrawioPackage extends EPackage {
 	int DOCUMENT__RELATIONSHIPS = PresentationPackage.PRESENTATION__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT__REQUIREMENTS = PresentationPackage.PRESENTATION__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -480,6 +489,24 @@ public interface DrawioPackage extends EPackage {
 	 * @ordered
 	 */
 	int DOCUMENT___SET_DOCUMENTATION__STRING = PresentationPackage.PRESENTATION___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT___GET_SATISFACTIONS = PresentationPackage.PRESENTATION___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DOCUMENT___GET_ALL_REQUIREMENTS = PresentationPackage.PRESENTATION___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -718,6 +745,15 @@ public interface DrawioPackage extends EPackage {
 	int PAGE__RELATIONSHIPS = PresentationPackage.SLIDE__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAGE__REQUIREMENTS = PresentationPackage.SLIDE__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -950,6 +986,24 @@ public interface DrawioPackage extends EPackage {
 	 * @ordered
 	 */
 	int PAGE___SET_DOCUMENTATION__STRING = PresentationPackage.SLIDE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAGE___GET_SATISFACTIONS = PresentationPackage.SLIDE___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAGE___GET_ALL_REQUIREMENTS = PresentationPackage.SLIDE___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -1233,6 +1287,15 @@ public interface DrawioPackage extends EPackage {
 	int LAYER__RELATIONSHIPS = DiagramPackage.LAYER__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LAYER__REQUIREMENTS = DiagramPackage.LAYER__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1429,6 +1492,24 @@ public interface DrawioPackage extends EPackage {
 	 * @ordered
 	 */
 	int LAYER___SET_DOCUMENTATION__STRING = DiagramPackage.LAYER___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LAYER___GET_SATISFACTIONS = DiagramPackage.LAYER___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LAYER___GET_ALL_REQUIREMENTS = DiagramPackage.LAYER___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -1637,6 +1718,15 @@ public interface DrawioPackage extends EPackage {
 	 * @ordered
 	 */
 	int NODE__RELATIONSHIPS = DiagramPackage.NODE__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NODE__REQUIREMENTS = DiagramPackage.NODE__REQUIREMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
@@ -1873,6 +1963,24 @@ public interface DrawioPackage extends EPackage {
 	int NODE___SET_DOCUMENTATION__STRING = DiagramPackage.NODE___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NODE___GET_SATISFACTIONS = DiagramPackage.NODE___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NODE___GET_ALL_REQUIREMENTS = DiagramPackage.NODE___GET_ALL_REQUIREMENTS;
+
+	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2079,6 +2187,15 @@ public interface DrawioPackage extends EPackage {
 	 * @ordered
 	 */
 	int CONNECTION__RELATIONSHIPS = DiagramPackage.CONNECTION__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTION__REQUIREMENTS = DiagramPackage.CONNECTION__REQUIREMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
@@ -2295,6 +2412,24 @@ public interface DrawioPackage extends EPackage {
 	 * @ordered
 	 */
 	int CONNECTION___SET_DOCUMENTATION__STRING = DiagramPackage.CONNECTION___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTION___GET_SATISFACTIONS = DiagramPackage.CONNECTION___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTION___GET_ALL_REQUIREMENTS = DiagramPackage.CONNECTION___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.

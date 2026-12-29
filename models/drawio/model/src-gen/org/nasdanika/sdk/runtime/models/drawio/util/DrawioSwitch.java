@@ -31,6 +31,8 @@ import org.nasdanika.sdk.runtime.models.core.occupancy.Situated;
 
 import org.nasdanika.sdk.runtime.models.core.related.Related;
 
+import org.nasdanika.sdk.runtime.models.core.requirement.Satisfier;
+
 import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
 
 import org.nasdanika.sdk.runtime.models.core.seal.SealedElement;
@@ -113,12 +115,13 @@ public class DrawioSwitch<T> extends Switch<T> {
 				if (result == null) result = caseSituated(document);
 				if (result == null) result = caseStaged(document);
 				if (result == null) result = caseKinded(document);
-				if (result == null) result = caseRelated(document);
+				if (result == null) result = caseSatisfier(document);
 				if (result == null) result = caseLedger(document);
 				if (result == null) result = caseBase_ModelElement(document);
 				if (result == null) result = caseNamed(document);
 				if (result == null) result = caseUndergoer(document);
 				if (result == null) result = caseSealedElement(document);
+				if (result == null) result = caseRelated(document);
 				if (result == null) result = caseDimensionCatalog(document);
 				if (result == null) result = caseCommodityCatalog(document);
 				if (result == null) result = caseAccountCatalog(document);
@@ -150,12 +153,13 @@ public class DrawioSwitch<T> extends Switch<T> {
 				if (result == null) result = caseSituated(page);
 				if (result == null) result = caseStaged(page);
 				if (result == null) result = caseKinded(page);
-				if (result == null) result = caseRelated(page);
+				if (result == null) result = caseSatisfier(page);
 				if (result == null) result = caseLedger(page);
 				if (result == null) result = caseBase_ModelElement(page);
 				if (result == null) result = caseNamed(page);
 				if (result == null) result = caseUndergoer(page);
 				if (result == null) result = caseSealedElement(page);
+				if (result == null) result = caseRelated(page);
 				if (result == null) result = caseDimensionCatalog(page);
 				if (result == null) result = caseCommodityCatalog(page);
 				if (result == null) result = caseAccountCatalog(page);
@@ -188,12 +192,13 @@ public class DrawioSwitch<T> extends Switch<T> {
 				if (result == null) result = caseSituated(layer);
 				if (result == null) result = caseStaged(layer);
 				if (result == null) result = caseKinded(layer);
-				if (result == null) result = caseRelated(layer);
+				if (result == null) result = caseSatisfier(layer);
 				if (result == null) result = caseLedger(layer);
 				if (result == null) result = caseBase_ModelElement(layer);
 				if (result == null) result = caseNamed(layer);
 				if (result == null) result = caseUndergoer(layer);
 				if (result == null) result = caseSealedElement(layer);
+				if (result == null) result = caseRelated(layer);
 				if (result == null) result = caseDimensionCatalog(layer);
 				if (result == null) result = caseCommodityCatalog(layer);
 				if (result == null) result = caseAccountCatalog(layer);
@@ -220,12 +225,13 @@ public class DrawioSwitch<T> extends Switch<T> {
 				if (result == null) result = caseSituated(node);
 				if (result == null) result = caseStaged(node);
 				if (result == null) result = caseKinded(node);
-				if (result == null) result = caseRelated(node);
+				if (result == null) result = caseSatisfier(node);
 				if (result == null) result = caseLedger(node);
 				if (result == null) result = caseBase_ModelElement(node);
 				if (result == null) result = caseNamed(node);
 				if (result == null) result = caseUndergoer(node);
 				if (result == null) result = caseSealedElement(node);
+				if (result == null) result = caseRelated(node);
 				if (result == null) result = caseDimensionCatalog(node);
 				if (result == null) result = caseCommodityCatalog(node);
 				if (result == null) result = caseAccountCatalog(node);
@@ -251,12 +257,13 @@ public class DrawioSwitch<T> extends Switch<T> {
 				if (result == null) result = caseSituated(connection);
 				if (result == null) result = caseStaged(connection);
 				if (result == null) result = caseKinded(connection);
-				if (result == null) result = caseRelated(connection);
+				if (result == null) result = caseSatisfier(connection);
 				if (result == null) result = caseLedger(connection);
 				if (result == null) result = caseBase_ModelElement(connection);
 				if (result == null) result = caseNamed(connection);
 				if (result == null) result = caseUndergoer(connection);
 				if (result == null) result = caseSealedElement(connection);
+				if (result == null) result = caseRelated(connection);
 				if (result == null) result = caseDimensionCatalog(connection);
 				if (result == null) result = caseCommodityCatalog(connection);
 				if (result == null) result = caseAccountCatalog(connection);
@@ -1335,6 +1342,21 @@ public class DrawioSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseRelated(Related object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Satisfier</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Satisfier</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseSatisfier(Satisfier object) {
 		return null;
 	}
 

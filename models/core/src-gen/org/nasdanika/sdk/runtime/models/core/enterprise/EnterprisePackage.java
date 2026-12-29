@@ -4,10 +4,13 @@ package org.nasdanika.sdk.runtime.models.core.enterprise;
 
 import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.EOperation;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
 
 import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
+
+import org.nasdanika.sdk.runtime.models.core.related.RelatedPackage;
 
 /**
  * <!-- begin-user-doc -->
@@ -29,6 +32,11 @@ import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
  * full enterprise model collapse into EMF: a kind of semantic element is an EClass, a semantic
  * element is any EObject, and a kind of representation element is the EClass of a representation
  * model, such as a table in the document model. What is left is small.
+ * 
+ * A persona is a stakeholder that is described well enough to design for: what it wants to achieve,
+ * what it needs for that, and what is in its way. These are concerns too: goals, needs and pain
+ * points, and one influences another. Concerns are where requirements, criteria of decisions and
+ * capabilities come from, so an answer to "who asked for this" is a path in the model.
  * 
  * Two uses:
  *   - Documenting an enterprise. Concerns are rarely written down and viewpoints rarely explained.
@@ -156,13 +164,22 @@ public interface EnterprisePackage extends EPackage {
 	int STAKEHOLDER__NAME = BasePackage.NAMED_ELEMENT__NAME;
 
 	/**
+	 * The feature id for the '<em><b>Catalog</b></em>' container reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int STAKEHOLDER__CATALOG = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
+
+	/**
 	 * The feature id for the '<em><b>Concerns</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int STAKEHOLDER__CONCERNS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
+	int STAKEHOLDER__CONCERNS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The feature id for the '<em><b>Formats</b></em>' reference list.
@@ -171,7 +188,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int STAKEHOLDER__FORMATS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
+	int STAKEHOLDER__FORMATS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 2;
 
 	/**
 	 * The feature id for the '<em><b>Channels</b></em>' reference list.
@@ -180,7 +197,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int STAKEHOLDER__CHANNELS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 2;
+	int STAKEHOLDER__CHANNELS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 3;
 
 	/**
 	 * The number of structural features of the '<em>Stakeholder</em>' class.
@@ -189,7 +206,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int STAKEHOLDER_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 3;
+	int STAKEHOLDER_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 4;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -310,13 +327,22 @@ public interface EnterprisePackage extends EPackage {
 	int CONCERN__NAME = BasePackage.NAMED_ELEMENT__NAME;
 
 	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONCERN__RELATIONSHIPS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
+
+	/**
 	 * The feature id for the '<em><b>Stakeholder</b></em>' container reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int CONCERN__STAKEHOLDER = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
+	int CONCERN__STAKEHOLDER = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
 
 	/**
 	 * The number of structural features of the '<em>Concern</em>' class.
@@ -325,7 +351,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int CONCERN_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
+	int CONCERN_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 2;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -364,13 +390,638 @@ public interface EnterprisePackage extends EPackage {
 	int CONCERN___SET_DOCUMENTATION__STRING = BasePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Get Influences</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONCERN___GET_INFLUENCES = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
+
+	/**
 	 * The number of operations of the '<em>Concern</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int CONCERN_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
+	int CONCERN_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 1;
+
+	/**
+	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.enterprise.impl.GoalImpl <em>Goal</em>}' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.impl.GoalImpl
+	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.impl.EnterprisePackageImpl#getGoal()
+	 * @generated
+	 */
+	int GOAL = 2;
+
+	/**
+	 * The feature id for the '<em><b>Id</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int GOAL__ID = CONCERN__ID;
+
+	/**
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int GOAL__DOCUMENTATION = CONCERN__DOCUMENTATION;
+
+	/**
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int GOAL__DOCUMENTS = CONCERN__DOCUMENTS;
+
+	/**
+	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int GOAL__MARKERS = CONCERN__MARKERS;
+
+	/**
+	 * The feature id for the '<em><b>Icon</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int GOAL__ICON = CONCERN__ICON;
+
+	/**
+	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int GOAL__URIS = CONCERN__URIS;
+
+	/**
+	 * The feature id for the '<em><b>Name</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int GOAL__NAME = CONCERN__NAME;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int GOAL__RELATIONSHIPS = CONCERN__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Stakeholder</b></em>' container reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int GOAL__STAKEHOLDER = CONCERN__STAKEHOLDER;
+
+	/**
+	 * The number of structural features of the '<em>Goal</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int GOAL_FEATURE_COUNT = CONCERN_FEATURE_COUNT + 0;
+
+	/**
+	 * The operation id for the '<em>Collect</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int GOAL___COLLECT__OBJECT_EREFERENCE_ELIST = CONCERN___COLLECT__OBJECT_EREFERENCE_ELIST;
+
+	/**
+	 * The operation id for the '<em>Get Referrers</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int GOAL___GET_REFERRERS__EREFERENCE = CONCERN___GET_REFERRERS__EREFERENCE;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int GOAL___GET_DOCUMENTATION_TEXT = CONCERN___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int GOAL___SET_DOCUMENTATION__STRING = CONCERN___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Influences</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int GOAL___GET_INFLUENCES = CONCERN___GET_INFLUENCES;
+
+	/**
+	 * The number of operations of the '<em>Goal</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int GOAL_OPERATION_COUNT = CONCERN_OPERATION_COUNT + 0;
+
+	/**
+	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.enterprise.impl.NeedImpl <em>Need</em>}' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.impl.NeedImpl
+	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.impl.EnterprisePackageImpl#getNeed()
+	 * @generated
+	 */
+	int NEED = 3;
+
+	/**
+	 * The feature id for the '<em><b>Id</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NEED__ID = CONCERN__ID;
+
+	/**
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NEED__DOCUMENTATION = CONCERN__DOCUMENTATION;
+
+	/**
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NEED__DOCUMENTS = CONCERN__DOCUMENTS;
+
+	/**
+	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NEED__MARKERS = CONCERN__MARKERS;
+
+	/**
+	 * The feature id for the '<em><b>Icon</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NEED__ICON = CONCERN__ICON;
+
+	/**
+	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NEED__URIS = CONCERN__URIS;
+
+	/**
+	 * The feature id for the '<em><b>Name</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NEED__NAME = CONCERN__NAME;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NEED__RELATIONSHIPS = CONCERN__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Stakeholder</b></em>' container reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NEED__STAKEHOLDER = CONCERN__STAKEHOLDER;
+
+	/**
+	 * The number of structural features of the '<em>Need</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NEED_FEATURE_COUNT = CONCERN_FEATURE_COUNT + 0;
+
+	/**
+	 * The operation id for the '<em>Collect</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NEED___COLLECT__OBJECT_EREFERENCE_ELIST = CONCERN___COLLECT__OBJECT_EREFERENCE_ELIST;
+
+	/**
+	 * The operation id for the '<em>Get Referrers</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NEED___GET_REFERRERS__EREFERENCE = CONCERN___GET_REFERRERS__EREFERENCE;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NEED___GET_DOCUMENTATION_TEXT = CONCERN___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NEED___SET_DOCUMENTATION__STRING = CONCERN___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Influences</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NEED___GET_INFLUENCES = CONCERN___GET_INFLUENCES;
+
+	/**
+	 * The number of operations of the '<em>Need</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NEED_OPERATION_COUNT = CONCERN_OPERATION_COUNT + 0;
+
+	/**
+	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.enterprise.impl.PainPointImpl <em>Pain Point</em>}' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.impl.PainPointImpl
+	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.impl.EnterprisePackageImpl#getPainPoint()
+	 * @generated
+	 */
+	int PAIN_POINT = 4;
+
+	/**
+	 * The feature id for the '<em><b>Id</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAIN_POINT__ID = CONCERN__ID;
+
+	/**
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAIN_POINT__DOCUMENTATION = CONCERN__DOCUMENTATION;
+
+	/**
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAIN_POINT__DOCUMENTS = CONCERN__DOCUMENTS;
+
+	/**
+	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAIN_POINT__MARKERS = CONCERN__MARKERS;
+
+	/**
+	 * The feature id for the '<em><b>Icon</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAIN_POINT__ICON = CONCERN__ICON;
+
+	/**
+	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAIN_POINT__URIS = CONCERN__URIS;
+
+	/**
+	 * The feature id for the '<em><b>Name</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAIN_POINT__NAME = CONCERN__NAME;
+
+	/**
+	 * The feature id for the '<em><b>Relationships</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAIN_POINT__RELATIONSHIPS = CONCERN__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Stakeholder</b></em>' container reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAIN_POINT__STAKEHOLDER = CONCERN__STAKEHOLDER;
+
+	/**
+	 * The number of structural features of the '<em>Pain Point</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAIN_POINT_FEATURE_COUNT = CONCERN_FEATURE_COUNT + 0;
+
+	/**
+	 * The operation id for the '<em>Collect</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAIN_POINT___COLLECT__OBJECT_EREFERENCE_ELIST = CONCERN___COLLECT__OBJECT_EREFERENCE_ELIST;
+
+	/**
+	 * The operation id for the '<em>Get Referrers</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAIN_POINT___GET_REFERRERS__EREFERENCE = CONCERN___GET_REFERRERS__EREFERENCE;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAIN_POINT___GET_DOCUMENTATION_TEXT = CONCERN___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAIN_POINT___SET_DOCUMENTATION__STRING = CONCERN___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Influences</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAIN_POINT___GET_INFLUENCES = CONCERN___GET_INFLUENCES;
+
+	/**
+	 * The number of operations of the '<em>Pain Point</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PAIN_POINT_OPERATION_COUNT = CONCERN_OPERATION_COUNT + 0;
+
+	/**
+	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.enterprise.impl.InfluenceImpl <em>Influence</em>}' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.impl.InfluenceImpl
+	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.impl.EnterprisePackageImpl#getInfluence()
+	 * @generated
+	 */
+	int INFLUENCE = 5;
+
+	/**
+	 * The feature id for the '<em><b>Id</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INFLUENCE__ID = RelatedPackage.RELATIONSHIP__ID;
+
+	/**
+	 * The feature id for the '<em><b>Documentation</b></em>' containment reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INFLUENCE__DOCUMENTATION = RelatedPackage.RELATIONSHIP__DOCUMENTATION;
+
+	/**
+	 * The feature id for the '<em><b>Documents</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INFLUENCE__DOCUMENTS = RelatedPackage.RELATIONSHIP__DOCUMENTS;
+
+	/**
+	 * The feature id for the '<em><b>Markers</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INFLUENCE__MARKERS = RelatedPackage.RELATIONSHIP__MARKERS;
+
+	/**
+	 * The feature id for the '<em><b>Icon</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INFLUENCE__ICON = RelatedPackage.RELATIONSHIP__ICON;
+
+	/**
+	 * The feature id for the '<em><b>Uris</b></em>' attribute list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INFLUENCE__URIS = RelatedPackage.RELATIONSHIP__URIS;
+
+	/**
+	 * The feature id for the '<em><b>Source</b></em>' container reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INFLUENCE__SOURCE = RelatedPackage.RELATIONSHIP__SOURCE;
+
+	/**
+	 * The feature id for the '<em><b>Target</b></em>' reference.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INFLUENCE__TARGET = RelatedPackage.RELATIONSHIP__TARGET;
+
+	/**
+	 * The feature id for the '<em><b>Name</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INFLUENCE__NAME = RelatedPackage.RELATIONSHIP__NAME;
+
+	/**
+	 * The feature id for the '<em><b>Hinders</b></em>' attribute.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INFLUENCE__HINDERS = RelatedPackage.RELATIONSHIP_FEATURE_COUNT + 0;
+
+	/**
+	 * The number of structural features of the '<em>Influence</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INFLUENCE_FEATURE_COUNT = RelatedPackage.RELATIONSHIP_FEATURE_COUNT + 1;
+
+	/**
+	 * The operation id for the '<em>Collect</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INFLUENCE___COLLECT__OBJECT_EREFERENCE_ELIST = RelatedPackage.RELATIONSHIP___COLLECT__OBJECT_EREFERENCE_ELIST;
+
+	/**
+	 * The operation id for the '<em>Get Referrers</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INFLUENCE___GET_REFERRERS__EREFERENCE = RelatedPackage.RELATIONSHIP___GET_REFERRERS__EREFERENCE;
+
+	/**
+	 * The operation id for the '<em>Get Documentation Text</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INFLUENCE___GET_DOCUMENTATION_TEXT = RelatedPackage.RELATIONSHIP___GET_DOCUMENTATION_TEXT;
+
+	/**
+	 * The operation id for the '<em>Set Documentation</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INFLUENCE___SET_DOCUMENTATION__STRING = RelatedPackage.RELATIONSHIP___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The number of operations of the '<em>Influence</em>' class.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INFLUENCE_OPERATION_COUNT = RelatedPackage.RELATIONSHIP_OPERATION_COUNT + 0;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.enterprise.impl.ViewpointImpl <em>Viewpoint</em>}' class.
@@ -380,7 +1031,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.impl.EnterprisePackageImpl#getViewpoint()
 	 * @generated
 	 */
-	int VIEWPOINT = 2;
+	int VIEWPOINT = 6;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -525,7 +1176,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.impl.EnterprisePackageImpl#getFormat()
 	 * @generated
 	 */
-	int FORMAT = 3;
+	int FORMAT = 7;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -652,7 +1303,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.impl.EnterprisePackageImpl#getChannel()
 	 * @generated
 	 */
-	int CHANNEL = 4;
+	int CHANNEL = 8;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -788,7 +1439,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.impl.EnterprisePackageImpl#getRepresentationElement()
 	 * @generated
 	 */
-	int REPRESENTATION_ELEMENT = 5;
+	int REPRESENTATION_ELEMENT = 9;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -915,7 +1566,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.impl.EnterprisePackageImpl#getRepresentation()
 	 * @generated
 	 */
-	int REPRESENTATION = 6;
+	int REPRESENTATION = 10;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -1051,7 +1702,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.impl.EnterprisePackageImpl#getAbstractView()
 	 * @generated
 	 */
-	int ABSTRACT_VIEW = 7;
+	int ABSTRACT_VIEW = 11;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -1169,7 +1820,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.impl.EnterprisePackageImpl#getView()
 	 * @generated
 	 */
-	int VIEW = 8;
+	int VIEW = 12;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -1314,7 +1965,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.impl.EnterprisePackageImpl#getViewReference()
 	 * @generated
 	 */
-	int VIEW_REFERENCE = 9;
+	int VIEW_REFERENCE = 13;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -1441,7 +2092,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.impl.EnterprisePackageImpl#getMessage()
 	 * @generated
 	 */
-	int MESSAGE = 10;
+	int MESSAGE = 14;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -1604,7 +2255,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.impl.EnterprisePackageImpl#getPart()
 	 * @generated
 	 */
-	int PART = 11;
+	int PART = 15;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -1749,7 +2400,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.impl.EnterprisePackageImpl#getDelivery()
 	 * @generated
 	 */
-	int DELIVERY = 12;
+	int DELIVERY = 16;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -1894,7 +2545,7 @@ public interface EnterprisePackage extends EPackage {
 	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.impl.EnterprisePackageImpl#getEnterpriseCatalog()
 	 * @generated
 	 */
-	int ENTERPRISE_CATALOG = 13;
+	int ENTERPRISE_CATALOG = 17;
 
 	/**
 	 * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -2070,6 +2721,17 @@ public interface EnterprisePackage extends EPackage {
 	EClass getStakeholder();
 
 	/**
+	 * Returns the meta object for the container reference '{@link org.nasdanika.sdk.runtime.models.core.enterprise.Stakeholder#getCatalog <em>Catalog</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the container reference '<em>Catalog</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.Stakeholder#getCatalog()
+	 * @see #getStakeholder()
+	 * @generated
+	 */
+	EReference getStakeholder_Catalog();
+
+	/**
 	 * Returns the meta object for the containment reference list '{@link org.nasdanika.sdk.runtime.models.core.enterprise.Stakeholder#getConcerns <em>Concerns</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2122,6 +2784,67 @@ public interface EnterprisePackage extends EPackage {
 	 * @generated
 	 */
 	EReference getConcern_Stakeholder();
+
+	/**
+	 * Returns the meta object for the '{@link org.nasdanika.sdk.runtime.models.core.enterprise.Concern#getInfluences() <em>Get Influences</em>}' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the '<em>Get Influences</em>' operation.
+	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.Concern#getInfluences()
+	 * @generated
+	 */
+	EOperation getConcern__GetInfluences();
+
+	/**
+	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.core.enterprise.Goal <em>Goal</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for class '<em>Goal</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.Goal
+	 * @generated
+	 */
+	EClass getGoal();
+
+	/**
+	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.core.enterprise.Need <em>Need</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for class '<em>Need</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.Need
+	 * @generated
+	 */
+	EClass getNeed();
+
+	/**
+	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.core.enterprise.PainPoint <em>Pain Point</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for class '<em>Pain Point</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.PainPoint
+	 * @generated
+	 */
+	EClass getPainPoint();
+
+	/**
+	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.core.enterprise.Influence <em>Influence</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for class '<em>Influence</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.Influence
+	 * @generated
+	 */
+	EClass getInfluence();
+
+	/**
+	 * Returns the meta object for the attribute '{@link org.nasdanika.sdk.runtime.models.core.enterprise.Influence#isHinders <em>Hinders</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the attribute '<em>Hinders</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.Influence#isHinders()
+	 * @see #getInfluence()
+	 * @generated
+	 */
+	EAttribute getInfluence_Hinders();
 
 	/**
 	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.core.enterprise.Viewpoint <em>Viewpoint</em>}'.
@@ -2530,6 +3253,14 @@ public interface EnterprisePackage extends EPackage {
 		EClass STAKEHOLDER = eINSTANCE.getStakeholder();
 
 		/**
+		 * The meta object literal for the '<em><b>Catalog</b></em>' container reference feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference STAKEHOLDER__CATALOG = eINSTANCE.getStakeholder_Catalog();
+
+		/**
 		 * The meta object literal for the '<em><b>Concerns</b></em>' containment reference list feature.
 		 * <!-- begin-user-doc -->
 		 * <!-- end-user-doc -->
@@ -2570,6 +3301,62 @@ public interface EnterprisePackage extends EPackage {
 		 * @generated
 		 */
 		EReference CONCERN__STAKEHOLDER = eINSTANCE.getConcern_Stakeholder();
+
+		/**
+		 * The meta object literal for the '<em><b>Get Influences</b></em>' operation.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EOperation CONCERN___GET_INFLUENCES = eINSTANCE.getConcern__GetInfluences();
+
+		/**
+		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.core.enterprise.impl.GoalImpl <em>Goal</em>}' class.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @see org.nasdanika.sdk.runtime.models.core.enterprise.impl.GoalImpl
+		 * @see org.nasdanika.sdk.runtime.models.core.enterprise.impl.EnterprisePackageImpl#getGoal()
+		 * @generated
+		 */
+		EClass GOAL = eINSTANCE.getGoal();
+
+		/**
+		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.core.enterprise.impl.NeedImpl <em>Need</em>}' class.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @see org.nasdanika.sdk.runtime.models.core.enterprise.impl.NeedImpl
+		 * @see org.nasdanika.sdk.runtime.models.core.enterprise.impl.EnterprisePackageImpl#getNeed()
+		 * @generated
+		 */
+		EClass NEED = eINSTANCE.getNeed();
+
+		/**
+		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.core.enterprise.impl.PainPointImpl <em>Pain Point</em>}' class.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @see org.nasdanika.sdk.runtime.models.core.enterprise.impl.PainPointImpl
+		 * @see org.nasdanika.sdk.runtime.models.core.enterprise.impl.EnterprisePackageImpl#getPainPoint()
+		 * @generated
+		 */
+		EClass PAIN_POINT = eINSTANCE.getPainPoint();
+
+		/**
+		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.core.enterprise.impl.InfluenceImpl <em>Influence</em>}' class.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @see org.nasdanika.sdk.runtime.models.core.enterprise.impl.InfluenceImpl
+		 * @see org.nasdanika.sdk.runtime.models.core.enterprise.impl.EnterprisePackageImpl#getInfluence()
+		 * @generated
+		 */
+		EClass INFLUENCE = eINSTANCE.getInfluence();
+
+		/**
+		 * The meta object literal for the '<em><b>Hinders</b></em>' attribute feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EAttribute INFLUENCE__HINDERS = eINSTANCE.getInfluence_Hinders();
 
 		/**
 		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.core.enterprise.impl.ViewpointImpl <em>Viewpoint</em>}' class.

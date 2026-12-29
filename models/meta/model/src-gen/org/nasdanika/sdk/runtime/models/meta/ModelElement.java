@@ -12,7 +12,7 @@ import org.nasdanika.sdk.runtime.models.core.lifecycle.Staged;
 
 import org.nasdanika.sdk.runtime.models.core.occupancy.Situated;
 
-import org.nasdanika.sdk.runtime.models.core.related.Related;
+import org.nasdanika.sdk.runtime.models.core.requirement.Satisfier;
 
 import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
 
@@ -32,13 +32,16 @@ import org.nasdanika.sdk.runtime.models.core.work.Workable;
  * definition: who answers for it (roles), where and when it holds (occupancies),
  * whether it is a draft, approved or deprecated and who signed it off (stages),
  * what it is classified as, such as an entity or a value object (kinds), what it
- * is related to, such as a synonym in another vocabulary (relationships), and
- * what there is to do on it (work).
+ * is related to, such as a synonym in another vocabulary (relationships), what
+ * has to be true of it, such as a rule for its values, and which requirements it
+ * satisfies (requirements and relationships), and what there is to do on it
+ * (work).
  * 
  * They are about the definition and not about its instances. A projection of a
  * Class emits its features, and not its owners, so what is generated from a
  * package does not depend on them. What they refer to - lifecycles, actors,
- * dimensions and kinds - can be kept in the package, or in a catalog of packages.
+ * dimensions, kinds and verification methods - can be kept in the package, or in
+ * a catalog of packages.
  * <!-- end-model-doc -->
  *
  * <p>
@@ -52,7 +55,7 @@ import org.nasdanika.sdk.runtime.models.core.work.Workable;
  * @model abstract="true"
  * @generated
  */
-public interface ModelElement extends NamedElement, Undergoer, Situated, Staged, Kinded, Related, Workable {
+public interface ModelElement extends NamedElement, Undergoer, Situated, Staged, Kinded, Satisfier, Workable {
 	/**
 	 * Returns the value of the '<em><b>Annotations</b></em>' containment reference list.
 	 * The list contents are of type {@link org.nasdanika.sdk.runtime.models.meta.Annotation}.

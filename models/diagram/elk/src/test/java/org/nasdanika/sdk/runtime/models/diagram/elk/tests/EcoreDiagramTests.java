@@ -71,7 +71,7 @@ public class EcoreDiagramTests {
 			.map(Node.class::cast)
 			.toList();
 		assertThat(packages).extracting(Node::getName).containsExactly(
-				"diagram", "base", "role", "occupancy", "iam", "lifecycle", "kind", "related", "accounting", "work", "ecore");
+				"diagram", "base", "role", "occupancy", "iam", "lifecycle", "kind", "requirement", "accounting", "work", "ecore");
 		Node diagram = packages.getFirst();
 		assertThat(diagram.getChildren()).filteredOn(Node.class::isInstance).hasSize(10); // <1>
 		assertThat(packages.get(1).getChildren()).extracting(e -> e.getName())

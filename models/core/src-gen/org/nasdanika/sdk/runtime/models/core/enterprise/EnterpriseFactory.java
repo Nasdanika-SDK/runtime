@@ -22,13 +22,13 @@ public interface EnterpriseFactory extends EFactory {
 	EnterpriseFactory eINSTANCE = org.nasdanika.sdk.runtime.models.core.enterprise.impl.EnterpriseFactoryImpl.init();
 
 	/**
-	 * Returns a new object of class '<em>Concern</em>'.
+	 * Returns a new object of class '<em>Influence</em>'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
-	 * @return a new object of class '<em>Concern</em>'.
+	 * @return a new object of class '<em>Influence</em>'.
 	 * @generated
 	 */
-	Concern createConcern();
+	Influence createInfluence();
 
 	/**
 	 * Returns a new object of class '<em>Viewpoint</em>'.

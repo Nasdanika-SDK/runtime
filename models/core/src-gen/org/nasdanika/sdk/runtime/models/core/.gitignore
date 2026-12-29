@@ -8,11 +8,9 @@
 /GroovyEvaluator.java
 /Marked.java
 /Marker.java
-/ModelElement.java
 /NamedElement.java
 /Referrable.java
 /ScriptEvaluator.java
-/Section.java
 /SectionReference.java
 /SourceEvaluator.java
 /SpelEvaluator.java

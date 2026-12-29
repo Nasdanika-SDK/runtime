@@ -2,7 +2,11 @@
  */
 package org.nasdanika.sdk.runtime.models.core.enterprise;
 
+import org.eclipse.emf.common.util.EList;
+
 import org.nasdanika.sdk.runtime.models.core.base.NamedElement;
+
+import org.nasdanika.sdk.runtime.models.core.related.Related;
 
 /**
  * <!-- begin-user-doc -->
@@ -11,7 +15,11 @@ import org.nasdanika.sdk.runtime.models.core.base.NamedElement;
  *
  * <!-- begin-model-doc -->
  * *
- * What a stakeholder wants to know or to be sure of: "what is the state of my finances".
+ * What a stakeholder wants to know or to be sure of: "what is the state of my finances". Goals, needs
+ * and pain points are concerns that say more about why.
+ * 
+ * The ones to create are in the core model, where a concern can be verified. One that was made up in
+ * a meeting and one that ten customers have confirmed look the same otherwise.
  * <!-- end-model-doc -->
  *
  * <p>
@@ -22,15 +30,18 @@ import org.nasdanika.sdk.runtime.models.core.base.NamedElement;
  * </ul>
  *
  * @see org.nasdanika.sdk.runtime.models.core.enterprise.EnterprisePackage#getConcern()
- * @model
+ * @model abstract="true"
  * @generated
  */
-public interface Concern extends NamedElement {
+public interface Concern extends NamedElement, Related {
 	/**
 	 * Returns the value of the '<em><b>Stakeholder</b></em>' container reference.
 	 * It is bidirectional and its opposite is '{@link org.nasdanika.sdk.runtime.models.core.enterprise.Stakeholder#getConcerns <em>Concerns</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
+	 * <!-- begin-model-doc -->
+	 * * Whose concern it is. A concern in a file of its own names the stakeholder there.
+	 * <!-- end-model-doc -->
 	 * @return the value of the '<em>Stakeholder</em>' container reference.
 	 * @see #setStakeholder(Stakeholder)
 	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.EnterprisePackage#getConcern_Stakeholder()
@@ -49,5 +60,16 @@ public interface Concern extends NamedElement {
 	 * @generated
 	 */
 	void setStakeholder(Stakeholder value);
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * <!-- begin-model-doc -->
+	 * * The relationships of this concern that are influences: which other concerns it helps, and which it hinders.
+	 * <!-- end-model-doc -->
+	 * @model kind="operation" unique="false"
+	 * @generated
+	 */
+	EList<Influence> getInfluences();
 
 } // Concern

@@ -32,6 +32,8 @@ import org.nasdanika.sdk.runtime.models.core.occupancy.Situated;
 
 import org.nasdanika.sdk.runtime.models.core.related.Related;
 
+import org.nasdanika.sdk.runtime.models.core.requirement.Satisfier;
+
 import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
 
 import org.nasdanika.sdk.runtime.models.core.seal.SealedElement;
@@ -112,12 +114,13 @@ public class PresentationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseSituated(presentation);
 				if (result == null) result = caseStaged(presentation);
 				if (result == null) result = caseKinded(presentation);
-				if (result == null) result = caseRelated(presentation);
+				if (result == null) result = caseSatisfier(presentation);
 				if (result == null) result = caseLedger(presentation);
 				if (result == null) result = caseModelElement(presentation);
 				if (result == null) result = caseNamed(presentation);
 				if (result == null) result = caseUndergoer(presentation);
 				if (result == null) result = caseSealedElement(presentation);
+				if (result == null) result = caseRelated(presentation);
 				if (result == null) result = caseDimensionCatalog(presentation);
 				if (result == null) result = caseCommodityCatalog(presentation);
 				if (result == null) result = caseAccountCatalog(presentation);
@@ -141,12 +144,13 @@ public class PresentationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseSituated(slide);
 				if (result == null) result = caseStaged(slide);
 				if (result == null) result = caseKinded(slide);
-				if (result == null) result = caseRelated(slide);
+				if (result == null) result = caseSatisfier(slide);
 				if (result == null) result = caseLedger(slide);
 				if (result == null) result = caseModelElement(slide);
 				if (result == null) result = caseNamed(slide);
 				if (result == null) result = caseUndergoer(slide);
 				if (result == null) result = caseSealedElement(slide);
+				if (result == null) result = caseRelated(slide);
 				if (result == null) result = caseDimensionCatalog(slide);
 				if (result == null) result = caseCommodityCatalog(slide);
 				if (result == null) result = caseAccountCatalog(slide);
@@ -171,12 +175,13 @@ public class PresentationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseSituated(masterSlide);
 				if (result == null) result = caseStaged(masterSlide);
 				if (result == null) result = caseKinded(masterSlide);
-				if (result == null) result = caseRelated(masterSlide);
+				if (result == null) result = caseSatisfier(masterSlide);
 				if (result == null) result = caseLedger(masterSlide);
 				if (result == null) result = caseModelElement(masterSlide);
 				if (result == null) result = caseNamed(masterSlide);
 				if (result == null) result = caseUndergoer(masterSlide);
 				if (result == null) result = caseSealedElement(masterSlide);
+				if (result == null) result = caseRelated(masterSlide);
 				if (result == null) result = caseDimensionCatalog(masterSlide);
 				if (result == null) result = caseCommodityCatalog(masterSlide);
 				if (result == null) result = caseAccountCatalog(masterSlide);
@@ -207,12 +212,13 @@ public class PresentationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseSituated(shape);
 				if (result == null) result = caseStaged(shape);
 				if (result == null) result = caseKinded(shape);
-				if (result == null) result = caseRelated(shape);
+				if (result == null) result = caseSatisfier(shape);
 				if (result == null) result = caseLedger(shape);
 				if (result == null) result = caseModelElement(shape);
 				if (result == null) result = caseNamed(shape);
 				if (result == null) result = caseUndergoer(shape);
 				if (result == null) result = caseSealedElement(shape);
+				if (result == null) result = caseRelated(shape);
 				if (result == null) result = caseDimensionCatalog(shape);
 				if (result == null) result = caseCommodityCatalog(shape);
 				if (result == null) result = caseAccountCatalog(shape);
@@ -238,12 +244,13 @@ public class PresentationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseSituated(groupShape);
 				if (result == null) result = caseStaged(groupShape);
 				if (result == null) result = caseKinded(groupShape);
-				if (result == null) result = caseRelated(groupShape);
+				if (result == null) result = caseSatisfier(groupShape);
 				if (result == null) result = caseLedger(groupShape);
 				if (result == null) result = caseModelElement(groupShape);
 				if (result == null) result = caseNamed(groupShape);
 				if (result == null) result = caseUndergoer(groupShape);
 				if (result == null) result = caseSealedElement(groupShape);
+				if (result == null) result = caseRelated(groupShape);
 				if (result == null) result = caseDimensionCatalog(groupShape);
 				if (result == null) result = caseCommodityCatalog(groupShape);
 				if (result == null) result = caseAccountCatalog(groupShape);
@@ -269,12 +276,13 @@ public class PresentationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseSituated(textShape);
 				if (result == null) result = caseStaged(textShape);
 				if (result == null) result = caseKinded(textShape);
-				if (result == null) result = caseRelated(textShape);
+				if (result == null) result = caseSatisfier(textShape);
 				if (result == null) result = caseLedger(textShape);
 				if (result == null) result = caseModelElement(textShape);
 				if (result == null) result = caseNamed(textShape);
 				if (result == null) result = caseUndergoer(textShape);
 				if (result == null) result = caseSealedElement(textShape);
+				if (result == null) result = caseRelated(textShape);
 				if (result == null) result = caseDimensionCatalog(textShape);
 				if (result == null) result = caseCommodityCatalog(textShape);
 				if (result == null) result = caseAccountCatalog(textShape);
@@ -312,12 +320,13 @@ public class PresentationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseSituated(imageShape);
 				if (result == null) result = caseStaged(imageShape);
 				if (result == null) result = caseKinded(imageShape);
-				if (result == null) result = caseRelated(imageShape);
+				if (result == null) result = caseSatisfier(imageShape);
 				if (result == null) result = caseLedger(imageShape);
 				if (result == null) result = caseModelElement(imageShape);
 				if (result == null) result = caseNamed(imageShape);
 				if (result == null) result = caseUndergoer(imageShape);
 				if (result == null) result = caseSealedElement(imageShape);
+				if (result == null) result = caseRelated(imageShape);
 				if (result == null) result = caseDimensionCatalog(imageShape);
 				if (result == null) result = caseCommodityCatalog(imageShape);
 				if (result == null) result = caseAccountCatalog(imageShape);
@@ -343,12 +352,13 @@ public class PresentationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseSituated(mediaShape);
 				if (result == null) result = caseStaged(mediaShape);
 				if (result == null) result = caseKinded(mediaShape);
-				if (result == null) result = caseRelated(mediaShape);
+				if (result == null) result = caseSatisfier(mediaShape);
 				if (result == null) result = caseLedger(mediaShape);
 				if (result == null) result = caseModelElement(mediaShape);
 				if (result == null) result = caseNamed(mediaShape);
 				if (result == null) result = caseUndergoer(mediaShape);
 				if (result == null) result = caseSealedElement(mediaShape);
+				if (result == null) result = caseRelated(mediaShape);
 				if (result == null) result = caseDimensionCatalog(mediaShape);
 				if (result == null) result = caseCommodityCatalog(mediaShape);
 				if (result == null) result = caseAccountCatalog(mediaShape);
@@ -374,12 +384,13 @@ public class PresentationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseSituated(tableShape);
 				if (result == null) result = caseStaged(tableShape);
 				if (result == null) result = caseKinded(tableShape);
-				if (result == null) result = caseRelated(tableShape);
+				if (result == null) result = caseSatisfier(tableShape);
 				if (result == null) result = caseLedger(tableShape);
 				if (result == null) result = caseModelElement(tableShape);
 				if (result == null) result = caseNamed(tableShape);
 				if (result == null) result = caseUndergoer(tableShape);
 				if (result == null) result = caseSealedElement(tableShape);
+				if (result == null) result = caseRelated(tableShape);
 				if (result == null) result = caseDimensionCatalog(tableShape);
 				if (result == null) result = caseCommodityCatalog(tableShape);
 				if (result == null) result = caseAccountCatalog(tableShape);
@@ -415,12 +426,13 @@ public class PresentationSwitch<T> extends Switch<T> {
 				if (result == null) result = caseSituated(connectorShape);
 				if (result == null) result = caseStaged(connectorShape);
 				if (result == null) result = caseKinded(connectorShape);
-				if (result == null) result = caseRelated(connectorShape);
+				if (result == null) result = caseSatisfier(connectorShape);
 				if (result == null) result = caseLedger(connectorShape);
 				if (result == null) result = caseModelElement(connectorShape);
 				if (result == null) result = caseNamed(connectorShape);
 				if (result == null) result = caseUndergoer(connectorShape);
 				if (result == null) result = caseSealedElement(connectorShape);
+				if (result == null) result = caseRelated(connectorShape);
 				if (result == null) result = caseDimensionCatalog(connectorShape);
 				if (result == null) result = caseCommodityCatalog(connectorShape);
 				if (result == null) result = caseAccountCatalog(connectorShape);
@@ -886,6 +898,21 @@ public class PresentationSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseRelated(Related object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Satisfier</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Satisfier</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseSatisfier(Satisfier object) {
 		return null;
 	}
 

@@ -26,6 +26,8 @@ import org.nasdanika.sdk.runtime.models.core.occupancy.Situated;
 import org.nasdanika.sdk.runtime.models.core.related.Related;
 import org.nasdanika.sdk.runtime.models.core.related.Relationship;
 
+import org.nasdanika.sdk.runtime.models.core.requirement.Satisfier;
+
 import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
 
 import org.nasdanika.sdk.runtime.models.core.seal.SealedElement;
@@ -119,9 +121,10 @@ public class WorkSwitch<T> extends Switch<T> {
 				if (result == null) result = caseStaged(work);
 				if (result == null) result = caseSituated(work);
 				if (result == null) result = caseUndergoer(work);
-				if (result == null) result = caseRelated(work);
+				if (result == null) result = caseSatisfier(work);
 				if (result == null) result = caseNamedElement(work);
 				if (result == null) result = caseSealedElement(work);
+				if (result == null) result = caseRelated(work);
 				if (result == null) result = caseModelElement(work);
 				if (result == null) result = caseNamed(work);
 				if (result == null) result = caseAccessControlled(work);
@@ -471,6 +474,21 @@ public class WorkSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseRelated(Related object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Satisfier</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Satisfier</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseSatisfier(Satisfier object) {
 		return null;
 	}
 

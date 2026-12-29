@@ -47,6 +47,12 @@ import org.nasdanika.sdk.runtime.models.core.related.Related;
 import org.nasdanika.sdk.runtime.models.core.related.RelatedPackage;
 import org.nasdanika.sdk.runtime.models.core.related.Relationship;
 
+import org.nasdanika.sdk.runtime.models.core.requirement.AbstractRequirement;
+import org.nasdanika.sdk.runtime.models.core.requirement.Requirement;
+import org.nasdanika.sdk.runtime.models.core.requirement.RequirementPackage;
+import org.nasdanika.sdk.runtime.models.core.requirement.Satisfaction;
+import org.nasdanika.sdk.runtime.models.core.requirement.Satisfier;
+
 import org.nasdanika.sdk.runtime.models.core.role.Role;
 import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
 import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
@@ -85,6 +91,7 @@ import org.nasdanika.sdk.runtime.models.meta.ModelElement;
  *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.ModelElementImpl#getCurrent <em>Current</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.ModelElementImpl#getKinds <em>Kinds</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.ModelElementImpl#getRelationships <em>Relationships</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.ModelElementImpl#getRequirements <em>Requirements</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.ModelElementImpl#getWork <em>Work</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.ModelElementImpl#getAnnotations <em>Annotations</em>}</li>
  * </ul>
@@ -239,6 +246,16 @@ public abstract class ModelElementImpl extends NamedElementImpl implements Model
 	 * @generated
 	 */
 	@SuppressWarnings("unchecked")
+	public EList<AbstractRequirement> getRequirements() {
+		return (EList<AbstractRequirement>)eDynamicGet(MetaPackage.MODEL_ELEMENT__REQUIREMENTS, RequirementPackage.Literals.SATISFIER__REQUIREMENTS, true, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@SuppressWarnings("unchecked")
 	public EList<AbstractWork> getWork() {
 		return (EList<AbstractWork>)eDynamicGet(MetaPackage.MODEL_ELEMENT__WORK, WorkPackage.Literals.WORKABLE__WORK, true, true);
 	}
@@ -267,6 +284,24 @@ public abstract class ModelElementImpl extends NamedElementImpl implements Model
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
+	public EList<Satisfaction> getSatisfactions() {
+		return org.nasdanika.sdk.runtime.models.core.util.RequirementSupport.getSatisfactions(this);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EList<Requirement> getAllRequirements() {
+		return org.nasdanika.sdk.runtime.models.core.util.RequirementSupport.getAllRequirements(this);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
 	@SuppressWarnings("unchecked")
 	@Override
 	public NotificationChain eInverseAdd(InternalEObject otherEnd, int featureID, NotificationChain msgs) {
@@ -275,6 +310,8 @@ public abstract class ModelElementImpl extends NamedElementImpl implements Model
 				return ((InternalEList<InternalEObject>)(InternalEList<?>)getOccupancies()).basicAdd(otherEnd, msgs);
 			case MetaPackage.MODEL_ELEMENT__RELATIONSHIPS:
 				return ((InternalEList<InternalEObject>)(InternalEList<?>)getRelationships()).basicAdd(otherEnd, msgs);
+			case MetaPackage.MODEL_ELEMENT__REQUIREMENTS:
+				return ((InternalEList<InternalEObject>)(InternalEList<?>)getRequirements()).basicAdd(otherEnd, msgs);
 			case MetaPackage.MODEL_ELEMENT__WORK:
 				return ((InternalEList<InternalEObject>)(InternalEList<?>)getWork()).basicAdd(otherEnd, msgs);
 		}
@@ -307,6 +344,8 @@ public abstract class ModelElementImpl extends NamedElementImpl implements Model
 				return ((InternalEList<?>)getKinds()).basicRemove(otherEnd, msgs);
 			case MetaPackage.MODEL_ELEMENT__RELATIONSHIPS:
 				return ((InternalEList<?>)getRelationships()).basicRemove(otherEnd, msgs);
+			case MetaPackage.MODEL_ELEMENT__REQUIREMENTS:
+				return ((InternalEList<?>)getRequirements()).basicRemove(otherEnd, msgs);
 			case MetaPackage.MODEL_ELEMENT__WORK:
 				return ((InternalEList<?>)getWork()).basicRemove(otherEnd, msgs);
 			case MetaPackage.MODEL_ELEMENT__ANNOTATIONS:
@@ -345,6 +384,8 @@ public abstract class ModelElementImpl extends NamedElementImpl implements Model
 				return getKinds();
 			case MetaPackage.MODEL_ELEMENT__RELATIONSHIPS:
 				return getRelationships();
+			case MetaPackage.MODEL_ELEMENT__REQUIREMENTS:
+				return getRequirements();
 			case MetaPackage.MODEL_ELEMENT__WORK:
 				return getWork();
 			case MetaPackage.MODEL_ELEMENT__ANNOTATIONS:
@@ -402,6 +443,10 @@ public abstract class ModelElementImpl extends NamedElementImpl implements Model
 				getRelationships().clear();
 				getRelationships().addAll((Collection<? extends Relationship>)newValue);
 				return;
+			case MetaPackage.MODEL_ELEMENT__REQUIREMENTS:
+				getRequirements().clear();
+				getRequirements().addAll((Collection<? extends AbstractRequirement>)newValue);
+				return;
 			case MetaPackage.MODEL_ELEMENT__WORK:
 				getWork().clear();
 				getWork().addAll((Collection<? extends AbstractWork>)newValue);
@@ -452,6 +497,9 @@ public abstract class ModelElementImpl extends NamedElementImpl implements Model
 			case MetaPackage.MODEL_ELEMENT__RELATIONSHIPS:
 				getRelationships().clear();
 				return;
+			case MetaPackage.MODEL_ELEMENT__REQUIREMENTS:
+				getRequirements().clear();
+				return;
 			case MetaPackage.MODEL_ELEMENT__WORK:
 				getWork().clear();
 				return;
@@ -492,6 +540,8 @@ public abstract class ModelElementImpl extends NamedElementImpl implements Model
 				return !getKinds().isEmpty();
 			case MetaPackage.MODEL_ELEMENT__RELATIONSHIPS:
 				return !getRelationships().isEmpty();
+			case MetaPackage.MODEL_ELEMENT__REQUIREMENTS:
+				return !getRequirements().isEmpty();
 			case MetaPackage.MODEL_ELEMENT__WORK:
 				return !getWork().isEmpty();
 			case MetaPackage.MODEL_ELEMENT__ANNOTATIONS:
@@ -550,6 +600,12 @@ public abstract class ModelElementImpl extends NamedElementImpl implements Model
 		if (baseClass == Related.class) {
 			switch (derivedFeatureID) {
 				case MetaPackage.MODEL_ELEMENT__RELATIONSHIPS: return RelatedPackage.RELATED__RELATIONSHIPS;
+				default: return -1;
+			}
+		}
+		if (baseClass == Satisfier.class) {
+			switch (derivedFeatureID) {
+				case MetaPackage.MODEL_ELEMENT__REQUIREMENTS: return RequirementPackage.SATISFIER__REQUIREMENTS;
 				default: return -1;
 			}
 		}
@@ -615,6 +671,12 @@ public abstract class ModelElementImpl extends NamedElementImpl implements Model
 				default: return -1;
 			}
 		}
+		if (baseClass == Satisfier.class) {
+			switch (baseFeatureID) {
+				case RequirementPackage.SATISFIER__REQUIREMENTS: return MetaPackage.MODEL_ELEMENT__REQUIREMENTS;
+				default: return -1;
+			}
+		}
 		if (baseClass == Workable.class) {
 			switch (baseFeatureID) {
 				case WorkPackage.WORKABLE__WORK: return MetaPackage.MODEL_ELEMENT__WORK;
@@ -666,6 +728,13 @@ public abstract class ModelElementImpl extends NamedElementImpl implements Model
 				default: return -1;
 			}
 		}
+		if (baseClass == Satisfier.class) {
+			switch (baseOperationID) {
+				case RequirementPackage.SATISFIER___GET_SATISFACTIONS: return MetaPackage.MODEL_ELEMENT___GET_SATISFACTIONS;
+				case RequirementPackage.SATISFIER___GET_ALL_REQUIREMENTS: return MetaPackage.MODEL_ELEMENT___GET_ALL_REQUIREMENTS;
+				default: return -1;
+			}
+		}
 		if (baseClass == Workable.class) {
 			switch (baseOperationID) {
 				case WorkPackage.WORKABLE___GET_ALL_WORK: return MetaPackage.MODEL_ELEMENT___GET_ALL_WORK;
@@ -685,6 +754,10 @@ public abstract class ModelElementImpl extends NamedElementImpl implements Model
 		switch (operationID) {
 			case MetaPackage.MODEL_ELEMENT___GET_ALL_WORK:
 				return getAllWork();
+			case MetaPackage.MODEL_ELEMENT___GET_SATISFACTIONS:
+				return getSatisfactions();
+			case MetaPackage.MODEL_ELEMENT___GET_ALL_REQUIREMENTS:
+				return getAllRequirements();
 		}
 		return super.eInvoke(operationID, arguments);
 	}

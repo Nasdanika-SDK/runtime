@@ -23,6 +23,8 @@ import org.nasdanika.sdk.runtime.models.core.kind.Kinded;
 import org.nasdanika.sdk.runtime.models.core.related.Related;
 import org.nasdanika.sdk.runtime.models.core.related.Relationship;
 
+import org.nasdanika.sdk.runtime.models.core.requirement.Satisfier;
+
 import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
 
 /**
@@ -99,9 +101,10 @@ public class FlowSwitch<T> extends Switch<T> {
 				AbstractActivity abstractActivity = (AbstractActivity)theEObject;
 				T result = caseAbstractActivity(abstractActivity);
 				if (result == null) result = caseNamedElement(abstractActivity);
-				if (result == null) result = caseRelated(abstractActivity);
+				if (result == null) result = caseSatisfier(abstractActivity);
 				if (result == null) result = caseModelElement(abstractActivity);
 				if (result == null) result = caseNamed(abstractActivity);
+				if (result == null) result = caseRelated(abstractActivity);
 				if (result == null) result = caseStringIdentity(abstractActivity);
 				if (result == null) result = caseDocumented(abstractActivity);
 				if (result == null) result = caseMarked(abstractActivity);
@@ -117,9 +120,10 @@ public class FlowSwitch<T> extends Switch<T> {
 				if (result == null) result = caseUndergoer(activity);
 				if (result == null) result = caseAttributed(activity);
 				if (result == null) result = caseNamedElement(activity);
-				if (result == null) result = caseRelated(activity);
+				if (result == null) result = caseSatisfier(activity);
 				if (result == null) result = caseModelElement(activity);
 				if (result == null) result = caseNamed(activity);
+				if (result == null) result = caseRelated(activity);
 				if (result == null) result = caseStringIdentity(activity);
 				if (result == null) result = caseDocumented(activity);
 				if (result == null) result = caseMarked(activity);
@@ -132,9 +136,10 @@ public class FlowSwitch<T> extends Switch<T> {
 				T result = caseActivityReference(activityReference);
 				if (result == null) result = caseAbstractActivity(activityReference);
 				if (result == null) result = caseNamedElement(activityReference);
-				if (result == null) result = caseRelated(activityReference);
+				if (result == null) result = caseSatisfier(activityReference);
 				if (result == null) result = caseModelElement(activityReference);
 				if (result == null) result = caseNamed(activityReference);
+				if (result == null) result = caseRelated(activityReference);
 				if (result == null) result = caseStringIdentity(activityReference);
 				if (result == null) result = caseDocumented(activityReference);
 				if (result == null) result = caseMarked(activityReference);
@@ -165,9 +170,10 @@ public class FlowSwitch<T> extends Switch<T> {
 				if (result == null) result = caseUndergoer(flow);
 				if (result == null) result = caseAttributed(flow);
 				if (result == null) result = caseNamedElement(flow);
-				if (result == null) result = caseRelated(flow);
+				if (result == null) result = caseSatisfier(flow);
 				if (result == null) result = caseModelElement(flow);
 				if (result == null) result = caseNamed(flow);
+				if (result == null) result = caseRelated(flow);
 				if (result == null) result = caseStringIdentity(flow);
 				if (result == null) result = caseDocumented(flow);
 				if (result == null) result = caseMarked(flow);
@@ -441,6 +447,21 @@ public class FlowSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseRelated(Related object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Satisfier</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Satisfier</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseSatisfier(Satisfier object) {
 		return null;
 	}
 

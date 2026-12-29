@@ -5,10 +5,8 @@
 /GitMarkerImpl.java
 /GroovyEvaluatorImpl.java
 /MarkerImpl.java
-/ModelElementImpl.java
 /NamedElementImpl.java
 /ScriptEvaluatorImpl.java
-/SectionImpl.java
 /SectionReferenceImpl.java
 /SourceEvaluatorImpl.java
 /SpelEvaluatorImpl.java

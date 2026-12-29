@@ -1,15 +1,15 @@
 [#nano-models]
 == Thirteen small models
 
-The core module has thirteen models, each in a file of its own and in a package of its own, three built on them, flow, work and accounting, and one that puts them together.
+The core module has thirteen models, each in a file of its own and in a package of its own, seven that are built on them, from requirements to capabilities, and one that puts them together.
 I call them nano-models: one concern, small enough to read at once, needed by nearly every other model, and needing nothing that the module does not have.
 A model with other dependencies or fewer users is a module of its own.
 
 .The models of the core module, and what each builds on
-image::models.svg["Seventeen packages. base is at the bottom. related, change, example and enterprise are on base. occupancy is on related and change. role and kind are on occupancy, iam on role, seal on iam and lifecycle on seal. document is on enterprise and chart on document. flow is on kind and role. work is on flow and lifecycle, and accounting on work. core is on accounting and document.",pdfwidth=66%]
+image::models.svg["Twenty-one packages. base is at the bottom. related, change and example are on base. occupancy is on related and change. role, kind and iam are on occupancy, seal on iam and lifecycle on seal. enterprise is on related, document on enterprise and chart on document. requirement is on lifecycle, role and kind, flow on requirement and work on flow. accounting and analysis are on work, and binding on analysis. capability is on binding and accounting. core is on document, binding and accounting.",pdfwidth=52%]
 
 They depend on each other in one direction, so there is an order to read them in and no cycle to untangle.
-It is also the order of the chapters, except that `core` comes before the three models that it is partly built on, since most of it does not need them.
+It is also the order of the chapters, except that `core` comes before the models that it is partly built on, since most of it does not need them.
 
 [cols="1,4,1",options="header"]
 |===
@@ -68,8 +68,12 @@ It is also the order of the chapters, except that `core` comes before the three 
 | <<examples>>
 
 | `core`
-| Which text, which section, which stakeholder and which work do I create?
+| Which text, which section, which stakeholder and which system do I create?
 | <<together>>
+
+| `requirement`
+| What has to be true of it, what makes it true, and who has checked?
+| <<requirements>>
 
 | `flow`
 | How is it done every time, step by step?
@@ -82,6 +86,18 @@ It is also the order of the chapters, except that `core` comes before the three 
 | `accounting`
 | What does it add up to, and does it?
 | <<accounting>>
+
+| `analysis`
+| Which of them is better, by what, and who says so?
+| <<decisions>>
+
+| `binding`
+| What was chosen, why, and what is still open?
+| <<decisions>>
+
+| `capability`
+| What can be done, for whom, and who does it?
+| <<capabilities>>
 |===
 
 === How a class takes a model
@@ -123,8 +139,17 @@ Each model has a class or an interface that others extend, the aspect, and the c
 | <<example-Exemplified,Exemplified>>
 | Examples
 
+| <<requirement-Satisfier,Satisfier>>
+| Requirements, and a say in which ones it satisfies
+
+| <<requirement-Verifiable,Verifiable>>
+| Verifications: who has checked it, and what came out
+
 | <<work-Workable,Workable>>
 | Work: what there is to do on it
+
+| <<binding-VariableElement,VariableElement>>
+| Decisions about it: what is open, and what was chosen
 |===
 
 An aspect costs nothing until it is used.
@@ -179,6 +204,9 @@ What acts on the structure is another matter, and it is uneven.
 | `chart`
 | The `chart` module next to the SVG model draws charts as SVG, and the `document` module puts them in documents written as AsciiDoc. Other formats are [.planned]#PLANNED#.
 
+| `requirement`, `capability`
+| What satisfies what, over any number of steps, what nothing satisfies, and what verifications say together.
+
 | `flow`
 | Checks of a flow, work made from it, and what work still waits for. Nothing executes a flow [.planned]#PLANNED#.
 
@@ -187,6 +215,9 @@ What acts on the structure is another matter, and it is uneven.
 
 | `accounting`
 | Dates, balances, roll-ups, conversions, reconciliation of statements, and amounts computed by evaluators.
+
+| `analysis`, `binding`
+| What is current, what is still to be decided, and decisions that do not fit. Nothing computes a result from judgments [.planned]#PLANNED#.
 |===
 
 That is less of a gap than it looks, for a reason that has to do with how such models are used.

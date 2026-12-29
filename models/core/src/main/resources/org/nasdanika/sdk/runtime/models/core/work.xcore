@@ -19,6 +19,7 @@
  *   - Role: who is responsible, accountable, consulted and informed, and since when. A RACI matrix
  *     is the work down, the actors across, and the names of the roles in the cells.
  *   - Related: what the work depends on, and what it affects without being on it.
+ *   - Requirement: what the result has to be, and which requirements of others the work satisfies.
  *   - Flow, which this model is built on: how such work is done every time. Work that is not a one-off
  *     refers to the step it is an instance of.
  *   - Accounting, which is built on this model: what the work takes. The work of the core model is
@@ -50,8 +51,8 @@ import org.nasdanika.sdk.runtime.models.core.lifecycle.Stage
 import org.nasdanika.sdk.runtime.models.core.lifecycle.Staged
 import org.nasdanika.sdk.runtime.models.core.occupancy.LocalDate
 import org.nasdanika.sdk.runtime.models.core.occupancy.Situated
-import org.nasdanika.sdk.runtime.models.core.related.Related
 import org.nasdanika.sdk.runtime.models.core.related.Relationship
+import org.nasdanika.sdk.runtime.models.core.requirement.Satisfier
 import org.nasdanika.sdk.runtime.models.core.role.Undergoer
 
 annotation "http://www.eclipse.org/emf/2002/Ecore" as Ecore
@@ -94,7 +95,7 @@ abstract class AbstractWork extends NamedElement {
  * its kind says which. A change to work is recorded in the aspects: a new stage, a new occupancy, a
  * new assignment of a role.
  */
-abstract class Work extends AbstractWork, Workable, Kinded, Staged, Situated, Undergoer, Related {
+abstract class Work extends AbstractWork, Workable, Kinded, Staged, Situated, Undergoer, Satisfier {
 
 	/**
 	 * What this work is an instance of: a flow, or a step of one. It says how such work is done, who

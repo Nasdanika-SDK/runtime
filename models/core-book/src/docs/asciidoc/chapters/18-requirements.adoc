@@ -1,0 +1,156 @@
+// Defaults for previewing this file on its own; index.adoc and the Maven build set these
+ifndef::booktests[:booktests: ../../../test/java/org/nasdanika/sdk/runtime/models/core/book]
+ifndef::imagesdir[:imagesdir: ../../../../target/figures]
+
+[#requirements]
+== Requirements: what has to be true
+
+The policy says that a job application is deleted after a year.
+Somewhere there is a system that has to do it.
+Between the two there is usually a document with numbered sentences, which knows neither the rule that a sentence comes from nor the part of the system that takes care of it.
+So nobody can say what to change when the year becomes two, and an auditor who asks for a proof gets a meeting.
+
+A requirement is something that has to be true of an element.
+In this model it is contained in the element, and has two relationships and a record:
+
+* a *derivation* leads to where it comes from;
+* a *satisfaction* leads to it, from what claims to make it true;
+* a *verification* says that somebody has checked, how, when, and what came out.
+
+As with flow and work, the other models have most of what else there is to say:
+
+[cols="1,2,1",options="header"]
+|===
+| In a requirements tool | Here | From
+
+| Type: functional, performance, constraint, user story
+| A kind. Kinds specialize each other, so a taxonomy of quality attributes is a catalog of kinds
+| <<kinds>>
+
+| Status, and who approved it
+| A stage, with signatures
+| <<stages>>
+
+| Applies to, effective date
+| An occupancy
+| <<occupancy>>
+
+| Owner, reviewers
+| Roles
+| <<roles>>
+
+| Traces to
+| Relationships
+| <<relationships>>
+|===
+
+.The requirement model
+image::requirements.svg["Satisfier extends related.Related and contains requirements. AbstractRequirement is what the list holds: a Requirement, a RequirementCatalog, which contains requirements, or a RequirementReference, which refers to one. Requirement is a satisfier too, extends kind.Kinded, lifecycle.Staged, occupancy.Situated and role.Undergoer, has a statement, a rationale and a priority, and contains acceptance criteria. An acceptance criterion has a statement and refers to a verification method. Derivation and Satisfaction extend related.Relationship, and a satisfaction can be partial.",pdfwidth=100%]
+
+=== On what, and from where
+
+.A requirement on an archive, from a rule of the policy (`RequirementTests.java`)
+[source,java]
+----
+include::{booktests}/RequirementTests.java[tag=requirement,indent=0]
+----
+<1> The archive is a model element of the core model (<<together>>). What can have requirements is a *satisfier*, and so are an activity, work, an element of a diagram and a class of a vocabulary.
+<2> From the rule about job applications. A derivation can lead to any element: a clause, a decision, or what a stakeholder is concerned about (<<views>>).
+
+.The class to create (`RequirementTests.java`)
+[source,java]
+----
+include::{booktests}/RequirementTests.java[tag=create,indent=0]
+----
+<1> One sentence that can be tested. Why it is there is the rationale, and the discussion is the documentation.
+
+Requirements nest: those that a requirement contains refine it, and it holds if all of them do.
+
+=== A claim is not a proof
+
+.Something satisfies it, or says so (`RequirementTests.java`)
+[source,java]
+----
+include::{booktests}/RequirementTests.java[tag=satisfaction,indent=0]
+----
+<1> The claim is kept with who makes it. The requirement does not change, which matters when it is in a catalog of somebody else.
+<2> Nobody has checked. It is not false, and it is not true either.
+
+.It is checked, twice (`RequirementTests.java`)
+[source,java]
+----
+include::{booktests}/RequirementTests.java[tag=verification,indent=0]
+----
+<1> The last verification counts, and the first one stays: that it has failed once is worth knowing.
+
+.A verification (`RequirementTests.java`)
+[source,java]
+----
+include::{booktests}/RequirementTests.java[tag=verify,indent=0]
+----
+
+How it was checked is a verification method: a test, an inspection, an analysis, a demonstration.
+These four are the usual ones, and there are others, such as an interview or an evaluation of a language model.
+So a method is a class and not a list of constants, and methods have catalogs.
+
+.Verification
+image::verification.svg["Verifiable contains verifications. Verification extends seal.SealedElement, refers to a verification method, to acceptance criteria, to an actor and to evidence, and has a date and whether it passed. AbstractVerificationMethod is what a catalog of methods holds: a method, a catalog or a reference.",pdfwidth=100%]
+
+A verification can be signed (<<seals>>), since who has checked is a part of the proof.
+
+A requirement can say what to look at, one thing at a time:
+
+.Two criteria, and one of them checked (`RequirementTests.java`)
+[source,java]
+----
+include::{booktests}/RequirementTests.java[tag=criteria,indent=0]
+----
+<1> Half a proof is not one. The verdict is known when each criterion has been checked, or one has failed.
+
+=== A regulation, for many systems
+
+Requirements that many elements share are in a catalog, and each element takes them on.
+
+.Two systems and a regulation (`RequirementTests.java`)
+[source,java]
+----
+include::{booktests}/RequirementTests.java[tag=catalog,indent=0]
+----
+<1> The whole catalog. A reference to one requirement works the same way.
+<2> With its own, and with those that its references lead to.
+
+.One of them complies (`RequirementTests.java`)
+[source,java]
+----
+include::{booktests}/RequirementTests.java[tag=compliance,indent=0]
+----
+<1> The archive speaks for itself and its parts, and not for the payroll, although both have the same regulation.
+
+A reference can be verified too, which says that this system has been checked.
+
+[#traceability]
+=== Both ways
+
+A relationship is kept with its source.
+Going the other way takes a look at everything that can be a source, and `Traceability` does that once, for the models you give it:
+
+.From a rule to a program, and back (`RequirementTests.java`)
+[source,java]
+----
+include::{booktests}/RequirementTests.java[tag=trace,indent=0]
+----
+<1> A resource set, a resource or an object, with everything in it. What changes later is not seen, so make another one.
+<2> What is the nightly purge for? If the answer is nothing, it can go.
+<3> What does a change of this rule affect?
+<4> Nobody deletes invoices, and nobody has asked for it. Now that is known before an auditor finds out.
+
+Something is satisfied if it was verified, if somebody claims it and has not failed a verification, or if all of its parts and all that was derived from it are satisfied.
+A claim that is `partial` is not enough.
+
+=== What is not in it
+
+* *Numbers.* A requirement has an id, and nothing gives it the next free one.
+* *Suspicion.* When a requirement changes, the claims about it may not hold any more, and nothing marks them [.planned]#PLANNED#.
+* *Readers* of ReqIF, spreadsheets and trackers [.planned]#PLANNED#.
+
+The reference of the package is <<requirement-reference>>.

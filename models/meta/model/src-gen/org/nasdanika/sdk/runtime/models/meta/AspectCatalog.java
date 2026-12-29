@@ -10,6 +10,8 @@ import org.nasdanika.sdk.runtime.models.core.lifecycle.Lifecycle;
 
 import org.nasdanika.sdk.runtime.models.core.occupancy.DimensionCatalog;
 
+import org.nasdanika.sdk.runtime.models.core.requirement.VerificationMethodCatalog;
+
 import org.nasdanika.sdk.runtime.models.core.role.AbstractActor;
 
 /**
@@ -30,6 +32,7 @@ import org.nasdanika.sdk.runtime.models.core.role.AbstractActor;
  *   <li>{@link org.nasdanika.sdk.runtime.models.meta.AspectCatalog#getElementLifecycles <em>Element Lifecycles</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.meta.AspectCatalog#getActors <em>Actors</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.meta.AspectCatalog#getKindCatalogs <em>Kind Catalogs</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.meta.AspectCatalog#getVerificationMethodCatalogs <em>Verification Method Catalogs</em>}</li>
  * </ul>
  *
  * @see org.nasdanika.sdk.runtime.models.meta.MetaPackage#getAspectCatalog()
@@ -82,5 +85,20 @@ public interface AspectCatalog extends DimensionCatalog {
 	 * @generated
 	 */
 	EList<KindCatalog> getKindCatalogs();
+
+	/**
+	 * Returns the value of the '<em><b>Verification Method Catalogs</b></em>' containment reference list.
+	 * The list contents are of type {@link org.nasdanika.sdk.runtime.models.core.requirement.VerificationMethodCatalog}.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * <!-- begin-model-doc -->
+	 *  How requirements on elements are verified, such as by a review or by a rule of a validator.
+	 * <!-- end-model-doc -->
+	 * @return the value of the '<em>Verification Method Catalogs</em>' containment reference list.
+	 * @see org.nasdanika.sdk.runtime.models.meta.MetaPackage#getAspectCatalog_VerificationMethodCatalogs()
+	 * @model containment="true" resolveProxies="true"
+	 * @generated
+	 */
+	EList<VerificationMethodCatalog> getVerificationMethodCatalogs();
 
 } // AspectCatalog

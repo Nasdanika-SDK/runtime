@@ -25,6 +25,12 @@ import org.nasdanika.sdk.runtime.models.core.related.Related;
 import org.nasdanika.sdk.runtime.models.core.related.RelatedPackage;
 import org.nasdanika.sdk.runtime.models.core.related.Relationship;
 
+import org.nasdanika.sdk.runtime.models.core.requirement.AbstractRequirement;
+import org.nasdanika.sdk.runtime.models.core.requirement.Requirement;
+import org.nasdanika.sdk.runtime.models.core.requirement.RequirementPackage;
+import org.nasdanika.sdk.runtime.models.core.requirement.Satisfaction;
+import org.nasdanika.sdk.runtime.models.core.requirement.Satisfier;
+
 /**
  * <!-- begin-user-doc -->
  * An implementation of the model object '<em><b>Abstract Activity</b></em>'.
@@ -34,6 +40,7 @@ import org.nasdanika.sdk.runtime.models.core.related.Relationship;
  * </p>
  * <ul>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.flow.impl.AbstractActivityImpl#getRelationships <em>Relationships</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.core.flow.impl.AbstractActivityImpl#getRequirements <em>Requirements</em>}</li>
  * </ul>
  *
  * @generated
@@ -73,8 +80,36 @@ public abstract class AbstractActivityImpl extends NamedElementImpl implements A
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
+	@SuppressWarnings("unchecked")
+	public EList<AbstractRequirement> getRequirements() {
+		return (EList<AbstractRequirement>)eDynamicGet(FlowPackage.ABSTRACT_ACTIVITY__REQUIREMENTS, RequirementPackage.Literals.SATISFIER__REQUIREMENTS, true, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
 	public EList<Transition> getTransitions() {
 		return org.nasdanika.sdk.runtime.models.core.util.FlowSupport.getTransitions(this);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EList<Satisfaction> getSatisfactions() {
+		return org.nasdanika.sdk.runtime.models.core.util.RequirementSupport.getSatisfactions(this);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EList<Requirement> getAllRequirements() {
+		return org.nasdanika.sdk.runtime.models.core.util.RequirementSupport.getAllRequirements(this);
 	}
 
 	/**
@@ -88,6 +123,8 @@ public abstract class AbstractActivityImpl extends NamedElementImpl implements A
 		switch (featureID) {
 			case FlowPackage.ABSTRACT_ACTIVITY__RELATIONSHIPS:
 				return ((InternalEList<InternalEObject>)(InternalEList<?>)getRelationships()).basicAdd(otherEnd, msgs);
+			case FlowPackage.ABSTRACT_ACTIVITY__REQUIREMENTS:
+				return ((InternalEList<InternalEObject>)(InternalEList<?>)getRequirements()).basicAdd(otherEnd, msgs);
 		}
 		return super.eInverseAdd(otherEnd, featureID, msgs);
 	}
@@ -102,6 +139,8 @@ public abstract class AbstractActivityImpl extends NamedElementImpl implements A
 		switch (featureID) {
 			case FlowPackage.ABSTRACT_ACTIVITY__RELATIONSHIPS:
 				return ((InternalEList<?>)getRelationships()).basicRemove(otherEnd, msgs);
+			case FlowPackage.ABSTRACT_ACTIVITY__REQUIREMENTS:
+				return ((InternalEList<?>)getRequirements()).basicRemove(otherEnd, msgs);
 		}
 		return super.eInverseRemove(otherEnd, featureID, msgs);
 	}
@@ -116,6 +155,8 @@ public abstract class AbstractActivityImpl extends NamedElementImpl implements A
 		switch (featureID) {
 			case FlowPackage.ABSTRACT_ACTIVITY__RELATIONSHIPS:
 				return getRelationships();
+			case FlowPackage.ABSTRACT_ACTIVITY__REQUIREMENTS:
+				return getRequirements();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -133,6 +174,10 @@ public abstract class AbstractActivityImpl extends NamedElementImpl implements A
 				getRelationships().clear();
 				getRelationships().addAll((Collection<? extends Relationship>)newValue);
 				return;
+			case FlowPackage.ABSTRACT_ACTIVITY__REQUIREMENTS:
+				getRequirements().clear();
+				getRequirements().addAll((Collection<? extends AbstractRequirement>)newValue);
+				return;
 		}
 		super.eSet(featureID, newValue);
 	}
@@ -148,6 +193,9 @@ public abstract class AbstractActivityImpl extends NamedElementImpl implements A
 			case FlowPackage.ABSTRACT_ACTIVITY__RELATIONSHIPS:
 				getRelationships().clear();
 				return;
+			case FlowPackage.ABSTRACT_ACTIVITY__REQUIREMENTS:
+				getRequirements().clear();
+				return;
 		}
 		super.eUnset(featureID);
 	}
@@ -162,6 +210,8 @@ public abstract class AbstractActivityImpl extends NamedElementImpl implements A
 		switch (featureID) {
 			case FlowPackage.ABSTRACT_ACTIVITY__RELATIONSHIPS:
 				return !getRelationships().isEmpty();
+			case FlowPackage.ABSTRACT_ACTIVITY__REQUIREMENTS:
+				return !getRequirements().isEmpty();
 		}
 		return super.eIsSet(featureID);
 	}
@@ -176,6 +226,12 @@ public abstract class AbstractActivityImpl extends NamedElementImpl implements A
 		if (baseClass == Related.class) {
 			switch (derivedFeatureID) {
 				case FlowPackage.ABSTRACT_ACTIVITY__RELATIONSHIPS: return RelatedPackage.RELATED__RELATIONSHIPS;
+				default: return -1;
+			}
+		}
+		if (baseClass == Satisfier.class) {
+			switch (derivedFeatureID) {
+				case FlowPackage.ABSTRACT_ACTIVITY__REQUIREMENTS: return RequirementPackage.SATISFIER__REQUIREMENTS;
 				default: return -1;
 			}
 		}
@@ -195,7 +251,35 @@ public abstract class AbstractActivityImpl extends NamedElementImpl implements A
 				default: return -1;
 			}
 		}
+		if (baseClass == Satisfier.class) {
+			switch (baseFeatureID) {
+				case RequirementPackage.SATISFIER__REQUIREMENTS: return FlowPackage.ABSTRACT_ACTIVITY__REQUIREMENTS;
+				default: return -1;
+			}
+		}
 		return super.eDerivedStructuralFeatureID(baseFeatureID, baseClass);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public int eDerivedOperationID(int baseOperationID, Class<?> baseClass) {
+		if (baseClass == Related.class) {
+			switch (baseOperationID) {
+				default: return -1;
+			}
+		}
+		if (baseClass == Satisfier.class) {
+			switch (baseOperationID) {
+				case RequirementPackage.SATISFIER___GET_SATISFACTIONS: return FlowPackage.ABSTRACT_ACTIVITY___GET_SATISFACTIONS;
+				case RequirementPackage.SATISFIER___GET_ALL_REQUIREMENTS: return FlowPackage.ABSTRACT_ACTIVITY___GET_ALL_REQUIREMENTS;
+				default: return -1;
+			}
+		}
+		return super.eDerivedOperationID(baseOperationID, baseClass);
 	}
 
 	/**
@@ -208,6 +292,10 @@ public abstract class AbstractActivityImpl extends NamedElementImpl implements A
 		switch (operationID) {
 			case FlowPackage.ABSTRACT_ACTIVITY___GET_TRANSITIONS:
 				return getTransitions();
+			case FlowPackage.ABSTRACT_ACTIVITY___GET_SATISFACTIONS:
+				return getSatisfactions();
+			case FlowPackage.ABSTRACT_ACTIVITY___GET_ALL_REQUIREMENTS:
+				return getAllRequirements();
 		}
 		return super.eInvoke(operationID, arguments);
 	}

@@ -1,6 +1,9 @@
 import org.eclipse.emf.ecore.EPackage;
 import org.nasdanika.sdk.runtime.models.core.util.AccountingEPackageProvider;
+import org.nasdanika.sdk.runtime.models.core.util.AnalysisEPackageProvider;
 import org.nasdanika.sdk.runtime.models.core.util.BaseEPackageProvider;
+import org.nasdanika.sdk.runtime.models.core.util.BindingEPackageProvider;
+import org.nasdanika.sdk.runtime.models.core.util.CapabilityEPackageProvider;
 import org.nasdanika.sdk.runtime.models.core.util.CoreEPackageProvider;
 import org.nasdanika.sdk.runtime.models.core.util.KindEPackageProvider;
 import org.nasdanika.sdk.runtime.models.core.util.ChangeEPackageProvider;
@@ -13,6 +16,7 @@ import org.nasdanika.sdk.runtime.models.core.util.IamEPackageProvider;
 import org.nasdanika.sdk.runtime.models.core.util.LifecycleEPackageProvider;
 import org.nasdanika.sdk.runtime.models.core.util.OccupancyEPackageProvider;
 import org.nasdanika.sdk.runtime.models.core.util.RelatedEPackageProvider;
+import org.nasdanika.sdk.runtime.models.core.util.RequirementEPackageProvider;
 import org.nasdanika.sdk.runtime.models.core.util.RoleEPackageProvider;
 import org.nasdanika.sdk.runtime.models.core.util.SealEPackageProvider;
 import org.nasdanika.sdk.runtime.models.core.util.WorkEPackageProvider;
@@ -87,6 +91,22 @@ module org.nasdanika.sdk.runtime.models.core {
 	exports org.nasdanika.sdk.runtime.models.core.work.impl;
 	exports org.nasdanika.sdk.runtime.models.core.work.util;
 	
+	exports org.nasdanika.sdk.runtime.models.core.requirement;
+	exports org.nasdanika.sdk.runtime.models.core.requirement.impl;
+	exports org.nasdanika.sdk.runtime.models.core.requirement.util;
+	
+	exports org.nasdanika.sdk.runtime.models.core.decision.analysis;
+	exports org.nasdanika.sdk.runtime.models.core.decision.analysis.impl;
+	exports org.nasdanika.sdk.runtime.models.core.decision.analysis.util;
+	
+	exports org.nasdanika.sdk.runtime.models.core.decision.binding;
+	exports org.nasdanika.sdk.runtime.models.core.decision.binding.impl;
+	exports org.nasdanika.sdk.runtime.models.core.decision.binding.util;
+	
+	exports org.nasdanika.sdk.runtime.models.core.capability;
+	exports org.nasdanika.sdk.runtime.models.core.capability.impl;
+	exports org.nasdanika.sdk.runtime.models.core.capability.util;
+	
 	requires transitive org.eclipse.emf.common;
 	requires transitive org.eclipse.emf.ecore;
 	requires java.scripting;
@@ -108,6 +128,10 @@ module org.nasdanika.sdk.runtime.models.core {
 		AccountingEPackageProvider, 
 		WorkEPackageProvider, 
 		FlowEPackageProvider, 
-		KindEPackageProvider;
+		KindEPackageProvider,
+		RequirementEPackageProvider,
+		AnalysisEPackageProvider,
+		BindingEPackageProvider,
+		CapabilityEPackageProvider;
 	
 }

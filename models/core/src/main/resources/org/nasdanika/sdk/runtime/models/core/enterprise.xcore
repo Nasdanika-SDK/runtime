@@ -7,6 +7,11 @@
  * element is any EObject, and a kind of representation element is the EClass of a representation
  * model, such as a table in the document model. What is left is small.
  *
+ * A persona is a stakeholder that is described well enough to design for: what it wants to achieve,
+ * what it needs for that, and what is in its way. These are concerns too: goals, needs and pain
+ * points, and one influences another. Concerns are where requirements, criteria of decisions and
+ * capabilities come from, so an answer to "who asked for this" is a path in the model.
+ *
  * Two uses:
  *   - Documenting an enterprise. Concerns are rarely written down and viewpoints rarely explained.
  *     A "monthly statement" viewpoint can say how to read a statement.
@@ -37,14 +42,20 @@ import org.eclipse.emf.ecore.EClass
 import org.eclipse.emf.ecore.EObject
 import org.nasdanika.sdk.runtime.models.core.base.ModelElement
 import org.nasdanika.sdk.runtime.models.core.base.NamedElement
+import org.nasdanika.sdk.runtime.models.core.related.Related
+import org.nasdanika.sdk.runtime.models.core.related.Relationship
 
 /**
- * Someone, or something, with an interest: a customer, an auditor, an operator, an AI agent.
+ * Someone, or something, with an interest: a customer, an auditor, an operator, an AI agent. A
+ * persona is a stakeholder, and its kind can say so.
  * The one to create is in the core model, with those who speak for it.
  */
 abstract class Stakeholder extends NamedElement {
 
-	contains Concern[] concerns opposite stakeholder
+	/** The catalog that holds this. A stakeholder in a file of its own names it there. */
+	container resolving EnterpriseCatalog catalog opposite stakeholders
+
+	contains resolving Concern[] concerns opposite stakeholder keys ^id
 
 	/** The formats the stakeholder can take, most preferred first. */
 	refers Format[] formats
@@ -55,11 +66,53 @@ abstract class Stakeholder extends NamedElement {
 }
 
 /**
- * What a stakeholder wants to know or to be sure of: "what is the state of my finances".
+ * What a stakeholder wants to know or to be sure of: "what is the state of my finances". Goals, needs
+ * and pain points are concerns that say more about why.
+ *
+ * The ones to create are in the core model, where a concern can be verified. One that was made up in
+ * a meeting and one that ten customers have confirmed look the same otherwise.
  */
-class Concern extends NamedElement {
+abstract class Concern extends NamedElement, Related {
 
-	container Stakeholder stakeholder opposite concerns
+	/** Whose concern it is. A concern in a file of its own names the stakeholder there. */
+	container resolving Stakeholder stakeholder opposite concerns
+
+	/** The relationships of this concern that are influences: which other concerns it helps, and which it hinders. */
+	op Influence[] getInfluences() {
+		val ret = new org.eclipse.emf.common.util.BasicEList<Influence>()
+		for (relationship : relationships) {
+			if (relationship instanceof Influence) {
+				ret.add(relationship)
+			}
+		}
+		return ret
+	}
+
+}
+
+/** What a stakeholder wants to achieve: "close the books on the first day of the month". */
+abstract class Goal extends Concern {
+
+}
+
+/** What a stakeholder has to have, as a rule for a goal: "all transactions of the month in one place". */
+abstract class Need extends Concern {
+
+}
+
+/** What is in the way today: "statements arrive as paper". */
+abstract class PainPoint extends Concern {
+
+}
+
+/**
+ * What one concern does to another, of the same stakeholder or of a different one: a need supports a
+ * goal, a pain point hinders it, and a goal of the auditor hinders one of the developer.
+ */
+class Influence extends Relationship {
+
+	/** Whether it is in the way of the other one. If not, it helps. */
+	boolean hinders
 
 }
 
@@ -191,14 +244,14 @@ class Delivery extends ModelElement {
  */
 class EnterpriseCatalog extends NamedElement {
 
-	contains Stakeholder[] stakeholders
+	contains resolving Stakeholder[] stakeholders opposite catalog keys ^id
 
-	contains Viewpoint[] viewpoints
+	contains resolving Viewpoint[] viewpoints keys ^id
 
-	contains Format[] formats
+	contains resolving Format[] formats keys ^id
 
-	contains Channel[] channels
+	contains resolving Channel[] channels keys ^id
 
-	contains EnterpriseCatalog[] catalogs
+	contains resolving EnterpriseCatalog[] catalogs keys ^id
 
 }

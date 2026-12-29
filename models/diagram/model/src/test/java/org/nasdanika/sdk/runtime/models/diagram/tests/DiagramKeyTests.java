@@ -45,6 +45,10 @@ public class DiagramKeyTests {
 
 	private static final DiagramFactory FACTORY = DiagramFactory.eINSTANCE;
 
+	static {
+		DiagramEPackageProvider.provider(); // Installs the keys, whichever test runs first
+	}
+
 	private static final Pattern TYPE = Pattern.compile("^\\s*(?:abstract\\s+)?(?:class|interface)\\s+(\\w+)");
 
 	private static final Pattern KEYED = Pattern.compile("^\\s*contains\\b.*?\\s\\^?(\\w+)(?:\\s+opposite\\s+\\S+)?\\s+keys\\s");

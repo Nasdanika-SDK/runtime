@@ -1,0 +1,264 @@
+/*
+ * Requirements: what has to be true of something, what makes it true, and how anybody knows.
+ *
+ * A requirement is on something: a system, a step of a process, a class of a vocabulary, a work
+ * package. So requirements are contained in what they are on, which is a satisfier, as work is
+ * contained in what it is on. Requirements that many elements share, such as those of a regulation,
+ * are in catalogs, and an element takes them on with a reference.
+ *
+ * Four questions, which a list of requirements in a document cannot answer:
+ *   - Where does it come from? A derivation leads to the concern of a stakeholder, a clause, a
+ *     decision, or another requirement.
+ *   - What makes it true? A satisfaction leads from an element to a requirement. It is a claim.
+ *   - Is it true? A verification is a record of somebody having checked, by a method, on a day. It
+ *     is a proof, or the opposite of one, and there can be a claim without any.
+ *   - What breaks if it changes? The same relationships, read the other way. The class
+ *     Traceability of the util package does that.
+ *
+ * Claims are made where the element is, and never where the requirement is: a catalog that others
+ * publish does not change when somebody satisfies what is in it.
+ *
+ * The model is small, because the other nano-models do most of what a requirements tool does:
+ *   - Kind: functional, performance, a constraint, a user story. Kinds are data and specialize each
+ *     other, so a taxonomy of quality attributes is a catalog of kinds.
+ *   - Lifecycle: proposed, agreed, dropped, with signatures of those who agreed.
+ *   - Occupancy: where and when it holds, such as in one country and from July.
+ *   - Role: who owns it and who has to be asked.
+ *   - Related: derivations and satisfactions are relationships.
+ *
+ * It is below flow and work, so that activities and work have requirements too. A requirement is
+ * abstract here. The one to create is in the core model, and there can be work on it.
+ */
+@Ecore(nsURI="https://runtime.sdk.nasdanika.org/models/core/requirement", nsPrefix="org.nasdanika.sdk.runtime.models.core.requirement")
+@GenModel(
+    modelDirectory="/org.nasdanika.sdk.runtime.models.core/src-gen",
+    featureDelegation="Dynamic",
+    complianceLevel="25",
+    suppressGenModelAnnotations="false",
+    copyrightFields="false",
+    operationReflection="true",
+    importOrganizing="true"
+)
+package org.nasdanika.sdk.runtime.models.core.requirement
+
+import org.eclipse.emf.ecore.EObject
+import org.nasdanika.sdk.runtime.models.core.base.ModelElement
+import org.nasdanika.sdk.runtime.models.core.base.NamedElement
+import org.nasdanika.sdk.runtime.models.core.base.StringIdentity
+import org.nasdanika.sdk.runtime.models.core.kind.Kinded
+import org.nasdanika.sdk.runtime.models.core.lifecycle.Staged
+import org.nasdanika.sdk.runtime.models.core.occupancy.LocalDate
+import org.nasdanika.sdk.runtime.models.core.occupancy.Situated
+import org.nasdanika.sdk.runtime.models.core.related.Related
+import org.nasdanika.sdk.runtime.models.core.related.Relationship
+import org.nasdanika.sdk.runtime.models.core.role.AbstractActor
+import org.nasdanika.sdk.runtime.models.core.role.Undergoer
+import org.nasdanika.sdk.runtime.models.core.seal.SealedElement
+
+annotation "http://www.eclipse.org/emf/2002/Ecore" as Ecore
+annotation "http://www.eclipse.org/emf/2002/GenModel" as GenModel
+annotation "urn:org.nasdanika" as Nasdanika
+
+// --- Satisfiers ---
+
+/**
+ * Something with requirements on it, and something that can satisfy requirements: a system, an
+ * activity, work, an element of a diagram, a capability. The two are different. A portal has a
+ * requirement to be available, and it is the cluster it runs on that satisfies it.
+ */
+interface Satisfier extends StringIdentity, Related {
+
+	/** What has to be true of this element. */
+	contains resolving AbstractRequirement[] requirements opposite subject keys ^id
+
+	/** The relationships of this element that are satisfactions: what it claims to satisfy. */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.RequirementSupport.getSatisfactions(this);")
+	op Satisfaction[] getSatisfactions()
+
+	/**
+	 * The requirements on this element at any depth, each once and before its parts: with those in
+	 * the catalogs it has, and with those that its references lead to.
+	 */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.RequirementSupport.getAllRequirements(this);")
+	op Requirement[] getAllRequirements()
+
+}
+
+// --- Requirements ---
+
+/**
+ * What a list of requirements holds: a requirement, a catalog of them, or a reference to either.
+ *
+ * All three can be verified. The verifications of a reference are about the element that has the
+ * reference, and not about the others that take on the same requirement.
+ */
+abstract class AbstractRequirement extends NamedElement, Verifiable {
+
+	/** What the requirement is on. Null for one in a catalog. A requirement in a file of its own names it there. */
+	container resolving Satisfier subject opposite requirements
+
+	/** The catalog that holds this. A requirement in a file of its own names it there. */
+	container resolving RequirementCatalog catalog opposite requirements
+
+}
+
+/**
+ * Something that has to be true. Its name is a title, its statement says it in a sentence that can
+ * be tested, and its documentation is the discussion.
+ *
+ * A requirement is a satisfier too, in two ways. Those it contains refine it: it holds if all of
+ * them do. And one that was derived from another can claim to satisfy it.
+ */
+abstract class Requirement extends AbstractRequirement, Satisfier, Kinded, Staged, Situated, Undergoer {
+
+	/**
+	 * The requirement itself, in one sentence, such as "When a customer opens a claim, the portal
+	 * shall show its status within two seconds".
+	 */
+	String statement
+
+	/** Why there is this requirement. Where it comes from is said by its derivations. */
+	String rationale
+
+	/** What matters most: smaller is more important. Unset means that nobody has said. */
+	Integer priority
+
+	/** How to tell that it is satisfied: conditions that can be tested one by one. */
+	contains AcceptanceCriterion[] acceptanceCriteria keys ^id
+
+	/** The relationships of this requirement that are derivations: what it comes from. */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.RequirementSupport.getDerivations(this);")
+	op Derivation[] getDerivations()
+
+}
+
+/**
+ * Requirements kept together: those of a regulation, of a program, or a chapter of either. Catalogs
+ * nest. An element that has a reference to a catalog takes on everything in it.
+ */
+class RequirementCatalog extends AbstractRequirement {
+
+	contains resolving AbstractRequirement[] requirements opposite catalog keys ^id
+
+}
+
+/**
+ * A requirement or a catalog that is defined somewhere else, taken on here: a clause of a
+ * regulation on a system, or the requirement of a customer in the model of a supplier.
+ */
+class RequirementReference extends AbstractRequirement {
+
+	refers AbstractRequirement target
+
+}
+
+/** A condition that can be tested, on its own and by itself. */
+class AcceptanceCriterion extends ModelElement {
+
+	/** What to see if it is met, such as "A claim of today is on the page". */
+	String statement
+
+	/** How to test it. */
+	refers VerificationMethod method
+
+}
+
+// --- Relationships ---
+
+/**
+ * Its source comes from its target: a requirement from the concern of a stakeholder, a clause, a
+ * decision or a requirement one level up. A criterion of a decision can come from a concern too.
+ * The documentation of a derivation says how the one follows from the other.
+ */
+class Derivation extends Relationship {
+
+}
+
+/**
+ * Its source claims to satisfy its target, which is a requirement, a catalog of them, or a concern
+ * that nobody has written requirements for yet. Its documentation says how. It can be verified by
+ * itself, which is of use where many elements satisfy one requirement, and one has been tested.
+ */
+class Satisfaction extends Relationship, Verifiable {
+
+	/** Whether something else is needed too. If not, this is enough. */
+	boolean partial
+
+}
+
+// --- Verification ---
+
+/**
+ * Something that somebody can check: a requirement, a claim to satisfy one, a concern of a
+ * stakeholder that has been assumed so far.
+ */
+interface Verifiable {
+
+	/** Every time it was checked. A new check is a new verification, and the old ones stay. */
+	contains Verification[] verifications
+
+	/**
+	 * What the verifications say together, the last one on each thing: true if it holds as a whole,
+	 * or by each of its criteria, false if any of these has failed, and null if that is not known.
+	 */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.RequirementSupport.getVerdict(this);")
+	op Boolean getVerdict()
+
+}
+
+/**
+ * The record of a check: by which method, when, by whom, and what came out. It can be signed, as an
+ * approval can. Reports and recordings are among its documents, wherever they are kept.
+ */
+class Verification extends ModelElement, SealedElement {
+
+	refers VerificationMethod method
+
+	/** What was checked, of the criteria of the requirement. Empty is the whole of it. */
+	refers AcceptanceCriterion[] criteria
+
+	LocalDate date
+
+	/** Who checked: a person, a team, an agent, an authority that certifies. */
+	refers AbstractActor by
+
+	/** Whether it holds. Unset means that the check did not tell. */
+	Boolean passed
+
+	/** What the verdict is based on, where that is in a model: a run of tests, an entry of a ledger, an analysis. */
+	refers EObject[] evidence
+
+}
+
+/**
+ * What a catalog of verification methods holds: a method, a catalog, or a reference to either.
+ */
+abstract class AbstractVerificationMethod extends NamedElement {
+
+	/** The catalog that holds this. A method in a file of its own names it there. */
+	container resolving VerificationMethodCatalog catalog opposite methods
+
+}
+
+/**
+ * A way to check: a test, an inspection, an analysis or a demonstration, which are the usual four,
+ * and an interview, a certification or an evaluation of a language model. Its documentation says how
+ * it is done here.
+ */
+class VerificationMethod extends AbstractVerificationMethod, Kinded {
+
+}
+
+/** Methods published together. Catalogs nest. */
+class VerificationMethodCatalog extends AbstractVerificationMethod {
+
+	contains resolving AbstractVerificationMethod[] methods opposite catalog keys ^id
+
+}
+
+/** A method or a catalog that is defined somewhere else, listed in this catalog too. */
+class VerificationMethodReference extends AbstractVerificationMethod {
+
+	refers AbstractVerificationMethod target
+
+}

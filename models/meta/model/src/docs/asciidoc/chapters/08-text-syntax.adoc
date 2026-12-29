@@ -161,10 +161,10 @@ include::{booktests}/TextSyntaxTests.java[tag=roles,indent=0]
 
 The rules are few:
 
-* *Before the `package` line* a facet is about the package, or something the package keeps for the others to refer to: actors, dimensions, lifecycles and catalogs of kinds.
+* *Before the `package` line* a facet is about the package, or something the package keeps for the others to refer to: actors, dimensions, lifecycles, and catalogs of kinds and of verification methods.
 * *A value* is a string, a number, a name of an enumeration literal, a list in `[ ]` or an object. One value needs no list, and `null` leaves the feature unset. An object is written with its class, `role.Actor { }`, where the feature can have objects of several.
 * *A name* refers to something by its id: in the aspects of the same element, then in the package, then in the catalogs that hold the package (<<package-catalogs>>). It can be qualified, `retail.nadia`, and what another package keeps is qualified with its alias, `people.nadia`. An id that is not an identifier is written as a string, `"nadia-k"`. A relationship can also refer to a class or a feature, `Customer.party`.
-* *A name in place of an actor, a kind or a dimension* makes a reference to it, such as an `ActorReference`.
+* *A name in place of an actor, a kind, a dimension or a requirement* makes a reference to it, such as an `ActorReference`.
 * *In an occupancy, a dimension is a property.* Its value is a point, or a range with a `start` and an `end`. A point on a dimension with named positions is one of them. An occupancy is one box, so a second province is a second facet.
 
 A facet is read as a whole or not at all.

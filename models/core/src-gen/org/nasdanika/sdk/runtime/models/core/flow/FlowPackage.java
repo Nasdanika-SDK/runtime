@@ -49,6 +49,8 @@ import org.nasdanika.sdk.runtime.models.core.related.RelatedPackage;
  *   - Role: who does it. The actors of a flow are positions, such as a Java developer, and work
  *     made from it has people, teams and agents in their place.
  *   - Related: what a step needs besides its inputs, such as a system or a tool.
+ *   - Requirement: what has to be true of a step every time, such as a second pair of eyes, and
+ *     which requirements it satisfies.
  * 
  * What is left for this model is the activities, their ports, and what leads from one to another.
  * <!-- end-model-doc -->
@@ -337,13 +339,22 @@ public interface FlowPackage extends EPackage {
 	int ABSTRACT_ACTIVITY__RELATIONSHIPS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 0;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_ACTIVITY__REQUIREMENTS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
+
+	/**
 	 * The number of structural features of the '<em>Abstract Activity</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_ACTIVITY_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 1;
+	int ABSTRACT_ACTIVITY_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 2;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -382,13 +393,31 @@ public interface FlowPackage extends EPackage {
 	int ABSTRACT_ACTIVITY___SET_DOCUMENTATION__STRING = BasePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_ACTIVITY___GET_SATISFACTIONS = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_ACTIVITY___GET_ALL_REQUIREMENTS = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 1;
+
+	/**
 	 * The operation id for the '<em>Get Transitions</em>' operation.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_ACTIVITY___GET_TRANSITIONS = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
+	int ABSTRACT_ACTIVITY___GET_TRANSITIONS = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 2;
 
 	/**
 	 * The number of operations of the '<em>Abstract Activity</em>' class.
@@ -397,7 +426,7 @@ public interface FlowPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int ABSTRACT_ACTIVITY_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 1;
+	int ABSTRACT_ACTIVITY_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 3;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.core.flow.impl.ActivityImpl <em>Activity</em>}' class.
@@ -480,6 +509,15 @@ public interface FlowPackage extends EPackage {
 	 * @ordered
 	 */
 	int ACTIVITY__RELATIONSHIPS = ABSTRACT_ACTIVITY__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ACTIVITY__REQUIREMENTS = ABSTRACT_ACTIVITY__REQUIREMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
@@ -579,6 +617,24 @@ public interface FlowPackage extends EPackage {
 	 * @ordered
 	 */
 	int ACTIVITY___SET_DOCUMENTATION__STRING = ABSTRACT_ACTIVITY___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ACTIVITY___GET_SATISFACTIONS = ABSTRACT_ACTIVITY___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ACTIVITY___GET_ALL_REQUIREMENTS = ABSTRACT_ACTIVITY___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get Transitions</em>' operation.
@@ -681,6 +737,15 @@ public interface FlowPackage extends EPackage {
 	int ACTIVITY_REFERENCE__RELATIONSHIPS = ABSTRACT_ACTIVITY__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ACTIVITY_REFERENCE__REQUIREMENTS = ABSTRACT_ACTIVITY__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Target</b></em>' reference.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -733,6 +798,24 @@ public interface FlowPackage extends EPackage {
 	 * @ordered
 	 */
 	int ACTIVITY_REFERENCE___SET_DOCUMENTATION__STRING = ABSTRACT_ACTIVITY___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ACTIVITY_REFERENCE___GET_SATISFACTIONS = ABSTRACT_ACTIVITY___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ACTIVITY_REFERENCE___GET_ALL_REQUIREMENTS = ABSTRACT_ACTIVITY___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get Transitions</em>' operation.
@@ -980,6 +1063,15 @@ public interface FlowPackage extends EPackage {
 	int FLOW__RELATIONSHIPS = ACTIVITY__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FLOW__REQUIREMENTS = ACTIVITY__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Kinds</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1095,6 +1187,24 @@ public interface FlowPackage extends EPackage {
 	 * @ordered
 	 */
 	int FLOW___SET_DOCUMENTATION__STRING = ACTIVITY___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FLOW___GET_SATISFACTIONS = ACTIVITY___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FLOW___GET_ALL_REQUIREMENTS = ACTIVITY___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get Transitions</em>' operation.

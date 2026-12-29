@@ -15,7 +15,7 @@ import org.nasdanika.sdk.runtime.models.core.lifecycle.Staged;
 
 import org.nasdanika.sdk.runtime.models.core.occupancy.Situated;
 
-import org.nasdanika.sdk.runtime.models.core.related.Related;
+import org.nasdanika.sdk.runtime.models.core.requirement.Satisfier;
 
 import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
 
@@ -44,7 +44,7 @@ import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
  * @model abstract="true"
  * @generated
  */
-public interface Work extends AbstractWork, Workable, Kinded, Staged, Situated, Undergoer, Related {
+public interface Work extends AbstractWork, Workable, Kinded, Staged, Situated, Undergoer, Satisfier {
 	/**
 	 * Returns the value of the '<em><b>Definition</b></em>' reference.
 	 * <!-- begin-user-doc -->

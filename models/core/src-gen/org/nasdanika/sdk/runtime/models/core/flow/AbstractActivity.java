@@ -6,7 +6,7 @@ import org.eclipse.emf.common.util.EList;
 
 import org.nasdanika.sdk.runtime.models.core.base.NamedElement;
 
-import org.nasdanika.sdk.runtime.models.core.related.Related;
+import org.nasdanika.sdk.runtime.models.core.requirement.Satisfier;
 
 /**
  * <!-- begin-user-doc -->
@@ -25,7 +25,7 @@ import org.nasdanika.sdk.runtime.models.core.related.Related;
  * @model abstract="true"
  * @generated
  */
-public interface AbstractActivity extends NamedElement, Related {
+public interface AbstractActivity extends NamedElement, Satisfier {
 	/**
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->

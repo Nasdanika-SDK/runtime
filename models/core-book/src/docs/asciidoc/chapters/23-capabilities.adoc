@@ -1,0 +1,79 @@
+// Defaults for previewing this file on its own; index.adoc and the Maven build set these
+ifndef::booktests[:booktests: ../../../test/java/org/nasdanika/sdk/runtime/models/core/book]
+ifndef::imagesdir[:imagesdir: ../../../../target/figures]
+
+[#capabilities]
+== Capabilities: who can do that for me?
+
+Two teams have built a tool for records, and a vendor offers a third one.
+Which is better?
+Each has a list of features, and the lists have nothing in common but the word _records_.
+The question cannot be answered, and it is not the fault of the tools: nobody has said what they are for.
+
+There is something to compare them by if two things are written down.
+The first is who has a problem, and which: a clerk who gets records on paper, and cannot find them (<<views>>).
+The second is what can be done about it, without saying by whom.
+That is a *capability*: search, and not the search engine.
+
+=== A map
+
+.Records management, and whom it is for (`CapabilityTests.java`)
+[source,java]
+----
+include::{booktests}/CapabilityTests.java[tag=map,indent=0]
+----
+<1> A capability is made of others, to any depth.
+<2> It does not work without the other one. A dependency can also say that it works better with it, or not together with it.
+<3> `paper` is a pain point of the clerk, and `find` and `prove` are needs. A capability satisfies a concern as an element satisfies a requirement (<<requirements>>), and can have requirements of its own: how well it has to be done.
+
+.Capabilities
+image::capabilities.svg["AbstractCapability is what a CapabilityCatalog contains: a capability, a group or a reference. Capability is a catalog itself, and extends requirement.Satisfier, binding.VariableElement, kind.Kinded, occupancy.Situated, lifecycle.Staged and accounting.Ledger. CapabilityDependency extends related.Relationship and has a kind.",pdfwidth=79%]
+
+A capability that satisfies no concern is worth a question.
+So is a concern that no capability satisfies.
+
+=== Who provides it
+
+.A scanner and an archive (`CapabilityTests.java`)
+[source,java]
+----
+include::{booktests}/CapabilityTests.java[tag=providers,indent=0]
+----
+<1> A capability is a catalog of its providers. The scanner provides capture by being there.
+<2> The archive is described already, as a system. A reference lists it as a provider, and nobody describes it twice.
+<3> And the scanner can find what was scanned today. That is a *provision*, a relationship from a provider to a capability, and here it is partial.
+<4> Nobody provides erasure yet, so the need for a proof is open.
+
+.Providers
+image::providers.svg["AbstractCapabilityProvider is what a CapabilityProviderCatalog contains: a provider, a group or a reference. A capability is such a catalog. CapabilityProvider extends requirement.Satisfier, binding.VariableElement, kind.Kinded, occupancy.Situated, lifecycle.Staged and accounting.Ledger. A reference refers to any element. Provision extends requirement.Satisfaction and occupancy.Situated.",pdfwidth=95%]
+
+A provider can be a product, a team, a person with a skill or an agent.
+A provision is a satisfaction, so it can be verified: by a certificate, a demonstration, a reference project.
+It has occupancies too, so a provider can have a capability since July, and not in Asia.
+
+=== Which one is better?
+
+.Three solutions (`CapabilityTests.java`)
+[source,java]
+----
+include::{booktests}/CapabilityTests.java[tag=compare,indent=0]
+----
+<1> From a provider to its capabilities, and from them to the concerns. `Traceability` is the one of <<traceability>>.
+<2> The suite and the script have nothing in common, so neither of them replaces the other.
+<3> A solution that looks for a problem.
+
+Now there is something to talk about.
+Two solutions for the same concerns are alternatives, and choosing one of them is a decision about the capability (<<decisions>>).
+Criteria come from the concerns, and the price is not a guess: a capability and a provider are ledgers, so what they cost adds up along the map (<<accounting>>).
+
+And the concerns can be wrong.
+Somebody has to ask the clerk, before there is a tool and not after, and what the clerk says is a verification of the concern (<<views>>).
+Many solutions that nobody uses have begun with a need that somebody assumed.
+
+=== What is not in it
+
+* *Maturity levels.* An assessment is a decision analysis with levels as positions of a criterion, or a verification with a method.
+* *Versions of capabilities.* What a capability is now and what it is to be are occupancies.
+* *Skill catalogs and maps of an industry* [.planned]#PLANNED#. Nothing reads them yet.
+
+The runtime also calls the services that programs ask it for capabilities. That is a mechanism, and this is a model, with its reference in <<capability-reference>>.

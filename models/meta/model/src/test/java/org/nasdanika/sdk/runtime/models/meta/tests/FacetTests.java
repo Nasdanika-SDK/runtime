@@ -32,6 +32,7 @@ import org.nasdanika.sdk.runtime.models.core.occupancy.Extent;
 import org.nasdanika.sdk.runtime.models.core.occupancy.Indeterminacy;
 import org.nasdanika.sdk.runtime.models.core.occupancy.Occupancy;
 import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyFactory;
+import org.nasdanika.sdk.runtime.models.core.requirement.Requirement;
 import org.nasdanika.sdk.runtime.models.core.role.Actor;
 import org.nasdanika.sdk.runtime.models.core.role.ActorDomain;
 import org.nasdanika.sdk.runtime.models.core.role.ActorReference;
@@ -244,6 +245,42 @@ public class FacetTests {
 		assertThat(((KindReference) account.getKinds().getFirst()).getTarget()).isSameAs(bank.getKindCatalogs().getFirst().getKinds().getFirst());
 		assertThat(account.getRelationships().getFirst().getTarget()).isSameAs(((Class) bank.getClassifiers().get(1)).getFeatures().getFirst());
 		assertThat(((Work) account.getWork().getFirst()).getDeadline()).isEqualTo(LocalDate.of(2027, 3, 31));
+		assertSameWhenWritten(bank);
+	}
+
+	/** A rule that a vocabulary has to follow, how anybody knows, and what follows it. */
+	@Test
+	public void requirements() throws IOException {
+		Package bank = read("""
+				@requirement.VerificationMethodCatalog {
+				    id: "methods"
+				    methods: [ requirement.VerificationMethod { id: "review", name: "Review by the owner of the data" } ]
+				}
+				@core.Requirement { id: "personal-data", statement: "Personal data is marked as such." }
+				package bank id "https://example.org/bank"
+				import "https://runtime.sdk.nasdanika.org/models/core/requirement" as requirement
+				""" + IMPORTS + """
+				@core.Requirement {
+				    id: "unique"
+				    statement: "An account number is never used twice."
+				    acceptanceCriteria: { id: "closed", statement: "The number of a closed account is refused" }
+				    verifications: { method: methods.review, criteria: closed, date: "2026-12-20", passed: true }
+				}
+				class Account {
+				    @requirement.Satisfaction { target: "personal-data", partial: true }
+				    string holder
+				}
+				""");
+		Requirement personalData = (Requirement) bank.getRequirements().getFirst();
+		Class account = (Class) bank.getClassifiers().getFirst();
+		Requirement unique = account.getAllRequirements().getFirst();
+		assertThat(unique.getSubject()).isSameAs(account);
+		assertThat(unique.getVerdict()).isTrue();
+		assertThat(unique.getVerifications().getFirst().getMethod()).isSameAs(bank.getVerificationMethodCatalogs().getFirst().getMethods().getFirst());
+		assertThat(account.getFeatures().getFirst().getSatisfactions()).singleElement().satisfies(satisfaction -> {
+			assertThat(satisfaction.getTarget()).isSameAs(personalData);
+			assertThat(satisfaction.isPartial()).isTrue();
+		});
 		assertSameWhenWritten(bank);
 	}
 

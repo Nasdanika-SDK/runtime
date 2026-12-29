@@ -37,6 +37,7 @@ public final class MetaKeys {
 				Map.entry(MetaPackage.Literals.ASPECT_CATALOG__ELEMENT_LIFECYCLES, id),
 				Map.entry(MetaPackage.Literals.ASPECT_CATALOG__ACTORS, id),
 				Map.entry(MetaPackage.Literals.ASPECT_CATALOG__KIND_CATALOGS, id),
+				Map.entry(MetaPackage.Literals.ASPECT_CATALOG__VERIFICATION_METHOD_CATALOGS, id),
 				Map.entry(MetaPackage.Literals.PACKAGE_CATALOG__PACKAGES, id),
 				Map.entry(MetaPackage.Literals.PACKAGE__CLASSIFIERS, name),
 				Map.entry(MetaPackage.Literals.CLASSIFIER__TYPE_PARAMETERS, name),

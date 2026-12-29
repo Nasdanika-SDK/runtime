@@ -242,6 +242,15 @@ public interface PresentationPackage extends EPackage {
 	int PRESENTATION__RELATIONSHIPS = DiagramPackage.DIAGRAM__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PRESENTATION__REQUIREMENTS = DiagramPackage.DIAGRAM__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -411,6 +420,24 @@ public interface PresentationPackage extends EPackage {
 	 * @ordered
 	 */
 	int PRESENTATION___SET_DOCUMENTATION__STRING = DiagramPackage.DIAGRAM___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PRESENTATION___GET_SATISFACTIONS = DiagramPackage.DIAGRAM___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PRESENTATION___GET_ALL_REQUIREMENTS = DiagramPackage.DIAGRAM___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -621,6 +648,15 @@ public interface PresentationPackage extends EPackage {
 	int SLIDE__RELATIONSHIPS = DiagramPackage.DIAGRAM__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SLIDE__REQUIREMENTS = DiagramPackage.DIAGRAM__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -781,6 +817,24 @@ public interface PresentationPackage extends EPackage {
 	 * @ordered
 	 */
 	int SLIDE___SET_DOCUMENTATION__STRING = DiagramPackage.DIAGRAM___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SLIDE___GET_SATISFACTIONS = DiagramPackage.DIAGRAM___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SLIDE___GET_ALL_REQUIREMENTS = DiagramPackage.DIAGRAM___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -991,6 +1045,15 @@ public interface PresentationPackage extends EPackage {
 	int MASTER_SLIDE__RELATIONSHIPS = SLIDE__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MASTER_SLIDE__REQUIREMENTS = SLIDE__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1151,6 +1214,24 @@ public interface PresentationPackage extends EPackage {
 	 * @ordered
 	 */
 	int MASTER_SLIDE___SET_DOCUMENTATION__STRING = SLIDE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MASTER_SLIDE___GET_SATISFACTIONS = SLIDE___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MASTER_SLIDE___GET_ALL_REQUIREMENTS = SLIDE___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -1398,6 +1479,15 @@ public interface PresentationPackage extends EPackage {
 	int SHAPE__RELATIONSHIPS = DiagramPackage.NODE__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SHAPE__REQUIREMENTS = DiagramPackage.NODE__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1603,6 +1693,24 @@ public interface PresentationPackage extends EPackage {
 	 * @ordered
 	 */
 	int SHAPE___SET_DOCUMENTATION__STRING = DiagramPackage.NODE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SHAPE___GET_SATISFACTIONS = DiagramPackage.NODE___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int SHAPE___GET_ALL_REQUIREMENTS = DiagramPackage.NODE___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -1813,6 +1921,15 @@ public interface PresentationPackage extends EPackage {
 	int GROUP_SHAPE__RELATIONSHIPS = SHAPE__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int GROUP_SHAPE__REQUIREMENTS = SHAPE__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2018,6 +2135,24 @@ public interface PresentationPackage extends EPackage {
 	 * @ordered
 	 */
 	int GROUP_SHAPE___SET_DOCUMENTATION__STRING = SHAPE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int GROUP_SHAPE___GET_SATISFACTIONS = SHAPE___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int GROUP_SHAPE___GET_ALL_REQUIREMENTS = SHAPE___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -2226,6 +2361,15 @@ public interface PresentationPackage extends EPackage {
 	 * @ordered
 	 */
 	int TEXT_SHAPE__RELATIONSHIPS = SHAPE__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TEXT_SHAPE__REQUIREMENTS = SHAPE__REQUIREMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
@@ -2442,6 +2586,24 @@ public interface PresentationPackage extends EPackage {
 	 * @ordered
 	 */
 	int TEXT_SHAPE___SET_DOCUMENTATION__STRING = SHAPE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TEXT_SHAPE___GET_SATISFACTIONS = SHAPE___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TEXT_SHAPE___GET_ALL_REQUIREMENTS = SHAPE___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -2807,6 +2969,15 @@ public interface PresentationPackage extends EPackage {
 	int IMAGE_SHAPE__RELATIONSHIPS = SHAPE__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int IMAGE_SHAPE__REQUIREMENTS = SHAPE__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3032,6 +3203,24 @@ public interface PresentationPackage extends EPackage {
 	int IMAGE_SHAPE___SET_DOCUMENTATION__STRING = SHAPE___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int IMAGE_SHAPE___GET_SATISFACTIONS = SHAPE___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int IMAGE_SHAPE___GET_ALL_REQUIREMENTS = SHAPE___GET_ALL_REQUIREMENTS;
+
+	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3238,6 +3427,15 @@ public interface PresentationPackage extends EPackage {
 	 * @ordered
 	 */
 	int MEDIA_SHAPE__RELATIONSHIPS = SHAPE__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MEDIA_SHAPE__REQUIREMENTS = SHAPE__REQUIREMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
@@ -3465,6 +3663,24 @@ public interface PresentationPackage extends EPackage {
 	int MEDIA_SHAPE___SET_DOCUMENTATION__STRING = SHAPE___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MEDIA_SHAPE___GET_SATISFACTIONS = SHAPE___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MEDIA_SHAPE___GET_ALL_REQUIREMENTS = SHAPE___GET_ALL_REQUIREMENTS;
+
+	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3671,6 +3887,15 @@ public interface PresentationPackage extends EPackage {
 	 * @ordered
 	 */
 	int TABLE_SHAPE__RELATIONSHIPS = SHAPE__RELATIONSHIPS;
+
+	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TABLE_SHAPE__REQUIREMENTS = SHAPE__REQUIREMENTS;
 
 	/**
 	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
@@ -3887,6 +4112,24 @@ public interface PresentationPackage extends EPackage {
 	 * @ordered
 	 */
 	int TABLE_SHAPE___SET_DOCUMENTATION__STRING = SHAPE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TABLE_SHAPE___GET_SATISFACTIONS = SHAPE___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TABLE_SHAPE___GET_ALL_REQUIREMENTS = SHAPE___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -4198,6 +4441,15 @@ public interface PresentationPackage extends EPackage {
 	int CONNECTOR_SHAPE__RELATIONSHIPS = DiagramPackage.CONNECTION__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTOR_SHAPE__REQUIREMENTS = DiagramPackage.CONNECTION__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -4358,6 +4610,24 @@ public interface PresentationPackage extends EPackage {
 	 * @ordered
 	 */
 	int CONNECTOR_SHAPE___SET_DOCUMENTATION__STRING = DiagramPackage.CONNECTION___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTOR_SHAPE___GET_SATISFACTIONS = DiagramPackage.CONNECTION___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTOR_SHAPE___GET_ALL_REQUIREMENTS = DiagramPackage.CONNECTION___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.

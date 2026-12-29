@@ -27,34 +27,59 @@ class FigureTests {
 	static final Path DIRECTORY = Path.of("target", "figures");
 
 	/** Models with too many classes for one figure on a page, and the classes on each of their figures. */
-	private static final Map<String, Map<String, Set<String>>> PARTS = Map.of(
-			"base", Map.of(
+	private static final Map<String, Map<String, Set<String>>> PARTS = Map.ofEntries(
+			Map.entry("base", Map.of(
 					"elements", Set.of("Referrable", "StringIdentity", "Named", "Marked", "ModelElement", "NamedElement"),
 					"documents", Set.of("Documented", "AbstractDocument", "TextDocument", "DocumentReference", "DocumentCatalog"),
 					"parts", Set.of("Marker", "GitMarker", "Attributed", "StringToStringMapEntry"),
 					"evaluators", Set.of("Evaluator", "SourceEvaluator", "ExpressionEvaluator", "ScriptEvaluator", "GroovyEvaluator",
-							"SpelEvaluator", "XPathEvaluator")),
-			"occupancy", Map.of(
+							"SpelEvaluator", "XPathEvaluator"))),
+			Map.entry("occupancy", Map.of(
 					"dimensions", Set.of("AbstractDimension", "Dimension", "DimensionReference", "DimensionCatalog", "Position"),
-					"occupancies", Set.of("Situated", "Occupancy", "Region", "Extent", "Coordinate", "Transition")),
-			"iam", Map.of(
+					"occupancies", Set.of("Situated", "Occupancy", "Region", "Extent", "Coordinate", "Transition"))),
+			Map.entry("iam", Map.of(
 					"subjects", Set.of("Realm", "Action", "Subject", "Principal", "Group", "Role", "SubjectSelector", "EngagedSubject"),
-					"statements", Set.of("AccessControlled", "AccessControlEntry", "Permission")),
-			"seal", Map.of(
+					"statements", Set.of("AccessControlled", "AccessControlEntry", "Permission"))),
+			Map.entry("seal", Map.of(
 					"signatures", Set.of("SealedElement", "Signature", "Author", "Key", "Keyring"),
-					"encryption", Set.of("EncryptedFeature", "EncryptedValue", "WrappedKey", "VariantFeature", "Variant")),
-			"enterprise", Map.of(
-					"stakeholders", Set.of("Stakeholder", "Concern", "Viewpoint", "Format", "Channel", "EnterpriseCatalog"),
-					"messages", Set.of("RepresentationElement", "Representation", "AbstractView", "View", "ViewReference", "Message", "Part", "Delivery")),
-			"document", Map.of(
+					"encryption", Set.of("EncryptedFeature", "EncryptedValue", "WrappedKey", "VariantFeature", "Variant"))),
+			Map.entry("enterprise", Map.of(
+					"stakeholders", Set.of("Stakeholder", "Viewpoint", "Format", "Channel", "EnterpriseCatalog"),
+					"concerns", Set.of("Concern", "Goal", "Need", "PainPoint", "Influence"),
+					"messages", Set.of("RepresentationElement", "Representation", "AbstractView", "View", "ViewReference", "Message",
+							"Part", "Delivery"))),
+			Map.entry("document", Map.of(
 					"blocks", Set.of("Document", "Section", "Block", "Text", "Include", "Link", "Listing", "Figure"),
-					"data", Set.of("ItemList", "Table", "Row", "AbstractFrame", "Frame", "FrameReference", "Column")),
-			"accounting", Map.of(
+					"data", Set.of("ItemList", "Table", "Row", "AbstractFrame", "Frame", "FrameReference", "Column"))),
+			Map.entry("requirement", Map.of(
+					"requirements", Set.of("Satisfier", "AbstractRequirement", "Requirement", "RequirementCatalog", "RequirementReference",
+							"AcceptanceCriterion", "Derivation", "Satisfaction"),
+					"verification", Set.of("Verifiable", "Verification", "AbstractVerificationMethod", "VerificationMethod",
+							"VerificationMethodCatalog", "VerificationMethodReference"))),
+			Map.entry("accounting", Map.of(
 					"ledgers", Set.of("Ledger", "AccountCatalog", "AbstractAccount", "Account", "AccountReference"),
 					"sources", Set.of("SourceCatalog", "AbstractSource", "Source", "SourceGroup", "SourceReference"),
-					"commodities", Set.of("CommodityCatalog", "AbstractCommodity", "Commodity", "CommodityGroup", "CommodityReference", "Conversion"),
+					"commodities", Set.of("CommodityCatalog", "AbstractCommodity", "Commodity", "CommodityGroup", "CommodityReference",
+							"Conversion"),
 					"entries", Set.of("Dated", "EntryContainer", "Entry", "Assertion", "Transaction", "TransactionAssertion",
-							"CompositeAssertion", "Statement", "CompositeTransaction")));
+							"CompositeAssertion", "Statement", "CompositeTransaction"))),
+			Map.entry("analysis", Map.of(
+					"alternatives", Set.of("Comparand", "AlternativeCatalog", "Alternative", "Parameter", "Analysis", "Result", "ResultEntry"),
+					"criteria", Set.of("CriterionCatalog", "AbstractCriterion", "Criterion", "CriterionGroup", "CriterionReference"),
+					"judgments", Set.of("Judgment", "DirectWeight", "Comparison", "PairwiseComparison", "NWiseComparison", "Evaluation",
+							"Narrative"))),
+			Map.entry("binding", Map.of(
+					"variation-points", Set.of("VariableElement", "DecisionSpace", "VariationPoint", "Opening"),
+					"bindings", Set.of("Binding", "ParameterValue", "Embodiment", "Exploration"))),
+			Map.entry("capability", Map.of(
+					"capabilities", Set.of("CapabilityCatalog", "AbstractCapability", "Capability", "CapabilityGroup", "CapabilityReference",
+							"CapabilityDependency"),
+					"providers", Set.of("CapabilityProviderCatalog", "AbstractCapabilityProvider", "CapabilityProvider",
+							"CapabilityProviderGroup", "CapabilityProviderReference", "Provision"))),
+			Map.entry("core", Map.of(
+					"core", Set.of("TextDocument", "DocumentCatalog", "Document", "Section", "Stakeholder", "Requirement", "Work"),
+					"core-concerns", Set.of("Concern", "Goal", "Need", "PainPoint"),
+					"core-elements", Set.of("AbstractModelElement", "ModelElement", "ModelElementReference"))));
 
 	@Test
 	void everyClassIsOnAFigure() throws IOException {

@@ -56,7 +56,7 @@ public class EnterpriseFactoryImpl extends EFactoryImpl implements EnterpriseFac
 	@Override
 	public EObject create(EClass eClass) {
 		switch (eClass.getClassifierID()) {
-			case EnterprisePackage.CONCERN: return createConcern();
+			case EnterprisePackage.INFLUENCE: return createInfluence();
 			case EnterprisePackage.VIEWPOINT: return createViewpoint();
 			case EnterprisePackage.FORMAT: return createFormat();
 			case EnterprisePackage.CHANNEL: return createChannel();
@@ -77,9 +77,9 @@ public class EnterpriseFactoryImpl extends EFactoryImpl implements EnterpriseFac
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public Concern createConcern() {
-		ConcernImpl concern = new ConcernImpl();
-		return concern;
+	public Influence createInfluence() {
+		InfluenceImpl influence = new InfluenceImpl();
+		return influence;
 	}
 
 	/**

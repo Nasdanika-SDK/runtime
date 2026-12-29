@@ -19,6 +19,8 @@ import org.nasdanika.sdk.runtime.models.core.lifecycle.Lifecycle;
 
 import org.nasdanika.sdk.runtime.models.core.occupancy.impl.DimensionCatalogImpl;
 
+import org.nasdanika.sdk.runtime.models.core.requirement.VerificationMethodCatalog;
+
 import org.nasdanika.sdk.runtime.models.core.role.AbstractActor;
 
 import org.nasdanika.sdk.runtime.models.meta.AspectCatalog;
@@ -35,6 +37,7 @@ import org.nasdanika.sdk.runtime.models.meta.MetaPackage;
  *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.AspectCatalogImpl#getElementLifecycles <em>Element Lifecycles</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.AspectCatalogImpl#getActors <em>Actors</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.AspectCatalogImpl#getKindCatalogs <em>Kind Catalogs</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.AspectCatalogImpl#getVerificationMethodCatalogs <em>Verification Method Catalogs</em>}</li>
  * </ul>
  *
  * @generated
@@ -94,6 +97,16 @@ public abstract class AspectCatalogImpl extends DimensionCatalogImpl implements 
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
+	@SuppressWarnings("unchecked")
+	public EList<VerificationMethodCatalog> getVerificationMethodCatalogs() {
+		return (EList<VerificationMethodCatalog>)eDynamicGet(MetaPackage.ASPECT_CATALOG__VERIFICATION_METHOD_CATALOGS, MetaPackage.Literals.ASPECT_CATALOG__VERIFICATION_METHOD_CATALOGS, true, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
 	@Override
 	public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs) {
 		switch (featureID) {
@@ -103,6 +116,8 @@ public abstract class AspectCatalogImpl extends DimensionCatalogImpl implements 
 				return ((InternalEList<?>)getActors()).basicRemove(otherEnd, msgs);
 			case MetaPackage.ASPECT_CATALOG__KIND_CATALOGS:
 				return ((InternalEList<?>)getKindCatalogs()).basicRemove(otherEnd, msgs);
+			case MetaPackage.ASPECT_CATALOG__VERIFICATION_METHOD_CATALOGS:
+				return ((InternalEList<?>)getVerificationMethodCatalogs()).basicRemove(otherEnd, msgs);
 		}
 		return super.eInverseRemove(otherEnd, featureID, msgs);
 	}
@@ -121,6 +136,8 @@ public abstract class AspectCatalogImpl extends DimensionCatalogImpl implements 
 				return getActors();
 			case MetaPackage.ASPECT_CATALOG__KIND_CATALOGS:
 				return getKindCatalogs();
+			case MetaPackage.ASPECT_CATALOG__VERIFICATION_METHOD_CATALOGS:
+				return getVerificationMethodCatalogs();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -146,6 +163,10 @@ public abstract class AspectCatalogImpl extends DimensionCatalogImpl implements 
 				getKindCatalogs().clear();
 				getKindCatalogs().addAll((Collection<? extends KindCatalog>)newValue);
 				return;
+			case MetaPackage.ASPECT_CATALOG__VERIFICATION_METHOD_CATALOGS:
+				getVerificationMethodCatalogs().clear();
+				getVerificationMethodCatalogs().addAll((Collection<? extends VerificationMethodCatalog>)newValue);
+				return;
 		}
 		super.eSet(featureID, newValue);
 	}
@@ -167,6 +188,9 @@ public abstract class AspectCatalogImpl extends DimensionCatalogImpl implements 
 			case MetaPackage.ASPECT_CATALOG__KIND_CATALOGS:
 				getKindCatalogs().clear();
 				return;
+			case MetaPackage.ASPECT_CATALOG__VERIFICATION_METHOD_CATALOGS:
+				getVerificationMethodCatalogs().clear();
+				return;
 		}
 		super.eUnset(featureID);
 	}
@@ -185,6 +209,8 @@ public abstract class AspectCatalogImpl extends DimensionCatalogImpl implements 
 				return !getActors().isEmpty();
 			case MetaPackage.ASPECT_CATALOG__KIND_CATALOGS:
 				return !getKindCatalogs().isEmpty();
+			case MetaPackage.ASPECT_CATALOG__VERIFICATION_METHOD_CATALOGS:
+				return !getVerificationMethodCatalogs().isEmpty();
 		}
 		return super.eIsSet(featureID);
 	}

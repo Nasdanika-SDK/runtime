@@ -1,8 +1,8 @@
 = Core Model: A Nasdanika Zephyr Book
 Pavel Vlasov
 :doctype: book
-:description: Thirteen small EMF models that others extend, flow, work and accounting, built on them, and one that puts them together: identity, documentation and provenance, relationships, changes, time, kinds, responsibility, access, signatures, stages, stakeholders, documents, charts, examples, processes, projects, and ledgers. Each with an overview, a class diagram and a reference generated from the model.
-:keywords: EMF, Ecore, Xcore, core model, nano-models, access control, roles, lifecycle, signatures, provenance, documentation, process, workflow, work breakdown structure, RACI, accounting, ledger, Nasdanika
+:description: Thirteen small EMF models that others extend, seven that are built on them, and one that puts them together: identity, documentation and provenance, relationships, changes, time, kinds, responsibility, access, signatures, stages, stakeholders, documents, charts, examples, requirements, processes, projects, ledgers, decisions, and capabilities. Each with an overview, a class diagram and a reference generated from the model.
+:keywords: EMF, Ecore, Xcore, core model, nano-models, access control, roles, lifecycle, signatures, provenance, documentation, process, workflow, work breakdown structure, RACI, accounting, ledger, requirements, traceability, decision analysis, architecture decision records, capability map, persona, Nasdanika
 :lang: en
 :sectnums:
 :sectnumlevels: 2
@@ -89,13 +89,19 @@ include::chapters/17-together.adoc[]
 = Built on Them
 
 [partintro]
-Three models of their own on top of the nano-models, as yours would be: flow, for how something is done every time, work, for what there is to do and who does it, and accounting, for the money of a household and for the tokens of an AI system.
+Seven models of their own on top of the nano-models, as yours would be: requirement, for what has to be true, flow, for how something is done every time, work, for what there is to do and who does it, accounting, for the money of a household and for the tokens of an AI system, two for decisions, and capability, for what somebody can do for somebody else.
 
-include::chapters/18-flow.adoc[]
+include::chapters/18-requirements.adoc[]
 
-include::chapters/19-work.adoc[]
+include::chapters/19-flow.adoc[]
 
-include::chapters/20-accounting.adoc[]
+include::chapters/20-work.adoc[]
+
+include::chapters/21-accounting.adoc[]
+
+include::chapters/22-decisions.adoc[]
+
+include::chapters/23-capabilities.adoc[]
 
 [#beyond]
 = Your Models
@@ -103,9 +109,9 @@ include::chapters/20-accounting.adoc[]
 [partintro]
 A reference such as the one in this book, for a model of your own, and what comes next for these.
 
-include::chapters/21-references.adoc[]
+include::chapters/24-references.adoc[]
 
-include::chapters/22-looking-ahead.adoc[]
+include::chapters/25-looking-ahead.adoc[]
 
 [#reference,toclevels=1]
 = Reference
@@ -139,11 +145,19 @@ include::{reference}/chart.adoc[leveloffset=+1]
 
 include::{reference}/example.adoc[leveloffset=+1]
 
+include::{reference}/requirement.adoc[leveloffset=+1]
+
 include::{reference}/flow.adoc[leveloffset=+1]
 
 include::{reference}/work.adoc[leveloffset=+1]
 
 include::{reference}/accounting.adoc[leveloffset=+1]
+
+include::{reference}/analysis.adoc[leveloffset=+1]
+
+include::{reference}/binding.adoc[leveloffset=+1]
+
+include::{reference}/capability.adoc[leveloffset=+1]
 
 include::{reference}/core.adoc[leveloffset=+1]
 

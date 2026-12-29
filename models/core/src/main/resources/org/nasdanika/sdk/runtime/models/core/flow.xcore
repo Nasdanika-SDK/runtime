@@ -23,6 +23,8 @@
  *   - Role: who does it. The actors of a flow are positions, such as a Java developer, and work
  *     made from it has people, teams and agents in their place.
  *   - Related: what a step needs besides its inputs, such as a system or a tool.
+ *   - Requirement: what has to be true of a step every time, such as a second pair of eyes, and
+ *     which requirements it satisfies.
  *
  * What is left for this model is the activities, their ports, and what leads from one to another.
  */
@@ -43,8 +45,8 @@ import org.nasdanika.sdk.runtime.models.core.base.Attributed
 import org.nasdanika.sdk.runtime.models.core.base.Evaluator
 import org.nasdanika.sdk.runtime.models.core.base.NamedElement
 import org.nasdanika.sdk.runtime.models.core.kind.Kinded
-import org.nasdanika.sdk.runtime.models.core.related.Related
 import org.nasdanika.sdk.runtime.models.core.related.Relationship
+import org.nasdanika.sdk.runtime.models.core.requirement.Satisfier
 import org.nasdanika.sdk.runtime.models.core.role.AbstractActor
 import org.nasdanika.sdk.runtime.models.core.role.Undergoer
 
@@ -80,7 +82,7 @@ class Port extends NamedElement {
  * among its relationships. A relationship that is not a transition says something else, such as
  * which system it needs.
  */
-abstract class AbstractActivity extends NamedElement, Related {
+abstract class AbstractActivity extends NamedElement, Satisfier {
 
 	/** The relationships that are transitions, calls included. */
 	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.FlowSupport.getTransitions(this);")

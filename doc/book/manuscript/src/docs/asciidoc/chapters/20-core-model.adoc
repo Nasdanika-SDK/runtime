@@ -200,16 +200,20 @@ The core module has a nano-model for each of these, in a package of its own (<<p
 | `example` | What does it look like when it is right, and when it is wrong?
 |===
 
-Three more are built on these.
+Seven more are built on these.
+`requirement` says what has to be true of an element, where that comes from, what claims to satisfy it, and who has checked. A program can ask which concerns of which stakeholders an element is for, and which ones nothing takes care of.
 `flow` says how something is done every time: activities, what leads from one to another, what each needs and gives, and which position does it. It can be checked before anybody starts, and work can be made from it. It describes what people, teams and programs do, and is not to be confused with the flows of items of <<flows>>, though its ports are those of an operator.
 `work` says what there is to do on an element, in what order, and who does it: a work breakdown structure whose items have kinds, plans, deadlines, stages, dependencies and a RACI matrix.
 `accounting` says what it adds up to: ledgers with accounts and entries, for money, hours or tokens.
 An account can have work on it, and work is a ledger, so what a project takes is booked where it is spent, and rolls up.
+`analysis` and `binding`, in the package `decision`, are about decisions. The first has alternatives, criteria and who said what about them. The second has what was chosen, by whom, why, and what is still open, and is kept with the element that the decision is about.
+`capability` says what can be done, for whom, and who provides it, so that two solutions can be compared by what they are for. It is not to be confused with the capabilities of <<capabilities>>, which are services.
 
 And one puts them together, the package `core` itself.
-A text, a folder of texts, a document, a section, a stakeholder and work are created by programs, and nobody extends them to add an owner.
+A text, a folder of texts, a document, a section, a stakeholder with concerns, a requirement and work are created by programs, and nobody extends them to add an owner.
 So `core` has a class for each, with roles, occupancies and stages, and with the access rules and signatures that stages bring.
 These are the ones to create, with `CoreFactory`; the classes that they specialize are abstract.
+It also has a `ModelElement` that contains others and has all the aspects. What it is, such as a system or a container of the C4 model, is said by its kinds, so an architecture needs no model of its own.
 
 They are structure: elements that can be created, saved, loaded and documented.
 Little in the runtime acts on them yet.

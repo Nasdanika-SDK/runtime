@@ -32,6 +32,8 @@ import org.nasdanika.sdk.runtime.models.core.occupancy.Situated;
 
 import org.nasdanika.sdk.runtime.models.core.related.Related;
 
+import org.nasdanika.sdk.runtime.models.core.requirement.Satisfier;
+
 import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
 
 import org.nasdanika.sdk.runtime.models.core.seal.SealedElement;
@@ -117,12 +119,13 @@ public class DiagramSwitch<T> extends Switch<T> {
 				if (result == null) result = caseSituated(diagramElement);
 				if (result == null) result = caseStaged(diagramElement);
 				if (result == null) result = caseKinded(diagramElement);
-				if (result == null) result = caseRelated(diagramElement);
+				if (result == null) result = caseSatisfier(diagramElement);
 				if (result == null) result = caseLedger(diagramElement);
 				if (result == null) result = caseModelElement(diagramElement);
 				if (result == null) result = caseNamed(diagramElement);
 				if (result == null) result = caseUndergoer(diagramElement);
 				if (result == null) result = caseSealedElement(diagramElement);
+				if (result == null) result = caseRelated(diagramElement);
 				if (result == null) result = caseDimensionCatalog(diagramElement);
 				if (result == null) result = caseCommodityCatalog(diagramElement);
 				if (result == null) result = caseAccountCatalog(diagramElement);
@@ -145,12 +148,13 @@ public class DiagramSwitch<T> extends Switch<T> {
 				if (result == null) result = caseSituated(diagram);
 				if (result == null) result = caseStaged(diagram);
 				if (result == null) result = caseKinded(diagram);
-				if (result == null) result = caseRelated(diagram);
+				if (result == null) result = caseSatisfier(diagram);
 				if (result == null) result = caseLedger(diagram);
 				if (result == null) result = caseModelElement(diagram);
 				if (result == null) result = caseNamed(diagram);
 				if (result == null) result = caseUndergoer(diagram);
 				if (result == null) result = caseSealedElement(diagram);
+				if (result == null) result = caseRelated(diagram);
 				if (result == null) result = caseDimensionCatalog(diagram);
 				if (result == null) result = caseCommodityCatalog(diagram);
 				if (result == null) result = caseAccountCatalog(diagram);
@@ -173,12 +177,13 @@ public class DiagramSwitch<T> extends Switch<T> {
 				if (result == null) result = caseSituated(layer);
 				if (result == null) result = caseStaged(layer);
 				if (result == null) result = caseKinded(layer);
-				if (result == null) result = caseRelated(layer);
+				if (result == null) result = caseSatisfier(layer);
 				if (result == null) result = caseLedger(layer);
 				if (result == null) result = caseModelElement(layer);
 				if (result == null) result = caseNamed(layer);
 				if (result == null) result = caseUndergoer(layer);
 				if (result == null) result = caseSealedElement(layer);
+				if (result == null) result = caseRelated(layer);
 				if (result == null) result = caseDimensionCatalog(layer);
 				if (result == null) result = caseCommodityCatalog(layer);
 				if (result == null) result = caseAccountCatalog(layer);
@@ -201,12 +206,13 @@ public class DiagramSwitch<T> extends Switch<T> {
 				if (result == null) result = caseSituated(connectable);
 				if (result == null) result = caseStaged(connectable);
 				if (result == null) result = caseKinded(connectable);
-				if (result == null) result = caseRelated(connectable);
+				if (result == null) result = caseSatisfier(connectable);
 				if (result == null) result = caseLedger(connectable);
 				if (result == null) result = caseModelElement(connectable);
 				if (result == null) result = caseNamed(connectable);
 				if (result == null) result = caseUndergoer(connectable);
 				if (result == null) result = caseSealedElement(connectable);
+				if (result == null) result = caseRelated(connectable);
 				if (result == null) result = caseDimensionCatalog(connectable);
 				if (result == null) result = caseCommodityCatalog(connectable);
 				if (result == null) result = caseAccountCatalog(connectable);
@@ -230,12 +236,13 @@ public class DiagramSwitch<T> extends Switch<T> {
 				if (result == null) result = caseSituated(node);
 				if (result == null) result = caseStaged(node);
 				if (result == null) result = caseKinded(node);
-				if (result == null) result = caseRelated(node);
+				if (result == null) result = caseSatisfier(node);
 				if (result == null) result = caseLedger(node);
 				if (result == null) result = caseModelElement(node);
 				if (result == null) result = caseNamed(node);
 				if (result == null) result = caseUndergoer(node);
 				if (result == null) result = caseSealedElement(node);
+				if (result == null) result = caseRelated(node);
 				if (result == null) result = caseDimensionCatalog(node);
 				if (result == null) result = caseCommodityCatalog(node);
 				if (result == null) result = caseAccountCatalog(node);
@@ -259,12 +266,13 @@ public class DiagramSwitch<T> extends Switch<T> {
 				if (result == null) result = caseSituated(port);
 				if (result == null) result = caseStaged(port);
 				if (result == null) result = caseKinded(port);
-				if (result == null) result = caseRelated(port);
+				if (result == null) result = caseSatisfier(port);
 				if (result == null) result = caseLedger(port);
 				if (result == null) result = caseModelElement(port);
 				if (result == null) result = caseNamed(port);
 				if (result == null) result = caseUndergoer(port);
 				if (result == null) result = caseSealedElement(port);
+				if (result == null) result = caseRelated(port);
 				if (result == null) result = caseDimensionCatalog(port);
 				if (result == null) result = caseCommodityCatalog(port);
 				if (result == null) result = caseAccountCatalog(port);
@@ -287,12 +295,13 @@ public class DiagramSwitch<T> extends Switch<T> {
 				if (result == null) result = caseSituated(connection);
 				if (result == null) result = caseStaged(connection);
 				if (result == null) result = caseKinded(connection);
-				if (result == null) result = caseRelated(connection);
+				if (result == null) result = caseSatisfier(connection);
 				if (result == null) result = caseLedger(connection);
 				if (result == null) result = caseModelElement(connection);
 				if (result == null) result = caseNamed(connection);
 				if (result == null) result = caseUndergoer(connection);
 				if (result == null) result = caseSealedElement(connection);
+				if (result == null) result = caseRelated(connection);
 				if (result == null) result = caseDimensionCatalog(connection);
 				if (result == null) result = caseCommodityCatalog(connection);
 				if (result == null) result = caseAccountCatalog(connection);
@@ -317,12 +326,13 @@ public class DiagramSwitch<T> extends Switch<T> {
 				if (result == null) result = caseSituated(label);
 				if (result == null) result = caseStaged(label);
 				if (result == null) result = caseKinded(label);
-				if (result == null) result = caseRelated(label);
+				if (result == null) result = caseSatisfier(label);
 				if (result == null) result = caseLedger(label);
 				if (result == null) result = caseModelElement(label);
 				if (result == null) result = caseNamed(label);
 				if (result == null) result = caseUndergoer(label);
 				if (result == null) result = caseSealedElement(label);
+				if (result == null) result = caseRelated(label);
 				if (result == null) result = caseDimensionCatalog(label);
 				if (result == null) result = caseCommodityCatalog(label);
 				if (result == null) result = caseAccountCatalog(label);
@@ -713,6 +723,21 @@ public class DiagramSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseRelated(Related object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Satisfier</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Satisfier</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseSatisfier(Satisfier object) {
 		return null;
 	}
 

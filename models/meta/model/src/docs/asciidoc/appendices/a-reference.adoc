@@ -13,7 +13,7 @@
 | `Package` | Classifiers that belong together, with an id, a prefix and a version; the unit of publication
 | `PackageCatalog` | Packages kept together, in one file or in several. Catalogs nest
 | `PackageReference` | A package or a catalog that is defined somewhere else
-| `AspectCatalog` | Abstract: the lifecycles, actors, dimensions and kinds that a package or a catalog keeps for the aspects of its elements
+| `AspectCatalog` | Abstract: the lifecycles, actors, dimensions, kinds and verification methods that a package or a catalog keeps for the aspects of its elements
 | `Classifier` | Abstract base of classes, data types and enumerations; contains type parameters
 | `Class` | A type with features and operations, possibly abstract, with supertypes
 | `DataType` | A named scalar type, with its representation and source type

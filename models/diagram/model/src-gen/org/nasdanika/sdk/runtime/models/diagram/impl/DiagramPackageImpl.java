@@ -28,6 +28,8 @@ import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyPackage;
 
 import org.nasdanika.sdk.runtime.models.core.related.RelatedPackage;
 
+import org.nasdanika.sdk.runtime.models.core.requirement.RequirementPackage;
+
 import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
 
 import org.nasdanika.sdk.runtime.models.core.seal.SealPackage;
@@ -178,10 +180,11 @@ public class DiagramPackageImpl extends EPackageImpl implements DiagramPackage {
 		IamPackage.eINSTANCE.eClass();
 		LifecyclePackage.eINSTANCE.eClass();
 		KindPackage.eINSTANCE.eClass();
-		RelatedPackage.eINSTANCE.eClass();
+		RequirementPackage.eINSTANCE.eClass();
 		AccountingPackage.eINSTANCE.eClass();
 		WorkPackage.eINSTANCE.eClass();
 		SealPackage.eINSTANCE.eClass();
+		RelatedPackage.eINSTANCE.eClass();
 		ChangePackage.eINSTANCE.eClass();
 		FlowPackage.eINSTANCE.eClass();
 
@@ -539,7 +542,7 @@ public class DiagramPackageImpl extends EPackageImpl implements DiagramPackage {
 		IamPackage theIamPackage = (IamPackage)EPackage.Registry.INSTANCE.getEPackage(IamPackage.eNS_URI);
 		LifecyclePackage theLifecyclePackage = (LifecyclePackage)EPackage.Registry.INSTANCE.getEPackage(LifecyclePackage.eNS_URI);
 		KindPackage theKindPackage = (KindPackage)EPackage.Registry.INSTANCE.getEPackage(KindPackage.eNS_URI);
-		RelatedPackage theRelatedPackage = (RelatedPackage)EPackage.Registry.INSTANCE.getEPackage(RelatedPackage.eNS_URI);
+		RequirementPackage theRequirementPackage = (RequirementPackage)EPackage.Registry.INSTANCE.getEPackage(RequirementPackage.eNS_URI);
 		AccountingPackage theAccountingPackage = (AccountingPackage)EPackage.Registry.INSTANCE.getEPackage(AccountingPackage.eNS_URI);
 		WorkPackage theWorkPackage = (WorkPackage)EPackage.Registry.INSTANCE.getEPackage(WorkPackage.eNS_URI);
 
@@ -557,7 +560,7 @@ public class DiagramPackageImpl extends EPackageImpl implements DiagramPackage {
 		diagramElementEClass.getESuperTypes().add(theIamPackage.getAccessControlled());
 		diagramElementEClass.getESuperTypes().add(theLifecyclePackage.getStaged());
 		diagramElementEClass.getESuperTypes().add(theKindPackage.getKinded());
-		diagramElementEClass.getESuperTypes().add(theRelatedPackage.getRelated());
+		diagramElementEClass.getESuperTypes().add(theRequirementPackage.getSatisfier());
 		diagramElementEClass.getESuperTypes().add(theAccountingPackage.getLedger());
 		diagramElementEClass.getESuperTypes().add(theWorkPackage.getWorkable());
 		diagramEClass.getESuperTypes().add(this.getDiagramElement());
@@ -641,7 +644,7 @@ public class DiagramPackageImpl extends EPackageImpl implements DiagramPackage {
 		  (diagramElementEClass,
 		   source,
 		   new String[] {
-			   "documentation", "Attributes, from the base model\'s Attributed mixin, are generic string key/value pairs: the carrier for\nannotations, layout options and semantic mappings, and for what a source notation carries and\nthe model does not (same composability technique as the document model).\n\nAn element is also a ledger, so what it takes, such as tokens or dollars, can be booked to it, and\nit is workable, so what there is to do on it can be kept with it."
+			   "documentation", "Attributes, from the base model\'s Attributed mixin, are generic string key/value pairs: the carrier for\nannotations, layout options and semantic mappings, and for what a source notation carries and\nthe model does not (same composability technique as the document model).\n\nAn element is also a ledger, so what it takes, such as tokens or dollars, can be booked to it, and\nit is workable, so what there is to do on it can be kept with it. It is a satisfier, so it has\nrequirements, and says which ones it satisfies."
 		   });
 		addAnnotation
 		  (getDiagramElement_SemanticElements(),

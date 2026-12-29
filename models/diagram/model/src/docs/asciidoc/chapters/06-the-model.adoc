@@ -29,6 +29,7 @@ It also has the aspects of the core model, which the _Core Model_ book describes
 * `lifecycles` and `sojourns`, from `Staged`: how far along it is, with the signatures and sealed features that come with stages;
 * `kinds`, from `Kinded`: what it is classified as;
 * `relationships`, from `Related`: relationships to any other elements, whether or not a connection shows them;
+* `requirements`, from `Satisfier`: what has to be true of it. Which requirements it satisfies itself is said by relationships;
 * `accounts`, `commodities`, `currency` and the rest of a `Ledger`: what it takes, such as tokens, hours or dollars. The lifecycles of the entries are in `entryLifecycles`. A currency that is set on a diagram holds for the elements in it that do not have their own;
 * `work`, from `Workable`: what there is to do on it, with who does it and by when. Work is a ledger too, so the hours spent on an element are in what it costs.
 

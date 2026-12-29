@@ -27,6 +27,10 @@ Like the work model, it is small because of what is there already:
 | Roles, with positions in them
 | <<roles>>
 
+| Business rules, controls
+| Requirements on an activity, and which ones it satisfies
+| <<requirements>>
+
 | Resources, systems, tools
 | Relationships
 | <<relationships>>
@@ -47,7 +51,7 @@ Like the work model, it is small because of what is there already:
 What is left is the activities, their ports, and two ways to lead from one to another.
 
 .The flow model
-image::flow.svg["AbstractActivity extends related.Related. Activity and ActivityReference extend it. Activity extends kind.Kinded and role.Undergoer, and contains ports: inputs, outputs and errors. A port has a type and bounds, and contains parts. ActivityReference refers to an activity. ActivityCatalog contains activities and actors. Flow is an activity and a catalog. Transition extends related.Relationship, refers to a source port and a target port, and contains a condition. Call extends Transition and refers to a reply port.",pdfwidth=100%]
+image::flow.svg["AbstractActivity extends requirement.Satisfier. Activity and ActivityReference extend it. Activity extends kind.Kinded and role.Undergoer, and contains ports: inputs, outputs and errors. A port has a type and bounds, and contains parts. ActivityReference refers to an activity. ActivityCatalog contains activities and actors. Flow is an activity and a catalog. Transition extends related.Relationship, refers to a source port and a target port, and contains a condition. Call extends Transition and refers to a reply port.",pdfwidth=100%]
 
 === Steps, and what comes next
 

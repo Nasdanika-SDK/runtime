@@ -26,13 +26,21 @@ import org.nasdanika.sdk.runtime.models.core.flow.FlowPackage;
 import org.nasdanika.sdk.runtime.models.core.flow.Port;
 import org.nasdanika.sdk.runtime.models.core.flow.Transition;
 
+import org.nasdanika.sdk.runtime.models.core.iam.IamPackage;
+
 import org.nasdanika.sdk.runtime.models.core.kind.KindPackage;
+
+import org.nasdanika.sdk.runtime.models.core.lifecycle.LifecyclePackage;
 
 import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyPackage;
 
 import org.nasdanika.sdk.runtime.models.core.related.RelatedPackage;
 
+import org.nasdanika.sdk.runtime.models.core.requirement.RequirementPackage;
+
 import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
+
+import org.nasdanika.sdk.runtime.models.core.seal.SealPackage;
 
 /**
  * <!-- begin-user-doc -->
@@ -146,11 +154,15 @@ public class FlowPackageImpl extends EPackageImpl implements FlowPackage {
 		// Initialize simple dependencies
 		BasePackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();
+		RequirementPackage.eINSTANCE.eClass();
 		RelatedPackage.eINSTANCE.eClass();
 		KindPackage.eINSTANCE.eClass();
 		RolePackage.eINSTANCE.eClass();
-		ChangePackage.eINSTANCE.eClass();
+		LifecyclePackage.eINSTANCE.eClass();
 		OccupancyPackage.eINSTANCE.eClass();
+		IamPackage.eINSTANCE.eClass();
+		SealPackage.eINSTANCE.eClass();
+		ChangePackage.eINSTANCE.eClass();
 
 		// Create package meta-data objects
 		theFlowPackage.createPackageContents();
@@ -469,9 +481,10 @@ public class FlowPackageImpl extends EPackageImpl implements FlowPackage {
 		// Obtain other dependent packages
 		BasePackage theBasePackage = (BasePackage)EPackage.Registry.INSTANCE.getEPackage(BasePackage.eNS_URI);
 		EcorePackage theEcorePackage = (EcorePackage)EPackage.Registry.INSTANCE.getEPackage(EcorePackage.eNS_URI);
-		RelatedPackage theRelatedPackage = (RelatedPackage)EPackage.Registry.INSTANCE.getEPackage(RelatedPackage.eNS_URI);
+		RequirementPackage theRequirementPackage = (RequirementPackage)EPackage.Registry.INSTANCE.getEPackage(RequirementPackage.eNS_URI);
 		KindPackage theKindPackage = (KindPackage)EPackage.Registry.INSTANCE.getEPackage(KindPackage.eNS_URI);
 		RolePackage theRolePackage = (RolePackage)EPackage.Registry.INSTANCE.getEPackage(RolePackage.eNS_URI);
+		RelatedPackage theRelatedPackage = (RelatedPackage)EPackage.Registry.INSTANCE.getEPackage(RelatedPackage.eNS_URI);
 
 		// Create type parameters
 
@@ -480,7 +493,7 @@ public class FlowPackageImpl extends EPackageImpl implements FlowPackage {
 		// Add supertypes to classes
 		portEClass.getESuperTypes().add(theBasePackage.getNamedElement());
 		abstractActivityEClass.getESuperTypes().add(theBasePackage.getNamedElement());
-		abstractActivityEClass.getESuperTypes().add(theRelatedPackage.getRelated());
+		abstractActivityEClass.getESuperTypes().add(theRequirementPackage.getSatisfier());
 		activityEClass.getESuperTypes().add(this.getAbstractActivity());
 		activityEClass.getESuperTypes().add(theKindPackage.getKinded());
 		activityEClass.getESuperTypes().add(theRolePackage.getUndergoer());
@@ -549,7 +562,7 @@ public class FlowPackageImpl extends EPackageImpl implements FlowPackage {
 		  (this,
 		   source,
 		   new String[] {
-			   "documentation", "Flow: how something is done every time, step by step.\n\nWork is done once: this release, this claim, by these people and by this day. A flow is what such\nwork has in common, so it is to work what a class is to an object. Work can refer to the\nactivity it is an instance of, and a flow knows nothing of its instances.\n\nA flow is made of activities. A transition says that one is done and another goes on. A call says\nthat one needs a result from another and waits for it. Work that is made from a flow has the\nactivities of the flow and what they call as its parts, and the transitions as dependencies.\n\nWhat goes into an activity and what comes out of it are ports, with a type where there is one. A\nport is optional: a transition can lead from activity to activity, as an arrow does on a\ndrawing. Ports are those of an operator of the runtime, and take the place of other things:\n  - Outputs are alternatives, so a decision is an activity with several of them, and not a gateway.\n  - An activity starts when it has all the inputs it needs, which is a join.\n  - A transition from an error is what to do if the activity fails.\n  - The inputs and the outputs of a flow are where it starts and where it ends.\n\nThe model is small, because the other nano-models do most of what a process model does:\n  - Kind: what sort of step it is, such as a review, an approval or a call of a service. What\n    executes a step, if something does, can be found by its kinds.\n  - Role: who does it. The actors of a flow are positions, such as a Java developer, and work\n    made from it has people, teams and agents in their place.\n  - Related: what a step needs besides its inputs, such as a system or a tool.\n\nWhat is left for this model is the activities, their ports, and what leads from one to another.",
+			   "documentation", "Flow: how something is done every time, step by step.\n\nWork is done once: this release, this claim, by these people and by this day. A flow is what such\nwork has in common, so it is to work what a class is to an object. Work can refer to the\nactivity it is an instance of, and a flow knows nothing of its instances.\n\nA flow is made of activities. A transition says that one is done and another goes on. A call says\nthat one needs a result from another and waits for it. Work that is made from a flow has the\nactivities of the flow and what they call as its parts, and the transitions as dependencies.\n\nWhat goes into an activity and what comes out of it are ports, with a type where there is one. A\nport is optional: a transition can lead from activity to activity, as an arrow does on a\ndrawing. Ports are those of an operator of the runtime, and take the place of other things:\n  - Outputs are alternatives, so a decision is an activity with several of them, and not a gateway.\n  - An activity starts when it has all the inputs it needs, which is a join.\n  - A transition from an error is what to do if the activity fails.\n  - The inputs and the outputs of a flow are where it starts and where it ends.\n\nThe model is small, because the other nano-models do most of what a process model does:\n  - Kind: what sort of step it is, such as a review, an approval or a call of a service. What\n    executes a step, if something does, can be found by its kinds.\n  - Role: who does it. The actors of a flow are positions, such as a Java developer, and work\n    made from it has people, teams and agents in their place.\n  - Related: what a step needs besides its inputs, such as a system or a tool.\n  - Requirement: what has to be true of a step every time, such as a second pair of eyes, and\n    which requirements it satisfies.\n\nWhat is left for this model is the activities, their ports, and what leads from one to another.",
 			   "modelDirectory", "/org.nasdanika.sdk.runtime.models.core/src-gen",
 			   "featureDelegation", "Dynamic",
 			   "complianceLevel", "25",

@@ -43,6 +43,12 @@ Written that way, the models get smaller, which is the test that what is below t
 That comes after relationships, occupancy and kinds are reworked themselves.
 Documents and sections have stages already (<<together>>), and what they have changes with it.
 
+=== Decisions that are computed
+
+[.planned]#PLANNED#.
+Results from the judgments of an analysis (<<decisions>>): weighted sums first, then pairwise comparison, and the alternatives that no other one beats.
+A result is a record of what was known when, and who decides is still a person.
+
 === Writers and readers
 
 [.planned]#PLANNED#.
@@ -51,7 +57,7 @@ Markdown read into documents, a directory of Markdown files read into a catalog,
 === Catalogs
 
 [.planned]#PLANNED#.
-Formats, channels, a few lifecycles and the dimension of calendar time, published as models that others refer to, so that the first thing you do is not to define what a PDF is.
+Formats, channels, a few lifecycles, the dimension of calendar time, the kinds of the C4 model and the usual methods of verification, published as models that others refer to, so that the first thing you do is not to define what a PDF is.
 
 === What you can do
 

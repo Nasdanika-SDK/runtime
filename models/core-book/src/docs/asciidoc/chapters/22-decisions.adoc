@@ -1,0 +1,141 @@
+// Defaults for previewing this file on its own; index.adoc and the Maven build set these
+ifndef::booktests[:booktests: ../../../test/java/org/nasdanika/sdk/runtime/models/core/book]
+ifndef::imagesdir[:imagesdir: ../../../../target/figures]
+
+[#decisions]
+== Decisions: what was chosen, and why
+
+Why is the archive in the cloud?
+Somebody knew.
+There may be a page about it, in a folder of architecture decision records, from the time when the archive was new.
+Since then the bill has doubled, and nobody goes back to the page, because the page does not know that there is a bill.
+
+Two models are about decisions.
+*Analysis* says what there is to choose from, by what, and what everybody has to say about it.
+*Binding* says what was chosen, and is kept with the element that it is about.
+One can be used without the other: most decisions have no analysis, and that is fine, and visible.
+
+=== What is still open
+
+A decision to make is a *variation point*, and what can be chosen are its *alternatives*.
+
+.Where to keep records (`DecisionTests.java`)
+[source,java]
+----
+include::{booktests}/DecisionTests.java[tag=variation-point,indent=0]
+----
+<1> On the archive. What can have decisions is a variable element.
+<2> Choosing the cloud raises another question. Our own servers do not, since they are where they are.
+<3> So there is one thing to decide now, and not two.
+
+.Variation points
+image::variation-points.svg["VariableElement extends analysis.Comparand, and contains variation points, analyses and bindings. A variation point is an analysis.AlternativeCatalog with roles, stages, occupancies, kinds and work, has a mode and a time of binding and a trigger, and refers to criteria. DecisionSpace extends VariableElement. Opening extends related.Relationship and contains a condition.",pdfwidth=80%]
+
+Who is accountable for the decision, who has to be asked and who is told are roles of the variation point (<<roles>>).
+Finding out what is needed to decide is work on it (<<work>>).
+
+Not everything has to be decided now.
+The mode says whether to decide with what is known, to wait for something, or to try.
+The time says when the choice takes effect: in the design, in the build, in the deployment, or in a system that is running.
+
+=== What was chosen
+
+.A decision (`DecisionTests.java`)
+[source,java]
+----
+include::{booktests}/DecisionTests.java[tag=binding,indent=0]
+----
+<1> A *binding* commits to an alternative of a variation point.
+<2> When to come back to it. This is the part that decision records leave out most often.
+<3> Now the region is a question.
+
+.And another one, in December (`DecisionTests.java`)
+[source,java]
+----
+include::{booktests}/DecisionTests.java[tag=superseded,indent=0]
+----
+<1> The old decision stays, with its reasons. They were good ones in March.
+<2> And the region is not a question any more.
+<3> The check finds two decisions about one thing, an alternative that is not one of those that there were, and a decision about something that nothing chosen has raised.
+
+.Bindings
+image::bindings.svg["Binding refers to a variation point, to the selected alternative, to an actor, to an analysis and to the binding that it supersedes, has a date, a rationale and a trigger to revisit it, and contains parameter values. Embodiment contains bindings. Exploration refers to the embodiments it produced, and has a strategy, a region and a budget.",pdfwidth=45%]
+
+=== Who said what
+
+An analysis has a question, criteria and judgments.
+
+.A question and two criteria (`DecisionTests.java`)
+[source,java]
+----
+include::{booktests}/DecisionTests.java[tag=analysis,indent=0]
+----
+<1> The alternatives of the variation point. An analysis can have alternatives of its own too, for choosing a restaurant.
+<2> A criterion comes from somewhere, as a requirement does (<<requirements>>): somebody is concerned about it. A criterion that nobody is concerned about can be left out.
+
+.Judgments (`DecisionTests.java`)
+[source,java]
+----
+include::{booktests}/DecisionTests.java[tag=judgments,indent=0]
+----
+<1> What the bill says, and not what somebody thinks.
+<2> A judgment is a record. Whoever changes their mind makes another one, and both are there.
+<3> A weight is an opinion as well, so it has somebody who holds it. The criterion itself has none.
+
+.An evaluation (`DecisionTests.java`)
+[source,java]
+----
+include::{booktests}/DecisionTests.java[tag=evaluation,indent=0]
+----
+<1> In the unit of the criterion, or the id of one of its positions, such as `high`.
+
+.Judgments
+image::judgments.svg["Judgment is staged and workable, refers to an expert and to the judgment that it overrides, and has a date, a confidence and a rationale. DirectWeight, Evaluation, Narrative and Comparison extend it, and PairwiseComparison and NWiseComparison extend Comparison. A narrative contains the judgments that were found in it.",pdfwidth=100%]
+
+People who do not think in numbers can say which of two is better, or which of five is the best and the worst.
+Or they can write a paragraph: a *narrative* holds the text, with the judgments that somebody, or a language model, found in it.
+
+.Criteria
+image::criteria.svg["AbstractCriterion extends occupancy.AbstractDimension. A CriterionCatalog contains criteria. Criterion extends AbstractCriterion, CriterionCatalog and occupancy.Dimension, has a method, and refers to criteria it is influenced by. CriterionGroup extends AbstractCriterion and CriterionCatalog. CriterionReference refers to a criterion.",pdfwidth=90%]
+
+A criterion is a dimension (<<occupancy>>), with a unit or with named positions.
+So "up to 2000 dollars a month, and at most a day of work" is a region, as "in Canada, since March" is.
+Criteria can be made of criteria, and can be kept in catalogs, such as those that an organization selects vendors by.
+
+=== When there is a new alternative
+
+Most of the effort of a decision goes into the criteria and the judgments, and most of it is thrown away with the slides.
+Here it is still there when a new product turns up.
+Add an alternative, judge it by the criteria that there are, and look at the binding again.
+
+It works for the way there as well.
+Who was asked, who disagreed and what was assumed is in the judgments, and a proposal that lost can be read next to the one that won.
+
+.Alternatives, and what was computed about them
+image::alternatives.svg["An AlternativeCatalog contains alternatives. Alternative extends Comparand, refers to the element that it represents, and contains parameters. Analysis extends AlternativeCatalog, has a question and a method, refers to comparands, and contains judgments and results. A result refers to the judgments it is based on, and contains entries, each with a value of a comparand for a criterion.",pdfwidth=80%]
+
+=== One design, several products
+
+A choice does not have to be made once and for all.
+
+.Two editions (`DecisionTests.java`)
+[source,java]
+----
+include::{booktests}/DecisionTests.java[tag=embodiments,indent=0]
+----
+<1> An *embodiment* is a way through a design space, with bindings of its own.
+<2> The design space has decided nothing, and does not have to.
+
+Products of one line are embodiments, and so are the candidates that are tried before anybody commits.
+An embodiment can be judged like an alternative, so candidates can be compared as a whole.
+
+=== What is not in it
+
+* *Methods* [.planned]#PLANNED#. Nothing computes a result from the judgments: weighted sums, pairwise comparison as in the analytic hierarchy process, or a front of the alternatives that no other one beats. An analysis names its method, so that a program can.
+* *Exploration* [.planned]#PLANNED#. The class says how candidates are to be found and when to stop, and nothing makes them.
+* *Conditions.* An opening can have one, and `getOpenVariationPoints` does not evaluate it: the variation point is open.
+
+"Binding" is a word with several meanings, one of them in programs that connect a view to a model.
+This one is the word of product lines and of design space exploration, where a variation point is bound.
+
+The references of the packages are <<analysis-reference>> and <<binding-reference>>.

@@ -114,7 +114,7 @@ class NanoModelTests {
 		customer.setName("Customer");
 		customer.getFormats().addAll(List.of(pdf, html));
 		customer.getChannels().add(email);
-		Concern finances = EnterpriseFactory.eINSTANCE.createConcern();
+		Concern finances = CoreFactory.eINSTANCE.createConcern();
 		finances.setName("What is the state of my finances?");
 		customer.getConcerns().add(finances);
 
@@ -567,7 +567,7 @@ class NanoModelTests {
 				.filter(provides -> provides.service().equals(EPackage.class.getName()))
 				.flatMap(provides -> provides.providers().stream())
 				.toList();
-		assertThat(providers).hasSize(17); // The thirteen nano-models, flow, work and accounting, which are built on them, and the core model on top
+		assertThat(providers).hasSize(21); // The thirteen nano-models, those that are built on them, from requirement to capability, and the core model on top
 
 		assertThat(providers).allSatisfy(provider -> {
 			EPackage ePackage = (EPackage) Class.forName(provider).getMethod("provider").invoke(null);

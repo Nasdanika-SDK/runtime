@@ -237,13 +237,22 @@ public interface MetaPackage extends EPackage {
 	int MODEL_ELEMENT__RELATIONSHIPS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 10;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MODEL_ELEMENT__REQUIREMENTS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 11;
+
+	/**
 	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int MODEL_ELEMENT__WORK = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 11;
+	int MODEL_ELEMENT__WORK = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 12;
 
 	/**
 	 * The feature id for the '<em><b>Annotations</b></em>' containment reference list.
@@ -252,7 +261,7 @@ public interface MetaPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int MODEL_ELEMENT__ANNOTATIONS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 12;
+	int MODEL_ELEMENT__ANNOTATIONS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 13;
 
 	/**
 	 * The number of structural features of the '<em>Model Element</em>' class.
@@ -261,7 +270,7 @@ public interface MetaPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int MODEL_ELEMENT_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 13;
+	int MODEL_ELEMENT_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 14;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -300,13 +309,31 @@ public interface MetaPackage extends EPackage {
 	int MODEL_ELEMENT___SET_DOCUMENTATION__STRING = BasePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MODEL_ELEMENT___GET_SATISFACTIONS = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int MODEL_ELEMENT___GET_ALL_REQUIREMENTS = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 1;
+
+	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int MODEL_ELEMENT___GET_ALL_WORK = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
+	int MODEL_ELEMENT___GET_ALL_WORK = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 2;
 
 	/**
 	 * The number of operations of the '<em>Model Element</em>' class.
@@ -315,7 +342,7 @@ public interface MetaPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int MODEL_ELEMENT_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 1;
+	int MODEL_ELEMENT_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 3;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.meta.impl.AnnotationImpl <em>Annotation</em>}' class.
@@ -490,6 +517,15 @@ public interface MetaPackage extends EPackage {
 	int ANNOTATION__RELATIONSHIPS = MODEL_ELEMENT__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ANNOTATION__REQUIREMENTS = MODEL_ELEMENT__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -569,6 +605,24 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int ANNOTATION___SET_DOCUMENTATION__STRING = MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ANNOTATION___GET_SATISFACTIONS = MODEL_ELEMENT___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ANNOTATION___GET_ALL_REQUIREMENTS = MODEL_ELEMENT___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -698,13 +752,22 @@ public interface MetaPackage extends EPackage {
 	int ASPECT_CATALOG__KIND_CATALOGS = OccupancyPackage.DIMENSION_CATALOG_FEATURE_COUNT + 2;
 
 	/**
+	 * The feature id for the '<em><b>Verification Method Catalogs</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ASPECT_CATALOG__VERIFICATION_METHOD_CATALOGS = OccupancyPackage.DIMENSION_CATALOG_FEATURE_COUNT + 3;
+
+	/**
 	 * The number of structural features of the '<em>Aspect Catalog</em>' class.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int ASPECT_CATALOG_FEATURE_COUNT = OccupancyPackage.DIMENSION_CATALOG_FEATURE_COUNT + 3;
+	int ASPECT_CATALOG_FEATURE_COUNT = OccupancyPackage.DIMENSION_CATALOG_FEATURE_COUNT + 4;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -924,6 +987,15 @@ public interface MetaPackage extends EPackage {
 	int ABSTRACT_PACKAGE__RELATIONSHIPS = MODEL_ELEMENT__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_PACKAGE__REQUIREMENTS = MODEL_ELEMENT__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -994,6 +1066,24 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int ABSTRACT_PACKAGE___SET_DOCUMENTATION__STRING = MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_PACKAGE___GET_SATISFACTIONS = MODEL_ELEMENT___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ABSTRACT_PACKAGE___GET_ALL_REQUIREMENTS = MODEL_ELEMENT___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -1186,6 +1276,15 @@ public interface MetaPackage extends EPackage {
 	int PACKAGE_CATALOG__RELATIONSHIPS = ABSTRACT_PACKAGE__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG__REQUIREMENTS = ABSTRACT_PACKAGE__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1249,13 +1348,22 @@ public interface MetaPackage extends EPackage {
 	int PACKAGE_CATALOG__KIND_CATALOGS = ABSTRACT_PACKAGE_FEATURE_COUNT + 3;
 
 	/**
+	 * The feature id for the '<em><b>Verification Method Catalogs</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG__VERIFICATION_METHOD_CATALOGS = ABSTRACT_PACKAGE_FEATURE_COUNT + 4;
+
+	/**
 	 * The feature id for the '<em><b>Packages</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int PACKAGE_CATALOG__PACKAGES = ABSTRACT_PACKAGE_FEATURE_COUNT + 4;
+	int PACKAGE_CATALOG__PACKAGES = ABSTRACT_PACKAGE_FEATURE_COUNT + 5;
 
 	/**
 	 * The number of structural features of the '<em>Package Catalog</em>' class.
@@ -1264,7 +1372,7 @@ public interface MetaPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PACKAGE_CATALOG_FEATURE_COUNT = ABSTRACT_PACKAGE_FEATURE_COUNT + 5;
+	int PACKAGE_CATALOG_FEATURE_COUNT = ABSTRACT_PACKAGE_FEATURE_COUNT + 6;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -1301,6 +1409,24 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int PACKAGE_CATALOG___SET_DOCUMENTATION__STRING = ABSTRACT_PACKAGE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG___GET_SATISFACTIONS = ABSTRACT_PACKAGE___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_CATALOG___GET_ALL_REQUIREMENTS = ABSTRACT_PACKAGE___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -1493,6 +1619,15 @@ public interface MetaPackage extends EPackage {
 	int PACKAGE_REFERENCE__RELATIONSHIPS = ABSTRACT_PACKAGE__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_REFERENCE__REQUIREMENTS = ABSTRACT_PACKAGE__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1572,6 +1707,24 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int PACKAGE_REFERENCE___SET_DOCUMENTATION__STRING = ABSTRACT_PACKAGE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_REFERENCE___GET_SATISFACTIONS = ABSTRACT_PACKAGE___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE_REFERENCE___GET_ALL_REQUIREMENTS = ABSTRACT_PACKAGE___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -1764,6 +1917,15 @@ public interface MetaPackage extends EPackage {
 	int PACKAGE__RELATIONSHIPS = ABSTRACT_PACKAGE__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE__REQUIREMENTS = ABSTRACT_PACKAGE__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1827,13 +1989,22 @@ public interface MetaPackage extends EPackage {
 	int PACKAGE__KIND_CATALOGS = ABSTRACT_PACKAGE_FEATURE_COUNT + 3;
 
 	/**
+	 * The feature id for the '<em><b>Verification Method Catalogs</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE__VERIFICATION_METHOD_CATALOGS = ABSTRACT_PACKAGE_FEATURE_COUNT + 4;
+
+	/**
 	 * The feature id for the '<em><b>Prefix</b></em>' attribute.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int PACKAGE__PREFIX = ABSTRACT_PACKAGE_FEATURE_COUNT + 4;
+	int PACKAGE__PREFIX = ABSTRACT_PACKAGE_FEATURE_COUNT + 5;
 
 	/**
 	 * The feature id for the '<em><b>Version</b></em>' attribute.
@@ -1842,7 +2013,7 @@ public interface MetaPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PACKAGE__VERSION = ABSTRACT_PACKAGE_FEATURE_COUNT + 5;
+	int PACKAGE__VERSION = ABSTRACT_PACKAGE_FEATURE_COUNT + 6;
 
 	/**
 	 * The feature id for the '<em><b>Classifiers</b></em>' containment reference list.
@@ -1851,7 +2022,7 @@ public interface MetaPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PACKAGE__CLASSIFIERS = ABSTRACT_PACKAGE_FEATURE_COUNT + 6;
+	int PACKAGE__CLASSIFIERS = ABSTRACT_PACKAGE_FEATURE_COUNT + 7;
 
 	/**
 	 * The number of structural features of the '<em>Package</em>' class.
@@ -1860,7 +2031,7 @@ public interface MetaPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int PACKAGE_FEATURE_COUNT = ABSTRACT_PACKAGE_FEATURE_COUNT + 7;
+	int PACKAGE_FEATURE_COUNT = ABSTRACT_PACKAGE_FEATURE_COUNT + 8;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -1897,6 +2068,24 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int PACKAGE___SET_DOCUMENTATION__STRING = ABSTRACT_PACKAGE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE___GET_SATISFACTIONS = ABSTRACT_PACKAGE___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PACKAGE___GET_ALL_REQUIREMENTS = ABSTRACT_PACKAGE___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -2089,6 +2278,15 @@ public interface MetaPackage extends EPackage {
 	int CLASSIFIER__RELATIONSHIPS = MODEL_ELEMENT__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASSIFIER__REQUIREMENTS = MODEL_ELEMENT__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2159,6 +2357,24 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int CLASSIFIER___SET_DOCUMENTATION__STRING = MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASSIFIER___GET_SATISFACTIONS = MODEL_ELEMENT___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASSIFIER___GET_ALL_REQUIREMENTS = MODEL_ELEMENT___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -2351,6 +2567,15 @@ public interface MetaPackage extends EPackage {
 	int CLASS__RELATIONSHIPS = CLASSIFIER__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASS__REQUIREMENTS = CLASSIFIER__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2457,6 +2682,24 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int CLASS___SET_DOCUMENTATION__STRING = CLASSIFIER___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASS___GET_SATISFACTIONS = CLASSIFIER___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASS___GET_ALL_REQUIREMENTS = CLASSIFIER___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -2649,6 +2892,15 @@ public interface MetaPackage extends EPackage {
 	int DATA_TYPE__RELATIONSHIPS = CLASSIFIER__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DATA_TYPE__REQUIREMENTS = CLASSIFIER__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2737,6 +2989,24 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int DATA_TYPE___SET_DOCUMENTATION__STRING = CLASSIFIER___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DATA_TYPE___GET_SATISFACTIONS = CLASSIFIER___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DATA_TYPE___GET_ALL_REQUIREMENTS = CLASSIFIER___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -2929,6 +3199,15 @@ public interface MetaPackage extends EPackage {
 	int ENUM__RELATIONSHIPS = CLASSIFIER__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENUM__REQUIREMENTS = CLASSIFIER__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3008,6 +3287,24 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int ENUM___SET_DOCUMENTATION__STRING = CLASSIFIER___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENUM___GET_SATISFACTIONS = CLASSIFIER___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENUM___GET_ALL_REQUIREMENTS = CLASSIFIER___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -3200,6 +3497,15 @@ public interface MetaPackage extends EPackage {
 	int ENUM_LITERAL__RELATIONSHIPS = MODEL_ELEMENT__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENUM_LITERAL__REQUIREMENTS = MODEL_ELEMENT__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3279,6 +3585,24 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int ENUM_LITERAL___SET_DOCUMENTATION__STRING = MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENUM_LITERAL___GET_SATISFACTIONS = MODEL_ELEMENT___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ENUM_LITERAL___GET_ALL_REQUIREMENTS = MODEL_ELEMENT___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -3471,6 +3795,15 @@ public interface MetaPackage extends EPackage {
 	int TYPED_ELEMENT__RELATIONSHIPS = MODEL_ELEMENT__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPED_ELEMENT__REQUIREMENTS = MODEL_ELEMENT__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3577,6 +3910,24 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int TYPED_ELEMENT___SET_DOCUMENTATION__STRING = MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPED_ELEMENT___GET_SATISFACTIONS = MODEL_ELEMENT___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPED_ELEMENT___GET_ALL_REQUIREMENTS = MODEL_ELEMENT___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -3769,6 +4120,15 @@ public interface MetaPackage extends EPackage {
 	int FEATURE__RELATIONSHIPS = TYPED_ELEMENT__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FEATURE__REQUIREMENTS = TYPED_ELEMENT__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3902,6 +4262,24 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int FEATURE___SET_DOCUMENTATION__STRING = TYPED_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FEATURE___GET_SATISFACTIONS = TYPED_ELEMENT___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int FEATURE___GET_ALL_REQUIREMENTS = TYPED_ELEMENT___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -4094,6 +4472,15 @@ public interface MetaPackage extends EPackage {
 	int ATTRIBUTE__RELATIONSHIPS = FEATURE__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTRIBUTE__REQUIREMENTS = FEATURE__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -4236,6 +4623,24 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int ATTRIBUTE___SET_DOCUMENTATION__STRING = FEATURE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTRIBUTE___GET_SATISFACTIONS = FEATURE___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int ATTRIBUTE___GET_ALL_REQUIREMENTS = FEATURE___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -4428,6 +4833,15 @@ public interface MetaPackage extends EPackage {
 	int REFERENCE__RELATIONSHIPS = FEATURE__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int REFERENCE__REQUIREMENTS = FEATURE__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -4588,6 +5002,24 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int REFERENCE___SET_DOCUMENTATION__STRING = FEATURE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int REFERENCE___GET_SATISFACTIONS = FEATURE___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int REFERENCE___GET_ALL_REQUIREMENTS = FEATURE___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -4780,6 +5212,15 @@ public interface MetaPackage extends EPackage {
 	int OPERATION__RELATIONSHIPS = TYPED_ELEMENT__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPERATION__REQUIREMENTS = TYPED_ELEMENT__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -4913,6 +5354,24 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int OPERATION___SET_DOCUMENTATION__STRING = TYPED_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPERATION___GET_SATISFACTIONS = TYPED_ELEMENT___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPERATION___GET_ALL_REQUIREMENTS = TYPED_ELEMENT___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -5105,6 +5564,15 @@ public interface MetaPackage extends EPackage {
 	int PARAMETER__RELATIONSHIPS = TYPED_ELEMENT__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PARAMETER__REQUIREMENTS = TYPED_ELEMENT__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -5229,6 +5697,24 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int PARAMETER___SET_DOCUMENTATION__STRING = TYPED_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PARAMETER___GET_SATISFACTIONS = TYPED_ELEMENT___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PARAMETER___GET_ALL_REQUIREMENTS = TYPED_ELEMENT___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -5421,6 +5907,15 @@ public interface MetaPackage extends EPackage {
 	int TYPE_PARAMETER__RELATIONSHIPS = MODEL_ELEMENT__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_PARAMETER__REQUIREMENTS = MODEL_ELEMENT__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -5500,6 +5995,24 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int TYPE_PARAMETER___SET_DOCUMENTATION__STRING = MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_PARAMETER___GET_SATISFACTIONS = MODEL_ELEMENT___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_PARAMETER___GET_ALL_REQUIREMENTS = MODEL_ELEMENT___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -5692,6 +6205,15 @@ public interface MetaPackage extends EPackage {
 	int TYPE_REFERENCE__RELATIONSHIPS = MODEL_ELEMENT__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_REFERENCE__REQUIREMENTS = MODEL_ELEMENT__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -5753,6 +6275,24 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int TYPE_REFERENCE___SET_DOCUMENTATION__STRING = MODEL_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_REFERENCE___GET_SATISFACTIONS = MODEL_ELEMENT___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_REFERENCE___GET_ALL_REQUIREMENTS = MODEL_ELEMENT___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -5945,6 +6485,15 @@ public interface MetaPackage extends EPackage {
 	int CLASSIFIER_REFERENCE__RELATIONSHIPS = TYPE_REFERENCE__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASSIFIER_REFERENCE__REQUIREMENTS = TYPE_REFERENCE__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -6042,6 +6591,24 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int CLASSIFIER_REFERENCE___SET_DOCUMENTATION__STRING = TYPE_REFERENCE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASSIFIER_REFERENCE___GET_SATISFACTIONS = TYPE_REFERENCE___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CLASSIFIER_REFERENCE___GET_ALL_REQUIREMENTS = TYPE_REFERENCE___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -6234,6 +6801,15 @@ public interface MetaPackage extends EPackage {
 	int TYPE_PARAMETER_REFERENCE__RELATIONSHIPS = TYPE_REFERENCE__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_PARAMETER_REFERENCE__REQUIREMENTS = TYPE_REFERENCE__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -6313,6 +6889,24 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int TYPE_PARAMETER_REFERENCE___SET_DOCUMENTATION__STRING = TYPE_REFERENCE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_PARAMETER_REFERENCE___GET_SATISFACTIONS = TYPE_REFERENCE___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int TYPE_PARAMETER_REFERENCE___GET_ALL_REQUIREMENTS = TYPE_REFERENCE___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -6505,6 +7099,15 @@ public interface MetaPackage extends EPackage {
 	int PRIMITIVE_TYPE_REFERENCE__RELATIONSHIPS = TYPE_REFERENCE__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PRIMITIVE_TYPE_REFERENCE__REQUIREMENTS = TYPE_REFERENCE__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -6575,6 +7178,24 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int PRIMITIVE_TYPE_REFERENCE___SET_DOCUMENTATION__STRING = TYPE_REFERENCE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PRIMITIVE_TYPE_REFERENCE___GET_SATISFACTIONS = TYPE_REFERENCE___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PRIMITIVE_TYPE_REFERENCE___GET_ALL_REQUIREMENTS = TYPE_REFERENCE___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -6767,6 +7388,15 @@ public interface MetaPackage extends EPackage {
 	int UNION_TYPE_REFERENCE__RELATIONSHIPS = TYPE_REFERENCE__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int UNION_TYPE_REFERENCE__REQUIREMENTS = TYPE_REFERENCE__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -6837,6 +7467,24 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int UNION_TYPE_REFERENCE___SET_DOCUMENTATION__STRING = TYPE_REFERENCE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int UNION_TYPE_REFERENCE___GET_SATISFACTIONS = TYPE_REFERENCE___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int UNION_TYPE_REFERENCE___GET_ALL_REQUIREMENTS = TYPE_REFERENCE___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -7029,6 +7677,15 @@ public interface MetaPackage extends EPackage {
 	int INTERSECTION_TYPE_REFERENCE__RELATIONSHIPS = TYPE_REFERENCE__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INTERSECTION_TYPE_REFERENCE__REQUIREMENTS = TYPE_REFERENCE__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -7099,6 +7756,24 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int INTERSECTION_TYPE_REFERENCE___SET_DOCUMENTATION__STRING = TYPE_REFERENCE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INTERSECTION_TYPE_REFERENCE___GET_SATISFACTIONS = TYPE_REFERENCE___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int INTERSECTION_TYPE_REFERENCE___GET_ALL_REQUIREMENTS = TYPE_REFERENCE___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -7291,6 +7966,15 @@ public interface MetaPackage extends EPackage {
 	int WILDCARD_TYPE_REFERENCE__RELATIONSHIPS = TYPE_REFERENCE__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WILDCARD_TYPE_REFERENCE__REQUIREMENTS = TYPE_REFERENCE__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -7370,6 +8054,24 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int WILDCARD_TYPE_REFERENCE___SET_DOCUMENTATION__STRING = TYPE_REFERENCE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WILDCARD_TYPE_REFERENCE___GET_SATISFACTIONS = TYPE_REFERENCE___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int WILDCARD_TYPE_REFERENCE___GET_ALL_REQUIREMENTS = TYPE_REFERENCE___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -7562,6 +8264,15 @@ public interface MetaPackage extends EPackage {
 	int OPAQUE_TYPE_REFERENCE__RELATIONSHIPS = TYPE_REFERENCE__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPAQUE_TYPE_REFERENCE__REQUIREMENTS = TYPE_REFERENCE__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -7641,6 +8352,24 @@ public interface MetaPackage extends EPackage {
 	 * @ordered
 	 */
 	int OPAQUE_TYPE_REFERENCE___SET_DOCUMENTATION__STRING = TYPE_REFERENCE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPAQUE_TYPE_REFERENCE___GET_SATISFACTIONS = TYPE_REFERENCE___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int OPAQUE_TYPE_REFERENCE___GET_ALL_REQUIREMENTS = TYPE_REFERENCE___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -8020,6 +8749,17 @@ public interface MetaPackage extends EPackage {
 	 * @generated
 	 */
 	EReference getAspectCatalog_KindCatalogs();
+
+	/**
+	 * Returns the meta object for the containment reference list '{@link org.nasdanika.sdk.runtime.models.meta.AspectCatalog#getVerificationMethodCatalogs <em>Verification Method Catalogs</em>}'.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @return the meta object for the containment reference list '<em>Verification Method Catalogs</em>'.
+	 * @see org.nasdanika.sdk.runtime.models.meta.AspectCatalog#getVerificationMethodCatalogs()
+	 * @see #getAspectCatalog()
+	 * @generated
+	 */
+	EReference getAspectCatalog_VerificationMethodCatalogs();
 
 	/**
 	 * Returns the meta object for class '{@link org.nasdanika.sdk.runtime.models.meta.AbstractPackage <em>Abstract Package</em>}'.
@@ -9144,6 +9884,14 @@ public interface MetaPackage extends EPackage {
 		 * @generated
 		 */
 		EReference ASPECT_CATALOG__KIND_CATALOGS = eINSTANCE.getAspectCatalog_KindCatalogs();
+
+		/**
+		 * The meta object literal for the '<em><b>Verification Method Catalogs</b></em>' containment reference list feature.
+		 * <!-- begin-user-doc -->
+		 * <!-- end-user-doc -->
+		 * @generated
+		 */
+		EReference ASPECT_CATALOG__VERIFICATION_METHOD_CATALOGS = eINSTANCE.getAspectCatalog_VerificationMethodCatalogs();
 
 		/**
 		 * The meta object literal for the '{@link org.nasdanika.sdk.runtime.models.meta.impl.AbstractPackageImpl <em>Abstract Package</em>}' class.

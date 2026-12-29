@@ -14,7 +14,7 @@ The enterprise model is the first one that an effort should have: who the stakeh
 The words are those of the standard ISO/IEC/IEEE 42010 on descriptions of architectures, with formats and channels added.
 
 .Stakeholders, viewpoints, formats and channels
-image::stakeholders.svg["A stakeholder contains concerns and refers to formats and channels. A viewpoint frames concerns and names kinds of elements. A channel accepts formats. An EnterpriseCatalog contains all of them.",pdfwidth=83%]
+image::stakeholders.svg["A stakeholder has concerns and refers to formats and channels. A viewpoint frames concerns and names kinds of elements. A channel accepts formats. An EnterpriseCatalog contains all of them.",pdfwidth=83%]
 
 === A viewpoint for a concern
 
@@ -40,6 +40,41 @@ The assistant gets Markdown over MCP, and there is nothing on the intranet that 
 Better to learn that here than from the assistant.
 
 A stakeholder can also have somebody who speaks for it: <<together>>.
+
+[#personas]
+=== A persona
+
+People who design products call a stakeholder that is described well enough to design for a *persona*.
+Most personas are a slide with a stock photograph and two sentences, and nothing in the product refers to them.
+
+Here a persona is a stakeholder, and what is on the slide is concerns:
+
+.A clerk, a goal, and what is in the way (`EnterpriseTests.java`)
+[source,java]
+----
+include::{booktests}/EnterpriseTests.java[tag=persona,indent=0]
+----
+<1> Who it is, in as many words as it takes.
+<2> A pain point hinders a goal, and a need helps one. Concerns of different stakeholders can influence each other too, and that is how a conflict looks before there is a meeting about it.
+
+.Concerns
+image::concerns.svg["Concern extends related.Related. Goal, Need and PainPoint extend Concern. Influence extends related.Relationship and says whether it hinders.",pdfwidth=47%]
+
+Requirements, criteria of decisions and capabilities come from concerns (<<requirements>>, <<decisions>>, <<capabilities>>).
+So "who asked for this?" has an answer, and so does "what does this person get?".
+
+=== Has anybody asked?
+
+It is easy to know what others need, as long as they are not in the room.
+A concern that was made up in a meeting and one that customers have confirmed look the same on a slide.
+
+.From an assumption to something known (`EnterpriseTests.java`)
+[source,java]
+----
+include::{booktests}/EnterpriseTests.java[tag=asked,indent=0]
+----
+<1> An assumption. A list of these is a list of people to talk to.
+<2> A concern can be verified, as a requirement can: by whom, when and how is a part of the record.
 
 === Views and messages
 

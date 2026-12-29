@@ -2,13 +2,19 @@
  * The outer model: classes that need several of the other models, and the ones to create.
  *
  * The models below are aspects, and a class takes the ones it needs by extending them. That works
- * for a class of one's own. A text, a folder of texts, a document, a section, a stakeholder and work are
+ * for a class of one's own. A text, a document, a stakeholder, a concern, a requirement and work are
  * created and not extended, by readers of formats, by generators and by programs, so somebody has
  * to say once and for all of them which aspects they have. This model says it.
  *
+ * It also has a model element to create. An architecture is elements that contain other elements and
+ * have relationships, and what they are, such as a system, a container or a person in C4, is said by
+ * kinds. So there is no architecture model. A class of its own is for a kind of element that has
+ * features which the others do not have.
+ *
  * Rules:
  *   - A class is here only if it adds something. There is no NamedElement here: what has a name
- *     extends the one of the base model.
+ *     extends the one of the base model. The model element of this model is there to be created, and
+ *     not to be extended by every class.
  *   - What is specialized here is abstract where it comes from, so there is one class to create.
  *   - An aspect can be added later without breaking anybody, and cannot be taken away. All classes
  *     have stages: a document can be a draft. Stages bring signatures and access control with them.
@@ -26,10 +32,17 @@
 package org.nasdanika.sdk.runtime.models.core
 
 import org.nasdanika.sdk.runtime.models.core.accounting.Ledger
+import org.nasdanika.sdk.runtime.models.core.base.NamedElement
+import org.nasdanika.sdk.runtime.models.core.decision.binding.VariableElement
 import org.nasdanika.sdk.runtime.models.core.iam.AccessControlled
-import org.nasdanika.sdk.runtime.models.core.occupancy.Situated
-import org.nasdanika.sdk.runtime.models.core.role.Undergoer
+import org.nasdanika.sdk.runtime.models.core.kind.Kinded
 import org.nasdanika.sdk.runtime.models.core.lifecycle.Staged
+import org.nasdanika.sdk.runtime.models.core.occupancy.Situated
+import org.nasdanika.sdk.runtime.models.core.related.Related
+import org.nasdanika.sdk.runtime.models.core.requirement.Satisfier
+import org.nasdanika.sdk.runtime.models.core.requirement.Verifiable
+import org.nasdanika.sdk.runtime.models.core.role.Undergoer
+import org.nasdanika.sdk.runtime.models.core.work.Workable
 
 annotation "http://www.eclipse.org/emf/2002/Ecore" as Ecore
 annotation "http://www.eclipse.org/emf/2002/GenModel" as GenModel
@@ -69,9 +82,41 @@ class Section extends org.nasdanika.sdk.runtime.models.core.document.Section, Un
 
 /*
  * A stakeholder with those who speak for it: a representative of the customers, a contact at the
- * regulator. Its occupancies say where and when it has the interest.
+ * regulator. Its occupancies say where and when it has the interest, and its kinds what sort of
+ * stakeholder it is, such as a persona. There is work on it too: interviews are.
  */
-class Stakeholder extends org.nasdanika.sdk.runtime.models.core.enterprise.Stakeholder, Undergoer, Situated, Staged {
+class Stakeholder extends org.nasdanika.sdk.runtime.models.core.enterprise.Stakeholder, Kinded, Related, Undergoer, Situated, Staged, Workable {
+
+}
+
+/*
+ * A concern that can be verified, by asking those who are said to have it. It has a kind, for
+ * vocabularies other than goals, needs and pain points, and there can be work on it.
+ */
+class Concern extends org.nasdanika.sdk.runtime.models.core.enterprise.Concern, Kinded, Undergoer, Situated, Staged, Verifiable, Workable {
+
+}
+
+/* A goal that is a concern of this model. */
+class Goal extends org.nasdanika.sdk.runtime.models.core.enterprise.Goal, Concern {
+
+}
+
+/* A need that is a concern of this model. */
+class Need extends org.nasdanika.sdk.runtime.models.core.enterprise.Need, Concern {
+
+}
+
+/* A pain point that is a concern of this model. */
+class PainPoint extends org.nasdanika.sdk.runtime.models.core.enterprise.PainPoint, Concern {
+
+}
+
+/*
+ * A requirement that there can be work on: writing it down, agreeing on it, and doing what it takes
+ * to satisfy it.
+ */
+class Requirement extends org.nasdanika.sdk.runtime.models.core.requirement.Requirement, Workable {
 
 }
 
@@ -82,5 +127,42 @@ class Stakeholder extends org.nasdanika.sdk.runtime.models.core.enterprise.Stake
  * the actors and the commodities that its parts refer to.
  */
 class Work extends org.nasdanika.sdk.runtime.models.core.work.Work, Ledger {
+
+}
+
+/*
+ * What a list of model elements holds: an element, or a reference to one. A reference has
+ * relationships of its own, so what an element has to do with this model can be said here, and the
+ * file it is defined in does not change.
+ */
+abstract class AbstractModelElement extends NamedElement, Related {
+
+	/* The element that this is a part of. An element in a file of its own names it there. */
+	container resolving ModelElement parent opposite elements
+
+}
+
+/*
+ * An element of a model that needs no class of its own: a system, a container, a component, a
+ * person, a cluster, a business unit. Its kinds say which, from a catalog such as C4 or that of a
+ * cloud, and an element can have kinds from several.
+ *
+ * It has all the aspects: who owns it, where and when there is one, what stage it is in, what it is
+ * related to, what it has to satisfy and does, what was decided about it, what there is to do on it,
+ * and what it takes.
+ */
+class ModelElement extends org.nasdanika.sdk.runtime.models.core.base.ModelElement, AbstractModelElement, Ledger, Satisfier, VariableElement, Kinded, Situated, Staged {
+
+	contains resolving AbstractModelElement[] elements opposite parent keys ^id
+
+}
+
+/*
+ * An element that is defined somewhere else, used here: the system of another team in the landscape
+ * of a program.
+ */
+class ModelElementReference extends AbstractModelElement {
+
+	refers org.nasdanika.sdk.runtime.models.core.base.ModelElement target
 
 }

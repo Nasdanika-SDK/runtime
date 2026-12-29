@@ -4,6 +4,7 @@ package org.nasdanika.sdk.runtime.models.core.enterprise.impl;
 
 import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.EOperation;
 import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
 import org.eclipse.emf.ecore.EcorePackage;
@@ -20,7 +21,11 @@ import org.nasdanika.sdk.runtime.models.core.enterprise.EnterpriseCatalog;
 import org.nasdanika.sdk.runtime.models.core.enterprise.EnterpriseFactory;
 import org.nasdanika.sdk.runtime.models.core.enterprise.EnterprisePackage;
 import org.nasdanika.sdk.runtime.models.core.enterprise.Format;
+import org.nasdanika.sdk.runtime.models.core.enterprise.Goal;
+import org.nasdanika.sdk.runtime.models.core.enterprise.Influence;
 import org.nasdanika.sdk.runtime.models.core.enterprise.Message;
+import org.nasdanika.sdk.runtime.models.core.enterprise.Need;
+import org.nasdanika.sdk.runtime.models.core.enterprise.PainPoint;
 import org.nasdanika.sdk.runtime.models.core.enterprise.Part;
 import org.nasdanika.sdk.runtime.models.core.enterprise.Representation;
 import org.nasdanika.sdk.runtime.models.core.enterprise.RepresentationElement;
@@ -28,6 +33,8 @@ import org.nasdanika.sdk.runtime.models.core.enterprise.Stakeholder;
 import org.nasdanika.sdk.runtime.models.core.enterprise.View;
 import org.nasdanika.sdk.runtime.models.core.enterprise.ViewReference;
 import org.nasdanika.sdk.runtime.models.core.enterprise.Viewpoint;
+
+import org.nasdanika.sdk.runtime.models.core.related.RelatedPackage;
 
 /**
  * <!-- begin-user-doc -->
@@ -49,6 +56,34 @@ public class EnterprisePackageImpl extends EPackageImpl implements EnterprisePac
 	 * @generated
 	 */
 	private EClass concernEClass = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EClass goalEClass = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EClass needEClass = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EClass painPointEClass = null;
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	private EClass influenceEClass = null;
 
 	/**
 	 * <!-- begin-user-doc -->
@@ -182,6 +217,7 @@ public class EnterprisePackageImpl extends EPackageImpl implements EnterprisePac
 
 		// Initialize simple dependencies
 		BasePackage.eINSTANCE.eClass();
+		RelatedPackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();
 
 		// Create package meta-data objects
@@ -212,7 +248,7 @@ public class EnterprisePackageImpl extends EPackageImpl implements EnterprisePac
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public EReference getStakeholder_Concerns() {
+	public EReference getStakeholder_Catalog() {
 		return (EReference)stakeholderEClass.getEStructuralFeatures().get(0);
 	}
 
@@ -221,7 +257,7 @@ public class EnterprisePackageImpl extends EPackageImpl implements EnterprisePac
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public EReference getStakeholder_Formats() {
+	public EReference getStakeholder_Concerns() {
 		return (EReference)stakeholderEClass.getEStructuralFeatures().get(1);
 	}
 
@@ -230,8 +266,17 @@ public class EnterprisePackageImpl extends EPackageImpl implements EnterprisePac
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	public EReference getStakeholder_Channels() {
+	public EReference getStakeholder_Formats() {
 		return (EReference)stakeholderEClass.getEStructuralFeatures().get(2);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EReference getStakeholder_Channels() {
+		return (EReference)stakeholderEClass.getEStructuralFeatures().get(3);
 	}
 
 	/**
@@ -250,6 +295,60 @@ public class EnterprisePackageImpl extends EPackageImpl implements EnterprisePac
 	 */
 	public EReference getConcern_Stakeholder() {
 		return (EReference)concernEClass.getEStructuralFeatures().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EOperation getConcern__GetInfluences() {
+		return concernEClass.getEOperations().get(0);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EClass getGoal() {
+		return goalEClass;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EClass getNeed() {
+		return needEClass;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EClass getPainPoint() {
+		return painPointEClass;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EClass getInfluence() {
+		return influenceEClass;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EAttribute getInfluence_Hinders() {
+		return (EAttribute)influenceEClass.getEStructuralFeatures().get(0);
 	}
 
 	/**
@@ -596,12 +695,23 @@ public class EnterprisePackageImpl extends EPackageImpl implements EnterprisePac
 
 		// Create classes and their features
 		stakeholderEClass = createEClass(STAKEHOLDER);
+		createEReference(stakeholderEClass, STAKEHOLDER__CATALOG);
 		createEReference(stakeholderEClass, STAKEHOLDER__CONCERNS);
 		createEReference(stakeholderEClass, STAKEHOLDER__FORMATS);
 		createEReference(stakeholderEClass, STAKEHOLDER__CHANNELS);
 
 		concernEClass = createEClass(CONCERN);
 		createEReference(concernEClass, CONCERN__STAKEHOLDER);
+		createEOperation(concernEClass, CONCERN___GET_INFLUENCES);
+
+		goalEClass = createEClass(GOAL);
+
+		needEClass = createEClass(NEED);
+
+		painPointEClass = createEClass(PAIN_POINT);
+
+		influenceEClass = createEClass(INFLUENCE);
+		createEAttribute(influenceEClass, INFLUENCE__HINDERS);
 
 		viewpointEClass = createEClass(VIEWPOINT);
 		createEReference(viewpointEClass, VIEWPOINT__FRAMES);
@@ -676,6 +786,7 @@ public class EnterprisePackageImpl extends EPackageImpl implements EnterprisePac
 
 		// Obtain other dependent packages
 		BasePackage theBasePackage = (BasePackage)EPackage.Registry.INSTANCE.getEPackage(BasePackage.eNS_URI);
+		RelatedPackage theRelatedPackage = (RelatedPackage)EPackage.Registry.INSTANCE.getEPackage(RelatedPackage.eNS_URI);
 		EcorePackage theEcorePackage = (EcorePackage)EPackage.Registry.INSTANCE.getEPackage(EcorePackage.eNS_URI);
 
 		// Create type parameters
@@ -685,6 +796,11 @@ public class EnterprisePackageImpl extends EPackageImpl implements EnterprisePac
 		// Add supertypes to classes
 		stakeholderEClass.getESuperTypes().add(theBasePackage.getNamedElement());
 		concernEClass.getESuperTypes().add(theBasePackage.getNamedElement());
+		concernEClass.getESuperTypes().add(theRelatedPackage.getRelated());
+		goalEClass.getESuperTypes().add(this.getConcern());
+		needEClass.getESuperTypes().add(this.getConcern());
+		painPointEClass.getESuperTypes().add(this.getConcern());
+		influenceEClass.getESuperTypes().add(theRelatedPackage.getRelationship());
 		viewpointEClass.getESuperTypes().add(theBasePackage.getNamedElement());
 		formatEClass.getESuperTypes().add(theBasePackage.getNamedElement());
 		channelEClass.getESuperTypes().add(theBasePackage.getNamedElement());
@@ -701,12 +817,24 @@ public class EnterprisePackageImpl extends EPackageImpl implements EnterprisePac
 
 		// Initialize classes, features, and operations; add parameters
 		initEClass(stakeholderEClass, Stakeholder.class, "Stakeholder", IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-		initEReference(getStakeholder_Concerns(), this.getConcern(), this.getConcern_Stakeholder(), "concerns", null, 0, -1, Stakeholder.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getStakeholder_Catalog(), this.getEnterpriseCatalog(), this.getEnterpriseCatalog_Stakeholders(), "catalog", null, 0, 1, Stakeholder.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getStakeholder_Concerns(), this.getConcern(), this.getConcern_Stakeholder(), "concerns", null, 0, -1, Stakeholder.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEReference(getStakeholder_Formats(), this.getFormat(), null, "formats", null, 0, -1, Stakeholder.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEReference(getStakeholder_Channels(), this.getChannel(), null, "channels", null, 0, -1, Stakeholder.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
-		initEClass(concernEClass, Concern.class, "Concern", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+		initEClass(concernEClass, Concern.class, "Concern", IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getConcern_Stakeholder(), this.getStakeholder(), this.getStakeholder_Concerns(), "stakeholder", null, 0, 1, Concern.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+
+		initEOperation(getConcern__GetInfluences(), this.getInfluence(), "getInfluences", 0, -1, !IS_UNIQUE, IS_ORDERED);
+
+		initEClass(goalEClass, Goal.class, "Goal", IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+
+		initEClass(needEClass, Need.class, "Need", IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+
+		initEClass(painPointEClass, PainPoint.class, "PainPoint", IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+
+		initEClass(influenceEClass, Influence.class, "Influence", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
+		initEAttribute(getInfluence_Hinders(), theEcorePackage.getEBoolean(), "hinders", null, 0, 1, Influence.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		initEClass(viewpointEClass, Viewpoint.class, "Viewpoint", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getViewpoint_Frames(), this.getConcern(), null, "frames", null, 0, -1, Viewpoint.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
@@ -749,11 +877,11 @@ public class EnterprisePackageImpl extends EPackageImpl implements EnterprisePac
 		initEAttribute(getDelivery_At(), theEcorePackage.getEDate(), "at", null, 0, 1, Delivery.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, !IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		initEClass(enterpriseCatalogEClass, EnterpriseCatalog.class, "EnterpriseCatalog", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
-		initEReference(getEnterpriseCatalog_Stakeholders(), this.getStakeholder(), null, "stakeholders", null, 0, -1, EnterpriseCatalog.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEReference(getEnterpriseCatalog_Viewpoints(), this.getViewpoint(), null, "viewpoints", null, 0, -1, EnterpriseCatalog.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEReference(getEnterpriseCatalog_Formats(), this.getFormat(), null, "formats", null, 0, -1, EnterpriseCatalog.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEReference(getEnterpriseCatalog_Channels(), this.getChannel(), null, "channels", null, 0, -1, EnterpriseCatalog.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
-		initEReference(getEnterpriseCatalog_Catalogs(), this.getEnterpriseCatalog(), null, "catalogs", null, 0, -1, EnterpriseCatalog.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getEnterpriseCatalog_Stakeholders(), this.getStakeholder(), this.getStakeholder_Catalog(), "stakeholders", null, 0, -1, EnterpriseCatalog.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getEnterpriseCatalog_Viewpoints(), this.getViewpoint(), null, "viewpoints", null, 0, -1, EnterpriseCatalog.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getEnterpriseCatalog_Formats(), this.getFormat(), null, "formats", null, 0, -1, EnterpriseCatalog.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getEnterpriseCatalog_Channels(), this.getChannel(), null, "channels", null, 0, -1, EnterpriseCatalog.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getEnterpriseCatalog_Catalogs(), this.getEnterpriseCatalog(), null, "catalogs", null, 0, -1, EnterpriseCatalog.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		// Create resource
 		createResource(eNS_URI);
@@ -775,7 +903,7 @@ public class EnterprisePackageImpl extends EPackageImpl implements EnterprisePac
 		  (this,
 		   source,
 		   new String[] {
-			   "documentation", "The first model of any effort: who the stakeholders are, what concerns them, and what\neach of them is shown, in what format and over what channel.\n\nThe vocabulary is that of ISO/IEC/IEEE 42010, with formats and channels added. The kinds of the\nfull enterprise model collapse into EMF: a kind of semantic element is an EClass, a semantic\nelement is any EObject, and a kind of representation element is the EClass of a representation\nmodel, such as a table in the document model. What is left is small.\n\nTwo uses:\n  - Documenting an enterprise. Concerns are rarely written down and viewpoints rarely explained.\n    A \"monthly statement\" viewpoint can say how to read a statement.\n  - Asking for a view. A request names a viewpoint, a format and a channel, and the polymorphic\n    UI builds the view. A rendered view can then link to its viewpoint as help.\n\nA message is not a view. It has parts, as a MIME message does, and each part is a view in a\nformat, the view contained or referenced. A message is delivered to stakeholders at times: one\nview can go out in many messages, and one message to many stakeholders, at once or at different\ntimes, and to the same stakeholder more than once. The Nasdanika Enterprise model before the SDK\nhad Message extend View, and that is not carried over.\n\nOpen: whether a viewpoint refers to channels, and better names for the representation classes.",
+			   "documentation", "The first model of any effort: who the stakeholders are, what concerns them, and what\neach of them is shown, in what format and over what channel.\n\nThe vocabulary is that of ISO/IEC/IEEE 42010, with formats and channels added. The kinds of the\nfull enterprise model collapse into EMF: a kind of semantic element is an EClass, a semantic\nelement is any EObject, and a kind of representation element is the EClass of a representation\nmodel, such as a table in the document model. What is left is small.\n\nA persona is a stakeholder that is described well enough to design for: what it wants to achieve,\nwhat it needs for that, and what is in its way. These are concerns too: goals, needs and pain\npoints, and one influences another. Concerns are where requirements, criteria of decisions and\ncapabilities come from, so an answer to \"who asked for this\" is a path in the model.\n\nTwo uses:\n  - Documenting an enterprise. Concerns are rarely written down and viewpoints rarely explained.\n    A \"monthly statement\" viewpoint can say how to read a statement.\n  - Asking for a view. A request names a viewpoint, a format and a channel, and the polymorphic\n    UI builds the view. A rendered view can then link to its viewpoint as help.\n\nA message is not a view. It has parts, as a MIME message does, and each part is a view in a\nformat, the view contained or referenced. A message is delivered to stakeholders at times: one\nview can go out in many messages, and one message to many stakeholders, at once or at different\ntimes, and to the same stakeholder more than once. The Nasdanika Enterprise model before the SDK\nhad Message extend View, and that is not carried over.\n\nOpen: whether a viewpoint refers to channels, and better names for the representation classes.",
 			   "modelDirectory", "/org.nasdanika.sdk.runtime.models.core/src-gen",
 			   "featureDelegation", "Dynamic",
 			   "complianceLevel", "25",
@@ -789,7 +917,13 @@ public class EnterprisePackageImpl extends EPackageImpl implements EnterprisePac
 		  (stakeholderEClass,
 		   source,
 		   new String[] {
-			   "documentation", "*\nSomeone, or something, with an interest: a customer, an auditor, an operator, an AI agent.\nThe one to create is in the core model, with those who speak for it."
+			   "documentation", "*\nSomeone, or something, with an interest: a customer, an auditor, an operator, an AI agent. A\npersona is a stakeholder, and its kind can say so.\nThe one to create is in the core model, with those who speak for it."
+		   });
+		addAnnotation
+		  (getStakeholder_Catalog(),
+		   source,
+		   new String[] {
+			   "documentation", "* The catalog that holds this. A stakeholder in a file of its own names it there."
 		   });
 		addAnnotation
 		  (getStakeholder_Formats(),
@@ -807,7 +941,50 @@ public class EnterprisePackageImpl extends EPackageImpl implements EnterprisePac
 		  (concernEClass,
 		   source,
 		   new String[] {
-			   "documentation", "*\nWhat a stakeholder wants to know or to be sure of: \"what is the state of my finances\"."
+			   "documentation", "*\nWhat a stakeholder wants to know or to be sure of: \"what is the state of my finances\". Goals, needs\nand pain points are concerns that say more about why.\n\nThe ones to create are in the core model, where a concern can be verified. One that was made up in\na meeting and one that ten customers have confirmed look the same otherwise."
+		   });
+		addAnnotation
+		  (getConcern__GetInfluences(),
+		   source,
+		   new String[] {
+			   "documentation", "* The relationships of this concern that are influences: which other concerns it helps, and which it hinders.",
+			   "body", "final <%org.eclipse.emf.common.util.BasicEList%><<%org.nasdanika.sdk.runtime.models.core.enterprise.Influence%>> ret = new <%org.eclipse.emf.common.util.BasicEList%><<%org.nasdanika.sdk.runtime.models.core.enterprise.Influence%>>();\n<%org.eclipse.emf.common.util.EList%><<%org.nasdanika.sdk.runtime.models.core.related.Relationship%>> _relationships = this.getRelationships();\nfor (final <%org.nasdanika.sdk.runtime.models.core.related.Relationship%> relationship : _relationships)\n{\n\tif ((relationship instanceof <%org.nasdanika.sdk.runtime.models.core.enterprise.Influence%>))\n\t{\n\t\tret.add(((<%org.nasdanika.sdk.runtime.models.core.enterprise.Influence%>)relationship));\n\t}\n}\nreturn ret;"
+		   });
+		addAnnotation
+		  (getConcern_Stakeholder(),
+		   source,
+		   new String[] {
+			   "documentation", "* Whose concern it is. A concern in a file of its own names the stakeholder there."
+		   });
+		addAnnotation
+		  (goalEClass,
+		   source,
+		   new String[] {
+			   "documentation", "* What a stakeholder wants to achieve: \"close the books on the first day of the month\"."
+		   });
+		addAnnotation
+		  (needEClass,
+		   source,
+		   new String[] {
+			   "documentation", "* What a stakeholder has to have, as a rule for a goal: \"all transactions of the month in one place\"."
+		   });
+		addAnnotation
+		  (painPointEClass,
+		   source,
+		   new String[] {
+			   "documentation", "* What is in the way today: \"statements arrive as paper\"."
+		   });
+		addAnnotation
+		  (influenceEClass,
+		   source,
+		   new String[] {
+			   "documentation", "*\nWhat one concern does to another, of the same stakeholder or of a different one: a need supports a\ngoal, a pain point hinders it, and a goal of the auditor hinders one of the developer."
+		   });
+		addAnnotation
+		  (getInfluence_Hinders(),
+		   source,
+		   new String[] {
+			   "documentation", "* Whether it is in the way of the other one. If not, it helps."
 		   });
 		addAnnotation
 		  (viewpointEClass,

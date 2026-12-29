@@ -1,0 +1,178 @@
+/*
+ * Capabilities: what an organization, a team or a system is able to do, for whom, and who does it.
+ *
+ * A capability is a "what" and not a "how": "know who the customer is", and not the product that does
+ * it. It is the common ground on which solutions can be compared. Of two tools for expense reports,
+ * lists of features do not tell whether one is redundant. The capabilities that each provides do,
+ * together with the concerns that these capabilities address: what both do, what only one does, and
+ * what neither does although somebody needs it.
+ *
+ * The parts of this chain are in several models:
+ *   - Enterprise: stakeholders, or personas, with goals, needs and pain points.
+ *   - Requirement: a capability satisfies concerns, and requirements that come from them.
+ *   - Here: capabilities, what they depend on, and who provides them.
+ *   - Decision: a capability has variation points, so "which of the providers do we use" and "do we
+ *     build or buy" are decisions about it, with their reasons.
+ *   - Accounting: capabilities and providers are ledgers, so what each takes can be compared with
+ *     what it is good for.
+ *
+ * Nothing here has to do with the capability framework of the runtime, where programs ask for
+ * services and factories provide them.
+ */
+@Ecore(nsURI="https://runtime.sdk.nasdanika.org/models/core/capability", nsPrefix="org.nasdanika.sdk.runtime.models.core.capability")
+@GenModel(
+    modelDirectory="/org.nasdanika.sdk.runtime.models.core/src-gen",
+    featureDelegation="Dynamic",
+    complianceLevel="25",
+    suppressGenModelAnnotations="false",
+    copyrightFields="false",
+    operationReflection="true",
+    importOrganizing="true"
+)
+package org.nasdanika.sdk.runtime.models.core.capability
+
+import org.eclipse.emf.ecore.EObject
+import org.nasdanika.sdk.runtime.models.core.accounting.Ledger
+import org.nasdanika.sdk.runtime.models.core.base.NamedElement
+import org.nasdanika.sdk.runtime.models.core.base.StringIdentity
+import org.nasdanika.sdk.runtime.models.core.decision.binding.VariableElement
+import org.nasdanika.sdk.runtime.models.core.kind.Kinded
+import org.nasdanika.sdk.runtime.models.core.lifecycle.Staged
+import org.nasdanika.sdk.runtime.models.core.occupancy.Situated
+import org.nasdanika.sdk.runtime.models.core.related.Relationship
+import org.nasdanika.sdk.runtime.models.core.requirement.Satisfaction
+import org.nasdanika.sdk.runtime.models.core.requirement.Satisfier
+
+annotation "http://www.eclipse.org/emf/2002/Ecore" as Ecore
+annotation "http://www.eclipse.org/emf/2002/GenModel" as GenModel
+annotation "urn:org.nasdanika" as Nasdanika
+
+// --- Capabilities ---
+
+/** Capabilities kept together: a group of them, or a capability with those it is made of. */
+interface CapabilityCatalog extends StringIdentity {
+
+	contains resolving AbstractCapability[] capabilities opposite catalog keys ^id
+
+}
+
+/** What a list of capabilities holds: a capability, a group, or a reference to either. */
+abstract class AbstractCapability extends NamedElement {
+
+	/** What holds this. A capability in a file of its own names it there. */
+	container resolving CapabilityCatalog catalog opposite capabilities
+
+}
+
+/**
+ * Something that can be done. A capability is made of others, to any depth, as on a capability map.
+ *
+ * Its satisfactions say which concerns and requirements it is for. One that is for nobody is worth a
+ * question. Its requirements are how well it has to be done. Its providers are who does it, and there
+ * can be several, or none yet. Its occupancies are where and when there is, or is to be, such a
+ * capability.
+ */
+class Capability extends AbstractCapability, CapabilityCatalog, CapabilityProviderCatalog, Satisfier, VariableElement, Kinded, Situated, Staged, Ledger {
+
+	/** The relationships of this capability that are dependencies: on what other capabilities it depends, and how. */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.CapabilitySupport.getDependencies(this);")
+	op CapabilityDependency[] getDependencies()
+
+}
+
+/** Capabilities that are published together, or that belong together without being one. */
+class CapabilityGroup extends AbstractCapability, CapabilityCatalog {
+
+}
+
+/** A capability or a group that is defined somewhere else: a shared capability in the map of a unit. */
+class CapabilityReference extends AbstractCapability {
+
+	refers AbstractCapability target
+
+}
+
+/** What a dependency on a capability means. */
+enum DependencyKind {
+
+	/** It does not work without the other one. */
+	REQUIRES = 0
+
+	/** It works better with the other one. */
+	ENHANCES = 1
+
+	/** It does not work together with the other one. */
+	CONFLICTS = 2
+
+}
+
+/**
+ * Its source depends on its target, which is a capability or a reference to one. The source is a
+ * capability, or a provider that needs something that others provide. A dependency of another sort is
+ * a plain relationship with a name.
+ */
+class CapabilityDependency extends Relationship {
+
+	DependencyKind kind
+
+}
+
+// --- Providers ---
+
+/**
+ * Providers kept together: a group of them, or the capability that they provide. A provider that is
+ * kept with a capability, directly or in a group, provides it, and nothing else has to say so.
+ */
+interface CapabilityProviderCatalog extends StringIdentity {
+
+	contains resolving AbstractCapabilityProvider[] providers opposite catalog keys ^id
+
+}
+
+/** What a list of providers holds: a provider, a group, or a reference. */
+abstract class AbstractCapabilityProvider extends NamedElement {
+
+	/** What holds this. A provider in a file of its own names it there. */
+	container resolving CapabilityProviderCatalog catalog opposite providers
+
+}
+
+/**
+ * Somebody or something that provides capabilities: a product, a team, a person with a skill, a
+ * service of a vendor, an agent. The one it is kept with it provides by being there, and others by
+ * provisions.
+ *
+ * It has requirements and decisions of its own, and since it is a ledger, what it costs is booked to
+ * it.
+ */
+class CapabilityProvider extends AbstractCapabilityProvider, Satisfier, VariableElement, Kinded, Situated, Staged, Ledger {
+
+}
+
+/** Providers that belong together: those of a vendor, those built in house. */
+class CapabilityProviderGroup extends AbstractCapabilityProvider, CapabilityProviderCatalog {
+
+}
+
+/**
+ * A provider that is defined somewhere else, listed here too: a provider or a group, and also an
+ * element of another model, such as a system of an architecture, which does not have to be described
+ * a second time to be a provider.
+ */
+class CapabilityProviderReference extends AbstractCapabilityProvider {
+
+	refers EObject target
+
+}
+
+/**
+ * Its source provides its target, a capability. It is a satisfaction, so it can be partial, and it can
+ * be verified: a certificate of a person, a demonstration of a product, or a reference project is a
+ * verification with a method, a date and somebody who did it. Its occupancies are where and when the
+ * capability is provided: since July, and not in Asia.
+ *
+ * Any related element can have provisions, and not only a provider.
+ */
+class Provision extends Satisfaction, Situated {
+
+}

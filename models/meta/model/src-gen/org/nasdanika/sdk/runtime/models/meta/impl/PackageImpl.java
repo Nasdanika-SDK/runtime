@@ -21,6 +21,8 @@ import org.nasdanika.sdk.runtime.models.core.occupancy.AbstractDimension;
 import org.nasdanika.sdk.runtime.models.core.occupancy.DimensionCatalog;
 import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyPackage;
 
+import org.nasdanika.sdk.runtime.models.core.requirement.VerificationMethodCatalog;
+
 import org.nasdanika.sdk.runtime.models.core.role.AbstractActor;
 
 import org.nasdanika.sdk.runtime.models.meta.AspectCatalog;
@@ -39,6 +41,7 @@ import org.nasdanika.sdk.runtime.models.meta.MetaPackage;
  *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.PackageImpl#getElementLifecycles <em>Element Lifecycles</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.PackageImpl#getActors <em>Actors</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.PackageImpl#getKindCatalogs <em>Kind Catalogs</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.PackageImpl#getVerificationMethodCatalogs <em>Verification Method Catalogs</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.PackageImpl#getPrefix <em>Prefix</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.PackageImpl#getVersion <em>Version</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.PackageImpl#getClassifiers <em>Classifiers</em>}</li>
@@ -131,6 +134,16 @@ public class PackageImpl extends AbstractPackageImpl implements org.nasdanika.sd
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
+	@SuppressWarnings("unchecked")
+	public EList<VerificationMethodCatalog> getVerificationMethodCatalogs() {
+		return (EList<VerificationMethodCatalog>)eDynamicGet(MetaPackage.PACKAGE__VERIFICATION_METHOD_CATALOGS, MetaPackage.Literals.ASPECT_CATALOG__VERIFICATION_METHOD_CATALOGS, true, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
 	public String getPrefix() {
 		return (String)eDynamicGet(MetaPackage.PACKAGE__PREFIX, MetaPackage.Literals.PACKAGE__PREFIX, true, true);
 	}
@@ -188,6 +201,8 @@ public class PackageImpl extends AbstractPackageImpl implements org.nasdanika.sd
 				return ((InternalEList<?>)getActors()).basicRemove(otherEnd, msgs);
 			case MetaPackage.PACKAGE__KIND_CATALOGS:
 				return ((InternalEList<?>)getKindCatalogs()).basicRemove(otherEnd, msgs);
+			case MetaPackage.PACKAGE__VERIFICATION_METHOD_CATALOGS:
+				return ((InternalEList<?>)getVerificationMethodCatalogs()).basicRemove(otherEnd, msgs);
 			case MetaPackage.PACKAGE__CLASSIFIERS:
 				return ((InternalEList<?>)getClassifiers()).basicRemove(otherEnd, msgs);
 		}
@@ -210,6 +225,8 @@ public class PackageImpl extends AbstractPackageImpl implements org.nasdanika.sd
 				return getActors();
 			case MetaPackage.PACKAGE__KIND_CATALOGS:
 				return getKindCatalogs();
+			case MetaPackage.PACKAGE__VERIFICATION_METHOD_CATALOGS:
+				return getVerificationMethodCatalogs();
 			case MetaPackage.PACKAGE__PREFIX:
 				return getPrefix();
 			case MetaPackage.PACKAGE__VERSION:
@@ -245,6 +262,10 @@ public class PackageImpl extends AbstractPackageImpl implements org.nasdanika.sd
 				getKindCatalogs().clear();
 				getKindCatalogs().addAll((Collection<? extends KindCatalog>)newValue);
 				return;
+			case MetaPackage.PACKAGE__VERIFICATION_METHOD_CATALOGS:
+				getVerificationMethodCatalogs().clear();
+				getVerificationMethodCatalogs().addAll((Collection<? extends VerificationMethodCatalog>)newValue);
+				return;
 			case MetaPackage.PACKAGE__PREFIX:
 				setPrefix((String)newValue);
 				return;
@@ -279,6 +300,9 @@ public class PackageImpl extends AbstractPackageImpl implements org.nasdanika.sd
 			case MetaPackage.PACKAGE__KIND_CATALOGS:
 				getKindCatalogs().clear();
 				return;
+			case MetaPackage.PACKAGE__VERIFICATION_METHOD_CATALOGS:
+				getVerificationMethodCatalogs().clear();
+				return;
 			case MetaPackage.PACKAGE__PREFIX:
 				setPrefix(PREFIX_EDEFAULT);
 				return;
@@ -308,6 +332,8 @@ public class PackageImpl extends AbstractPackageImpl implements org.nasdanika.sd
 				return !getActors().isEmpty();
 			case MetaPackage.PACKAGE__KIND_CATALOGS:
 				return !getKindCatalogs().isEmpty();
+			case MetaPackage.PACKAGE__VERIFICATION_METHOD_CATALOGS:
+				return !getVerificationMethodCatalogs().isEmpty();
 			case MetaPackage.PACKAGE__PREFIX:
 				return PREFIX_EDEFAULT == null ? getPrefix() != null : !PREFIX_EDEFAULT.equals(getPrefix());
 			case MetaPackage.PACKAGE__VERSION:
@@ -336,6 +362,7 @@ public class PackageImpl extends AbstractPackageImpl implements org.nasdanika.sd
 				case MetaPackage.PACKAGE__ELEMENT_LIFECYCLES: return MetaPackage.ASPECT_CATALOG__ELEMENT_LIFECYCLES;
 				case MetaPackage.PACKAGE__ACTORS: return MetaPackage.ASPECT_CATALOG__ACTORS;
 				case MetaPackage.PACKAGE__KIND_CATALOGS: return MetaPackage.ASPECT_CATALOG__KIND_CATALOGS;
+				case MetaPackage.PACKAGE__VERIFICATION_METHOD_CATALOGS: return MetaPackage.ASPECT_CATALOG__VERIFICATION_METHOD_CATALOGS;
 				default: return -1;
 			}
 		}
@@ -360,6 +387,7 @@ public class PackageImpl extends AbstractPackageImpl implements org.nasdanika.sd
 				case MetaPackage.ASPECT_CATALOG__ELEMENT_LIFECYCLES: return MetaPackage.PACKAGE__ELEMENT_LIFECYCLES;
 				case MetaPackage.ASPECT_CATALOG__ACTORS: return MetaPackage.PACKAGE__ACTORS;
 				case MetaPackage.ASPECT_CATALOG__KIND_CATALOGS: return MetaPackage.PACKAGE__KIND_CATALOGS;
+				case MetaPackage.ASPECT_CATALOG__VERIFICATION_METHOD_CATALOGS: return MetaPackage.PACKAGE__VERIFICATION_METHOD_CATALOGS;
 				default: return -1;
 			}
 		}

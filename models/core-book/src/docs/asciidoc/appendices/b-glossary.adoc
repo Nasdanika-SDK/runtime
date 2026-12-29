@@ -11,11 +11,20 @@ A step of a flow: something that is done every time (<<flow>>).
 Actor::
 A person, a team or a service that is in a role (<<roles>>).
 
+Alternative::
+One of the things to choose from in a decision (<<decisions>>).
+
 Aspect::
 One concern that a class can take on by extending a class or an interface of a small model, such as having an owner or a stage.
 
+Binding::
+A commitment to an alternative of a variation point, with who made it, when and why (<<decisions>>).
+
 Call::
 A transition to an activity whose result the caller waits for (<<flow>>).
+
+Capability::
+Something that can be done, whoever does it (<<capabilities>>).
 
 Catalog::
 Definitions published together, in a file that others refer to.
@@ -23,11 +32,20 @@ Definitions published together, in a file that others refer to.
 Change::
 Something that is to be different in the objects that a selector finds: a plan until it is applied (<<changes>>).
 
+Concern::
+What a stakeholder wants to know or to be sure of. Goals, needs and pain points are concerns (<<views>>).
+
+Criterion::
+What alternatives are judged by. It is a dimension (<<decisions>>).
+
 Deadline::
 The last day that work may end on, whatever its plan is (<<work>>).
 
 Dependency::
 A relationship that says when work can happen: after other work ends, or while it is under way (<<work>>).
+
+Derivation::
+A relationship from something to what it comes from, such as from a requirement to a concern (<<requirements>>).
 
 Dimension::
 An axis that a region is measured along: calendar time, a jurisdiction, a version (<<occupancy>>).
@@ -44,6 +62,9 @@ Named columns of equal length, from which tables and charts are made (<<document
 Host::
 The element that a change or a kind is applied to.
 
+Judgment::
+What somebody says about an alternative or a criterion, on the record (<<decisions>>).
+
 Kind::
 What an element is classified as, for as long as it is. A class is what it is for good (<<kinds>>).
 
@@ -59,6 +80,9 @@ A small model of one concern, in a file and a package of its own, in a module wi
 Occupancy::
 The recorded fact that something is in a region (<<occupancy>>).
 
+Persona::
+A stakeholder that is described well enough to design for (<<personas>>).
+
 Port::
 What goes into an activity or comes out of it: an input, an output or an error (<<flow>>).
 
@@ -68,14 +92,26 @@ An actor that a flow names in the place of a person, such as a Java developer. W
 Principal::
 One identity, of a person, a service or an agent, that access can be given to (<<access>>).
 
+Provider::
+Somebody or something that a capability is provided by (<<capabilities>>).
+
 Realm::
 A container of subjects and of the actions that they can be allowed.
 
 Region::
 A box in one or more dimensions. A dimension that it does not mention is not constrained.
 
+Requirement::
+Something that has to be true of an element (<<requirements>>).
+
 Role::
 In the role model, the capacity in which somebody is responsible for an element. In the access model, permissions under a name.
+
+Satisfaction::
+A claim of an element that it makes a requirement true, or takes care of a concern (<<requirements>>).
+
+Satisfier::
+An element that can have requirements, and can satisfy those of others (<<requirements>>).
 
 Sojourn::
 A stay of an element in a stage, from a date until another (<<stages>>).
@@ -85,6 +121,15 @@ An element that somebody is responsible for (<<roles>>).
 
 Variant::
 One of several values of a feature. Which one a reader gets depends on the reader (<<seals>>).
+
+Variation point::
+A decision to make (<<decisions>>).
+
+Verdict::
+What the verifications of something say together: it holds, it does not, or that is not known (<<requirements>>).
+
+Verification::
+The record of a check (<<requirements>>).
 
 View::
 What was made from a viewpoint for some elements, such as a document (<<views>>).

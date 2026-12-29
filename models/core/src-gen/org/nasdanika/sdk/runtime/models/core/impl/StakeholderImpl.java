@@ -2,6 +2,8 @@
  */
 package org.nasdanika.sdk.runtime.models.core.impl;
 
+import java.lang.reflect.InvocationTargetException;
+
 import java.util.Collection;
 import java.util.LinkedHashSet;
 
@@ -23,6 +25,10 @@ import org.nasdanika.sdk.runtime.models.core.iam.AccessControlEntry;
 import org.nasdanika.sdk.runtime.models.core.iam.AccessControlled;
 import org.nasdanika.sdk.runtime.models.core.iam.IamPackage;
 
+import org.nasdanika.sdk.runtime.models.core.kind.AbstractKind;
+import org.nasdanika.sdk.runtime.models.core.kind.KindPackage;
+import org.nasdanika.sdk.runtime.models.core.kind.Kinded;
+
 import org.nasdanika.sdk.runtime.models.core.lifecycle.Lifecycle;
 import org.nasdanika.sdk.runtime.models.core.lifecycle.LifecyclePackage;
 
@@ -36,6 +42,10 @@ import org.nasdanika.sdk.runtime.models.core.occupancy.Occupancy;
 import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyPackage;
 import org.nasdanika.sdk.runtime.models.core.occupancy.Situated;
 
+import org.nasdanika.sdk.runtime.models.core.related.Related;
+import org.nasdanika.sdk.runtime.models.core.related.RelatedPackage;
+import org.nasdanika.sdk.runtime.models.core.related.Relationship;
+
 import org.nasdanika.sdk.runtime.models.core.role.Role;
 import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
 import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
@@ -46,6 +56,11 @@ import org.nasdanika.sdk.runtime.models.core.seal.SealedElement;
 import org.nasdanika.sdk.runtime.models.core.seal.Signature;
 import org.nasdanika.sdk.runtime.models.core.seal.VariantFeature;
 
+import org.nasdanika.sdk.runtime.models.core.work.AbstractWork;
+import org.nasdanika.sdk.runtime.models.core.work.Work;
+import org.nasdanika.sdk.runtime.models.core.work.WorkPackage;
+import org.nasdanika.sdk.runtime.models.core.work.Workable;
+
 /**
  * <!-- begin-user-doc -->
  * An implementation of the model object '<em><b>Stakeholder</b></em>'.
@@ -54,6 +69,8 @@ import org.nasdanika.sdk.runtime.models.core.seal.VariantFeature;
  * The following features are implemented:
  * </p>
  * <ul>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.StakeholderImpl#getKinds <em>Kinds</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.StakeholderImpl#getRelationships <em>Relationships</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.StakeholderImpl#getRoles <em>Roles</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.StakeholderImpl#getOccupancies <em>Occupancies</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.StakeholderImpl#getAccessControl <em>Access Control</em>}</li>
@@ -63,6 +80,7 @@ import org.nasdanika.sdk.runtime.models.core.seal.VariantFeature;
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.StakeholderImpl#getLifecycles <em>Lifecycles</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.StakeholderImpl#getSojourns <em>Sojourns</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.StakeholderImpl#getCurrent <em>Current</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.core.impl.StakeholderImpl#getWork <em>Work</em>}</li>
  * </ul>
  *
  * @generated
@@ -85,6 +103,26 @@ public class StakeholderImpl extends org.nasdanika.sdk.runtime.models.core.enter
 	@Override
 	protected EClass eStaticClass() {
 		return CorePackage.Literals.STAKEHOLDER;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@SuppressWarnings("unchecked")
+	public EList<AbstractKind> getKinds() {
+		return (EList<AbstractKind>)eDynamicGet(CorePackage.STAKEHOLDER__KINDS, KindPackage.Literals.KINDED__KINDS, true, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@SuppressWarnings("unchecked")
+	public EList<Relationship> getRelationships() {
+		return (EList<Relationship>)eDynamicGet(CorePackage.STAKEHOLDER__RELATIONSHIPS, RelatedPackage.Literals.RELATED__RELATIONSHIPS, true, true);
 	}
 
 	/**
@@ -195,11 +233,34 @@ public class StakeholderImpl extends org.nasdanika.sdk.runtime.models.core.enter
 	 * @generated
 	 */
 	@SuppressWarnings("unchecked")
+	public EList<AbstractWork> getWork() {
+		return (EList<AbstractWork>)eDynamicGet(CorePackage.STAKEHOLDER__WORK, WorkPackage.Literals.WORKABLE__WORK, true, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EList<Work> getAllWork() {
+		return org.nasdanika.sdk.runtime.models.core.util.WorkSupport.getAllWork(this);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@SuppressWarnings("unchecked")
 	@Override
 	public NotificationChain eInverseAdd(InternalEObject otherEnd, int featureID, NotificationChain msgs) {
 		switch (featureID) {
+			case CorePackage.STAKEHOLDER__RELATIONSHIPS:
+				return ((InternalEList<InternalEObject>)(InternalEList<?>)getRelationships()).basicAdd(otherEnd, msgs);
 			case CorePackage.STAKEHOLDER__OCCUPANCIES:
 				return ((InternalEList<InternalEObject>)(InternalEList<?>)getOccupancies()).basicAdd(otherEnd, msgs);
+			case CorePackage.STAKEHOLDER__WORK:
+				return ((InternalEList<InternalEObject>)(InternalEList<?>)getWork()).basicAdd(otherEnd, msgs);
 		}
 		return super.eInverseAdd(otherEnd, featureID, msgs);
 	}
@@ -212,6 +273,10 @@ public class StakeholderImpl extends org.nasdanika.sdk.runtime.models.core.enter
 	@Override
 	public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs) {
 		switch (featureID) {
+			case CorePackage.STAKEHOLDER__KINDS:
+				return ((InternalEList<?>)getKinds()).basicRemove(otherEnd, msgs);
+			case CorePackage.STAKEHOLDER__RELATIONSHIPS:
+				return ((InternalEList<?>)getRelationships()).basicRemove(otherEnd, msgs);
 			case CorePackage.STAKEHOLDER__ROLES:
 				return ((InternalEList<?>)getRoles()).basicRemove(otherEnd, msgs);
 			case CorePackage.STAKEHOLDER__OCCUPANCIES:
@@ -226,6 +291,8 @@ public class StakeholderImpl extends org.nasdanika.sdk.runtime.models.core.enter
 				return ((InternalEList<?>)getSignatures()).basicRemove(otherEnd, msgs);
 			case CorePackage.STAKEHOLDER__SOJOURNS:
 				return ((InternalEList<?>)getSojourns()).basicRemove(otherEnd, msgs);
+			case CorePackage.STAKEHOLDER__WORK:
+				return ((InternalEList<?>)getWork()).basicRemove(otherEnd, msgs);
 		}
 		return super.eInverseRemove(otherEnd, featureID, msgs);
 	}
@@ -238,6 +305,10 @@ public class StakeholderImpl extends org.nasdanika.sdk.runtime.models.core.enter
 	@Override
 	public Object eGet(int featureID, boolean resolve, boolean coreType) {
 		switch (featureID) {
+			case CorePackage.STAKEHOLDER__KINDS:
+				return getKinds();
+			case CorePackage.STAKEHOLDER__RELATIONSHIPS:
+				return getRelationships();
 			case CorePackage.STAKEHOLDER__ROLES:
 				return getRoles();
 			case CorePackage.STAKEHOLDER__OCCUPANCIES:
@@ -256,6 +327,8 @@ public class StakeholderImpl extends org.nasdanika.sdk.runtime.models.core.enter
 				return getSojourns();
 			case CorePackage.STAKEHOLDER__CURRENT:
 				return getCurrent();
+			case CorePackage.STAKEHOLDER__WORK:
+				return getWork();
 		}
 		return super.eGet(featureID, resolve, coreType);
 	}
@@ -269,6 +342,14 @@ public class StakeholderImpl extends org.nasdanika.sdk.runtime.models.core.enter
 	@Override
 	public void eSet(int featureID, Object newValue) {
 		switch (featureID) {
+			case CorePackage.STAKEHOLDER__KINDS:
+				getKinds().clear();
+				getKinds().addAll((Collection<? extends AbstractKind>)newValue);
+				return;
+			case CorePackage.STAKEHOLDER__RELATIONSHIPS:
+				getRelationships().clear();
+				getRelationships().addAll((Collection<? extends Relationship>)newValue);
+				return;
 			case CorePackage.STAKEHOLDER__ROLES:
 				getRoles().clear();
 				getRoles().addAll((Collection<? extends Role>)newValue);
@@ -301,6 +382,10 @@ public class StakeholderImpl extends org.nasdanika.sdk.runtime.models.core.enter
 				getSojourns().clear();
 				getSojourns().addAll((Collection<? extends Sojourn>)newValue);
 				return;
+			case CorePackage.STAKEHOLDER__WORK:
+				getWork().clear();
+				getWork().addAll((Collection<? extends AbstractWork>)newValue);
+				return;
 		}
 		super.eSet(featureID, newValue);
 	}
@@ -313,6 +398,12 @@ public class StakeholderImpl extends org.nasdanika.sdk.runtime.models.core.enter
 	@Override
 	public void eUnset(int featureID) {
 		switch (featureID) {
+			case CorePackage.STAKEHOLDER__KINDS:
+				getKinds().clear();
+				return;
+			case CorePackage.STAKEHOLDER__RELATIONSHIPS:
+				getRelationships().clear();
+				return;
 			case CorePackage.STAKEHOLDER__ROLES:
 				getRoles().clear();
 				return;
@@ -337,6 +428,9 @@ public class StakeholderImpl extends org.nasdanika.sdk.runtime.models.core.enter
 			case CorePackage.STAKEHOLDER__SOJOURNS:
 				getSojourns().clear();
 				return;
+			case CorePackage.STAKEHOLDER__WORK:
+				getWork().clear();
+				return;
 		}
 		super.eUnset(featureID);
 	}
@@ -349,6 +443,10 @@ public class StakeholderImpl extends org.nasdanika.sdk.runtime.models.core.enter
 	@Override
 	public boolean eIsSet(int featureID) {
 		switch (featureID) {
+			case CorePackage.STAKEHOLDER__KINDS:
+				return !getKinds().isEmpty();
+			case CorePackage.STAKEHOLDER__RELATIONSHIPS:
+				return !getRelationships().isEmpty();
 			case CorePackage.STAKEHOLDER__ROLES:
 				return !getRoles().isEmpty();
 			case CorePackage.STAKEHOLDER__OCCUPANCIES:
@@ -367,6 +465,8 @@ public class StakeholderImpl extends org.nasdanika.sdk.runtime.models.core.enter
 				return !getSojourns().isEmpty();
 			case CorePackage.STAKEHOLDER__CURRENT:
 				return !getCurrent().isEmpty();
+			case CorePackage.STAKEHOLDER__WORK:
+				return !getWork().isEmpty();
 		}
 		return super.eIsSet(featureID);
 	}
@@ -378,6 +478,18 @@ public class StakeholderImpl extends org.nasdanika.sdk.runtime.models.core.enter
 	 */
 	@Override
 	public int eBaseStructuralFeatureID(int derivedFeatureID, Class<?> baseClass) {
+		if (baseClass == Kinded.class) {
+			switch (derivedFeatureID) {
+				case CorePackage.STAKEHOLDER__KINDS: return KindPackage.KINDED__KINDS;
+				default: return -1;
+			}
+		}
+		if (baseClass == Related.class) {
+			switch (derivedFeatureID) {
+				case CorePackage.STAKEHOLDER__RELATIONSHIPS: return RelatedPackage.RELATED__RELATIONSHIPS;
+				default: return -1;
+			}
+		}
 		if (baseClass == Undergoer.class) {
 			switch (derivedFeatureID) {
 				case CorePackage.STAKEHOLDER__ROLES: return RolePackage.UNDERGOER__ROLES;
@@ -412,6 +524,12 @@ public class StakeholderImpl extends org.nasdanika.sdk.runtime.models.core.enter
 				default: return -1;
 			}
 		}
+		if (baseClass == Workable.class) {
+			switch (derivedFeatureID) {
+				case CorePackage.STAKEHOLDER__WORK: return WorkPackage.WORKABLE__WORK;
+				default: return -1;
+			}
+		}
 		return super.eBaseStructuralFeatureID(derivedFeatureID, baseClass);
 	}
 
@@ -422,6 +540,18 @@ public class StakeholderImpl extends org.nasdanika.sdk.runtime.models.core.enter
 	 */
 	@Override
 	public int eDerivedStructuralFeatureID(int baseFeatureID, Class<?> baseClass) {
+		if (baseClass == Kinded.class) {
+			switch (baseFeatureID) {
+				case KindPackage.KINDED__KINDS: return CorePackage.STAKEHOLDER__KINDS;
+				default: return -1;
+			}
+		}
+		if (baseClass == Related.class) {
+			switch (baseFeatureID) {
+				case RelatedPackage.RELATED__RELATIONSHIPS: return CorePackage.STAKEHOLDER__RELATIONSHIPS;
+				default: return -1;
+			}
+		}
 		if (baseClass == Undergoer.class) {
 			switch (baseFeatureID) {
 				case RolePackage.UNDERGOER__ROLES: return CorePackage.STAKEHOLDER__ROLES;
@@ -456,7 +586,78 @@ public class StakeholderImpl extends org.nasdanika.sdk.runtime.models.core.enter
 				default: return -1;
 			}
 		}
+		if (baseClass == Workable.class) {
+			switch (baseFeatureID) {
+				case WorkPackage.WORKABLE__WORK: return CorePackage.STAKEHOLDER__WORK;
+				default: return -1;
+			}
+		}
 		return super.eDerivedStructuralFeatureID(baseFeatureID, baseClass);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public int eDerivedOperationID(int baseOperationID, Class<?> baseClass) {
+		if (baseClass == Kinded.class) {
+			switch (baseOperationID) {
+				default: return -1;
+			}
+		}
+		if (baseClass == Related.class) {
+			switch (baseOperationID) {
+				default: return -1;
+			}
+		}
+		if (baseClass == Undergoer.class) {
+			switch (baseOperationID) {
+				default: return -1;
+			}
+		}
+		if (baseClass == Situated.class) {
+			switch (baseOperationID) {
+				default: return -1;
+			}
+		}
+		if (baseClass == AccessControlled.class) {
+			switch (baseOperationID) {
+				default: return -1;
+			}
+		}
+		if (baseClass == SealedElement.class) {
+			switch (baseOperationID) {
+				default: return -1;
+			}
+		}
+		if (baseClass == Staged.class) {
+			switch (baseOperationID) {
+				default: return -1;
+			}
+		}
+		if (baseClass == Workable.class) {
+			switch (baseOperationID) {
+				case WorkPackage.WORKABLE___GET_ALL_WORK: return CorePackage.STAKEHOLDER___GET_ALL_WORK;
+				default: return -1;
+			}
+		}
+		return super.eDerivedOperationID(baseOperationID, baseClass);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
+	public Object eInvoke(int operationID, EList<?> arguments) throws InvocationTargetException {
+		switch (operationID) {
+			case CorePackage.STAKEHOLDER___GET_ALL_WORK:
+				return getAllWork();
+		}
+		return super.eInvoke(operationID, arguments);
 	}
 
 } //StakeholderImpl

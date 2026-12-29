@@ -42,6 +42,10 @@ Like the flow model, it is small, because most of what a tracker does is in the 
 | Relationships
 | <<relationships>>
 
+| Acceptance criteria
+| Requirements on the work
+| <<requirements>>
+
 | Template, checklist
 | A flow that the work is made from
 | <<flow>>
@@ -58,7 +62,7 @@ Like the flow model, it is small, because most of what a tracker does is in the 
 What is left is containment, a priority, a deadline, what a dependency says about a plan, and what the work was given and what it made.
 
 .The work model
-image::work.svg["Workable contains abstract work, which refers to it as its subject. Work and WorkReference extend AbstractWork. Work is workable too, extends kind.Kinded, lifecycle.Staged, occupancy.Situated, role.Undergoer and related.Related, has a priority and a deadline, and refers to its definition, an activity of a flow. WorkReference refers to work. Dependency extends related.Relationship and has a constraint and a lag. Payload extends it too, and refers to a port.",pdfwidth=90%]
+image::work.svg["Workable contains abstract work, which refers to it as its subject. Work and WorkReference extend AbstractWork. Work is workable too, extends kind.Kinded, lifecycle.Staged, occupancy.Situated, role.Undergoer and requirement.Satisfier, has a priority and a deadline, and refers to its definition, an activity of a flow. WorkReference refers to work. Dependency extends related.Relationship and has a constraint and a lag. Payload extends it too, and refers to a port.",pdfwidth=90%]
 
 === Work is made of work
 

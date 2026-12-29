@@ -25,6 +25,8 @@ import org.nasdanika.sdk.runtime.models.core.kind.Kinded;
 import org.nasdanika.sdk.runtime.models.core.related.Related;
 import org.nasdanika.sdk.runtime.models.core.related.Relationship;
 
+import org.nasdanika.sdk.runtime.models.core.requirement.Satisfier;
+
 import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
 
 /**
@@ -146,6 +148,10 @@ public class FlowAdapterFactory extends AdapterFactoryImpl {
 			@Override
 			public Adapter caseRelated(Related object) {
 				return createRelatedAdapter();
+			}
+			@Override
+			public Adapter caseSatisfier(Satisfier object) {
+				return createSatisfierAdapter();
 			}
 			@Override
 			public Adapter caseKinded(Kinded object) {
@@ -404,6 +410,20 @@ public class FlowAdapterFactory extends AdapterFactoryImpl {
 	 * @generated
 	 */
 	public Adapter createRelatedAdapter() {
+		return null;
+	}
+
+	/**
+	 * Creates a new adapter for an object of class '{@link org.nasdanika.sdk.runtime.models.core.requirement.Satisfier <em>Satisfier</em>}'.
+	 * <!-- begin-user-doc -->
+	 * This default implementation returns null so that we can easily ignore cases;
+	 * it's useful to ignore a case when inheritance will catch all the cases anyway.
+	 * <!-- end-user-doc -->
+	 * @return the new adapter.
+	 * @see org.nasdanika.sdk.runtime.models.core.requirement.Satisfier
+	 * @generated
+	 */
+	public Adapter createSatisfierAdapter() {
 		return null;
 	}
 

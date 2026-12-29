@@ -278,7 +278,8 @@ property for a feature. The core models are imported by the URIs above, and thei
 the roles, occupancies and other aspects of the element.
 
 - **What facets refer to is declared before the `package` line**: actors, dimensions, lifecycles
-  (`models/core/lifecycle`) and catalogs of kinds (`models/core/kind`), each with an `id`.
+  (`models/core/lifecycle`), catalogs of kinds (`models/core/kind`) and catalogs of verification
+  methods (`models/core/requirement`), each with an `id`.
 - **Values** are strings, numbers, `true`/`false`, `null`, lists in `[ ]`, objects, and names. One
   value needs no list. Commas between properties and between list items are optional. An object is
   `{ ... }`, or `role.Actor { ... }` where the feature can have objects of several classes.

@@ -29,6 +29,8 @@ import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyPackage;
 
 import org.nasdanika.sdk.runtime.models.core.related.RelatedPackage;
 
+import org.nasdanika.sdk.runtime.models.core.requirement.RequirementPackage;
+
 import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
 
 import org.nasdanika.sdk.runtime.models.core.seal.SealPackage;
@@ -441,6 +443,7 @@ public class DrawioPackageImpl extends EPackageImpl implements DrawioPackage {
 		LifecyclePackage.eINSTANCE.eClass();
 		KindPackage.eINSTANCE.eClass();
 		RelatedPackage.eINSTANCE.eClass();
+		RequirementPackage.eINSTANCE.eClass();
 		AccountingPackage.eINSTANCE.eClass();
 		WorkPackage.eINSTANCE.eClass();
 		DiagramPackage.eINSTANCE.eClass();

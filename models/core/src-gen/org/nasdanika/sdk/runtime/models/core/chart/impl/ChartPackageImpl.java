@@ -55,6 +55,8 @@ import org.nasdanika.sdk.runtime.models.core.document.DocumentPackage;
 
 import org.nasdanika.sdk.runtime.models.core.enterprise.EnterprisePackage;
 
+import org.nasdanika.sdk.runtime.models.core.related.RelatedPackage;
+
 /**
  * <!-- begin-user-doc -->
  * An implementation of the model <b>Package</b>.
@@ -344,6 +346,7 @@ public class ChartPackageImpl extends EPackageImpl implements ChartPackage {
 		BasePackage.eINSTANCE.eClass();
 		EnterprisePackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();
+		RelatedPackage.eINSTANCE.eClass();
 
 		// Create package meta-data objects
 		theChartPackage.createPackageContents();

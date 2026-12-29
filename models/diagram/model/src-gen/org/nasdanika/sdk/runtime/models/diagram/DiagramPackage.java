@@ -352,13 +352,22 @@ public interface DiagramPackage extends EPackage {
 	int DIAGRAM_ELEMENT__RELATIONSHIPS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 11;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM_ELEMENT__REQUIREMENTS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 12;
+
+	/**
 	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int DIAGRAM_ELEMENT__DIMENSIONS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 12;
+	int DIAGRAM_ELEMENT__DIMENSIONS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 13;
 
 	/**
 	 * The feature id for the '<em><b>Commodities</b></em>' containment reference list.
@@ -367,7 +376,7 @@ public interface DiagramPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DIAGRAM_ELEMENT__COMMODITIES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 13;
+	int DIAGRAM_ELEMENT__COMMODITIES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 14;
 
 	/**
 	 * The feature id for the '<em><b>Accounts</b></em>' containment reference list.
@@ -376,7 +385,7 @@ public interface DiagramPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DIAGRAM_ELEMENT__ACCOUNTS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 14;
+	int DIAGRAM_ELEMENT__ACCOUNTS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 15;
 
 	/**
 	 * The feature id for the '<em><b>Sources</b></em>' containment reference list.
@@ -385,7 +394,7 @@ public interface DiagramPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DIAGRAM_ELEMENT__SOURCES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 15;
+	int DIAGRAM_ELEMENT__SOURCES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 16;
 
 	/**
 	 * The feature id for the '<em><b>Work</b></em>' containment reference list.
@@ -394,7 +403,7 @@ public interface DiagramPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DIAGRAM_ELEMENT__WORK = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 16;
+	int DIAGRAM_ELEMENT__WORK = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 17;
 
 	/**
 	 * The feature id for the '<em><b>Currency</b></em>' reference.
@@ -403,7 +412,7 @@ public interface DiagramPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DIAGRAM_ELEMENT__CURRENCY = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 17;
+	int DIAGRAM_ELEMENT__CURRENCY = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 18;
 
 	/**
 	 * The feature id for the '<em><b>Entry Lifecycles</b></em>' containment reference list.
@@ -412,7 +421,7 @@ public interface DiagramPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DIAGRAM_ELEMENT__ENTRY_LIFECYCLES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 18;
+	int DIAGRAM_ELEMENT__ENTRY_LIFECYCLES = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 19;
 
 	/**
 	 * The feature id for the '<em><b>Actors</b></em>' containment reference list.
@@ -421,7 +430,7 @@ public interface DiagramPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DIAGRAM_ELEMENT__ACTORS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 19;
+	int DIAGRAM_ELEMENT__ACTORS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 20;
 
 	/**
 	 * The feature id for the '<em><b>Semantic Elements</b></em>' reference list.
@@ -430,7 +439,7 @@ public interface DiagramPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DIAGRAM_ELEMENT__SEMANTIC_ELEMENTS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 20;
+	int DIAGRAM_ELEMENT__SEMANTIC_ELEMENTS = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 21;
 
 	/**
 	 * The feature id for the '<em><b>Children</b></em>' containment reference list.
@@ -439,7 +448,7 @@ public interface DiagramPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DIAGRAM_ELEMENT__CHILDREN = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 21;
+	int DIAGRAM_ELEMENT__CHILDREN = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 22;
 
 	/**
 	 * The number of structural features of the '<em>Element</em>' class.
@@ -448,7 +457,7 @@ public interface DiagramPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DIAGRAM_ELEMENT_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 22;
+	int DIAGRAM_ELEMENT_FEATURE_COUNT = BasePackage.NAMED_ELEMENT_FEATURE_COUNT + 23;
 
 	/**
 	 * The operation id for the '<em>Collect</em>' operation.
@@ -487,13 +496,31 @@ public interface DiagramPackage extends EPackage {
 	int DIAGRAM_ELEMENT___SET_DOCUMENTATION__STRING = BasePackage.NAMED_ELEMENT___SET_DOCUMENTATION__STRING;
 
 	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM_ELEMENT___GET_SATISFACTIONS = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM_ELEMENT___GET_ALL_REQUIREMENTS = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 1;
+
+	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @generated
 	 * @ordered
 	 */
-	int DIAGRAM_ELEMENT___GET_ALL_WORK = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 0;
+	int DIAGRAM_ELEMENT___GET_ALL_WORK = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 2;
 
 	/**
 	 * The operation id for the '<em>Balance</em>' operation.
@@ -502,7 +529,7 @@ public interface DiagramPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DIAGRAM_ELEMENT___BALANCE__STRING_COMMODITY_LOCALDATE = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 1;
+	int DIAGRAM_ELEMENT___BALANCE__STRING_COMMODITY_LOCALDATE = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 3;
 
 	/**
 	 * The number of operations of the '<em>Element</em>' class.
@@ -511,7 +538,7 @@ public interface DiagramPackage extends EPackage {
 	 * @generated
 	 * @ordered
 	 */
-	int DIAGRAM_ELEMENT_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 2;
+	int DIAGRAM_ELEMENT_OPERATION_COUNT = BasePackage.NAMED_ELEMENT_OPERATION_COUNT + 4;
 
 	/**
 	 * The meta object id for the '{@link org.nasdanika.sdk.runtime.models.diagram.impl.DiagramImpl <em>Diagram</em>}' class.
@@ -695,6 +722,15 @@ public interface DiagramPackage extends EPackage {
 	int DIAGRAM__RELATIONSHIPS = DIAGRAM_ELEMENT__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM__REQUIREMENTS = DIAGRAM_ELEMENT__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -828,6 +864,24 @@ public interface DiagramPackage extends EPackage {
 	 * @ordered
 	 */
 	int DIAGRAM___SET_DOCUMENTATION__STRING = DIAGRAM_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM___GET_SATISFACTIONS = DIAGRAM_ELEMENT___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int DIAGRAM___GET_ALL_REQUIREMENTS = DIAGRAM_ELEMENT___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -1038,6 +1092,15 @@ public interface DiagramPackage extends EPackage {
 	int LAYER__RELATIONSHIPS = DIAGRAM_ELEMENT__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LAYER__REQUIREMENTS = DIAGRAM_ELEMENT__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1189,6 +1252,24 @@ public interface DiagramPackage extends EPackage {
 	 * @ordered
 	 */
 	int LAYER___SET_DOCUMENTATION__STRING = DIAGRAM_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LAYER___GET_SATISFACTIONS = DIAGRAM_ELEMENT___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LAYER___GET_ALL_REQUIREMENTS = DIAGRAM_ELEMENT___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -1399,6 +1480,15 @@ public interface DiagramPackage extends EPackage {
 	int CONNECTABLE__RELATIONSHIPS = DIAGRAM_ELEMENT__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTABLE__REQUIREMENTS = DIAGRAM_ELEMENT__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1550,6 +1640,24 @@ public interface DiagramPackage extends EPackage {
 	 * @ordered
 	 */
 	int CONNECTABLE___SET_DOCUMENTATION__STRING = DIAGRAM_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTABLE___GET_SATISFACTIONS = DIAGRAM_ELEMENT___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTABLE___GET_ALL_REQUIREMENTS = DIAGRAM_ELEMENT___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -1760,6 +1868,15 @@ public interface DiagramPackage extends EPackage {
 	int NODE__RELATIONSHIPS = CONNECTABLE__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NODE__REQUIREMENTS = CONNECTABLE__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -1929,6 +2046,24 @@ public interface DiagramPackage extends EPackage {
 	 * @ordered
 	 */
 	int NODE___SET_DOCUMENTATION__STRING = CONNECTABLE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NODE___GET_SATISFACTIONS = CONNECTABLE___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int NODE___GET_ALL_REQUIREMENTS = CONNECTABLE___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -2139,6 +2274,15 @@ public interface DiagramPackage extends EPackage {
 	int PORT__RELATIONSHIPS = CONNECTABLE__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PORT__REQUIREMENTS = CONNECTABLE__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2299,6 +2443,24 @@ public interface DiagramPackage extends EPackage {
 	 * @ordered
 	 */
 	int PORT___SET_DOCUMENTATION__STRING = CONNECTABLE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PORT___GET_SATISFACTIONS = CONNECTABLE___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int PORT___GET_ALL_REQUIREMENTS = CONNECTABLE___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -2509,6 +2671,15 @@ public interface DiagramPackage extends EPackage {
 	int CONNECTION__RELATIONSHIPS = DIAGRAM_ELEMENT__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTION__REQUIREMENTS = DIAGRAM_ELEMENT__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -2669,6 +2840,24 @@ public interface DiagramPackage extends EPackage {
 	 * @ordered
 	 */
 	int CONNECTION___SET_DOCUMENTATION__STRING = DIAGRAM_ELEMENT___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTION___GET_SATISFACTIONS = DIAGRAM_ELEMENT___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int CONNECTION___GET_ALL_REQUIREMENTS = DIAGRAM_ELEMENT___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.
@@ -2879,6 +3068,15 @@ public interface DiagramPackage extends EPackage {
 	int LABEL__RELATIONSHIPS = NODE__RELATIONSHIPS;
 
 	/**
+	 * The feature id for the '<em><b>Requirements</b></em>' containment reference list.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LABEL__REQUIREMENTS = NODE__REQUIREMENTS;
+
+	/**
 	 * The feature id for the '<em><b>Dimensions</b></em>' containment reference list.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
@@ -3057,6 +3255,24 @@ public interface DiagramPackage extends EPackage {
 	 * @ordered
 	 */
 	int LABEL___SET_DOCUMENTATION__STRING = NODE___SET_DOCUMENTATION__STRING;
+
+	/**
+	 * The operation id for the '<em>Get Satisfactions</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LABEL___GET_SATISFACTIONS = NODE___GET_SATISFACTIONS;
+
+	/**
+	 * The operation id for the '<em>Get All Requirements</em>' operation.
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 * @ordered
+	 */
+	int LABEL___GET_ALL_REQUIREMENTS = NODE___GET_ALL_REQUIREMENTS;
 
 	/**
 	 * The operation id for the '<em>Get All Work</em>' operation.

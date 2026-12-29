@@ -1,0 +1,322 @@
+/*
+ * Decision analysis: which of these is better, by what, according to whom.
+ *
+ * An analysis has a question, alternatives, criteria, and judgments of people, agents and
+ * measurements about how the alternatives do by the criteria. The judgments are the record: each is
+ * dated, has somebody who made it, and can be signed. Who disagrees makes another one, and none is
+ * erased. A result is computed from them, and can be computed again when one is added.
+ *
+ * A single number for each alternative is rarely the point. A result says how each does by each
+ * criterion, which is few enough numbers for people to decide, and it does not decide for them.
+ *
+ * An analysis does not commit anybody. The binding model, which is built on this one, says what was
+ * chosen, by whom, and on which analysis.
+ *
+ * What the other models do:
+ *   - Occupancy: a criterion is a dimension, with a unit or with named positions, so a region of the
+ *     design space, such as "less than 2000 dollars a month and answers within two seconds", is a
+ *     region of the occupancy model.
+ *   - Role: who judges, who runs the analysis and who owns the decision are roles. A role on a
+ *     criterion, and not on the analysis, is for an expert who judges by that criterion only.
+ *   - IAM: who sees which judgments. Experts who judge without seeing each other's judgments, as in
+ *     the Delphi method, are a matter of access.
+ *   - Lifecycle and work: where the analysis is, and what there is to do on it. Deciding is work.
+ *   - Requirement: a criterion can come from the concern of a stakeholder, by a derivation.
+ *
+ * Methods that compute results are not here. A method is a name, resolved by what computes.
+ */
+@Ecore(nsURI="https://runtime.sdk.nasdanika.org/models/core/decision/analysis", nsPrefix="org.nasdanika.sdk.runtime.models.core.decision.analysis")
+@GenModel(
+    modelDirectory="/org.nasdanika.sdk.runtime.models.core/src-gen",
+    featureDelegation="Dynamic",
+    complianceLevel="25",
+    suppressGenModelAnnotations="false",
+    copyrightFields="false",
+    operationReflection="true",
+    importOrganizing="true"
+)
+package org.nasdanika.sdk.runtime.models.core.decision.analysis
+
+import org.eclipse.emf.ecore.EObject
+import org.nasdanika.sdk.runtime.models.core.base.Attributed
+import org.nasdanika.sdk.runtime.models.core.base.ModelElement
+import org.nasdanika.sdk.runtime.models.core.base.NamedElement
+import org.nasdanika.sdk.runtime.models.core.base.StringIdentity
+import org.nasdanika.sdk.runtime.models.core.kind.Kinded
+import org.nasdanika.sdk.runtime.models.core.lifecycle.Staged
+import org.nasdanika.sdk.runtime.models.core.occupancy.AbstractDimension
+import org.nasdanika.sdk.runtime.models.core.occupancy.Dimension
+import org.nasdanika.sdk.runtime.models.core.occupancy.LocalDate
+import org.nasdanika.sdk.runtime.models.core.occupancy.Situated
+import org.nasdanika.sdk.runtime.models.core.related.Related
+import org.nasdanika.sdk.runtime.models.core.role.AbstractActor
+import org.nasdanika.sdk.runtime.models.core.role.Undergoer
+import org.nasdanika.sdk.runtime.models.core.work.Workable
+
+annotation "http://www.eclipse.org/emf/2002/Ecore" as Ecore
+annotation "http://www.eclipse.org/emf/2002/GenModel" as GenModel
+annotation "urn:org.nasdanika" as Nasdanika
+
+// --- What is compared ---
+
+/**
+ * Something that can be judged by criteria and compared: an alternative, a criterion, whose weight
+ * is a comparison with others, and any element of another model that takes this aspect.
+ */
+interface Comparand extends StringIdentity {
+
+}
+
+/** Alternatives kept together: those of an analysis, or those of a variation point. */
+interface AlternativeCatalog extends StringIdentity {
+
+	contains resolving Alternative[] alternatives opposite catalog keys ^id
+
+}
+
+/**
+ * One of the things to choose from. It can be described here, as three restaurants would be, or
+ * stand for an element that is described somewhere else, such as a product or a team.
+ */
+class Alternative extends NamedElement, Comparand, Kinded, Related, Situated, Staged, Undergoer, Workable {
+
+	/** What the alternative is one of. An alternative in a file of its own names it there. */
+	container resolving AlternativeCatalog catalog opposite alternatives
+
+	/** The element this alternative stands for, if there is one. */
+	refers EObject represents
+
+	/** What is still open if this is chosen: the size of a cluster, a temperature. With parameters, one alternative is a family of them. */
+	contains Parameter[] parameters keys ^id
+
+}
+
+class Parameter extends NamedElement {
+
+	/** What the values are: "integer", "a region of the provider". */
+	String ^type
+
+	String defaultValue
+
+}
+
+// --- Criteria ---
+
+/** Criteria kept together: those of an analysis, of a design space, or under another criterion. */
+interface CriterionCatalog extends StringIdentity {
+
+	contains resolving AbstractCriterion[] criteria opposite catalog keys ^id
+
+}
+
+/**
+ * What a list of criteria holds: a criterion, a group, or a reference to either. A criterion is a
+ * dimension that alternatives are placed on.
+ */
+abstract class AbstractCriterion extends AbstractDimension, Comparand {
+
+	/** What holds this criterion. A criterion in a file of its own names it there. */
+	container resolving CriterionCatalog catalog opposite criteria
+
+}
+
+/**
+ * What to judge by: cost, latency, how hard it is to leave. A criterion can be made of others, and
+ * then a judgment about it follows from those about them.
+ *
+ * It has no weight. A weight is somebody's judgment too, so who thinks that cost matters twice as
+ * much as latency, and since when, is a part of the record.
+ */
+class Criterion extends AbstractCriterion, Dimension, CriterionCatalog, Kinded, Related, Staged, Undergoer, Workable {
+
+	/**
+	 * How judgments by the criteria under this one are put together: "wsm" for a weighted sum,
+	 * "ahp-eigenvalue". Unset is as the criterion above, or the analysis, says.
+	 */
+	String method
+
+	/**
+	 * Criteria outside this hierarchy that have an effect on this one. They can make a circle, which
+	 * few methods can compute.
+	 */
+	refers AbstractCriterion[] influencedBy
+
+}
+
+/** Criteria published together, such as those that an organization selects vendors by. It is not a criterion itself. */
+class CriterionGroup extends AbstractCriterion, CriterionCatalog {
+
+}
+
+/**
+ * A criterion or a group that is defined somewhere else, used here. Judgments about its weight can
+ * be about the reference, so that the same criterion weighs differently in two analyses.
+ */
+class CriterionReference extends AbstractCriterion {
+
+	refers AbstractCriterion target
+
+}
+
+// --- Judgments ---
+
+/**
+ * What somebody says, on the record. It is not changed afterwards: who changes their mind, or
+ * overrules another, makes a new judgment that overrides the old one, and the old one stays.
+ */
+abstract class Judgment extends ModelElement, Staged, Workable {
+
+	/** Who says so: a person, a team, an agent. */
+	refers AbstractActor expert
+
+	LocalDate date
+
+	/** How sure they are, from 0 to 1. Unset means that nobody has asked. */
+	Double confidence
+
+	/** Why. Markdown. */
+	String rationale
+
+	/** The judgment that this one takes the place of. */
+	refers Judgment overrides
+
+}
+
+/** The weight of a criterion next to its siblings, said directly. The simplest way to have weights. */
+class DirectWeight extends Judgment {
+
+	refers AbstractCriterion criterion
+
+	double weight
+
+}
+
+/** Things compared with each other, and not with a scale. */
+abstract class Comparison extends Judgment {
+
+	/** By which criterion. For criteria compared with each other, the one they are under, and unset at the top. */
+	refers AbstractCriterion context
+
+}
+
+/**
+ * How many times better one is than the other, or how many times more it matters: 3 is three times.
+ * That the second is a third of the first follows, and is not said again.
+ */
+class PairwiseComparison extends Comparison {
+
+	refers Comparand first
+
+	refers Comparand second
+
+	double value
+
+}
+
+/** The best and the worst of several. People find it easier than a number for every pair. */
+class NWiseComparison extends Comparison {
+
+	refers Comparand[] items
+
+	refers Comparand best
+
+	refers Comparand worst
+
+}
+
+/** What an evaluation is based on. */
+enum EvidenceKind {
+
+	/** What somebody thinks. */
+	JUDGED = 0
+
+	/** What came out when it was run: an evaluation of a model, a load test, a bill. */
+	MEASURED = 1
+
+}
+
+/** How something does by a criterion. */
+class Evaluation extends Judgment {
+
+	refers Comparand evaluated
+
+	refers AbstractCriterion criterion
+
+	EvidenceKind kind
+
+	/** The value, in the unit of the criterion or as the id of one of its positions. */
+	String value
+
+	/** What it is based on, where that is in a model. A report that is kept elsewhere is among the documents. */
+	refers EObject[] evidence
+
+}
+
+/**
+ * An opinion in words, and the judgments that somebody, or a language model, found in it. The words
+ * are its documentation. What they do not say is not in the judgments, and is not made up.
+ */
+class Narrative extends Judgment {
+
+	contains Judgment[] elicited keys ^id
+
+}
+
+// --- Results ---
+
+/**
+ * What a method made of the judgments. It is a record too: an analysis with more judgments gets
+ * another result, and the old one says what was known before. Its attributes are what the method has
+ * to say about itself, such as a consistency ratio or the number of iterations.
+ */
+class Result extends NamedElement, Attributed, Staged {
+
+	Date computed
+
+	/** The judgments it was computed from. Empty means those that nothing had overridden by then. */
+	refers Judgment[] basis
+
+	/** Whether the method came to an end. If not, the values are where it stopped. */
+	boolean converged = "true"
+
+	contains ResultEntry[] entries
+
+}
+
+/** How one of the alternatives does by one of the criteria, or altogether if no criterion is named. */
+class ResultEntry {
+
+	refers Comparand comparand
+
+	refers AbstractCriterion criterion
+
+	String value
+
+}
+
+// --- Analysis ---
+
+/**
+ * A question, what there is to choose from, what to choose by, and what everybody said. Its
+ * attributes are the configuration of its method.
+ */
+class Analysis extends NamedElement, AlternativeCatalog, CriterionCatalog, Attributed, Kinded, Related, Situated, Staged, Undergoer, Workable {
+
+	/** What is to be decided. */
+	String question
+
+	/** The method to use where a criterion does not say otherwise. Unset is a weighted sum. */
+	String method
+
+	/** What is compared, if that is not only the alternatives of this analysis: those of a variation point, embodiments, elements of other models. */
+	refers Comparand[] comparands
+
+	contains resolving Judgment[] judgments keys ^id
+
+	contains Result[] results keys ^id
+
+	/** The judgments that nothing overrides, with those found in narratives. */
+	@GenModel(body="return org.nasdanika.sdk.runtime.models.core.util.DecisionSupport.getCurrentJudgments(this);")
+	op Judgment[] getCurrentJudgments()
+
+}

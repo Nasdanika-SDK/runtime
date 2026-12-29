@@ -9,6 +9,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -20,6 +21,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.nasdanika.sdk.runtime.models.core.CoreFactory;
 import org.nasdanika.sdk.runtime.models.core.Document;
+import org.nasdanika.sdk.runtime.models.core.Goal;
+import org.nasdanika.sdk.runtime.models.core.PainPoint;
 import org.nasdanika.sdk.runtime.models.core.Section;
 import org.nasdanika.sdk.runtime.models.core.Stakeholder;
 import org.nasdanika.sdk.runtime.models.core.chart.Bar;
@@ -41,10 +44,13 @@ import org.nasdanika.sdk.runtime.models.core.enterprise.Concern;
 import org.nasdanika.sdk.runtime.models.core.enterprise.Delivery;
 import org.nasdanika.sdk.runtime.models.core.enterprise.EnterpriseFactory;
 import org.nasdanika.sdk.runtime.models.core.enterprise.Format;
+import org.nasdanika.sdk.runtime.models.core.enterprise.Influence;
 import org.nasdanika.sdk.runtime.models.core.enterprise.Message;
 import org.nasdanika.sdk.runtime.models.core.enterprise.Part;
 import org.nasdanika.sdk.runtime.models.core.enterprise.ViewReference;
 import org.nasdanika.sdk.runtime.models.core.enterprise.Viewpoint;
+import org.nasdanika.sdk.runtime.models.core.requirement.RequirementFactory;
+import org.nasdanika.sdk.runtime.models.core.requirement.Verification;
 import org.nasdanika.sdk.runtime.models.document.asciidoc.AsciiDocWriter;
 import org.nasdanika.sdk.runtime.models.svg.Svg;
 import org.nasdanika.sdk.runtime.models.svg.chart.ChartSvgWriter;
@@ -78,6 +84,36 @@ class EnterpriseTests {
 	// end::deliverable[]
 
 	@Test
+	void aPersona() {
+		// tag::persona[]
+		Stakeholder clerk = CoreFactory.eINSTANCE.createStakeholder();
+		clerk.setName("Records clerk");
+		clerk.setDocumentation("Works for the records team, and gets forty requests a day."); // <1>
+		Goal sameDay = CoreFactory.eINSTANCE.createGoal();
+		sameDay.setName("Answer a request on the day it arrives");
+		PainPoint paper = CoreFactory.eINSTANCE.createPainPoint();
+		paper.setName("Records arrive as paper");
+		clerk.getConcerns().addAll(List.of(sameDay, paper));
+
+		Influence influence = EnterpriseFactory.eINSTANCE.createInfluence(); // <2>
+		influence.setTarget(sameDay);
+		influence.setHinders(true);
+		paper.getRelationships().add(influence);
+		// end::persona[]
+
+		// tag::asked[]
+		assertThat(paper.getVerdict()).isNull(); // <1>
+		Verification interviews = RequirementFactory.eINSTANCE.createVerification();
+		interviews.setDate(LocalDate.parse("2026-11-20"));
+		interviews.setPassed(true);
+		interviews.setDocumentation("Six of the seven clerks said so before they were asked."); // <2>
+		paper.getVerifications().add(interviews);
+		assertThat(paper.getVerdict()).isTrue();
+		// end::asked[]
+		assertThat(paper.getInfluences()).containsExactly(influence);
+	}
+
+	@Test
 	void whoIsShownWhat() {
 		// tag::enterprise[]
 		Format html = format("html");
@@ -89,7 +125,7 @@ class EnterpriseTests {
 		Stakeholder employee = CoreFactory.eINSTANCE.createStakeholder();
 		employee.setName("Employee");
 		employee.getFormats().addAll(List.of(html, pdf)); // <2>
-		Concern keep = EnterpriseFactory.eINSTANCE.createConcern();
+		Concern keep = CoreFactory.eINSTANCE.createConcern();
 		keep.setName("How long do I have to keep this?");
 		employee.getConcerns().add(keep);
 

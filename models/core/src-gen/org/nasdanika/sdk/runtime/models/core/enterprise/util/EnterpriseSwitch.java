@@ -17,6 +17,9 @@ import org.nasdanika.sdk.runtime.models.core.base.StringIdentity;
 
 import org.nasdanika.sdk.runtime.models.core.enterprise.*;
 
+import org.nasdanika.sdk.runtime.models.core.related.Related;
+import org.nasdanika.sdk.runtime.models.core.related.Relationship;
+
 /**
  * <!-- begin-user-doc -->
  * The <b>Switch</b> for the model's inheritance hierarchy.
@@ -91,12 +94,70 @@ public class EnterpriseSwitch<T> extends Switch<T> {
 				Concern concern = (Concern)theEObject;
 				T result = caseConcern(concern);
 				if (result == null) result = caseNamedElement(concern);
+				if (result == null) result = caseRelated(concern);
 				if (result == null) result = caseModelElement(concern);
 				if (result == null) result = caseNamed(concern);
 				if (result == null) result = caseStringIdentity(concern);
 				if (result == null) result = caseDocumented(concern);
 				if (result == null) result = caseMarked(concern);
 				if (result == null) result = caseReferrable(concern);
+				if (result == null) result = defaultCase(theEObject);
+				return result;
+			}
+			case EnterprisePackage.GOAL: {
+				Goal goal = (Goal)theEObject;
+				T result = caseGoal(goal);
+				if (result == null) result = caseConcern(goal);
+				if (result == null) result = caseNamedElement(goal);
+				if (result == null) result = caseRelated(goal);
+				if (result == null) result = caseModelElement(goal);
+				if (result == null) result = caseNamed(goal);
+				if (result == null) result = caseStringIdentity(goal);
+				if (result == null) result = caseDocumented(goal);
+				if (result == null) result = caseMarked(goal);
+				if (result == null) result = caseReferrable(goal);
+				if (result == null) result = defaultCase(theEObject);
+				return result;
+			}
+			case EnterprisePackage.NEED: {
+				Need need = (Need)theEObject;
+				T result = caseNeed(need);
+				if (result == null) result = caseConcern(need);
+				if (result == null) result = caseNamedElement(need);
+				if (result == null) result = caseRelated(need);
+				if (result == null) result = caseModelElement(need);
+				if (result == null) result = caseNamed(need);
+				if (result == null) result = caseStringIdentity(need);
+				if (result == null) result = caseDocumented(need);
+				if (result == null) result = caseMarked(need);
+				if (result == null) result = caseReferrable(need);
+				if (result == null) result = defaultCase(theEObject);
+				return result;
+			}
+			case EnterprisePackage.PAIN_POINT: {
+				PainPoint painPoint = (PainPoint)theEObject;
+				T result = casePainPoint(painPoint);
+				if (result == null) result = caseConcern(painPoint);
+				if (result == null) result = caseNamedElement(painPoint);
+				if (result == null) result = caseRelated(painPoint);
+				if (result == null) result = caseModelElement(painPoint);
+				if (result == null) result = caseNamed(painPoint);
+				if (result == null) result = caseStringIdentity(painPoint);
+				if (result == null) result = caseDocumented(painPoint);
+				if (result == null) result = caseMarked(painPoint);
+				if (result == null) result = caseReferrable(painPoint);
+				if (result == null) result = defaultCase(theEObject);
+				return result;
+			}
+			case EnterprisePackage.INFLUENCE: {
+				Influence influence = (Influence)theEObject;
+				T result = caseInfluence(influence);
+				if (result == null) result = caseRelationship(influence);
+				if (result == null) result = caseModelElement(influence);
+				if (result == null) result = caseStringIdentity(influence);
+				if (result == null) result = caseDocumented(influence);
+				if (result == null) result = caseMarked(influence);
+				if (result == null) result = caseReferrable(influence);
 				if (result == null) result = defaultCase(theEObject);
 				return result;
 			}
@@ -278,6 +339,66 @@ public class EnterpriseSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseConcern(Concern object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Goal</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Goal</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseGoal(Goal object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Need</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Need</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseNeed(Need object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Pain Point</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Pain Point</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T casePainPoint(PainPoint object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Influence</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Influence</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseInfluence(Influence object) {
 		return null;
 	}
 
@@ -563,6 +684,36 @@ public class EnterpriseSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseNamedElement(NamedElement object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Related</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Related</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseRelated(Related object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Relationship</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Relationship</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseRelationship(Relationship object) {
 		return null;
 	}
 

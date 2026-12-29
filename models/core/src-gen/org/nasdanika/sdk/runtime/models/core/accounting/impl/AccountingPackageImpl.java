@@ -57,6 +57,8 @@ import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyPackage;
 
 import org.nasdanika.sdk.runtime.models.core.related.RelatedPackage;
 
+import org.nasdanika.sdk.runtime.models.core.requirement.RequirementPackage;
+
 import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
 
 import org.nasdanika.sdk.runtime.models.core.seal.SealPackage;
@@ -310,6 +312,7 @@ public class AccountingPackageImpl extends EPackageImpl implements AccountingPac
 		SealPackage.eINSTANCE.eClass();
 		RelatedPackage.eINSTANCE.eClass();
 		ChangePackage.eINSTANCE.eClass();
+		RequirementPackage.eINSTANCE.eClass();
 		FlowPackage.eINSTANCE.eClass();
 
 		// Create package meta-data objects

@@ -18,11 +18,14 @@ import org.nasdanika.sdk.runtime.models.core.base.AbstractDocument;
 import org.nasdanika.sdk.runtime.models.core.base.Attributed;
 import org.nasdanika.sdk.runtime.models.core.base.Documented;
 import org.nasdanika.sdk.runtime.models.core.base.Marked;
-import org.nasdanika.sdk.runtime.models.core.base.ModelElement;
 import org.nasdanika.sdk.runtime.models.core.base.Named;
 import org.nasdanika.sdk.runtime.models.core.base.NamedElement;
 import org.nasdanika.sdk.runtime.models.core.base.Referrable;
 import org.nasdanika.sdk.runtime.models.core.base.StringIdentity;
+
+import org.nasdanika.sdk.runtime.models.core.decision.analysis.Comparand;
+
+import org.nasdanika.sdk.runtime.models.core.decision.binding.VariableElement;
 
 import org.nasdanika.sdk.runtime.models.core.enterprise.AbstractView;
 import org.nasdanika.sdk.runtime.models.core.enterprise.Representation;
@@ -39,6 +42,10 @@ import org.nasdanika.sdk.runtime.models.core.occupancy.DimensionCatalog;
 import org.nasdanika.sdk.runtime.models.core.occupancy.Situated;
 
 import org.nasdanika.sdk.runtime.models.core.related.Related;
+
+import org.nasdanika.sdk.runtime.models.core.requirement.AbstractRequirement;
+import org.nasdanika.sdk.runtime.models.core.requirement.Satisfier;
+import org.nasdanika.sdk.runtime.models.core.requirement.Verifiable;
 
 import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
 
@@ -152,7 +159,7 @@ public class CoreSwitch<T> extends Switch<T> {
 				if (result == null) result = caseNamedElement(document);
 				if (result == null) result = caseAbstractView(document);
 				if (result == null) result = caseAccessControlled(document);
-				if (result == null) result = caseModelElement(document);
+				if (result == null) result = caseBase_ModelElement(document);
 				if (result == null) result = caseNamed(document);
 				if (result == null) result = caseStringIdentity(document);
 				if (result == null) result = caseDocumented(document);
@@ -173,7 +180,7 @@ public class CoreSwitch<T> extends Switch<T> {
 				if (result == null) result = caseSealedElement(section);
 				if (result == null) result = caseRepresentationElement(section);
 				if (result == null) result = caseAccessControlled(section);
-				if (result == null) result = caseModelElement(section);
+				if (result == null) result = caseBase_ModelElement(section);
 				if (result == null) result = caseStringIdentity(section);
 				if (result == null) result = caseDocumented(section);
 				if (result == null) result = caseMarked(section);
@@ -185,18 +192,144 @@ public class CoreSwitch<T> extends Switch<T> {
 				Stakeholder stakeholder = (Stakeholder)theEObject;
 				T result = caseStakeholder(stakeholder);
 				if (result == null) result = caseEnterprise_Stakeholder(stakeholder);
+				if (result == null) result = caseKinded(stakeholder);
+				if (result == null) result = caseRelated(stakeholder);
 				if (result == null) result = caseUndergoer(stakeholder);
 				if (result == null) result = caseSituated(stakeholder);
 				if (result == null) result = caseStaged(stakeholder);
+				if (result == null) result = caseWorkable(stakeholder);
 				if (result == null) result = caseNamedElement(stakeholder);
 				if (result == null) result = caseSealedElement(stakeholder);
-				if (result == null) result = caseModelElement(stakeholder);
+				if (result == null) result = caseBase_ModelElement(stakeholder);
 				if (result == null) result = caseNamed(stakeholder);
 				if (result == null) result = caseAccessControlled(stakeholder);
 				if (result == null) result = caseStringIdentity(stakeholder);
 				if (result == null) result = caseDocumented(stakeholder);
 				if (result == null) result = caseMarked(stakeholder);
 				if (result == null) result = caseReferrable(stakeholder);
+				if (result == null) result = defaultCase(theEObject);
+				return result;
+			}
+			case CorePackage.CONCERN: {
+				Concern concern = (Concern)theEObject;
+				T result = caseConcern(concern);
+				if (result == null) result = caseEnterprise_Concern(concern);
+				if (result == null) result = caseKinded(concern);
+				if (result == null) result = caseUndergoer(concern);
+				if (result == null) result = caseSituated(concern);
+				if (result == null) result = caseStaged(concern);
+				if (result == null) result = caseVerifiable(concern);
+				if (result == null) result = caseWorkable(concern);
+				if (result == null) result = caseNamedElement(concern);
+				if (result == null) result = caseRelated(concern);
+				if (result == null) result = caseSealedElement(concern);
+				if (result == null) result = caseBase_ModelElement(concern);
+				if (result == null) result = caseNamed(concern);
+				if (result == null) result = caseAccessControlled(concern);
+				if (result == null) result = caseStringIdentity(concern);
+				if (result == null) result = caseDocumented(concern);
+				if (result == null) result = caseMarked(concern);
+				if (result == null) result = caseReferrable(concern);
+				if (result == null) result = defaultCase(theEObject);
+				return result;
+			}
+			case CorePackage.GOAL: {
+				Goal goal = (Goal)theEObject;
+				T result = caseGoal(goal);
+				if (result == null) result = caseEnterprise_Goal(goal);
+				if (result == null) result = caseConcern(goal);
+				if (result == null) result = caseEnterprise_Concern(goal);
+				if (result == null) result = caseKinded(goal);
+				if (result == null) result = caseUndergoer(goal);
+				if (result == null) result = caseSituated(goal);
+				if (result == null) result = caseStaged(goal);
+				if (result == null) result = caseVerifiable(goal);
+				if (result == null) result = caseWorkable(goal);
+				if (result == null) result = caseNamedElement(goal);
+				if (result == null) result = caseRelated(goal);
+				if (result == null) result = caseSealedElement(goal);
+				if (result == null) result = caseBase_ModelElement(goal);
+				if (result == null) result = caseNamed(goal);
+				if (result == null) result = caseAccessControlled(goal);
+				if (result == null) result = caseStringIdentity(goal);
+				if (result == null) result = caseDocumented(goal);
+				if (result == null) result = caseMarked(goal);
+				if (result == null) result = caseReferrable(goal);
+				if (result == null) result = defaultCase(theEObject);
+				return result;
+			}
+			case CorePackage.NEED: {
+				Need need = (Need)theEObject;
+				T result = caseNeed(need);
+				if (result == null) result = caseEnterprise_Need(need);
+				if (result == null) result = caseConcern(need);
+				if (result == null) result = caseEnterprise_Concern(need);
+				if (result == null) result = caseKinded(need);
+				if (result == null) result = caseUndergoer(need);
+				if (result == null) result = caseSituated(need);
+				if (result == null) result = caseStaged(need);
+				if (result == null) result = caseVerifiable(need);
+				if (result == null) result = caseWorkable(need);
+				if (result == null) result = caseNamedElement(need);
+				if (result == null) result = caseRelated(need);
+				if (result == null) result = caseSealedElement(need);
+				if (result == null) result = caseBase_ModelElement(need);
+				if (result == null) result = caseNamed(need);
+				if (result == null) result = caseAccessControlled(need);
+				if (result == null) result = caseStringIdentity(need);
+				if (result == null) result = caseDocumented(need);
+				if (result == null) result = caseMarked(need);
+				if (result == null) result = caseReferrable(need);
+				if (result == null) result = defaultCase(theEObject);
+				return result;
+			}
+			case CorePackage.PAIN_POINT: {
+				PainPoint painPoint = (PainPoint)theEObject;
+				T result = casePainPoint(painPoint);
+				if (result == null) result = caseEnterprise_PainPoint(painPoint);
+				if (result == null) result = caseConcern(painPoint);
+				if (result == null) result = caseEnterprise_Concern(painPoint);
+				if (result == null) result = caseKinded(painPoint);
+				if (result == null) result = caseUndergoer(painPoint);
+				if (result == null) result = caseSituated(painPoint);
+				if (result == null) result = caseStaged(painPoint);
+				if (result == null) result = caseVerifiable(painPoint);
+				if (result == null) result = caseWorkable(painPoint);
+				if (result == null) result = caseNamedElement(painPoint);
+				if (result == null) result = caseRelated(painPoint);
+				if (result == null) result = caseSealedElement(painPoint);
+				if (result == null) result = caseBase_ModelElement(painPoint);
+				if (result == null) result = caseNamed(painPoint);
+				if (result == null) result = caseAccessControlled(painPoint);
+				if (result == null) result = caseStringIdentity(painPoint);
+				if (result == null) result = caseDocumented(painPoint);
+				if (result == null) result = caseMarked(painPoint);
+				if (result == null) result = caseReferrable(painPoint);
+				if (result == null) result = defaultCase(theEObject);
+				return result;
+			}
+			case CorePackage.REQUIREMENT: {
+				Requirement requirement = (Requirement)theEObject;
+				T result = caseRequirement(requirement);
+				if (result == null) result = caseRequirement_Requirement(requirement);
+				if (result == null) result = caseWorkable(requirement);
+				if (result == null) result = caseAbstractRequirement(requirement);
+				if (result == null) result = caseSatisfier(requirement);
+				if (result == null) result = caseKinded(requirement);
+				if (result == null) result = caseStaged(requirement);
+				if (result == null) result = caseSituated(requirement);
+				if (result == null) result = caseUndergoer(requirement);
+				if (result == null) result = caseNamedElement(requirement);
+				if (result == null) result = caseVerifiable(requirement);
+				if (result == null) result = caseRelated(requirement);
+				if (result == null) result = caseSealedElement(requirement);
+				if (result == null) result = caseBase_ModelElement(requirement);
+				if (result == null) result = caseNamed(requirement);
+				if (result == null) result = caseAccessControlled(requirement);
+				if (result == null) result = caseStringIdentity(requirement);
+				if (result == null) result = caseDocumented(requirement);
+				if (result == null) result = caseMarked(requirement);
+				if (result == null) result = caseReferrable(requirement);
 				if (result == null) result = defaultCase(theEObject);
 				return result;
 			}
@@ -211,20 +344,80 @@ public class CoreSwitch<T> extends Switch<T> {
 				if (result == null) result = caseStaged(work);
 				if (result == null) result = caseSituated(work);
 				if (result == null) result = caseUndergoer(work);
-				if (result == null) result = caseRelated(work);
+				if (result == null) result = caseSatisfier(work);
 				if (result == null) result = caseDimensionCatalog(work);
 				if (result == null) result = caseCommodityCatalog(work);
 				if (result == null) result = caseAccountCatalog(work);
 				if (result == null) result = caseSourceCatalog(work);
 				if (result == null) result = caseNamedElement(work);
 				if (result == null) result = caseSealedElement(work);
-				if (result == null) result = caseModelElement(work);
+				if (result == null) result = caseRelated(work);
+				if (result == null) result = caseBase_ModelElement(work);
 				if (result == null) result = caseNamed(work);
 				if (result == null) result = caseAccessControlled(work);
 				if (result == null) result = caseStringIdentity(work);
 				if (result == null) result = caseDocumented(work);
 				if (result == null) result = caseMarked(work);
 				if (result == null) result = caseReferrable(work);
+				if (result == null) result = defaultCase(theEObject);
+				return result;
+			}
+			case CorePackage.ABSTRACT_MODEL_ELEMENT: {
+				AbstractModelElement abstractModelElement = (AbstractModelElement)theEObject;
+				T result = caseAbstractModelElement(abstractModelElement);
+				if (result == null) result = caseNamedElement(abstractModelElement);
+				if (result == null) result = caseRelated(abstractModelElement);
+				if (result == null) result = caseBase_ModelElement(abstractModelElement);
+				if (result == null) result = caseNamed(abstractModelElement);
+				if (result == null) result = caseStringIdentity(abstractModelElement);
+				if (result == null) result = caseDocumented(abstractModelElement);
+				if (result == null) result = caseMarked(abstractModelElement);
+				if (result == null) result = caseReferrable(abstractModelElement);
+				if (result == null) result = defaultCase(theEObject);
+				return result;
+			}
+			case CorePackage.MODEL_ELEMENT: {
+				ModelElement modelElement = (ModelElement)theEObject;
+				T result = caseModelElement(modelElement);
+				if (result == null) result = caseAbstractModelElement(modelElement);
+				if (result == null) result = caseLedger(modelElement);
+				if (result == null) result = caseSatisfier(modelElement);
+				if (result == null) result = caseVariableElement(modelElement);
+				if (result == null) result = caseKinded(modelElement);
+				if (result == null) result = caseSituated(modelElement);
+				if (result == null) result = caseStaged(modelElement);
+				if (result == null) result = caseDocumented(modelElement);
+				if (result == null) result = caseMarked(modelElement);
+				if (result == null) result = caseRelated(modelElement);
+				if (result == null) result = caseDimensionCatalog(modelElement);
+				if (result == null) result = caseCommodityCatalog(modelElement);
+				if (result == null) result = caseAccountCatalog(modelElement);
+				if (result == null) result = caseSourceCatalog(modelElement);
+				if (result == null) result = caseUndergoer(modelElement);
+				if (result == null) result = caseWorkable(modelElement);
+				if (result == null) result = caseComparand(modelElement);
+				if (result == null) result = caseSealedElement(modelElement);
+				if (result == null) result = caseBase_ModelElement(modelElement);
+				if (result == null) result = caseStringIdentity(modelElement);
+				if (result == null) result = caseReferrable(modelElement);
+				if (result == null) result = caseNamedElement(modelElement);
+				if (result == null) result = caseNamed(modelElement);
+				if (result == null) result = caseAccessControlled(modelElement);
+				if (result == null) result = defaultCase(theEObject);
+				return result;
+			}
+			case CorePackage.MODEL_ELEMENT_REFERENCE: {
+				ModelElementReference modelElementReference = (ModelElementReference)theEObject;
+				T result = caseModelElementReference(modelElementReference);
+				if (result == null) result = caseAbstractModelElement(modelElementReference);
+				if (result == null) result = caseNamedElement(modelElementReference);
+				if (result == null) result = caseRelated(modelElementReference);
+				if (result == null) result = caseBase_ModelElement(modelElementReference);
+				if (result == null) result = caseNamed(modelElementReference);
+				if (result == null) result = caseStringIdentity(modelElementReference);
+				if (result == null) result = caseDocumented(modelElementReference);
+				if (result == null) result = caseMarked(modelElementReference);
+				if (result == null) result = caseReferrable(modelElementReference);
 				if (result == null) result = defaultCase(theEObject);
 				return result;
 			}
@@ -308,6 +501,81 @@ public class CoreSwitch<T> extends Switch<T> {
 	}
 
 	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Concern</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Concern</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseConcern(Concern object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Goal</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Goal</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseGoal(Goal object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Need</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Need</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseNeed(Need object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Pain Point</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Pain Point</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T casePainPoint(PainPoint object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Requirement</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Requirement</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseRequirement(Requirement object) {
+		return null;
+	}
+
+	/**
 	 * Returns the result of interpreting the object as an instance of '<em>Work</em>'.
 	 * <!-- begin-user-doc -->
 	 * This implementation returns null;
@@ -319,6 +587,51 @@ public class CoreSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseWork(Work object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Abstract Model Element</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Abstract Model Element</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseAbstractModelElement(AbstractModelElement object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Model Element</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Model Element</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseModelElement(ModelElement object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Model Element Reference</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Model Element Reference</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseModelElementReference(ModelElementReference object) {
 		return null;
 	}
 
@@ -528,7 +841,7 @@ public class CoreSwitch<T> extends Switch<T> {
 	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
 	 * @generated
 	 */
-	public T caseModelElement(ModelElement object) {
+	public T caseBase_ModelElement(org.nasdanika.sdk.runtime.models.core.base.ModelElement object) {
 		return null;
 	}
 
@@ -668,36 +981,6 @@ public class CoreSwitch<T> extends Switch<T> {
 	}
 
 	/**
-	 * Returns the result of interpreting the object as an instance of '<em>Abstract Work</em>'.
-	 * <!-- begin-user-doc -->
-	 * This implementation returns null;
-	 * returning a non-null result will terminate the switch.
-	 * <!-- end-user-doc -->
-	 * @param object the target of the switch.
-	 * @return the result of interpreting the object as an instance of '<em>Abstract Work</em>'.
-	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-	 * @generated
-	 */
-	public T caseAbstractWork(AbstractWork object) {
-		return null;
-	}
-
-	/**
-	 * Returns the result of interpreting the object as an instance of '<em>Workable</em>'.
-	 * <!-- begin-user-doc -->
-	 * This implementation returns null;
-	 * returning a non-null result will terminate the switch.
-	 * <!-- end-user-doc -->
-	 * @param object the target of the switch.
-	 * @return the result of interpreting the object as an instance of '<em>Workable</em>'.
-	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-	 * @generated
-	 */
-	public T caseWorkable(Workable object) {
-		return null;
-	}
-
-	/**
 	 * Returns the result of interpreting the object as an instance of '<em>Kinded</em>'.
 	 * <!-- begin-user-doc -->
 	 * This implementation returns null;
@@ -724,6 +1007,156 @@ public class CoreSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseRelated(Related object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Workable</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Workable</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseWorkable(Workable object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Concern</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Concern</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseEnterprise_Concern(org.nasdanika.sdk.runtime.models.core.enterprise.Concern object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Verifiable</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Verifiable</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseVerifiable(Verifiable object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Goal</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Goal</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseEnterprise_Goal(org.nasdanika.sdk.runtime.models.core.enterprise.Goal object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Need</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Need</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseEnterprise_Need(org.nasdanika.sdk.runtime.models.core.enterprise.Need object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Pain Point</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Pain Point</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseEnterprise_PainPoint(org.nasdanika.sdk.runtime.models.core.enterprise.PainPoint object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Abstract Requirement</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Abstract Requirement</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseAbstractRequirement(AbstractRequirement object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Satisfier</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Satisfier</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseSatisfier(Satisfier object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Requirement</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Requirement</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseRequirement_Requirement(org.nasdanika.sdk.runtime.models.core.requirement.Requirement object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Abstract Work</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Abstract Work</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseAbstractWork(AbstractWork object) {
 		return null;
 	}
 
@@ -814,6 +1247,36 @@ public class CoreSwitch<T> extends Switch<T> {
 	 * @generated
 	 */
 	public T caseLedger(Ledger object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Comparand</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Comparand</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseComparand(Comparand object) {
+		return null;
+	}
+
+	/**
+	 * Returns the result of interpreting the object as an instance of '<em>Variable Element</em>'.
+	 * <!-- begin-user-doc -->
+	 * This implementation returns null;
+	 * returning a non-null result will terminate the switch.
+	 * <!-- end-user-doc -->
+	 * @param object the target of the switch.
+	 * @return the result of interpreting the object as an instance of '<em>Variable Element</em>'.
+	 * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+	 * @generated
+	 */
+	public T caseVariableElement(VariableElement object) {
 		return null;
 	}
 

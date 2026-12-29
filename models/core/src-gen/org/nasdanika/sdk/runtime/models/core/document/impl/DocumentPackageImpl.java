@@ -34,6 +34,8 @@ import org.nasdanika.sdk.runtime.models.core.document.Text;
 
 import org.nasdanika.sdk.runtime.models.core.enterprise.EnterprisePackage;
 
+import org.nasdanika.sdk.runtime.models.core.related.RelatedPackage;
+
 /**
  * <!-- begin-user-doc -->
  * An implementation of the model <b>Package</b>.
@@ -203,6 +205,7 @@ public class DocumentPackageImpl extends EPackageImpl implements DocumentPackage
 		EnterprisePackage.eINSTANCE.eClass();
 		BasePackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();
+		RelatedPackage.eINSTANCE.eClass();
 
 		// Create package meta-data objects
 		theDocumentPackage.createPackageContents();

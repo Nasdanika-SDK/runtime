@@ -35,6 +35,7 @@ Every element has the aspects of the core model too:
 | `Staged` | `lifecycles`, `sojourns` | Whether it is a draft, approved or deprecated, and how it got there. Signatures and access control come with it
 | `Kinded` | `kinds` | What it is classified as, such as an entity or a value object of Domain-Driven Design
 | `Related` | `relationships` | What it has to do with elements elsewhere, such as a synonym in the vocabulary of another team
+| `Satisfier` | `requirements` | What has to be true of it, such as that an account number is never used twice, and which requirements it satisfies, which are relationships. A requirement can be verified, by a review or by a rule of a validator
 | `Workable` | `work` | What there is to do on it, such as a definition to be agreed
 |===
 
@@ -74,7 +75,7 @@ It is not a part of the identity of its packages, so a package that moves to ano
 The packages can all be in the file of the catalog, or each in a file of its own, `.nmeta` files included.
 A catalog in the resource set makes its packages available to imports, without a URI map.
 
-Packages and catalogs also keep what the aspects of elements refer to, as an `AspectCatalog`: `elementLifecycles`, `actors`, the `dimensions` of occupancies, and `kindCatalogs`.
+Packages and catalogs also keep what the aspects of elements refer to, as an `AspectCatalog`: `elementLifecycles`, `actors`, the `dimensions` of occupancies, `kindCatalogs`, and `verificationMethodCatalogs`.
 A package can have its own, and packages in a catalog can share those of the catalog, such as one lifecycle from draft to deprecated for all the vocabularies of a bank.
 
 === References by key

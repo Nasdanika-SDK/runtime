@@ -35,11 +35,13 @@ public interface EnterpriseCatalog extends NamedElement {
 	/**
 	 * Returns the value of the '<em><b>Stakeholders</b></em>' containment reference list.
 	 * The list contents are of type {@link org.nasdanika.sdk.runtime.models.core.enterprise.Stakeholder}.
+	 * It is bidirectional and its opposite is '{@link org.nasdanika.sdk.runtime.models.core.enterprise.Stakeholder#getCatalog <em>Catalog</em>}'.
 	 * <!-- begin-user-doc -->
 	 * <!-- end-user-doc -->
 	 * @return the value of the '<em>Stakeholders</em>' containment reference list.
 	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.EnterprisePackage#getEnterpriseCatalog_Stakeholders()
-	 * @model containment="true"
+	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.Stakeholder#getCatalog
+	 * @model opposite="catalog" containment="true" resolveProxies="true"
 	 * @generated
 	 */
 	EList<Stakeholder> getStakeholders();
@@ -51,7 +53,7 @@ public interface EnterpriseCatalog extends NamedElement {
 	 * <!-- end-user-doc -->
 	 * @return the value of the '<em>Viewpoints</em>' containment reference list.
 	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.EnterprisePackage#getEnterpriseCatalog_Viewpoints()
-	 * @model containment="true"
+	 * @model containment="true" resolveProxies="true"
 	 * @generated
 	 */
 	EList<Viewpoint> getViewpoints();
@@ -63,7 +65,7 @@ public interface EnterpriseCatalog extends NamedElement {
 	 * <!-- end-user-doc -->
 	 * @return the value of the '<em>Formats</em>' containment reference list.
 	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.EnterprisePackage#getEnterpriseCatalog_Formats()
-	 * @model containment="true"
+	 * @model containment="true" resolveProxies="true"
 	 * @generated
 	 */
 	EList<Format> getFormats();
@@ -75,7 +77,7 @@ public interface EnterpriseCatalog extends NamedElement {
 	 * <!-- end-user-doc -->
 	 * @return the value of the '<em>Channels</em>' containment reference list.
 	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.EnterprisePackage#getEnterpriseCatalog_Channels()
-	 * @model containment="true"
+	 * @model containment="true" resolveProxies="true"
 	 * @generated
 	 */
 	EList<Channel> getChannels();
@@ -87,7 +89,7 @@ public interface EnterpriseCatalog extends NamedElement {
 	 * <!-- end-user-doc -->
 	 * @return the value of the '<em>Catalogs</em>' containment reference list.
 	 * @see org.nasdanika.sdk.runtime.models.core.enterprise.EnterprisePackage#getEnterpriseCatalog_Catalogs()
-	 * @model containment="true"
+	 * @model containment="true" resolveProxies="true"
 	 * @generated
 	 */
 	EList<EnterpriseCatalog> getCatalogs();

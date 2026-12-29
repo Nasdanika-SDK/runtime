@@ -9,6 +9,7 @@ import org.nasdanika.sdk.runtime.models.core.enterprise.EnterprisePackage;
 public class EnterpriseEPackageProvider {
 
 	public static EPackage provider() {
+		CoreKeys.install(); // Keys that Xcore does not generate
 		return EnterprisePackage.eINSTANCE;
 	}
 

@@ -75,7 +75,7 @@ public class MetaKeyTests {
 			.containsEntry("Package.classifiers", "name")
 			.containsEntry("Class.features", "name")
 			.containsEntry("ModelElement.annotations", "source")
-			.hasSize(12);
+			.hasSize(13);
 	}
 
 	/** Ids and sources are URIs, so what they have in them has to survive in a fragment. */

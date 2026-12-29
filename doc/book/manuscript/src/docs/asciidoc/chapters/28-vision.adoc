@@ -169,8 +169,9 @@ It is the answer to the question the first chapter asked: more structure, for le
 === The model tower
 
 The runtime's models are the lower floors of a tower of small models, each extending the ones below instead of reinventing them: the core model, then Meta, the JVM model, telemetry, the file model and the diagram models.
-The core model has the floors that nearly everything needs already: roles, kinds, flows, work and accounting, and occupancy, where elements are situated in coordinates such as time, jurisdiction and tier.
-Above them sit floors for governance, requirements, decisions and architecture.
+The core model has the floors that nearly everything needs already: roles, kinds, requirements, flows, work, accounting, decisions and capabilities, and occupancy, where elements are situated in coordinates such as time, jurisdiction and tier.
+Its top floor has an element to make architectures of, with kinds for what an element is.
+Above them sit floors for governance and for particular domains.
 Each floor enters the runtime when an increment needs it.
 
 === Following along

@@ -5,11 +5,17 @@ import java.util.List;
 import org.eclipse.emf.ecore.EAttribute;
 import org.eclipse.emf.ecore.EReference;
 import org.nasdanika.sdk.runtime.models.core.accounting.AccountingPackage;
+import org.nasdanika.sdk.runtime.models.core.CorePackage;
 import org.nasdanika.sdk.runtime.models.core.base.BasePackage;
+import org.nasdanika.sdk.runtime.models.core.capability.CapabilityPackage;
+import org.nasdanika.sdk.runtime.models.core.decision.analysis.AnalysisPackage;
+import org.nasdanika.sdk.runtime.models.core.decision.binding.BindingPackage;
+import org.nasdanika.sdk.runtime.models.core.enterprise.EnterprisePackage;
 import org.nasdanika.sdk.runtime.models.core.flow.FlowPackage;
 import org.nasdanika.sdk.runtime.models.core.kind.KindPackage;
 import org.nasdanika.sdk.runtime.models.core.lifecycle.LifecyclePackage;
 import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyPackage;
+import org.nasdanika.sdk.runtime.models.core.requirement.RequirementPackage;
 import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
 import org.nasdanika.sdk.runtime.models.core.work.WorkPackage;
 
@@ -68,7 +74,32 @@ final class CoreKeys {
 				FlowPackage.Literals.ACTIVITY__ERRORS,
 				FlowPackage.Literals.ACTIVITY_CATALOG__ACTIVITIES,
 				FlowPackage.Literals.ACTIVITY_CATALOG__ACTORS,
-				WorkPackage.Literals.WORKABLE__WORK)) {
+				WorkPackage.Literals.WORKABLE__WORK,
+				EnterprisePackage.Literals.STAKEHOLDER__CONCERNS,
+				EnterprisePackage.Literals.ENTERPRISE_CATALOG__STAKEHOLDERS,
+				EnterprisePackage.Literals.ENTERPRISE_CATALOG__VIEWPOINTS,
+				EnterprisePackage.Literals.ENTERPRISE_CATALOG__FORMATS,
+				EnterprisePackage.Literals.ENTERPRISE_CATALOG__CHANNELS,
+				EnterprisePackage.Literals.ENTERPRISE_CATALOG__CATALOGS,
+				RequirementPackage.Literals.SATISFIER__REQUIREMENTS,
+				RequirementPackage.Literals.REQUIREMENT__ACCEPTANCE_CRITERIA,
+				RequirementPackage.Literals.REQUIREMENT_CATALOG__REQUIREMENTS,
+				RequirementPackage.Literals.VERIFICATION_METHOD_CATALOG__METHODS,
+				AnalysisPackage.Literals.ALTERNATIVE_CATALOG__ALTERNATIVES,
+				AnalysisPackage.Literals.ALTERNATIVE__PARAMETERS,
+				AnalysisPackage.Literals.CRITERION_CATALOG__CRITERIA,
+				AnalysisPackage.Literals.NARRATIVE__ELICITED,
+				AnalysisPackage.Literals.ANALYSIS__JUDGMENTS,
+				AnalysisPackage.Literals.ANALYSIS__RESULTS,
+				BindingPackage.Literals.VARIABLE_ELEMENT__VARIATION_POINTS,
+				BindingPackage.Literals.VARIABLE_ELEMENT__ANALYSES,
+				BindingPackage.Literals.VARIABLE_ELEMENT__BINDINGS,
+				BindingPackage.Literals.DECISION_SPACE__EMBODIMENTS,
+				BindingPackage.Literals.DECISION_SPACE__EXPLORATIONS,
+				BindingPackage.Literals.EMBODIMENT__BINDINGS,
+				CapabilityPackage.Literals.CAPABILITY_CATALOG__CAPABILITIES,
+				CapabilityPackage.Literals.CAPABILITY_PROVIDER_CATALOG__PROVIDERS,
+				CorePackage.Literals.MODEL_ELEMENT__ELEMENTS)) {
 			if (reference.getEKeys().isEmpty()) {
 				reference.getEKeys().add(id);
 			}

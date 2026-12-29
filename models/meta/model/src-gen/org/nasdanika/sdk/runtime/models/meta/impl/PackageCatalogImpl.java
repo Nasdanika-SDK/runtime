@@ -21,6 +21,8 @@ import org.nasdanika.sdk.runtime.models.core.occupancy.AbstractDimension;
 import org.nasdanika.sdk.runtime.models.core.occupancy.DimensionCatalog;
 import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyPackage;
 
+import org.nasdanika.sdk.runtime.models.core.requirement.VerificationMethodCatalog;
+
 import org.nasdanika.sdk.runtime.models.core.role.AbstractActor;
 
 import org.nasdanika.sdk.runtime.models.meta.AbstractPackage;
@@ -40,6 +42,7 @@ import org.nasdanika.sdk.runtime.models.meta.PackageCatalog;
  *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.PackageCatalogImpl#getElementLifecycles <em>Element Lifecycles</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.PackageCatalogImpl#getActors <em>Actors</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.PackageCatalogImpl#getKindCatalogs <em>Kind Catalogs</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.PackageCatalogImpl#getVerificationMethodCatalogs <em>Verification Method Catalogs</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.meta.impl.PackageCatalogImpl#getPackages <em>Packages</em>}</li>
  * </ul>
  *
@@ -111,6 +114,16 @@ public class PackageCatalogImpl extends AbstractPackageImpl implements PackageCa
 	 * @generated
 	 */
 	@SuppressWarnings("unchecked")
+	public EList<VerificationMethodCatalog> getVerificationMethodCatalogs() {
+		return (EList<VerificationMethodCatalog>)eDynamicGet(MetaPackage.PACKAGE_CATALOG__VERIFICATION_METHOD_CATALOGS, MetaPackage.Literals.ASPECT_CATALOG__VERIFICATION_METHOD_CATALOGS, true, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@SuppressWarnings("unchecked")
 	public EList<AbstractPackage> getPackages() {
 		return (EList<AbstractPackage>)eDynamicGet(MetaPackage.PACKAGE_CATALOG__PACKAGES, MetaPackage.Literals.PACKAGE_CATALOG__PACKAGES, true, true);
 	}
@@ -146,6 +159,8 @@ public class PackageCatalogImpl extends AbstractPackageImpl implements PackageCa
 				return ((InternalEList<?>)getActors()).basicRemove(otherEnd, msgs);
 			case MetaPackage.PACKAGE_CATALOG__KIND_CATALOGS:
 				return ((InternalEList<?>)getKindCatalogs()).basicRemove(otherEnd, msgs);
+			case MetaPackage.PACKAGE_CATALOG__VERIFICATION_METHOD_CATALOGS:
+				return ((InternalEList<?>)getVerificationMethodCatalogs()).basicRemove(otherEnd, msgs);
 			case MetaPackage.PACKAGE_CATALOG__PACKAGES:
 				return ((InternalEList<?>)getPackages()).basicRemove(otherEnd, msgs);
 		}
@@ -168,6 +183,8 @@ public class PackageCatalogImpl extends AbstractPackageImpl implements PackageCa
 				return getActors();
 			case MetaPackage.PACKAGE_CATALOG__KIND_CATALOGS:
 				return getKindCatalogs();
+			case MetaPackage.PACKAGE_CATALOG__VERIFICATION_METHOD_CATALOGS:
+				return getVerificationMethodCatalogs();
 			case MetaPackage.PACKAGE_CATALOG__PACKAGES:
 				return getPackages();
 		}
@@ -199,6 +216,10 @@ public class PackageCatalogImpl extends AbstractPackageImpl implements PackageCa
 				getKindCatalogs().clear();
 				getKindCatalogs().addAll((Collection<? extends KindCatalog>)newValue);
 				return;
+			case MetaPackage.PACKAGE_CATALOG__VERIFICATION_METHOD_CATALOGS:
+				getVerificationMethodCatalogs().clear();
+				getVerificationMethodCatalogs().addAll((Collection<? extends VerificationMethodCatalog>)newValue);
+				return;
 			case MetaPackage.PACKAGE_CATALOG__PACKAGES:
 				getPackages().clear();
 				getPackages().addAll((Collection<? extends AbstractPackage>)newValue);
@@ -227,6 +248,9 @@ public class PackageCatalogImpl extends AbstractPackageImpl implements PackageCa
 			case MetaPackage.PACKAGE_CATALOG__KIND_CATALOGS:
 				getKindCatalogs().clear();
 				return;
+			case MetaPackage.PACKAGE_CATALOG__VERIFICATION_METHOD_CATALOGS:
+				getVerificationMethodCatalogs().clear();
+				return;
 			case MetaPackage.PACKAGE_CATALOG__PACKAGES:
 				getPackages().clear();
 				return;
@@ -250,6 +274,8 @@ public class PackageCatalogImpl extends AbstractPackageImpl implements PackageCa
 				return !getActors().isEmpty();
 			case MetaPackage.PACKAGE_CATALOG__KIND_CATALOGS:
 				return !getKindCatalogs().isEmpty();
+			case MetaPackage.PACKAGE_CATALOG__VERIFICATION_METHOD_CATALOGS:
+				return !getVerificationMethodCatalogs().isEmpty();
 			case MetaPackage.PACKAGE_CATALOG__PACKAGES:
 				return !getPackages().isEmpty();
 		}
@@ -274,6 +300,7 @@ public class PackageCatalogImpl extends AbstractPackageImpl implements PackageCa
 				case MetaPackage.PACKAGE_CATALOG__ELEMENT_LIFECYCLES: return MetaPackage.ASPECT_CATALOG__ELEMENT_LIFECYCLES;
 				case MetaPackage.PACKAGE_CATALOG__ACTORS: return MetaPackage.ASPECT_CATALOG__ACTORS;
 				case MetaPackage.PACKAGE_CATALOG__KIND_CATALOGS: return MetaPackage.ASPECT_CATALOG__KIND_CATALOGS;
+				case MetaPackage.PACKAGE_CATALOG__VERIFICATION_METHOD_CATALOGS: return MetaPackage.ASPECT_CATALOG__VERIFICATION_METHOD_CATALOGS;
 				default: return -1;
 			}
 		}
@@ -298,6 +325,7 @@ public class PackageCatalogImpl extends AbstractPackageImpl implements PackageCa
 				case MetaPackage.ASPECT_CATALOG__ELEMENT_LIFECYCLES: return MetaPackage.PACKAGE_CATALOG__ELEMENT_LIFECYCLES;
 				case MetaPackage.ASPECT_CATALOG__ACTORS: return MetaPackage.PACKAGE_CATALOG__ACTORS;
 				case MetaPackage.ASPECT_CATALOG__KIND_CATALOGS: return MetaPackage.PACKAGE_CATALOG__KIND_CATALOGS;
+				case MetaPackage.ASPECT_CATALOG__VERIFICATION_METHOD_CATALOGS: return MetaPackage.PACKAGE_CATALOG__VERIFICATION_METHOD_CATALOGS;
 				default: return -1;
 			}
 		}

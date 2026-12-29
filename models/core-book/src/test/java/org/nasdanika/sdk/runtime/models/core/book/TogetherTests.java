@@ -17,11 +17,17 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.nasdanika.sdk.runtime.models.core.CoreFactory;
 import org.nasdanika.sdk.runtime.models.core.Document;
+import org.nasdanika.sdk.runtime.models.core.ModelElement;
 import org.nasdanika.sdk.runtime.models.core.Section;
 import org.nasdanika.sdk.runtime.models.core.Stakeholder;
+import org.nasdanika.sdk.runtime.models.core.kind.Kind;
+import org.nasdanika.sdk.runtime.models.core.kind.KindFactory;
+import org.nasdanika.sdk.runtime.models.core.kind.KindReference;
 import org.nasdanika.sdk.runtime.models.core.occupancy.Dimension;
 import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyFactory;
 import org.nasdanika.sdk.runtime.models.core.occupancy.Position;
+import org.nasdanika.sdk.runtime.models.core.related.RelatedFactory;
+import org.nasdanika.sdk.runtime.models.core.related.Relationship;
 import org.nasdanika.sdk.runtime.models.core.role.Actor;
 import org.nasdanika.sdk.runtime.models.core.role.Role;
 import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
@@ -84,6 +90,38 @@ class TogetherTests {
 		assertThat(answerable(inCanada)).isEqualTo(inCanada.getRoles()).isNotEqualTo(handbook.getRoles());
 		assertThat(answerable(loaded.getContents().get(2))).isEmpty();
 		assertThat(inCanada.getOccupancies().getFirst().getExtents().getFirst().getStart().getPosition().getName()).isEqualTo("Canada");
+	}
+
+	// tag::element[]
+	static ModelElement element(ModelElement parent, String name, Kind kind) {
+		ModelElement element = CoreFactory.eINSTANCE.createModelElement();
+		element.setName(name);
+		KindReference reference = KindFactory.eINSTANCE.createKindReference();
+		reference.setTarget(kind); // <1>
+		element.getKinds().add(reference);
+		if (parent != null) {
+			parent.getElements().add(element); // <2>
+		}
+		return element;
+	}
+	// end::element[]
+
+	@Test
+	void anArchitectureNeedsNoModelOfItsOwn() {
+		Kind system = WorkTests.kind("Software system");
+		Kind container = WorkTests.kind("Container");
+		// tag::architecture[]
+		ModelElement archive = element(null, "Archive", system); // <1>
+		ModelElement application = element(archive, "Archive application", container);
+		ModelElement store = element(archive, "Record store", container);
+		Relationship writes = RelatedFactory.eINSTANCE.createRelationship();
+		writes.setName("writes to");
+		writes.setTarget(store);
+		application.getRelationships().add(writes); // <2>
+		store.getRoles().add(role("Owner", tom)); // <3>
+		// end::architecture[]
+		assertThat(archive.getElements()).containsExactly(application, store);
+		assertThat(store.getParent()).isSameAs(archive);
 	}
 
 	@Test

@@ -48,7 +48,7 @@ public class KeyTests {
 	@Test
 	void theKeysAreThoseTheXcoreFilesDeclare() throws Exception {
 		Set<String> declared = new TreeSet<>();
-		try (var files = Files.list(Path.of("src/main/resources/org/nasdanika/sdk/runtime/models/core"))) {
+		try (var files = Files.walk(Path.of("src/main/resources/org/nasdanika/sdk/runtime/models/core"))) {
 			for (Path file : files.filter(f -> f.toString().endsWith(".xcore")).toList()) {
 				String type = null;
 				for (String line : Files.readAllLines(file)) {

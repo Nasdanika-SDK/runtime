@@ -17,6 +17,7 @@ import org.nasdanika.sdk.runtime.models.core.base.impl.NamedElementImpl;
 
 import org.nasdanika.sdk.runtime.models.core.enterprise.Channel;
 import org.nasdanika.sdk.runtime.models.core.enterprise.Concern;
+import org.nasdanika.sdk.runtime.models.core.enterprise.EnterpriseCatalog;
 import org.nasdanika.sdk.runtime.models.core.enterprise.EnterprisePackage;
 import org.nasdanika.sdk.runtime.models.core.enterprise.Format;
 import org.nasdanika.sdk.runtime.models.core.enterprise.Stakeholder;
@@ -29,6 +30,7 @@ import org.nasdanika.sdk.runtime.models.core.enterprise.Stakeholder;
  * The following features are implemented:
  * </p>
  * <ul>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.core.enterprise.impl.StakeholderImpl#getCatalog <em>Catalog</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.enterprise.impl.StakeholderImpl#getConcerns <em>Concerns</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.enterprise.impl.StakeholderImpl#getFormats <em>Formats</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.enterprise.impl.StakeholderImpl#getChannels <em>Channels</em>}</li>
@@ -54,6 +56,43 @@ public abstract class StakeholderImpl extends NamedElementImpl implements Stakeh
 	@Override
 	protected EClass eStaticClass() {
 		return EnterprisePackage.Literals.STAKEHOLDER;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EnterpriseCatalog getCatalog() {
+		return (EnterpriseCatalog)eDynamicGet(EnterprisePackage.STAKEHOLDER__CATALOG, EnterprisePackage.Literals.STAKEHOLDER__CATALOG, true, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EnterpriseCatalog basicGetCatalog() {
+		return (EnterpriseCatalog)eDynamicGet(EnterprisePackage.STAKEHOLDER__CATALOG, EnterprisePackage.Literals.STAKEHOLDER__CATALOG, false, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public NotificationChain basicSetCatalog(EnterpriseCatalog newCatalog, NotificationChain msgs) {
+		msgs = eBasicSetContainer((InternalEObject)newCatalog, EnterprisePackage.STAKEHOLDER__CATALOG, msgs);
+		return msgs;
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public void setCatalog(EnterpriseCatalog newCatalog) {
+		eDynamicSet(EnterprisePackage.STAKEHOLDER__CATALOG, EnterprisePackage.Literals.STAKEHOLDER__CATALOG, newCatalog);
 	}
 
 	/**
@@ -95,6 +134,10 @@ public abstract class StakeholderImpl extends NamedElementImpl implements Stakeh
 	@Override
 	public NotificationChain eInverseAdd(InternalEObject otherEnd, int featureID, NotificationChain msgs) {
 		switch (featureID) {
+			case EnterprisePackage.STAKEHOLDER__CATALOG:
+				if (eInternalContainer() != null)
+					msgs = eBasicRemoveFromContainer(msgs);
+				return basicSetCatalog((EnterpriseCatalog)otherEnd, msgs);
 			case EnterprisePackage.STAKEHOLDER__CONCERNS:
 				return ((InternalEList<InternalEObject>)(InternalEList<?>)getConcerns()).basicAdd(otherEnd, msgs);
 		}
@@ -109,6 +152,8 @@ public abstract class StakeholderImpl extends NamedElementImpl implements Stakeh
 	@Override
 	public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs) {
 		switch (featureID) {
+			case EnterprisePackage.STAKEHOLDER__CATALOG:
+				return basicSetCatalog(null, msgs);
 			case EnterprisePackage.STAKEHOLDER__CONCERNS:
 				return ((InternalEList<?>)getConcerns()).basicRemove(otherEnd, msgs);
 		}
@@ -121,8 +166,25 @@ public abstract class StakeholderImpl extends NamedElementImpl implements Stakeh
 	 * @generated
 	 */
 	@Override
+	public NotificationChain eBasicRemoveFromContainerFeature(NotificationChain msgs) {
+		switch (eContainerFeatureID()) {
+			case EnterprisePackage.STAKEHOLDER__CATALOG:
+				return eInternalContainer().eInverseRemove(this, EnterprisePackage.ENTERPRISE_CATALOG__STAKEHOLDERS, EnterpriseCatalog.class, msgs);
+		}
+		return super.eBasicRemoveFromContainerFeature(msgs);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@Override
 	public Object eGet(int featureID, boolean resolve, boolean coreType) {
 		switch (featureID) {
+			case EnterprisePackage.STAKEHOLDER__CATALOG:
+				if (resolve) return getCatalog();
+				return basicGetCatalog();
 			case EnterprisePackage.STAKEHOLDER__CONCERNS:
 				return getConcerns();
 			case EnterprisePackage.STAKEHOLDER__FORMATS:
@@ -142,6 +204,9 @@ public abstract class StakeholderImpl extends NamedElementImpl implements Stakeh
 	@Override
 	public void eSet(int featureID, Object newValue) {
 		switch (featureID) {
+			case EnterprisePackage.STAKEHOLDER__CATALOG:
+				setCatalog((EnterpriseCatalog)newValue);
+				return;
 			case EnterprisePackage.STAKEHOLDER__CONCERNS:
 				getConcerns().clear();
 				getConcerns().addAll((Collection<? extends Concern>)newValue);
@@ -166,6 +231,9 @@ public abstract class StakeholderImpl extends NamedElementImpl implements Stakeh
 	@Override
 	public void eUnset(int featureID) {
 		switch (featureID) {
+			case EnterprisePackage.STAKEHOLDER__CATALOG:
+				setCatalog((EnterpriseCatalog)null);
+				return;
 			case EnterprisePackage.STAKEHOLDER__CONCERNS:
 				getConcerns().clear();
 				return;
@@ -187,6 +255,8 @@ public abstract class StakeholderImpl extends NamedElementImpl implements Stakeh
 	@Override
 	public boolean eIsSet(int featureID) {
 		switch (featureID) {
+			case EnterprisePackage.STAKEHOLDER__CATALOG:
+				return basicGetCatalog() != null;
 			case EnterprisePackage.STAKEHOLDER__CONCERNS:
 				return !getConcerns().isEmpty();
 			case EnterprisePackage.STAKEHOLDER__FORMATS:

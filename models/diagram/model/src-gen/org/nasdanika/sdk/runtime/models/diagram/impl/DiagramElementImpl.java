@@ -67,6 +67,12 @@ import org.nasdanika.sdk.runtime.models.core.related.Related;
 import org.nasdanika.sdk.runtime.models.core.related.RelatedPackage;
 import org.nasdanika.sdk.runtime.models.core.related.Relationship;
 
+import org.nasdanika.sdk.runtime.models.core.requirement.AbstractRequirement;
+import org.nasdanika.sdk.runtime.models.core.requirement.Requirement;
+import org.nasdanika.sdk.runtime.models.core.requirement.RequirementPackage;
+import org.nasdanika.sdk.runtime.models.core.requirement.Satisfaction;
+import org.nasdanika.sdk.runtime.models.core.requirement.Satisfier;
+
 import org.nasdanika.sdk.runtime.models.core.role.AbstractActor;
 import org.nasdanika.sdk.runtime.models.core.role.Role;
 import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
@@ -106,6 +112,7 @@ import org.nasdanika.sdk.runtime.models.diagram.DiagramPackage;
  *   <li>{@link org.nasdanika.sdk.runtime.models.diagram.impl.DiagramElementImpl#getCurrent <em>Current</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.diagram.impl.DiagramElementImpl#getKinds <em>Kinds</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.diagram.impl.DiagramElementImpl#getRelationships <em>Relationships</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.diagram.impl.DiagramElementImpl#getRequirements <em>Requirements</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.diagram.impl.DiagramElementImpl#getDimensions <em>Dimensions</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.diagram.impl.DiagramElementImpl#getCommodities <em>Commodities</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.diagram.impl.DiagramElementImpl#getAccounts <em>Accounts</em>}</li>
@@ -278,6 +285,16 @@ public abstract class DiagramElementImpl extends NamedElementImpl implements Dia
 	 * @generated
 	 */
 	@SuppressWarnings("unchecked")
+	public EList<AbstractRequirement> getRequirements() {
+		return (EList<AbstractRequirement>)eDynamicGet(DiagramPackage.DIAGRAM_ELEMENT__REQUIREMENTS, RequirementPackage.Literals.SATISFIER__REQUIREMENTS, true, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	@SuppressWarnings("unchecked")
 	public EList<AbstractDimension> getDimensions() {
 		return (EList<AbstractDimension>)eDynamicGet(DiagramPackage.DIAGRAM_ELEMENT__DIMENSIONS, OccupancyPackage.Literals.DIMENSION_CATALOG__DIMENSIONS, true, true);
 	}
@@ -412,6 +429,24 @@ public abstract class DiagramElementImpl extends NamedElementImpl implements Dia
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
+	public EList<Satisfaction> getSatisfactions() {
+		return org.nasdanika.sdk.runtime.models.core.util.RequirementSupport.getSatisfactions(this);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EList<Requirement> getAllRequirements() {
+		return org.nasdanika.sdk.runtime.models.core.util.RequirementSupport.getAllRequirements(this);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
 	@SuppressWarnings("unchecked")
 	@Override
 	public NotificationChain eInverseAdd(InternalEObject otherEnd, int featureID, NotificationChain msgs) {
@@ -420,6 +455,8 @@ public abstract class DiagramElementImpl extends NamedElementImpl implements Dia
 				return ((InternalEList<InternalEObject>)(InternalEList<?>)getOccupancies()).basicAdd(otherEnd, msgs);
 			case DiagramPackage.DIAGRAM_ELEMENT__RELATIONSHIPS:
 				return ((InternalEList<InternalEObject>)(InternalEList<?>)getRelationships()).basicAdd(otherEnd, msgs);
+			case DiagramPackage.DIAGRAM_ELEMENT__REQUIREMENTS:
+				return ((InternalEList<InternalEObject>)(InternalEList<?>)getRequirements()).basicAdd(otherEnd, msgs);
 			case DiagramPackage.DIAGRAM_ELEMENT__COMMODITIES:
 				return ((InternalEList<InternalEObject>)(InternalEList<?>)getCommodities()).basicAdd(otherEnd, msgs);
 			case DiagramPackage.DIAGRAM_ELEMENT__ACCOUNTS:
@@ -460,6 +497,8 @@ public abstract class DiagramElementImpl extends NamedElementImpl implements Dia
 				return ((InternalEList<?>)getKinds()).basicRemove(otherEnd, msgs);
 			case DiagramPackage.DIAGRAM_ELEMENT__RELATIONSHIPS:
 				return ((InternalEList<?>)getRelationships()).basicRemove(otherEnd, msgs);
+			case DiagramPackage.DIAGRAM_ELEMENT__REQUIREMENTS:
+				return ((InternalEList<?>)getRequirements()).basicRemove(otherEnd, msgs);
 			case DiagramPackage.DIAGRAM_ELEMENT__DIMENSIONS:
 				return ((InternalEList<?>)getDimensions()).basicRemove(otherEnd, msgs);
 			case DiagramPackage.DIAGRAM_ELEMENT__COMMODITIES:
@@ -513,6 +552,8 @@ public abstract class DiagramElementImpl extends NamedElementImpl implements Dia
 				return getKinds();
 			case DiagramPackage.DIAGRAM_ELEMENT__RELATIONSHIPS:
 				return getRelationships();
+			case DiagramPackage.DIAGRAM_ELEMENT__REQUIREMENTS:
+				return getRequirements();
 			case DiagramPackage.DIAGRAM_ELEMENT__DIMENSIONS:
 				return getDimensions();
 			case DiagramPackage.DIAGRAM_ELEMENT__COMMODITIES:
@@ -589,6 +630,10 @@ public abstract class DiagramElementImpl extends NamedElementImpl implements Dia
 			case DiagramPackage.DIAGRAM_ELEMENT__RELATIONSHIPS:
 				getRelationships().clear();
 				getRelationships().addAll((Collection<? extends Relationship>)newValue);
+				return;
+			case DiagramPackage.DIAGRAM_ELEMENT__REQUIREMENTS:
+				getRequirements().clear();
+				getRequirements().addAll((Collection<? extends AbstractRequirement>)newValue);
 				return;
 			case DiagramPackage.DIAGRAM_ELEMENT__DIMENSIONS:
 				getDimensions().clear();
@@ -674,6 +719,9 @@ public abstract class DiagramElementImpl extends NamedElementImpl implements Dia
 			case DiagramPackage.DIAGRAM_ELEMENT__RELATIONSHIPS:
 				getRelationships().clear();
 				return;
+			case DiagramPackage.DIAGRAM_ELEMENT__REQUIREMENTS:
+				getRequirements().clear();
+				return;
 			case DiagramPackage.DIAGRAM_ELEMENT__DIMENSIONS:
 				getDimensions().clear();
 				return;
@@ -740,6 +788,8 @@ public abstract class DiagramElementImpl extends NamedElementImpl implements Dia
 				return !getKinds().isEmpty();
 			case DiagramPackage.DIAGRAM_ELEMENT__RELATIONSHIPS:
 				return !getRelationships().isEmpty();
+			case DiagramPackage.DIAGRAM_ELEMENT__REQUIREMENTS:
+				return !getRequirements().isEmpty();
 			case DiagramPackage.DIAGRAM_ELEMENT__DIMENSIONS:
 				return !getDimensions().isEmpty();
 			case DiagramPackage.DIAGRAM_ELEMENT__COMMODITIES:
@@ -820,6 +870,12 @@ public abstract class DiagramElementImpl extends NamedElementImpl implements Dia
 		if (baseClass == Related.class) {
 			switch (derivedFeatureID) {
 				case DiagramPackage.DIAGRAM_ELEMENT__RELATIONSHIPS: return RelatedPackage.RELATED__RELATIONSHIPS;
+				default: return -1;
+			}
+		}
+		if (baseClass == Satisfier.class) {
+			switch (derivedFeatureID) {
+				case DiagramPackage.DIAGRAM_ELEMENT__REQUIREMENTS: return RequirementPackage.SATISFIER__REQUIREMENTS;
 				default: return -1;
 			}
 		}
@@ -923,6 +979,12 @@ public abstract class DiagramElementImpl extends NamedElementImpl implements Dia
 				default: return -1;
 			}
 		}
+		if (baseClass == Satisfier.class) {
+			switch (baseFeatureID) {
+				case RequirementPackage.SATISFIER__REQUIREMENTS: return DiagramPackage.DIAGRAM_ELEMENT__REQUIREMENTS;
+				default: return -1;
+			}
+		}
 		if (baseClass == DimensionCatalog.class) {
 			switch (baseFeatureID) {
 				case OccupancyPackage.DIMENSION_CATALOG__DIMENSIONS: return DiagramPackage.DIAGRAM_ELEMENT__DIMENSIONS;
@@ -1011,6 +1073,13 @@ public abstract class DiagramElementImpl extends NamedElementImpl implements Dia
 				default: return -1;
 			}
 		}
+		if (baseClass == Satisfier.class) {
+			switch (baseOperationID) {
+				case RequirementPackage.SATISFIER___GET_SATISFACTIONS: return DiagramPackage.DIAGRAM_ELEMENT___GET_SATISFACTIONS;
+				case RequirementPackage.SATISFIER___GET_ALL_REQUIREMENTS: return DiagramPackage.DIAGRAM_ELEMENT___GET_ALL_REQUIREMENTS;
+				default: return -1;
+			}
+		}
 		if (baseClass == DimensionCatalog.class) {
 			switch (baseOperationID) {
 				default: return -1;
@@ -1058,6 +1127,10 @@ public abstract class DiagramElementImpl extends NamedElementImpl implements Dia
 				return balance((String)arguments.get(0), (Commodity)arguments.get(1), (LocalDate)arguments.get(2));
 			case DiagramPackage.DIAGRAM_ELEMENT___GET_ALL_WORK:
 				return getAllWork();
+			case DiagramPackage.DIAGRAM_ELEMENT___GET_SATISFACTIONS:
+				return getSatisfactions();
+			case DiagramPackage.DIAGRAM_ELEMENT___GET_ALL_REQUIREMENTS:
+				return getAllRequirements();
 		}
 		return super.eInvoke(operationID, arguments);
 	}

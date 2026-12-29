@@ -33,10 +33,10 @@ In the terms of Domain-Driven Design it is a Published Language: a documented, s
 A `Package` is the unit of publication: one package becomes one Maven artifact or one npm package.
 A `PackageCatalog` keeps packages together, in one file or in several, and makes them available to each other's imports.
 
-Every element has the aspects of the core model: roles, occupancies, stages, kinds, relationships and work.
+Every element has the aspects of the core model: roles, occupancies, stages, kinds, relationships, requirements and work.
 They say who answers for a definition, where and when it holds, and whether it is approved, and they are about the definition and not about its instances.
-A package or a catalog keeps the actors, lifecycles, dimensions and kinds that they refer to.
-The text syntax below has no notation for them yet, so a package that has them is saved as YAML or XMI.
+A package or a catalog keeps the actors, lifecycles, dimensions, kinds and verification methods that they refer to.
+In the text syntax below they are written as facets.
 
 The model is metacircular: a package containing classes describes `Package` and `Class`, so a runtime can bootstrap from it alone.
 

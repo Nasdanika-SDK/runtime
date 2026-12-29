@@ -28,6 +28,8 @@ import org.nasdanika.sdk.runtime.models.core.occupancy.OccupancyPackage;
 
 import org.nasdanika.sdk.runtime.models.core.related.RelatedPackage;
 
+import org.nasdanika.sdk.runtime.models.core.requirement.RequirementPackage;
+
 import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
 
 import org.nasdanika.sdk.runtime.models.core.seal.SealPackage;
@@ -332,10 +334,11 @@ public class MetaPackageImpl extends EPackageImpl implements MetaPackage {
 		OccupancyPackage.eINSTANCE.eClass();
 		LifecyclePackage.eINSTANCE.eClass();
 		KindPackage.eINSTANCE.eClass();
-		RelatedPackage.eINSTANCE.eClass();
+		RequirementPackage.eINSTANCE.eClass();
 		WorkPackage.eINSTANCE.eClass();
 		IamPackage.eINSTANCE.eClass();
 		SealPackage.eINSTANCE.eClass();
+		RelatedPackage.eINSTANCE.eClass();
 		EcorePackage.eINSTANCE.eClass();
 		ChangePackage.eINSTANCE.eClass();
 		FlowPackage.eINSTANCE.eClass();
@@ -433,6 +436,15 @@ public class MetaPackageImpl extends EPackageImpl implements MetaPackage {
 	 */
 	public EReference getAspectCatalog_KindCatalogs() {
 		return (EReference)aspectCatalogEClass.getEStructuralFeatures().get(2);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EReference getAspectCatalog_VerificationMethodCatalogs() {
+		return (EReference)aspectCatalogEClass.getEStructuralFeatures().get(3);
 	}
 
 	/**
@@ -1347,6 +1359,7 @@ public class MetaPackageImpl extends EPackageImpl implements MetaPackage {
 		createEReference(aspectCatalogEClass, ASPECT_CATALOG__ELEMENT_LIFECYCLES);
 		createEReference(aspectCatalogEClass, ASPECT_CATALOG__ACTORS);
 		createEReference(aspectCatalogEClass, ASPECT_CATALOG__KIND_CATALOGS);
+		createEReference(aspectCatalogEClass, ASPECT_CATALOG__VERIFICATION_METHOD_CATALOGS);
 
 		abstractPackageEClass = createEClass(ABSTRACT_PACKAGE);
 		createEReference(abstractPackageEClass, ABSTRACT_PACKAGE__PACKAGE_CATALOG);
@@ -1503,7 +1516,7 @@ public class MetaPackageImpl extends EPackageImpl implements MetaPackage {
 		OccupancyPackage theOccupancyPackage = (OccupancyPackage)EPackage.Registry.INSTANCE.getEPackage(OccupancyPackage.eNS_URI);
 		LifecyclePackage theLifecyclePackage = (LifecyclePackage)EPackage.Registry.INSTANCE.getEPackage(LifecyclePackage.eNS_URI);
 		KindPackage theKindPackage = (KindPackage)EPackage.Registry.INSTANCE.getEPackage(KindPackage.eNS_URI);
-		RelatedPackage theRelatedPackage = (RelatedPackage)EPackage.Registry.INSTANCE.getEPackage(RelatedPackage.eNS_URI);
+		RequirementPackage theRequirementPackage = (RequirementPackage)EPackage.Registry.INSTANCE.getEPackage(RequirementPackage.eNS_URI);
 		WorkPackage theWorkPackage = (WorkPackage)EPackage.Registry.INSTANCE.getEPackage(WorkPackage.eNS_URI);
 		EcorePackage theEcorePackage = (EcorePackage)EPackage.Registry.INSTANCE.getEPackage(EcorePackage.eNS_URI);
 
@@ -1517,7 +1530,7 @@ public class MetaPackageImpl extends EPackageImpl implements MetaPackage {
 		modelElementEClass.getESuperTypes().add(theOccupancyPackage.getSituated());
 		modelElementEClass.getESuperTypes().add(theLifecyclePackage.getStaged());
 		modelElementEClass.getESuperTypes().add(theKindPackage.getKinded());
-		modelElementEClass.getESuperTypes().add(theRelatedPackage.getRelated());
+		modelElementEClass.getESuperTypes().add(theRequirementPackage.getSatisfier());
 		modelElementEClass.getESuperTypes().add(theWorkPackage.getWorkable());
 		annotationEClass.getESuperTypes().add(this.getModelElement());
 		aspectCatalogEClass.getESuperTypes().add(theOccupancyPackage.getDimensionCatalog());
@@ -1561,6 +1574,7 @@ public class MetaPackageImpl extends EPackageImpl implements MetaPackage {
 		initEReference(getAspectCatalog_ElementLifecycles(), theLifecyclePackage.getLifecycle(), null, "elementLifecycles", null, 0, -1, AspectCatalog.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEReference(getAspectCatalog_Actors(), theRolePackage.getAbstractActor(), null, "actors", null, 0, -1, AspectCatalog.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 		initEReference(getAspectCatalog_KindCatalogs(), theKindPackage.getKindCatalog(), null, "kindCatalogs", null, 0, -1, AspectCatalog.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+		initEReference(getAspectCatalog_VerificationMethodCatalogs(), theRequirementPackage.getVerificationMethodCatalog(), null, "verificationMethodCatalogs", null, 0, -1, AspectCatalog.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
 		initEClass(abstractPackageEClass, AbstractPackage.class, "AbstractPackage", IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
 		initEReference(getAbstractPackage_PackageCatalog(), this.getPackageCatalog(), this.getPackageCatalog_Packages(), "packageCatalog", null, 0, 1, AbstractPackage.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, !IS_COMPOSITE, IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
@@ -1778,7 +1792,7 @@ public class MetaPackageImpl extends EPackageImpl implements MetaPackage {
 		  (modelElementEClass,
 		   source,
 		   new String[] {
-			   "documentation", "Base of everything. Inherits name, documentation-as-structure and nested\nmarkers from nxcore - markers are what let a Class say which XSD element or\nwhich JDBC table it was loaded from, which is the whole provenance story.\n\nThe aspects of the core model say the rest of what there is to say about a\ndefinition: who answers for it (roles), where and when it holds (occupancies),\nwhether it is a draft, approved or deprecated and who signed it off (stages),\nwhat it is classified as, such as an entity or a value object (kinds), what it\nis related to, such as a synonym in another vocabulary (relationships), and\nwhat there is to do on it (work).\n\nThey are about the definition and not about its instances. A projection of a\nClass emits its features, and not its owners, so what is generated from a\npackage does not depend on them. What they refer to - lifecycles, actors,\ndimensions and kinds - can be kept in the package, or in a catalog of packages."
+			   "documentation", "Base of everything. Inherits name, documentation-as-structure and nested\nmarkers from nxcore - markers are what let a Class say which XSD element or\nwhich JDBC table it was loaded from, which is the whole provenance story.\n\nThe aspects of the core model say the rest of what there is to say about a\ndefinition: who answers for it (roles), where and when it holds (occupancies),\nwhether it is a draft, approved or deprecated and who signed it off (stages),\nwhat it is classified as, such as an entity or a value object (kinds), what it\nis related to, such as a synonym in another vocabulary (relationships), what\nhas to be true of it, such as a rule for its values, and which requirements it\nsatisfies (requirements and relationships), and what there is to do on it\n(work).\n\nThey are about the definition and not about its instances. A projection of a\nClass emits its features, and not its owners, so what is generated from a\npackage does not depend on them. What they refer to - lifecycles, actors,\ndimensions, kinds and verification methods - can be kept in the package, or in\na catalog of packages."
 		   });
 		addAnnotation
 		  (getModelElement_Annotations(),
@@ -1821,6 +1835,12 @@ public class MetaPackageImpl extends EPackageImpl implements MetaPackage {
 		   source,
 		   new String[] {
 			   "documentation", " What elements are classified as. The kinds of the package or the catalog itself are kinds."
+		   });
+		addAnnotation
+		  (getAspectCatalog_VerificationMethodCatalogs(),
+		   source,
+		   new String[] {
+			   "documentation", " How requirements on elements are verified, such as by a review or by a rule of a validator."
 		   });
 		addAnnotation
 		  (abstractPackageEClass,

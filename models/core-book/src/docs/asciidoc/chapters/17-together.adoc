@@ -8,7 +8,7 @@ ifndef::imagesdir[:imagesdir: ../../../../target/figures]
 A policy can have an owner, a place in time and readers because its class takes them.
 Whoever writes a model writes that line.
 
-Nobody writes a class for a text or a section.
+Nobody writes a class for a text or a section, or for each sort of box on a diagram of an architecture.
 A program that reads Markdown creates them, or a generator does, or `setDocumentation` with a string.
 If the class that they create cannot have an owner, there is no line to add `Undergoer` to.
 
@@ -16,7 +16,7 @@ So one more model says it once and for everybody.
 The package `core` is built on the others, and has the classes that need several of them.
 
 .The core model
-image::core.svg["Six classes. TextDocument and DocumentCatalog extend the classes of the same name in base, and Undergoer, Situated, AccessControlled and Staged. Document and Section extend those in document, and Stakeholder the one in enterprise, and all three extend Undergoer, Situated and Staged. Work extends the class of the same name in work, and accounting.Ledger.",pdfwidth=100%]
+image::core.svg["Seven classes. TextDocument and DocumentCatalog extend the classes of the same name in base, and Undergoer, Situated, AccessControlled and Staged. Document and Section extend those in document, and Undergoer, Situated and Staged. Stakeholder extends the one in enterprise, and Kinded, Related, Undergoer, Situated, Staged and Workable. Requirement extends the one in requirement, and work.Workable. Work extends the one in work, and accounting.Ledger.",pdfwidth=100%]
 
 These are the classes to create, with `CoreFactory`.
 What they extend is abstract, so there is one section to create and not two that look the same, one of which could never have an owner.
@@ -69,16 +69,61 @@ include::{booktests}/TogetherTests.java[tag=stakeholder,indent=0]
 ----
 <1> The contact is a role with an assignment, so there can be another one next year.
 
+What concerns a stakeholder is in this model as well.
+A concern, a goal, a need and a pain point to create can have a kind, a stage and work on them, and can be verified (<<personas>>).
+
+.Concerns to create
+image::core-concerns.svg["Concern extends enterprise.Concern, Kinded, Undergoer, Situated, Staged, requirement.Verifiable and Workable. Goal, Need and PainPoint extend it and the classes of the same name in enterprise.",pdfwidth=92%]
+
+[#architecture]
+=== A system, without an architecture model
+
+A system contains containers, and they use each other.
+In another landscape there are clusters and networks, and in a third one business units.
+A model with a class for each of them is never finished, and what its classes add is little: a name for what the element is.
+
+That is what kinds are for (<<kinds>>).
+So there is one class, `ModelElement`, which contains others, and kinds say what an element is, with a catalog for each vocabulary: the C4 model, a cloud provider, your own.
+
+.A system and two containers (`TogetherTests.java`)
+[source,java]
+----
+include::{booktests}/TogetherTests.java[tag=architecture,indent=0]
+----
+<1> `system` and `container` are kinds of the C4 model.
+<2> A relationship with a name is the arrow of the diagram.
+<3> The record store has an owner, and could have a cost, a requirement, a decision or work just as well.
+
+.An element of a kind (`TogetherTests.java`)
+[source,java]
+----
+include::{booktests}/TogetherTests.java[tag=element,indent=0]
+----
+<1> An element can have several kinds, from several catalogs: a container that is also a managed database.
+<2> The parts, to any depth. Each can be kept in a file of its own.
+
+.Elements
+image::core-elements.svg["AbstractModelElement extends related.Related. ModelElement extends it, base.ModelElement, accounting.Ledger, requirement.Satisfier, binding.VariableElement, Kinded, Situated and Staged, and contains elements. ModelElementReference extends AbstractModelElement and refers to a base.ModelElement.",pdfwidth=53%]
+
+A `ModelElementReference` puts an element that is defined somewhere else among the parts, such as the system of another team.
+It has relationships of its own, so what that system has to do with yours is said in your model, and theirs does not change.
+
+When a sort of element has something that the others do not have, such as the size of a disk, it is time for a class.
+It can extend `ModelElement`, and what works with elements works with it.
+
 === Work that is a ledger
 
-The sixth class is `Work`, and it is here for the same reason: a program that reads a tracker or a spreadsheet creates work, and nobody extends it to add an account.
+`Work` is here for the same reason: a program that reads a tracker or a spreadsheet creates work, and nobody extends it to add an account.
 It puts two models together that are built on the others.
 The work model says what there is to do and who does it (<<work>>), and the accounting model counts what it takes (<<accounting>>).
 
+A requirement is here because writing it down and agreeing on it is work, and the requirement model is below the work model (<<requirements>>).
+
 === What is not in it
 
-* *Nothing that would only be repeated.* There is no `NamedElement` in `core`. A second one would look like the one to extend, and the roles, kinds and concerns of the other models would not be instances of it. Your classes extend the one in `base`.
+* *Nothing that would only be repeated.* There is no `NamedElement` in `core`. A second one would look like the one to extend, and the roles, kinds and formats of the other models would not be instances of it. Your classes extend the one in `base`.
 * *Your classes.* A class that you define takes the models it needs in one line, as `Policy` does, and does not need this one.
-* *Kinds and relationships.* Of these classes only `Work` has them now. An aspect can be added without breaking what is built on these classes, and cannot be taken away.
+* *Capabilities, decisions and flows.* What you create there has its aspects already, so there is nothing to add.
+* *Kinds and relationships of documents.* A text, a document and a section do not have them yet. An aspect can be added without breaking what is built on these classes, and cannot be taken away.
 
 The reference of the package is <<core-reference>>.

@@ -47,6 +47,12 @@ import org.nasdanika.sdk.runtime.models.core.related.Related;
 import org.nasdanika.sdk.runtime.models.core.related.RelatedPackage;
 import org.nasdanika.sdk.runtime.models.core.related.Relationship;
 
+import org.nasdanika.sdk.runtime.models.core.requirement.AbstractRequirement;
+import org.nasdanika.sdk.runtime.models.core.requirement.Requirement;
+import org.nasdanika.sdk.runtime.models.core.requirement.RequirementPackage;
+import org.nasdanika.sdk.runtime.models.core.requirement.Satisfaction;
+import org.nasdanika.sdk.runtime.models.core.requirement.Satisfier;
+
 import org.nasdanika.sdk.runtime.models.core.role.Role;
 import org.nasdanika.sdk.runtime.models.core.role.RolePackage;
 import org.nasdanika.sdk.runtime.models.core.role.Undergoer;
@@ -84,6 +90,7 @@ import org.nasdanika.sdk.runtime.models.core.work.Workable;
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.work.impl.WorkImpl#getOccupancies <em>Occupancies</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.work.impl.WorkImpl#getRoles <em>Roles</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.work.impl.WorkImpl#getRelationships <em>Relationships</em>}</li>
+ *   <li>{@link org.nasdanika.sdk.runtime.models.core.work.impl.WorkImpl#getRequirements <em>Requirements</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.work.impl.WorkImpl#getDefinition <em>Definition</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.work.impl.WorkImpl#getPriority <em>Priority</em>}</li>
  *   <li>{@link org.nasdanika.sdk.runtime.models.core.work.impl.WorkImpl#getDeadline <em>Deadline</em>}</li>
@@ -268,6 +275,16 @@ public abstract class WorkImpl extends AbstractWorkImpl implements Work {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
+	@SuppressWarnings("unchecked")
+	public EList<AbstractRequirement> getRequirements() {
+		return (EList<AbstractRequirement>)eDynamicGet(WorkPackage.WORK__REQUIREMENTS, RequirementPackage.Literals.SATISFIER__REQUIREMENTS, true, true);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
 	public AbstractActivity getDefinition() {
 		return (AbstractActivity)eDynamicGet(WorkPackage.WORK__DEFINITION, WorkPackage.Literals.WORK__DEFINITION, true, true);
 	}
@@ -394,6 +411,24 @@ public abstract class WorkImpl extends AbstractWorkImpl implements Work {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
+	public EList<Satisfaction> getSatisfactions() {
+		return org.nasdanika.sdk.runtime.models.core.util.RequirementSupport.getSatisfactions(this);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
+	public EList<Requirement> getAllRequirements() {
+		return org.nasdanika.sdk.runtime.models.core.util.RequirementSupport.getAllRequirements(this);
+	}
+
+	/**
+	 * <!-- begin-user-doc -->
+	 * <!-- end-user-doc -->
+	 * @generated
+	 */
 	public EList<Work> getAllWork() {
 		return org.nasdanika.sdk.runtime.models.core.util.WorkSupport.getAllWork(this);
 	}
@@ -413,6 +448,8 @@ public abstract class WorkImpl extends AbstractWorkImpl implements Work {
 				return ((InternalEList<InternalEObject>)(InternalEList<?>)getOccupancies()).basicAdd(otherEnd, msgs);
 			case WorkPackage.WORK__RELATIONSHIPS:
 				return ((InternalEList<InternalEObject>)(InternalEList<?>)getRelationships()).basicAdd(otherEnd, msgs);
+			case WorkPackage.WORK__REQUIREMENTS:
+				return ((InternalEList<InternalEObject>)(InternalEList<?>)getRequirements()).basicAdd(otherEnd, msgs);
 		}
 		return super.eInverseAdd(otherEnd, featureID, msgs);
 	}
@@ -445,6 +482,8 @@ public abstract class WorkImpl extends AbstractWorkImpl implements Work {
 				return ((InternalEList<?>)getRoles()).basicRemove(otherEnd, msgs);
 			case WorkPackage.WORK__RELATIONSHIPS:
 				return ((InternalEList<?>)getRelationships()).basicRemove(otherEnd, msgs);
+			case WorkPackage.WORK__REQUIREMENTS:
+				return ((InternalEList<?>)getRequirements()).basicRemove(otherEnd, msgs);
 		}
 		return super.eInverseRemove(otherEnd, featureID, msgs);
 	}
@@ -481,6 +520,8 @@ public abstract class WorkImpl extends AbstractWorkImpl implements Work {
 				return getRoles();
 			case WorkPackage.WORK__RELATIONSHIPS:
 				return getRelationships();
+			case WorkPackage.WORK__REQUIREMENTS:
+				return getRequirements();
 			case WorkPackage.WORK__DEFINITION:
 				if (resolve) return getDefinition();
 				return basicGetDefinition();
@@ -545,6 +586,10 @@ public abstract class WorkImpl extends AbstractWorkImpl implements Work {
 				getRelationships().clear();
 				getRelationships().addAll((Collection<? extends Relationship>)newValue);
 				return;
+			case WorkPackage.WORK__REQUIREMENTS:
+				getRequirements().clear();
+				getRequirements().addAll((Collection<? extends AbstractRequirement>)newValue);
+				return;
 			case WorkPackage.WORK__DEFINITION:
 				setDefinition((AbstractActivity)newValue);
 				return;
@@ -599,6 +644,9 @@ public abstract class WorkImpl extends AbstractWorkImpl implements Work {
 			case WorkPackage.WORK__RELATIONSHIPS:
 				getRelationships().clear();
 				return;
+			case WorkPackage.WORK__REQUIREMENTS:
+				getRequirements().clear();
+				return;
 			case WorkPackage.WORK__DEFINITION:
 				setDefinition((AbstractActivity)null);
 				return;
@@ -644,6 +692,8 @@ public abstract class WorkImpl extends AbstractWorkImpl implements Work {
 				return !getRoles().isEmpty();
 			case WorkPackage.WORK__RELATIONSHIPS:
 				return !getRelationships().isEmpty();
+			case WorkPackage.WORK__REQUIREMENTS:
+				return !getRequirements().isEmpty();
 			case WorkPackage.WORK__DEFINITION:
 				return basicGetDefinition() != null;
 			case WorkPackage.WORK__PRIORITY:
@@ -713,6 +763,12 @@ public abstract class WorkImpl extends AbstractWorkImpl implements Work {
 				default: return -1;
 			}
 		}
+		if (baseClass == Satisfier.class) {
+			switch (derivedFeatureID) {
+				case WorkPackage.WORK__REQUIREMENTS: return RequirementPackage.SATISFIER__REQUIREMENTS;
+				default: return -1;
+			}
+		}
 		return super.eBaseStructuralFeatureID(derivedFeatureID, baseClass);
 	}
 
@@ -775,6 +831,12 @@ public abstract class WorkImpl extends AbstractWorkImpl implements Work {
 				default: return -1;
 			}
 		}
+		if (baseClass == Satisfier.class) {
+			switch (baseFeatureID) {
+				case RequirementPackage.SATISFIER__REQUIREMENTS: return WorkPackage.WORK__REQUIREMENTS;
+				default: return -1;
+			}
+		}
 		return super.eDerivedStructuralFeatureID(baseFeatureID, baseClass);
 	}
 
@@ -826,6 +888,13 @@ public abstract class WorkImpl extends AbstractWorkImpl implements Work {
 				default: return -1;
 			}
 		}
+		if (baseClass == Satisfier.class) {
+			switch (baseOperationID) {
+				case RequirementPackage.SATISFIER___GET_SATISFACTIONS: return WorkPackage.WORK___GET_SATISFACTIONS;
+				case RequirementPackage.SATISFIER___GET_ALL_REQUIREMENTS: return WorkPackage.WORK___GET_ALL_REQUIREMENTS;
+				default: return -1;
+			}
+		}
 		return super.eDerivedOperationID(baseOperationID, baseClass);
 	}
 
@@ -851,6 +920,10 @@ public abstract class WorkImpl extends AbstractWorkImpl implements Work {
 				return getInputs();
 			case WorkPackage.WORK___GET_OUTPUTS:
 				return getOutputs();
+			case WorkPackage.WORK___GET_SATISFACTIONS:
+				return getSatisfactions();
+			case WorkPackage.WORK___GET_ALL_REQUIREMENTS:
+				return getAllRequirements();
 			case WorkPackage.WORK___GET_ALL_WORK:
 				return getAllWork();
 		}
