@@ -23,10 +23,10 @@ Its listings are regions of code that is compiled and tested before a book is re
 * *Nasdanika Zephyr Books*: one per module, or per small group of modules used together, each the detail for its modules, as user guide, developer guide and reference. Each stands on its own.
 * *Readmes*: one page on what a module is and why. A module with a Zephyr Book may have none.
 * *Nasdanika SDK Stories* [.planned]#PLANNED#: one use case each, related to the Nasdanika SDK in some shape or form, written as a Maven module whose code, if it has any, is the source of its listings, and collected each year.
-* *The International Banking System* [.planned]#PLANNED#: the practice of architecture as code, taught as a course on one example that grows with the platform. Inspired by the C4 Model "Internet Banking System".
+* *The Nasdanika Public Library* [.sketch]#SKETCH#: a repository to clone and a book, with one model and one program in one setup after another, from a file to a server with clients, compared in terms of compute, storage and networking. The example that grows with the platform.
 * *Nasdanika Field Notes*: short articles about the technologies and services Nasdanika is built and published with, such as EMF, each verified by a test where it can be, and recipes, such as publishing a book, collected in one book. Their tests use the third-party versions of the runtime's BOM, so every runtime release checks the runtime's assumptions about its dependencies. Unlike the rest of NBOK, they are about other projects' code, and useful without Nasdanika.
 
-A story is à la carte; the International Banking System is the course; a field note is about the ground they stand on.
+A story is à la carte; the Nasdanika Public Library is the course; a field note is about the ground they stand on.
 
 === How it is laid out
 
