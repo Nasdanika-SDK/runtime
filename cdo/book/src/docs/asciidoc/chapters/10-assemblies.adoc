@@ -126,8 +126,69 @@ include::{booktests}/AssemblyTests.java[tag=two,indent=0]
 ----
 <1> Shared by a view of each.
 
-There is no transaction across the two.
-Each commits on its own, and a program that needs both or neither has to deal with one that succeeds and one that does not.
+Each of the two transactions commits on its own.
+That is enough when they have little to do with each other.
+It is not when a new book in one repository is by a new author in the other: each refers to the other, neither has an identifier yet, and CDO refuses both commits, whichever comes first.
+
+For this there is `CDOXATransaction`, one commit for all transactions of a resource set:
+
+[source]
+----
+include::{booktests}/AssemblyTests.java[tag=xa,indent=0]
+----
+<1> All transactions of the resource set take part, those that are opened later too. From now on a commit of one is a commit of all.
+<2> A reference from one repository to the other, and its opposite back.
+<3> Drops the changes in the program. It does not take back what a server has committed.
+<4> There is nothing to close. The transactions are on their own again.
+
+A program that opens both repositories in one resource set goes from the book to the author and back.
+One that opens only the library finds the book, and `null` for its author.
+
+==== Nearly both or neither
+
+The commit has three phases.
+The servers get the changes and give out identifiers, then they exchange the identifiers and write, and at the end each commits in its database.
+If one of them refuses in the first two, because of a conflict for example, nothing is committed anywhere.
+
+In the last phase they do not wait for each other.
+Here the database of the library takes everything, and then cannot commit it:
+
+[source]
+----
+include::{booktests}/AssemblyTests.java[tag=half,indent=0]
+----
+<1> The disk is full, as far as the database of the library is concerned.
+<2> The author is there, and refers to a book that is not.
+
+The gap is small, and nothing closes it afterwards: no record is kept from which the other half could be finished or the first one undone.
+A program for which that matters has to look, after a failure, at what has arrived.
+
+This part of CDO is from 2008 and changes rarely, perhaps because few models are spread over several repositories.
+Before you spread yours, ask whether it can be one repository with several resources.
+Then a commit is a commit, and references are checked.
+
+[#assemblies-failover]
+=== One repository on several servers
+
+The other way round, one repository can be on several servers, to be there when one of them is not.
+CDO has the parts for it:
+
+* *A backup* is a repository that follows another one, the master, and receives its commits. It can be read, and unless told otherwise it takes no commits from anybody else. `CDOServerUtil.createFailoverParticipant()` makes a repository that can be either.
+* *A monitor*, `FailoverMonitor`, knows all of them, and makes a backup the master when the master is gone.
+* *A session* from `CDONet4jUtil.createFailoverSessionConfiguration()` asks the monitor where the master is. When it loses the connection it asks again and moves, and the program keeps its objects.
+
+They are parts, and not a cluster that is ready to use.
+A backup receives a commit after the master has confirmed it, so the last commits of a master can be lost with it.
+Without the monitor nobody chooses a new master.
+And CDO's {cdo-failover}[Programmer's Guide] says what it leaves to you: whether it is safe to promote a backup, and what to do when two servers both believe that they are the master.
+
+`CDOServer` does not set any of this up, and with CDO {cdo-version} and databases I would not rely on it yet.
+In my tests a backup that copies whole tables, which is the default, never got its first copy.
+With `setRawReplication(false)` it repeats the commits one by one, and it missed some of them: what was committed before it started, the later ones of several that were made while it had no connection, and one that followed another one too closely.
+It said that it was online all the same.
+
+Until this has changed, back up the database.
+And whatever you build later, compare the copy with the master, and unplug a server while somebody is working.
 
 [#assemblies-cost]
 === What it costs

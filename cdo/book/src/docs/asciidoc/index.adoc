@@ -27,6 +27,7 @@ ifndef::testdir[:testdir: ../../test/java]
 ifndef::runtime-root[:runtime-root: ../../../../..]
 ifndef::runtime-version[:runtime-version: 2027.2.0]
 :cdo-version: 4.37.0
+:cdo-failover: https://github.com/eclipse-cdo/cdo/blob/releases/{cdo-version}/plugins/org.eclipse.emf.cdo.doc/src/org/eclipse/emf/cdo/doc/programmers/server/Doc09_AdvancedServerIntegration.java
 :booktests: {testdir}/org/example/library/book
 :bookmain: {runtime-root}/cdo/book/src/main
 :bookpom: {runtime-root}/cdo/book/pom.xml

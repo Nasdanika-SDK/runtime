@@ -1,11 +1,25 @@
 package org.example.library.book;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.lang.reflect.Proxy;
 import java.nio.file.Path;
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.util.concurrent.atomic.AtomicBoolean;
+
+import javax.sql.DataSource;
 
 import org.eclipse.emf.cdo.session.CDOSession;
 import org.eclipse.emf.cdo.transaction.CDOTransaction;
+import org.eclipse.emf.cdo.transaction.CDOXATransaction;
+import org.eclipse.emf.cdo.util.CDOUtil;
+import org.eclipse.emf.cdo.util.CommitException;
+import org.eclipse.emf.cdo.view.CDOView;
 import org.eclipse.emf.ecore.resource.ResourceSet;
 import org.eclipse.emf.ecore.resource.impl.ResourceSetImpl;
 import org.example.library.Author;
@@ -146,6 +160,170 @@ class AssemblyTests {
 			authorsSession.close();
 			String name = authors.inView(view -> ((Author) view.getResource("/authors").getContents().getFirst()).getName());
 			assertThat(name).isEqualTo("Ada B. Reed");
+		}
+	}
+
+	/**
+	 * A server of authors and a server of books, a client of each, and a transaction of each in one
+	 * resource set. The tables are there already, so that a commit has nothing to do but to write.
+	 */
+	private static final class TwoServers implements AutoCloseable {
+
+		private final CDOServer authorsServer;
+		private final CDOServer libraryServer;
+		final CDOClient authors;
+		final CDOClient library;
+		final ResourceSet resourceSet = new ResourceSetImpl();
+		final CDOTransaction inAuthors;
+		final CDOTransaction inLibrary;
+
+		TwoServers(Database authorsDatabase, Database libraryDatabase) {
+			authorsServer = CDOServer.builder().repository("authors", authorsDatabase).listen("tcp://localhost:0").start();
+			libraryServer = CDOServer.builder().repository("library", libraryDatabase).listen("tcp://localhost:0").start();
+			authors = CDOClient.of(authorsServer.getAddresses().getFirst() + "/authors");
+			library = CDOClient.of(libraryServer.getAddresses().getFirst() + "/library");
+			authors.inTransaction(Shelf::fill);
+			library.inTransaction(Shelf::fill);
+			inAuthors = authors.openSession().openTransaction(resourceSet);
+			inLibrary = library.openSession().openTransaction(resourceSet);
+		}
+
+		/** A new book by a new author, which is a reference in both directions. */
+		void add() {
+			Author author = LibraryFactory.eINSTANCE.createAuthor();
+			author.setName("Ben Cole");
+			inAuthors.createResource("/authors").getContents().add(author);
+			inLibrary.createResource("/books").getContents().add(Shelf.book(author, "Dams", 1));
+		}
+
+		boolean hasAuthor() {
+			return authors.inView(view -> view.hasResource("/authors"));
+		}
+
+		boolean hasBook() {
+			return library.inView(view -> view.hasResource("/books"));
+		}
+
+		@Override
+		public void close() {
+			library.close();
+			authors.close();
+			libraryServer.close();
+			authorsServer.close();
+		}
+
+	}
+
+	@Test
+	void oneCommitForTwoServers() throws Exception {
+		try (TwoServers servers = new TwoServers(H2Databases.memory(), H2Databases.memory())) {
+			ResourceSet resourceSet = servers.resourceSet;
+			CDOTransaction inAuthors = servers.inAuthors;
+			CDOTransaction inLibrary = servers.inLibrary;
+			// tag::xa[]
+			CDOXATransaction both = CDOUtil.createXATransaction();
+			both.add(CDOUtil.getViewSet(resourceSet)); // <1>
+			try {
+				Author author = LibraryFactory.eINSTANCE.createAuthor();
+				Book book = LibraryFactory.eINSTANCE.createBook();
+				book.setAuthor(author); // <2>
+				inAuthors.createResource("/authors").getContents().add(author);
+				inLibrary.createResource("/books").getContents().add(book);
+				both.commit();
+			} catch (CommitException e) {
+				both.rollback(); // <3>
+				throw e;
+			} finally {
+				both.remove(CDOUtil.getViewSet(resourceSet)); // <4>
+			}
+			// end::xa[]
+
+			ResourceSet readers = new ResourceSetImpl();
+			CDOView ofAuthors = servers.authors.openSession().openView(readers);
+			CDOView ofLibrary = servers.library.openSession().openView(readers);
+			Author author = (Author) ofAuthors.getResource("/authors").getContents().getFirst();
+			Book book = (Book) ofLibrary.getResource("/books").getContents().getFirst();
+			assertThat(book.getAuthor()).isSameAs(author);
+			assertThat(author.getBooks()).containsExactly(book);
+
+			// Whoever opens only one of the repositories does not get to the other end
+			boolean alone = servers.library.inView(view ->
+					((Book) view.getResource("/books").getContents().getFirst()).getAuthor() == null);
+			assertThat(alone).isTrue();
+		}
+	}
+
+	@Test
+	void neitherOfTwoServersCanBeFirst() throws Exception {
+		try (TwoServers servers = new TwoServers(H2Databases.memory(), H2Databases.memory())) {
+			servers.add();
+			assertThatThrownBy(servers.inAuthors::commit).isInstanceOf(CommitException.class);
+			assertThatThrownBy(servers.inLibrary::commit).isInstanceOf(CommitException.class);
+			assertThat(servers.hasAuthor()).isFalse();
+			assertThat(servers.hasBook()).isFalse();
+
+			CDOUtil.createXATransaction(servers.resourceSet);
+			servers.inAuthors.commit(); // Now it is a commit of both
+			assertThat(servers.hasAuthor()).isTrue();
+			assertThat(servers.hasBook()).isTrue();
+		}
+	}
+
+	@Test
+	void oneOfTwoServersRefuses() {
+		try (TwoServers servers = new TwoServers(H2Databases.memory(), H2Databases.memory())) {
+			servers.add();
+			servers.library.inTransaction(transaction -> transaction.createResource("/books"));
+			CDOXATransaction both = CDOUtil.createXATransaction(servers.resourceSet);
+			assertThatThrownBy(both::commit).isInstanceOf(CommitException.class);
+			assertThat(servers.hasAuthor()).isFalse();
+		}
+	}
+
+	@Test
+	void oneOfTwoDatabasesFailsAtTheEnd() {
+		AtomicBoolean full = new AtomicBoolean();
+		try (TwoServers servers = new TwoServers(H2Databases.memory(), failing(H2Databases.memory(), full))) {
+			servers.add();
+			CDOXATransaction both = CDOUtil.createXATransaction(servers.resourceSet);
+			// tag::half[]
+			full.set(true); // <1>
+			assertThatThrownBy(both::commit).isInstanceOf(CommitException.class);
+			both.rollback();
+			full.set(false);
+
+			assertThat(servers.hasAuthor()).isTrue(); // <2>
+			assertThat(servers.hasBook()).isFalse();
+			// end::half[]
+		}
+	}
+
+	/** A database that takes everything, and then cannot commit it. */
+	private static Database failing(Database database, AtomicBoolean fails) {
+		DataSource dataSource = proxy(DataSource.class, (_, getConnection, arguments) -> {
+			Object result = invoke(database.dataSource(), getConnection, arguments);
+			if (!(result instanceof Connection connection)) {
+				return result;
+			}
+			return proxy(Connection.class, (_, method, connectionArguments) -> {
+				if (fails.get() && "commit".equals(method.getName())) {
+					throw new SQLException("The disk is full");
+				}
+				return invoke(connection, method, connectionArguments);
+			});
+		});
+		return new Database(database.adapter(), dataSource, database.onClose());
+	}
+
+	private static <T> T proxy(Class<T> type, InvocationHandler handler) {
+		return type.cast(Proxy.newProxyInstance(AssemblyTests.class.getClassLoader(), new Class<?>[] { type }, handler));
+	}
+
+	private static Object invoke(Object target, Method method, Object[] arguments) throws Throwable {
+		try {
+			return method.invoke(target, arguments);
+		} catch (InvocationTargetException e) {
+			throw e.getCause();
 		}
 	}
 
