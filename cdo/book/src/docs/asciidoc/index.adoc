@@ -21,7 +21,7 @@ Pavel Vlasov
 :hide-uri-scheme:
 :runtime-repo: https://github.com/Nasdanika-SDK/runtime
 :runtime-site: https://runtime.sdk.nasdanika.org
-:field-notes: https://nasdanika-sdk.github.io/field-notes/
+:field-notes: https://field-notes.sdk.nasdanika.org/
 // Defaults for previews in an editor; the Maven build sets these
 ifndef::testdir[:testdir: ../../test/java]
 ifndef::runtime-root[:runtime-root: ../../../../..]
