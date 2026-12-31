@@ -43,7 +43,9 @@ public final class H2Databases {
 	}
 
 	/**
-	 * A database in one file. One process at a time can open it.
+	 * A database in one file. One process at a time can open it. What is committed is in the file when
+	 * the commit returns, so it is still there if the process is killed. By default H2 waits for up to
+	 * half a second before it writes.
 	 *
 	 * @param path H2 adds {@code .mv.db} to it
 	 */
@@ -53,12 +55,13 @@ public final class H2Databases {
 		if (location.contains(";")) { // <1>
 			throw new IllegalArgumentException("No semicolons in the path of a database: " + path);
 		}
-		return url("jdbc:h2:file:" + location + ";TRACE_LEVEL_FILE=0", null, null); // <2>
+		return url("jdbc:h2:file:" + location + ";TRACE_LEVEL_FILE=0;WRITE_DELAY=0", null, null); // <2>
 	}
 	// end::file[]
 
 	/**
-	 * Any database of H2, one on another computer included: {@code jdbc:h2:tcp://host/path}.
+	 * Any database of H2, one on another computer included: {@code jdbc:h2:tcp://host/path}. Its
+	 * settings are what the URL says and the defaults of H2, {@code WRITE_DELAY} among them.
 	 *
 	 * @param user May be null
 	 * @param password May be null

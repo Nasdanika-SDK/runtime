@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.regex.Pattern;
 
 import org.junit.jupiter.api.Test;
 import org.nasdanika.sdk.runtime.widget.Badge;
@@ -208,6 +209,21 @@ class TamboUITests {
 		assertThat(selfContained).doesNotContain("https://cdnjs");
 		assertThat(Screenshots.svg(buffer, "Accounts")).isEqualTo(svg); // <3>
 		// end::screenshot[]
+	}
+
+	/** A font may draw a border wider than a letter, as the code font of the books' PDFs does. */
+	@Test
+	void aBorderDoesNotPushAwayWhatComesAfterIt() {
+		Buffer buffer = Screenshots.draw(15, 1, screen -> screen.put(0, 0, "\u2502 a<b \u251c\u2500\u2500\u2524 \u672c c", TextStyle.PLAIN));
+
+		String svg = Screenshots.svg(buffer, "Grid");
+
+		assertThat(Pattern.compile("<text[^>]* x=\"([\\d.]+)\"[^>]* textLength=\"([\\d.]+)\"[^>]*>([^<]*)</text>")
+				.matcher(svg).results()
+				.map(text -> Math.round(Double.parseDouble(text.group(1)) / 12.2)
+						+ " " + Math.round(Double.parseDouble(text.group(2)) / 12.2)
+						+ " " + text.group(3).replace("&#160;", "_")))
+				.containsExactly("0 1 \u2502", "1 5 _a&lt;b_", "6 1 \u251c", "7 2 \u2500\u2500", "9 1 \u2524", "10 1 _", "11 2 \u672c", "13 2 _c");
 	}
 
 }

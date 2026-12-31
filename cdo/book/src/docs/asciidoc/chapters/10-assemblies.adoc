@@ -34,6 +34,10 @@ It cannot be opened for reading only, because the server notes in it that it has
 Whoever only wants to look can open a copy.
 `H2Databases.memory()` instead of the file is for tests, and for models that are computed and then thrown away.
 
+What has been committed is in the file, also when the process is killed a moment later.
+H2 on its own writes up to half a second after a commit, and `H2Databases.file` tells it not to wait.
+A database that is opened by its URL, as below, has the settings of the URL, and there it is `WRITE_DELAY=0`.
+
 H2 locks its file, so a second process that opens it is refused.
 When there is a second process, it is time for a server.
 

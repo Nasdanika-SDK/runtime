@@ -186,10 +186,11 @@ public class Explorer<C> {
 		if (!ROOT.equals(path) && volume.stat(path).isEmpty()) {
 			return false;
 		}
+		List<String> above = new ArrayList<>();
 		for (String parent = parent(path); parent != null; parent = parent(parent)) {
-			expanded.add(parent);
+			above.add(parent);
 		}
-		flatten();
+		open(above);
 		for (int i = 0; i < rows.size(); ++i) {
 			if (rows.get(i).path().equals(path)) {
 				moveTo(i);
@@ -246,6 +247,17 @@ public class Explorer<C> {
 		}
 	}
 
+	/** Opens folders. If one of them cannot be listed, the tree stays as it was: what is drawn has been read. */
+	private void open(List<String> folders) {
+		List<String> opened = folders.stream().filter(expanded::add).toList();
+		try {
+			flatten();
+		} catch (RuntimeException e) {
+			expanded.removeAll(opened);
+			throw e;
+		}
+	}
+
 	private void moveTo(int row) {
 		int target = Math.clamp(row, 0, rows.size() - 1);
 		if (target != tree.selected()) {
@@ -259,11 +271,11 @@ public class Explorer<C> {
 			return;
 		}
 		if (open) {
-			expanded.add(entry.path());
+			open(List.of(entry.path()));
 		} else if (!ROOT.equals(entry.path())) { // The root stays open: closed, it would show nothing
 			expanded.remove(entry.path());
+			flatten();
 		}
-		flatten();
 	}
 
 	private void selectParent() {
@@ -277,9 +289,16 @@ public class Explorer<C> {
 
 	private void refresh() {
 		String selected = getSelected().path();
+		Map<String, List<Entry>> before = Map.copyOf(children);
 		children.clear();
+		try {
+			flatten();
+		} catch (RuntimeException e) { // What was read before is better than nothing
+			children.clear();
+			children.putAll(before);
+			throw e;
+		}
 		viewKey = null;
-		flatten();
 		if (!select(selected)) {
 			moveTo(tree.selected());
 		}

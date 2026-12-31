@@ -24,8 +24,9 @@ include::{tuitests}/TamboUITests.java[tag=screenshot,indent=0]
 ----
 include::{tuimain}/Screenshots.java[tag=svg,indent=0]
 ----
-<1> The title and the frame, and an id made from the title, so that the same screen gives the same SVG.
-<2> The exporter writes the line separator of the platform; the screenshot has line feeds on every platform.
+<1> The characters that boxes are drawn with get places of their own (see below).
+<2> The title and the frame, and an id made from the title, so that the same screen gives the same SVG.
+<3> The exporter writes the line separator of the platform; the screenshot has line feeds on every platform.
 
 .Self-contained SVG (`Screenshots.java`)
 [source,java]
@@ -64,12 +65,14 @@ A book of another module can do the same with screenshots of its own screens.
 Three things were learned about TamboUI {tamboui-version} on the way.
 
 * *The exporters are in the core jar and not in its module's exports.* On the module path, the packages under `dev.tamboui.export` have to be exported to the module that calls them, with `--add-exports` (<<getting-started>>). The `tui` module's build does that, and so does every module whose tests take screenshots on the module path. On the class path nothing is needed.
-* *The SVG loads a font from a CDN,* Fira Code, and falls back to `monospace`. Each run of characters has its width set, so the grid holds in any monospace font. For a book, or behind a proxy, `Screenshots.selfContained` removes the font rules.
+* *The SVG loads a font from a CDN,* Fira Code, and falls back to `monospace`. Each run of characters has its width set, and `Screenshots.svg` puts the pieces of a box in runs of their own, so the columns hold in any monospace font. For a book, or behind a proxy, `Screenshots.selfContained` removes the font rules.
 * *The text exporter uses the line separator of the platform.* `Screenshots.text` and `Screenshots.svg` make it a line feed everywhere, so an assertion holds on every machine.
 
 One more is about this book's PDF rather than TamboUI.
 The screenshots name a font the PDF converter does not have, Fira Code, and fall back to `monospace`, which the converter draws with a built-in font that has no box-drawing characters.
 So a figure names M+ 1mn first, the code font of the PDF: the PDF converter finds it, and a browser that does not have it skips it.
+In that font the characters of boxes are twice as wide as the letters, and in one run with other characters they push away what comes after them, so that a border is not straight.
+That is why they have runs of their own.
 The PDF's monospace font, M+ 1mn as Asciidoctor PDF bundles it, lacks rounded box corners, the bullet, arrows, and the triangles that TamboUI's tree widget draws for closed and open nodes.
 A screen that will be a figure in a PDF uses the plain border, as the figures here do, and a character the font has.
 

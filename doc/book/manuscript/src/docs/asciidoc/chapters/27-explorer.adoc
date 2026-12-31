@@ -243,6 +243,7 @@ include::{explorer-test}/ExplorerTests.java[tag=scroll,indent=0]
 <3> Moving in the tree starts the next view at its top.
 
 A view that fails is shown as its error, in the pane, and the explorer goes on.
+A folder that cannot be read is an error in the status line, and the tree stays as it was, so an explorer over a server outlives the server.
 This works for views of hundreds of rows, and it is not the answer for a table of a million.
 
 [#explorer-demos]
@@ -260,6 +261,9 @@ Three modules under `tests` have an explorer of their own, each with a volume an
 |===
 
 The third has the most to walk through, several hundred thousand elements, and is the one that shows why children are listed on demand.
+
+A fourth is outside of the SDK.
+The `explore` command of https://public-library.sdk.nasdanika.org/[the Nasdanika Public Library] shows its books, authors and members, and it is the same whether the library is in a file, in a repository in the same program, or in a server.
 Its volume is a tree over a repository:
 
 .What is where in a repository of JDKs (`RepositoryVolume.java`)

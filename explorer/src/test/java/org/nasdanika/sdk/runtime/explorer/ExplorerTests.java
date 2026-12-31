@@ -233,6 +233,43 @@ class ExplorerTests {
 	}
 
 	@Test
+	void aTreeThatCannotBeReadStaysAsItWas() {
+		boolean[] away = { false };
+		modules = new ModulesVolume(Modules.SAMPLE) {
+
+			@Override
+			public List<Entry> list(String directory) {
+				if (away[0]) {
+					throw new IllegalStateException("no answer");
+				}
+				return super.list(directory);
+			}
+
+		};
+		explorer = new Explorer<>("jvm", modules, new ModuleViews<>(Kinds.of(TerminalContext.class))::view);
+		explorer.select("java/sql");
+		String before = screen(100, 24);
+		assertThat(before).contains("sql");
+
+		away[0] = true;
+		type("r");
+		assertThat(explorer.getStatus()).isEqualTo("Error: IllegalStateException: no answer");
+		assertThat(screen(100, 24).lines().limit(22)).containsExactlyElementsOf(before.lines().limit(22).toList());
+		press(KeyCode.RIGHT); // A folder that nobody has opened before
+		assertThat(explorer.getStatus()).startsWith("Error");
+		assertThat(explorer.isExpanded("java/sql")).isFalse();
+		assertThat(screen(100, 24)).contains("+ sql");
+		press(KeyCode.UP); // The rest of the tree can still be walked
+		assertThat(explorer.getSelected().path()).isEqualTo("java/logging");
+
+		away[0] = false;
+		explorer.select("java/sql");
+		press(KeyCode.RIGHT);
+		assertThat(explorer.isExpanded("java/sql")).isTrue();
+		assertThat(screen(100, 24)).contains("rowset").doesNotContain("Error");
+	}
+
+	@Test
 	void theModulesOfTheJvmThatRunsTheTest() {
 		ModulesVolume jvm = ModulesVolume.ofBootLayer();
 
